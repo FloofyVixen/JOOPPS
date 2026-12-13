@@ -19687,7 +19687,7 @@ window.COURSE = {
     "Drop constants and smaller terms to find an algorithm's big O",
     "Name the six common growth rates and rank them from best to worst"
    ],
-   "cos225": "The Exam 2 guide says the point of big O is <strong>growth rate</strong>, asks for the \"big six\" categories and their order from best to worst, and loves matching problems. This lesson covers all three.",
+   "cos225": "The Exam 2 guide says the point of big O is <strong>growth rate</strong>, asks for the \"big six\" categories and their order from best to worst, and loves matching problems. The final exam guide narrows it to the \"big four\": O(1), O(log n), O(n) and O(n\u00b2), and says timing functions won't appear on any exam. This lesson covers all of them.",
    "blocks": [
     {
      "type": "h",
@@ -27896,7 +27896,7 @@ window.COURSE = {
     "Tell an interface, an abstract class and a concrete class apart, and say which can be instantiated",
     "Place <code>AbstractList</code> in the hierarchy and say what it's for"
    ],
-   "cos225": "The Exam 2 guide keeps collections to general questions: the hierarchy Collection \u2192 List \u2192 ArrayList/LinkedList, and the difference between an interface (Collection, List), an abstract class and a concrete class (ArrayList). Sets and Maps aren't on it, so they aren't here either.",
+   "cos225": "The Exam 2 guide keeps collections to general questions: the hierarchy Collection \u2192 List \u2192 ArrayList/LinkedList, and the difference between an interface (Collection, List), an abstract class and a concrete class (ArrayList). Sets and Maps aren't on it, so they aren't here either. The final exam guide calls <code>List</code> \"an abstract class (though it is technically now an interface)\": in Java today <code>List</code> is an interface, and the abstract class under it is <code>AbstractList</code>. Answer with whichever your instructor asks for.",
    "blocks": [
     {
      "type": "h",
@@ -38217,6 +38217,1449 @@ window.COURSE = {
      "title": "java.lang.Object",
      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html",
      "org": "Oracle, Java SE 21 API docs",
+     "note": null
+    }
+   ]
+  },
+  "exceptions-review": {
+   "id": "exceptions-review",
+   "section": "exam-3",
+   "title": "Exceptions review",
+   "summary": "What an exception is, what happens when one isn't handled and when it is, and the four names the final exam guide asks about: try-catch, throws, EmptyCollectionException and NullPointerException.",
+   "goals": [
+    "Explain what an exception is, and what handled and unhandled exceptions do, and why",
+    "Tell an exception from a true crash",
+    "Describe try-catch(-finally) and the <code>throws</code> clause",
+    "Say what <code>EmptyCollectionException</code> and <code>NullPointerException</code> are for"
+   ],
+   "cos225": "The final exam guide asks general questions, without code, on exceptions: what one is, what unhandled and handled exceptions do and why, how an exception differs from a true crash, and try-catch, throws, EmptyCollectionException and NullPointerException. The code here is to make the answers concrete.",
+   "blocks": [
+    {
+     "type": "h",
+     "html": "What an exception is"
+    },
+    {
+     "type": "p",
+     "html": "An <strong>exception</strong> is an event that disrupts the normal flow of a program, such as reading past the end of an array or calling a method on <code>null</code>. When it happens, Java creates an exception <strong>object</strong> describing the problem (its type, a message and the stack trace) and <strong>throws</strong> it: normal execution stops at that line, and Java looks back down the call stack for code that will handle it."
+    },
+    {
+     "type": "h",
+     "html": "Unhandled: the program crashes"
+    },
+    {
+     "type": "p",
+     "html": "If no method on the call stack catches the exception, it reaches the top, and Java ends the program, printing the exception and its stack trace. <strong>Why</strong>: nothing told Java how to continue, and carrying on with a missing or wrong value could do worse damage, so it stops."
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Unhandled.java",
+       "public class Unhandled {\n    public static int third(int[] values) {\n        return values[2];\n    }\n\n    public static void main(String[] args) {\n        System.out.println(\"start\");\n        System.out.println(third(new int[] {4, 5}));\n        System.out.println(\"end\");\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "runtime",
+      "command": "java Unhandled",
+      "stdout": "start",
+      "text": "Exception in thread \"main\" java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat Unhandled.third(Unhandled.java:3)\n\tat Unhandled.main(Unhandled.java:8)"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "<code>start</code> prints, then <code>third</code> throws, <code>main</code> doesn't catch it, and the program ends. <code>end</code> never prints."
+    },
+    {
+     "type": "h",
+     "html": "Handled: the program carries on"
+    },
+    {
+     "type": "p",
+     "html": "A <code>try</code> block marks code that might throw; a <code>catch</code> block for that exception type says what to do instead. If the exception is thrown, the rest of the <code>try</code> is skipped, the <code>catch</code> runs, and the program continues after it. <strong>Why</strong>: the exception was dealt with, so there's no reason to stop. A <code>finally</code> block runs either way, which makes it the place for clean-up."
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Handled.java",
+       "public class Handled {\n    public static int third(int[] values) {\n        return values[2];\n    }\n\n    public static void main(String[] args) {\n        System.out.println(\"start\");\n        try {\n            System.out.println(third(new int[] {4, 5}));\n            System.out.println(\"this line is skipped\");\n        } catch (ArrayIndexOutOfBoundsException e) {\n            System.out.println(\"caught: \" + e.getMessage());\n        } finally {\n            System.out.println(\"finally always runs\");\n        }\n        System.out.println(\"end\");\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Handled",
+      "stdout": "start\ncaught: Index 2 out of bounds for length 2\nfinally always runs\nend"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "h",
+     "html": "An exception isn't a true crash"
+    },
+    {
+     "type": "p",
+     "html": "When an unhandled exception ends a program, the problem was <strong>detected</strong>, described and reported: the crash is the result of nobody handling it, and the stack trace says exactly where it started. A true crash, such as the power failing or the process being killed, gives the program no chance to throw anything; it just stops. As the exam guide puts it: exceptions are detected, and a crash is the result."
+    },
+    {
+     "type": "h",
+     "html": "throws, and checked exceptions"
+    },
+    {
+     "type": "p",
+     "html": "Some exceptions are <strong>checked</strong>: the compiler insists that a method either catches them or declares them with <code>throws</code> in its header, passing the responsibility to its caller. Java's <code>Thread.sleep</code> can throw the checked <code>InterruptedException</code>:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Checked.java",
+       "public class Checked {\n    public static void pause() {\n        Thread.sleep(10);\n    }\n\n    public static void main(String[] args) {\n        pause();\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "compile",
+      "command": "javac Checked.java",
+      "text": "Checked.java:3: error: unreported exception InterruptedException; must be caught or declared to be thrown\n        Thread.sleep(10);\n                    ^\n1 error"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Checked.java",
+       "public class Checked {\n    public static void pause() throws InterruptedException {\n        Thread.sleep(10);\n    }\n\n    public static void main(String[] args) {\n        try {\n            pause();\n            System.out.println(\"rested\");\n        } catch (InterruptedException e) {\n            System.out.println(\"interrupted\");\n        }\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Checked",
+      "stdout": "rested"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "<code>pause</code> declares <code>throws InterruptedException</code>, so its caller, <code>main</code>, must catch it (or declare it too)."
+    },
+    {
+     "type": "p",
+     "html": "Exceptions that extend <code>RuntimeException</code>, such as <code>NullPointerException</code>, <code>ArrayIndexOutOfBoundsException</code> and the course's <code>EmptyCollectionException</code>, are <strong>unchecked</strong>: no <code>throws</code> or <code>catch</code> is required, because they usually signal a programming mistake that should be fixed rather than expected."
+    },
+    {
+     "type": "h",
+     "html": "EmptyCollectionException"
+    },
+    {
+     "type": "p",
+     "html": "The course textbook's data structures throw an <code>EmptyCollectionException</code> whenever an operation needs an element and the structure is <strong>empty</strong>: popping or peeking an empty stack, dequeueing an empty queue, removing from an empty heap. It isn't part of Java; it's a small class of the textbook's own:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "EmptyCollectionException.java",
+       "public class EmptyCollectionException extends RuntimeException {\n    public EmptyCollectionException(String collection) {\n        super(\"The \" + collection + \" is empty.\");\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "stdout": ""
+     },
+     "showResult": false,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "TinyStack.java",
+       "public class TinyStack {\n    private int[] values = new int[10];\n    private int top = 0;\n\n    public void push(int value) {\n        values[top] = value;\n        top++;\n    }\n\n    public int pop() {\n        if (top == 0) {\n            throw new EmptyCollectionException(\"stack\");\n        }\n        top--;\n        return values[top];\n    }\n}\n"
+      ],
+      [
+       "EmptyDemo.java",
+       "public class EmptyDemo {\n    public static void main(String[] args) {\n        TinyStack s = new TinyStack();\n        s.push(7);\n        try {\n            System.out.println(s.pop());\n            System.out.println(s.pop());\n        } catch (EmptyCollectionException e) {\n            System.out.println(e.getMessage());\n        }\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java EmptyDemo",
+      "stdout": "7\nThe stack is empty."
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "p",
+     "html": "Earlier units used Java's built-in equivalents for the same job (<code>EmptyStackException</code> for stacks, <code>NoSuchElementException</code> for queues). Any of them answers the same question: what should happen when someone asks an empty structure for an element?"
+    },
+    {
+     "type": "h",
+     "html": "NullPointerException"
+    },
+    {
+     "type": "p",
+     "html": "A <code>NullPointerException</code> is thrown when code uses a reference that is <code>null</code> as if it referred to an object: calling a method on it, reading a field, or taking its length. Linked lists and trees are full of <code>null</code>s (the end of a list, a missing child). You can guard against them with an <code>if (x == null)</code> check, or catch the exception, which handles <code>null</code> in a different way. The check is usually clearer; both work:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Nulls.java",
+       "public class Nulls {\n    public static int lengthOrZeroCheck(String s) {\n        if (s == null) {\n            return 0;\n        }\n        return s.length();\n    }\n\n    public static int lengthOrZeroCatch(String s) {\n        try {\n            return s.length();\n        } catch (NullPointerException e) {\n            return 0;\n        }\n    }\n\n    public static void main(String[] args) {\n        System.out.println(lengthOrZeroCheck(\"node\") + \" \" + lengthOrZeroCheck(null));\n        System.out.println(lengthOrZeroCatch(\"node\") + \" \" + lengthOrZeroCatch(null));\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Nulls",
+      "stdout": "4 0\n4 0"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "h",
+     "html": "Practice"
+    },
+    {
+     "type": "predict",
+     "id": "exc-flow",
+     "prompt": "The loop goes one index too far. What does it print?",
+     "files": [
+      [
+       "Flow.java",
+       "public class Flow {\n    public static void main(String[] args) {\n        int[] data = {1, 2, 3};\n        String out = \"\";\n        for (int i = 0; i <= 3; i++) {\n            try {\n                out += data[i] + \" \";\n            } catch (ArrayIndexOutOfBoundsException e) {\n                out += \"oops \";\n            }\n        }\n        System.out.println(out.trim());\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "1 2 3 oops",
+      "1 2 3",
+      "oops",
+      "The program crashes after 1 2 3"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java Flow",
+      "stdout": "1 2 3 oops"
+     },
+     "explain": "The <code>try</code> is inside the loop, so the bad index is caught, <code>oops</code> is added, and the loop (which was ending anyway) finishes normally."
+    },
+    {
+     "type": "predict",
+     "id": "exc-flow2",
+     "prompt": "What does this print?",
+     "files": [
+      [
+       "Flow2.java",
+       "public class Flow2 {\n    public static void main(String[] args) {\n        String s = null;\n        try {\n            System.out.println(\"a\");\n            System.out.println(s.length());\n            System.out.println(\"b\");\n        } catch (NullPointerException e) {\n            System.out.println(\"c\");\n        } finally {\n            System.out.println(\"d\");\n        }\n        System.out.println(\"e\");\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "a\nc\nd\ne",
+      "a\nb\nd\ne",
+      "a\nc\ne",
+      "a\nc\nd"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java Flow2",
+      "stdout": "a\nc\nd\ne"
+     },
+     "explain": "<code>a</code> prints; <code>s.length()</code> throws, so <code>b</code> is skipped; the catch prints <code>c</code>; <code>finally</code> prints <code>d</code>; then the program continues with <code>e</code>."
+    },
+    {
+     "type": "match",
+     "id": "exc-causes",
+     "prompt": "Match each situation with what Java throws.",
+     "options": [
+      "NullPointerException",
+      "ArrayIndexOutOfBoundsException",
+      "EmptyCollectionException",
+      "StackOverflowError",
+      "ArithmeticException"
+     ],
+     "items": [
+      {
+       "code": null,
+       "html": "Calling a method on a variable that holds <code>null</code>",
+       "answer": 0,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "Reading <code>values[5]</code> from an array of length 5",
+       "answer": 1,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "Popping a textbook-style stack that holds nothing",
+       "answer": 2,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "A recursive method with no base case",
+       "answer": 3,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "Dividing an <code>int</code> by zero",
+       "answer": 4,
+       "why": null
+      }
+     ],
+     "explain": null
+    },
+    {
+     "type": "quiz",
+     "id": "exc-unhandled",
+     "question": "What happens when an exception is thrown and no method on the call stack catches it?",
+     "choices": [
+      "Java skips the bad line and carries on",
+      "The program ends, printing the exception and its stack trace",
+      "The method returns 0",
+      "The compiler refuses to compile the program"
+     ],
+     "answer": 1,
+     "explain": "An unhandled exception travels up the call stack; if it reaches the top, the program stops and Java reports it."
+    },
+    {
+     "type": "quiz",
+     "id": "exc-throws",
+     "question": "What does <code>throws InterruptedException</code> in a method header mean?",
+     "choices": [
+      "The method always throws that exception",
+      "The method might throw it and doesn't handle it, so its callers must catch or declare it",
+      "The method catches that exception",
+      "The exception will be ignored"
+     ],
+     "answer": 1,
+     "explain": "<code>throws</code> declares a checked exception the method may pass on. Catching happens with <code>try</code>/<code>catch</code>."
+    }
+   ],
+   "sources": [
+    {
+     "title": "What Is an Exception?",
+     "url": "https://docs.oracle.com/javase/tutorial/essential/exceptions/definition.html",
+     "org": "Oracle, The Java Tutorials",
+     "note": null
+    },
+    {
+     "title": "Catching and Handling Exceptions",
+     "url": "https://docs.oracle.com/javase/tutorial/essential/exceptions/handling.html",
+     "org": "Oracle, The Java Tutorials",
+     "note": null
+    },
+    {
+     "title": "Specifying the Exceptions Thrown by a Method",
+     "url": "https://docs.oracle.com/javase/tutorial/essential/exceptions/declaring.html",
+     "org": "Oracle, The Java Tutorials",
+     "note": null
+    },
+    {
+     "title": "Unchecked Exceptions: The Controversy",
+     "url": "https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html",
+     "org": "Oracle, The Java Tutorials",
+     "note": null
+    },
+    {
+     "title": "NullPointerException",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/NullPointerException.html",
+     "org": "Oracle, Java SE 21 API docs",
+     "note": null
+    }
+   ]
+  },
+  "exam-practice-3": {
+   "id": "exam-practice-3",
+   "section": "exam-3",
+   "title": "Exam practice 3: final",
+   "summary": "A cumulative practice set in the final exam's format: procedural problems on arrays, linked lists, stacks, queues, trees and heaps; short answers on algorithms, OOP, collections and exceptions; and code writing inside given scaffolding.",
+   "goals": [
+    "Diagram and interpret stacks, queues, linked lists, trees and heaps",
+    "Answer tree traversal questions as lists of values",
+    "Match and defend big O answers",
+    "Write a few lines of code inside given scaffolding, including subclasses"
+   ],
+   "cos225": "The final exam guide: it's cumulative, about two hours, in the style of the last two exams (procedural problems, short answer and code writing), with questions ported forward from Exams 1 and 2, especially ones many people got wrong. It heavily challenges tree traversals, guarantees OOP questions, and may ask you to defend big O answers. Syntax slips are forgiven; braces or indentation for <code>if</code> and <code>while</code> are required.",
+   "blocks": [
+    {
+     "type": "h",
+     "html": "How to use this page"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Do it in one sitting if you can, on paper first, without the lessons. Then check each answer here.",
+      "Redo Exam practice 1 and 2 as well. The guide says questions will be ported forward from those exams; \"Study, your, old, tests!\"",
+      "For big O answers, practise saying why: which loop, which path through the tree, what is visited.",
+      "Remember the linked list rules: no tail and no doubly linked lists unless a question provides them."
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Part A: procedural problems"
+    },
+    {
+     "type": "trace",
+     "id": "ex3-a-stack",
+     "kind": "array",
+     "prompt": "<code>ArrayStack</code> with 4 slots; <code>top</code> is the next free index.",
+     "question": "Which drawing shows the array at the end?",
+     "files": [
+      [
+       "A1.java",
+       "public class A1 {\n    public static void main(String[] args) {\n        ArrayStack<String> s = new ArrayStack<>();\n        s.push(\"p\");\n        s.push(\"q\");\n        s.pop();\n        s.push(\"r\");\n        s.push(\"s\");\n        s.push(s.peek());\n        s.pop();\n        s.push(\"t\");\n        System.out.println(s.arrayString());\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "[p, r, s, t] top=4",
+      "[p, r, s, s, t, _, _, _] top=5",
+      "[p, q, r, s] top=4",
+      "[p, r, t, _] top=3"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java A1",
+      "stdout": "[p, r, s, t] top=4"
+     },
+     "explain": "p, q; pop q; r, s gives p, r, s. <code>push(s.peek())</code> adds a second s (the array is now full), <code>pop</code> removes it again, and t takes that slot. The array never had to grow."
+    },
+    {
+     "type": "trace",
+     "id": "ex3-a-queue",
+     "kind": "array",
+     "prompt": "<code>CircularArrayQueue</code> with 4 slots; <code>rear</code> is the next free index and both indexes wrap.",
+     "question": "Which drawing shows the array at the end?",
+     "files": [
+      [
+       "A2.java",
+       "public class A2 {\n    public static void main(String[] args) {\n        CircularArrayQueue<Integer> q = new CircularArrayQueue<>();\n        q.enqueue(1);\n        q.enqueue(2);\n        q.enqueue(3);\n        q.dequeue();\n        q.enqueue(4);\n        q.enqueue(5);\n        q.dequeue();\n        System.out.println(q.arrayString());\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "[5, _, 3, 4] front=2 rear=1",
+      "[_, _, 3, 4, 5] front=2 rear=5",
+      "[3, 4, 5, _] front=0 rear=3",
+      "[5, 2, 3, 4] front=2 rear=1"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java A2",
+      "stdout": "[5, _, 3, 4] front=2 rear=1"
+     },
+     "explain": "1, 2, 3 fill slots 0 to 2; dequeue clears slot 0. 4 goes in slot 3 and 5 wraps to slot 0. The second dequeue clears slot 1 (the 2): front is 2."
+    },
+    {
+     "type": "trace",
+     "id": "ex3-a-linked",
+     "kind": "linked",
+     "prompt": "Nodes added at the front, then one link redirected.",
+     "question": "Which diagram shows the list from <code>head</code>?",
+     "files": [
+      [
+       "A3.java",
+       "public class A3 {\n    public static void main(String[] args) {\n        Node head = null;\n        for (int i = 1; i <= 4; i++) {\n            Node n = new Node(i * 5);\n            n.setNext(head);\n            head = n;\n        }\n        head.getNext().setNext(head.getNext().getNext().getNext());\n        System.out.println(Show.chain(head));\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "head -> 20 -> 15 -> 5 -> null",
+      "head -> 20 -> 10 -> 5 -> null",
+      "head -> 5 -> 10 -> 20 -> null",
+      "head -> 20 -> 15 -> 10 -> null"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java A3",
+      "stdout": "head -> 20 -> 15 -> 5 -> null"
+     },
+     "explain": "Adding 5, 10, 15, 20 at the front gives 20, 15, 10, 5. Then the second node (15) is linked to the fourth (5), skipping 10."
+    },
+    {
+     "type": "p",
+     "html": "Use this tree for the three traversal questions:"
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "6(4(2(,3),5),9(7(,8),))",
+     "label": null,
+     "caption": null
+    },
+    {
+     "type": "answer",
+     "id": "ex3-a-pre",
+     "prompt": "Write the <strong>preorder</strong> traversal of the tree above.",
+     "label": "Preorder",
+     "files": [],
+     "expected": "6 4 2 3 5 9 7 8",
+     "tokens": [
+      "6",
+      "4",
+      "2",
+      "3",
+      "5",
+      "9",
+      "7",
+      "8"
+     ],
+     "mistakes": [
+      {
+       "tokens": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+       ],
+       "why": "That's the inorder traversal."
+      },
+      {
+       "tokens": [
+        "3",
+        "2",
+        "5",
+        "4",
+        "8",
+        "7",
+        "9",
+        "6"
+       ],
+       "why": "That's the postorder traversal."
+      }
+     ],
+     "result": null,
+     "explain": "Node, then left subtree, then right subtree."
+    },
+    {
+     "type": "answer",
+     "id": "ex3-a-in",
+     "prompt": "Write the <strong>inorder</strong> traversal of the tree above.",
+     "label": "Inorder",
+     "files": [],
+     "expected": "2 3 4 5 6 7 8 9",
+     "tokens": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+     ],
+     "mistakes": [
+      {
+       "tokens": [
+        "6",
+        "4",
+        "2",
+        "3",
+        "5",
+        "9",
+        "7",
+        "8"
+       ],
+       "why": "That's the preorder traversal."
+      },
+      {
+       "tokens": [
+        "3",
+        "2",
+        "5",
+        "4",
+        "8",
+        "7",
+        "9",
+        "6"
+       ],
+       "why": "That's the postorder traversal."
+      }
+     ],
+     "result": null,
+     "explain": "Left subtree, node, right subtree. This tree is a BST, so inorder comes out sorted."
+    },
+    {
+     "type": "answer",
+     "id": "ex3-a-post",
+     "prompt": "Write the <strong>postorder</strong> traversal of the tree above.",
+     "label": "Postorder",
+     "files": [],
+     "expected": "3 2 5 4 8 7 9 6",
+     "tokens": [
+      "3",
+      "2",
+      "5",
+      "4",
+      "8",
+      "7",
+      "9",
+      "6"
+     ],
+     "mistakes": [
+      {
+       "tokens": [
+        "6",
+        "4",
+        "2",
+        "3",
+        "5",
+        "9",
+        "7",
+        "8"
+       ],
+       "why": "That's the preorder traversal."
+      },
+      {
+       "tokens": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+       ],
+       "why": "That's the inorder traversal."
+      }
+     ],
+     "result": null,
+     "explain": "Left subtree, right subtree, then the node: the root comes last."
+    },
+    {
+     "type": "trace",
+     "id": "ex3-a-bst",
+     "kind": "tree",
+     "prompt": "Insert 40, 25, 60, 30, 10, 70 and 27 into an empty binary search tree.",
+     "question": "Which drawing shows the tree?",
+     "files": [
+      [
+       "B1.java",
+       "public class B1 {\n    public static TreeNode insert(TreeNode node, int value) {\n        if (node == null) {\n            return new TreeNode(value);\n        }\n        if (value < node.getData()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else {\n            node.setRight(insert(node.getRight(), value));\n        }\n        return node;\n    }\n\n    public static void main(String[] args) {\n        TreeNode root = null;\n        for (int v : new int[] {40, 25, 60, 30, 10, 70, 27}) {\n            root = insert(root, v);\n        }\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "40(25(10,30(27,)),60(,70))",
+      "40(25(10,27(,30)),60(,70))",
+      "40(25(10,30(,27)),60(70,))",
+      "40(10(,25(,30(27,))),60(,70))"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java B1",
+      "stdout": "40(25(10,30(27,)),60(,70))"
+     },
+     "explain": "27 is less than 40, more than 25, less than 30: 30's left child."
+    },
+    {
+     "type": "trace",
+     "id": "ex3-a-heap",
+     "kind": "heap",
+     "prompt": "Insert 15, 40, 30, 50, 10 and 45 into an empty max heap, heapifying up after each.",
+     "question": "Which drawing shows the heap?",
+     "files": [
+      [
+       "H1.java",
+       "public class H1 {\n    public static void main(String[] args) {\n        MaxHeap h = new MaxHeap();\n        for (int v : new int[] {15, 40, 30, 50, 10, 45}) {\n            h.insert(v);\n        }\n        System.out.println(h);\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "heap [50, 40, 45, 15, 10, 30]",
+      "heap [50, 45, 40, 30, 15, 10]",
+      "heap [50, 40, 30, 15, 10, 45]",
+      "heap [45, 50, 40, 15, 10, 30]"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java H1",
+      "stdout": "heap [50, 40, 45, 15, 10, 30]"
+     },
+     "explain": "15; 40 swaps up; 30 stays; 50 swaps past 15 and 40: [50, 40, 30, 15]; 10 stays; 45 goes under 30 and swaps with it, then stops below 50."
+    },
+    {
+     "type": "answer",
+     "id": "ex3-a-heaprem",
+     "prompt": "The max heap <code>[50, 40, 45, 15, 10, 30]</code> has its root removed. Write the array afterwards.",
+     "label": "Array",
+     "files": [],
+     "expected": "[45, 40, 30, 15, 10]",
+     "tokens": [
+      "45",
+      "40",
+      "30",
+      "15",
+      "10"
+     ],
+     "mistakes": [
+      {
+       "tokens": [
+        "30",
+        "40",
+        "45",
+        "15",
+        "10"
+       ],
+       "why": "That's the array after moving 30 to the root, before heapifying down. 30 must swap with its larger child."
+      }
+     ],
+     "result": null,
+     "explain": "30 (the last value) moves to the root, then swaps with the larger child, 45: [45, 40, 30, 15, 10]."
+    },
+    {
+     "type": "h",
+     "html": "Part B: short answers"
+    },
+    {
+     "type": "match",
+     "id": "ex3-b-code",
+     "prompt": "Match each method with its big O. Be ready to say why: count the loops, and what each one counts up to.",
+     "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n\u00b2)"
+     ],
+     "items": [
+      {
+       "code": "static int last(int[] a) {\n    return a[a.length - 1];\n}",
+       "html": null,
+       "answer": 0,
+       "why": null
+      },
+      {
+       "code": "static int countBig(int[] a) {\n    int c = 0;\n    for (int x : a) {\n        if (x > 100) {\n            c++;\n        }\n    }\n    return c;\n}",
+       "html": null,
+       "answer": 2,
+       "why": null
+      },
+      {
+       "code": "static int pairs(int[] a) {\n    int c = 0;\n    for (int i = 0; i < a.length; i++) {\n        for (int j = 0; j < a.length; j++) {\n            if (a[i] < a[j]) {\n                c++;\n            }\n        }\n    }\n    return c;\n}",
+       "html": null,
+       "answer": 3,
+       "why": null
+      },
+      {
+       "code": "static int levels(int n) {\n    int c = 0;\n    while (n > 1) {\n        n = n / 2;\n        c++;\n    }\n    return c;\n}",
+       "html": null,
+       "answer": 1,
+       "why": null
+      }
+     ],
+     "explain": null
+    },
+    {
+     "type": "match",
+     "id": "ex3-b-order",
+     "prompt": "Rank the big four from best (1) to worst (4).",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "items": [
+      {
+       "code": null,
+       "html": "O(n)",
+       "answer": 2,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "O(n\u00b2)",
+       "answer": 3,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "O(1)",
+       "answer": 0,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "O(log n)",
+       "answer": 1,
+       "why": null
+      }
+     ],
+     "explain": null
+    },
+    {
+     "type": "match",
+     "id": "ex3-b-ops",
+     "prompt": "Match each operation with its big O.",
+     "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)"
+     ],
+     "items": [
+      {
+       "code": null,
+       "html": "<code>push</code> on the stack with its top at index 0 (our first stack)",
+       "answer": 2,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "<code>push</code> on <code>ArrayStack</code>, top at the end (our second stack)",
+       "answer": 0,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "<code>push</code> on <code>LinkedStack</code>, top at the head (our most recent stack)",
+       "answer": 0,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "Searching a balanced binary search tree",
+       "answer": 1,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "Inserting into a max heap",
+       "answer": 1,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "Any traversal of a tree with n nodes",
+       "answer": 2,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "Adding at the end of a linked list with only <code>head</code>",
+       "answer": 2,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "Removing the root of a max heap",
+       "answer": 1,
+       "why": null
+      }
+     ],
+     "explain": null
+    },
+    {
+     "type": "predict",
+     "id": "ex3-b-ll",
+     "prompt": "A linked-list favourite. What does this print?",
+     "files": [
+      [
+       "LL.java",
+       "public class LL {\n    public static void main(String[] args) {\n        Node head = new Node(2);\n        head.setNext(new Node(4));\n        head.getNext().setNext(new Node(6));\n        head.getNext().getNext().setNext(new Node(8));\n        int count = 0;\n        for (Node c = head; c != null; c = c.getNext().getNext()) {\n            count += c.getData();\n            if (c.getNext() == null) {\n                break;\n            }\n        }\n        System.out.println(count);\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "8",
+      "20",
+      "6",
+      "12"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java LL",
+      "stdout": "8"
+     },
+     "explain": "The loop jumps two nodes at a time: it adds 2, jumps to 6, adds 6 (total 8), then jumps from 6 past 8 to <code>null</code>, ending the loop."
+    },
+    {
+     "type": "quiz",
+     "id": "ex3-b-abstraction",
+     "question": "\"A car could be many things, but we represent it without knowing everything.\" Which OOP feature is this?",
+     "choices": [
+      "Encapsulation",
+      "Abstraction",
+      "Polymorphism",
+      "Inheritance"
+     ],
+     "answer": 1,
+     "explain": "Abstraction: model only what matters for the program (and hide the rest behind an interface or abstract class)."
+    },
+    {
+     "type": "quiz",
+     "id": "ex3-b-encapsulation",
+     "question": "\"Objects should be responsible for themselves, and not depend on others\" (\"you have one job\"). Which feature is this?",
+     "choices": [
+      "Encapsulation",
+      "Abstraction",
+      "Polymorphism",
+      "Inheritance"
+     ],
+     "answer": 0,
+     "explain": "Encapsulation: an object keeps its own data private and is the only one that changes it, through its own methods."
+    },
+    {
+     "type": "quiz",
+     "id": "ex3-b-poly",
+     "question": "A <code>Cat</code> is an <code>Animal</code> and a <code>Dog</code> is an <code>Animal</code>, so either can be used wherever an <code>Animal</code> is expected. Which feature is this?",
+     "choices": [
+      "Encapsulation",
+      "Abstraction",
+      "Polymorphism",
+      "None of the above"
+     ],
+     "answer": 2,
+     "explain": "Polymorphism: one type (<code>Animal</code>), many forms. A call like <code>a.sound()</code> runs the version for the object's real class."
+    },
+    {
+     "type": "quiz",
+     "id": "ex3-b-sub",
+     "question": "<code>class SportsCar extends Car</code>. Which statement is true?",
+     "choices": [
+      "<code>Car</code> is the subclass and <code>SportsCar</code> the superclass",
+      "<code>SportsCar</code> is the subclass; it inherits <code>Car</code>'s methods, such as starting, and can override them",
+      "<code>SportsCar</code> can't add new methods",
+      "<code>Car</code> must be abstract"
+     ],
+     "answer": 1,
+     "explain": "The class after <code>extends</code> is the superclass. The subclass inherits its behaviour and may add to it or override it with <code>@Override</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "ex3-b-abstract",
+     "question": "What does it mean for a method to be <code>abstract</code>?",
+     "choices": [
+      "It's private",
+      "It has no body: every concrete subclass must provide one, and its class must be abstract",
+      "It can't be overridden",
+      "It runs automatically"
+     ],
+     "answer": 1,
+     "explain": "An abstract method is a promise without an implementation. A class containing one can't be instantiated."
+    },
+    {
+     "type": "quiz",
+     "id": "ex3-b-stacks",
+     "question": "Our first stack kept its top at index 0, our second at the end of the array, and our most recent at the head of a linked list. Which statement is true?",
+     "choices": [
+      "All three have O(1) push",
+      "The first has O(n) push and pop; the other two have O(1) push and pop",
+      "The linked stack has O(n) pop",
+      "The second stack has O(n) peek"
+     ],
+     "answer": 1,
+     "explain": "With the top at index 0, every push and pop shifts the whole array. At the end of an array, or at the head of a chain, nothing shifts."
+    },
+    {
+     "type": "quiz",
+     "id": "ex3-b-heap-vs-bst",
+     "question": "How is a max heap different from a binary search tree?",
+     "choices": [
+      "A heap orders values top to bottom (parent \u2265 children) and must be complete; a BST orders them left to right and needn't be complete",
+      "A heap can have three children per node",
+      "A heap is always sorted left to right",
+      "There's no difference"
+     ],
+     "answer": 0,
+     "explain": "Both are binary trees. The ordering rule and the completeness requirement are what differ."
+    },
+    {
+     "type": "quiz",
+     "id": "ex3-b-balance",
+     "question": "Which strategy keeps a binary search tree balanced?",
+     "choices": [
+      "Always insert values in sorted order",
+      "Rebuild it from its sorted (inorder) values, middle value first, or use a self-balancing tree that rotates nodes after inserts",
+      "Insert every new value as the root's left child",
+      "None of the above"
+     ],
+     "answer": 1,
+     "explain": "Sorted insertion is the worst case (a chain). Middle-first rebuilding and rotations both keep the height near log\u2082 n."
+    },
+    {
+     "type": "match",
+     "id": "ex3-b-coll",
+     "prompt": "Collections: interface, abstract class or concrete class?",
+     "options": [
+      "Interface",
+      "Abstract class",
+      "Concrete class"
+     ],
+     "items": [
+      {
+       "code": null,
+       "html": "<code>Collection</code>",
+       "answer": 0,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "<code>ArrayList</code>",
+       "answer": 2,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "<code>AbstractList</code>",
+       "answer": 1,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "<code>LinkedList</code>",
+       "answer": 2,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "<code>List</code>",
+       "answer": 0,
+       "why": "In Java, <code>List</code> is an interface. The guide notes it used to be taught as an abstract class; <code>AbstractList</code> is the abstract class beneath it."
+      }
+     ],
+     "explain": null
+    },
+    {
+     "type": "quiz",
+     "id": "ex3-b-exc",
+     "question": "What's the difference between a handled and an unhandled exception?",
+     "choices": [
+      "A handled exception is caught by a <code>catch</code> block and the program continues; an unhandled one reaches the top of the call stack and ends the program",
+      "Handled exceptions are checked; unhandled ones are unchecked",
+      "Unhandled exceptions are ignored",
+      "There's no difference"
+     ],
+     "answer": 0,
+     "explain": "Catching says what to do instead, so execution can go on. Without a catch, Java stops the program and prints the stack trace."
+    },
+    {
+     "type": "h",
+     "html": "Part C: code writing"
+    },
+    {
+     "type": "p",
+     "html": "Each task starts with the scaffolding in the editor. Write only what's missing, then run."
+    },
+    {
+     "type": "write",
+     "id": "ex3-c-animals",
+     "mode": "independent",
+     "title": "Write two subclasses",
+     "goal": "<code>Animal</code> is an abstract class with an abstract <code>sound()</code> method, and <code>Zoo</code> uses it (both are in the editor). Write <code>Cat</code> and <code>Dog</code>, each extending <code>Animal</code>: a constructor that passes the name to <code>super</code>, and an <code>@Override</code> of <code>sound()</code> returning <code>meow</code> or <code>woof</code>.",
+     "requirements": [],
+     "files": [
+      "Animal.java",
+      "Zoo.java",
+      "Cat.java",
+      "Dog.java"
+     ],
+     "starter": [
+      [
+       "Animal.java",
+       "public abstract class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    // Every animal makes a sound, but there's no sound for \"an animal\" in general.\n    public abstract String sound();\n\n    public String describe() {\n        return name + \" says \" + sound();\n    }\n}\n"
+      ],
+      [
+       "Zoo.java",
+       "public class Zoo {\n    public static void main(String[] args) {\n        Animal[] animals = {new Cat(\"Tom\"), new Dog(\"Rex\"), new Cat(\"Kit\")};\n        for (Animal a : animals) {\n            System.out.println(a.describe());\n        }\n    }\n}\n"
+      ]
+     ],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [
+      {
+       "pattern": "class\\s+Cat\\s+extends\\s+Animal",
+       "message": "<code>Cat</code> extends <code>Animal</code>.",
+       "file": null
+      },
+      {
+       "pattern": "@Override",
+       "message": "Mark <code>sound()</code> with <code>@Override</code>.",
+       "file": null
+      }
+     ],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac Animal.java Zoo.java",
+      "text": "Zoo.java:3: error: cannot find symbol\n        Animal[] animals = {new Cat(\"Tom\"), new Dog(\"Rex\"), new Cat(\"Kit\")};\n                                ^\n  symbol:   class Cat\n  location: class Zoo\nZoo.java:3: error: cannot find symbol\n        Animal[] animals = {new Cat(\"Tom\"), new Dog(\"Rex\"), new Cat(\"Kit\")};\n                                                ^\n  symbol:   class Dog\n  location: class Zoo\nZoo.java:3: error: cannot find symbol\n        Animal[] animals = {new Cat(\"Tom\"), new Dog(\"Rex\"), new Cat(\"Kit\")};\n                                                                ^\n  symbol:   class Cat\n  location: class Zoo\n3 errors"
+     },
+     "run": "Zoo",
+     "output": "Tom says meow\nRex says woof\nKit says meow",
+     "testsOutput": null,
+     "solution": [
+      [
+       "Animal.java",
+       "public abstract class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    // Every animal makes a sound, but there's no sound for \"an animal\" in general.\n    public abstract String sound();\n\n    public String describe() {\n        return name + \" says \" + sound();\n    }\n}\n"
+      ],
+      [
+       "Zoo.java",
+       "public class Zoo {\n    public static void main(String[] args) {\n        Animal[] animals = {new Cat(\"Tom\"), new Dog(\"Rex\"), new Cat(\"Kit\")};\n        for (Animal a : animals) {\n            System.out.println(a.describe());\n        }\n    }\n}\n"
+      ],
+      [
+       "Cat.java",
+       "public class Cat extends Animal {\n    public Cat(String name) {\n        super(name);\n    }\n\n    @Override\n    public String sound() {\n        return \"meow\";\n    }\n}\n"
+      ],
+      [
+       "Dog.java",
+       "public class Dog extends Animal {\n    public Dog(String name) {\n        super(name);\n    }\n\n    @Override\n    public String sound() {\n        return \"woof\";\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "ex3-c-arraystack",
+     "mode": "independent",
+     "title": "Implement a stack",
+     "goal": "<code>ArrayStack</code> is in the editor with <code>push</code> and <code>pop</code> left empty. Write them: <code>push</code> expands the array if it's full, stores at <code>top</code> and moves <code>top</code> up; <code>pop</code> throws <code>EmptyStackException</code> when empty, otherwise moves <code>top</code> down, takes the value and clears the slot.",
+     "requirements": [],
+     "files": [
+      "StackADT.java",
+      "ArrayStack.java",
+      "StackCheck.java"
+     ],
+     "starter": [
+      [
+       "StackADT.java",
+       "public interface StackADT<T> {\n    void push(T element);\n\n    T pop();\n\n    T peek();\n\n    boolean isEmpty();\n\n    int size();\n}\n"
+      ],
+      [
+       "ArrayStack.java",
+       "import java.util.EmptyStackException;\n\npublic class ArrayStack<T> implements StackADT<T> {\n    private Object[] stack;\n    private int top;\n\n    public ArrayStack() {\n        stack = new Object[4];\n        top = 0;\n    }\n\n    @Override\n    public void push(T element) {\n        // write push here\n    }\n\n    @SuppressWarnings(\"unchecked\")\n    @Override\n    public T pop() {\n        // write pop here\n        return null;\n    }\n\n    @SuppressWarnings(\"unchecked\")\n    @Override\n    public T peek() {\n        if (isEmpty()) {\n            throw new EmptyStackException();\n        }\n        return (T) stack[top - 1];\n    }\n\n    @Override\n    public boolean isEmpty() {\n        return top == 0;\n    }\n\n    @Override\n    public int size() {\n        return top;\n    }\n\n    private void expandCapacity() {\n        Object[] bigger = new Object[stack.length * 2];\n        for (int i = 0; i < top; i++) {\n            bigger[i] = stack[i];\n        }\n        stack = bigger;\n    }\n\n    @Override\n    public String toString() {\n        String result = \"bottom [\";\n        for (int i = 0; i < top; i++) {\n            if (i > 0) {\n                result += \", \";\n            }\n            result += stack[i];\n        }\n        return result + \"] top\";\n    }\n\n    // Every slot of the array, for drawing it: _ marks an empty slot.\n    public String arrayString() {\n        String result = \"[\";\n        for (int i = 0; i < stack.length; i++) {\n            if (i > 0) {\n                result += \", \";\n            }\n            result += (stack[i] == null) ? \"_\" : stack[i];\n        }\n        return result + \"] top=\" + top;\n    }\n}\n"
+      ],
+      [
+       "StackCheck.java",
+       "public class StackCheck {\n    public static void main(String[] args) {\n        StackADT<Integer> s = new ArrayStack<>();\n        for (int i = 1; i <= 6; i++) {\n            s.push(i);\n        }\n        System.out.println(s.pop() + \" \" + s.pop() + \" \" + s.size() + \" \" + s.peek());\n        try {\n            while (true) {\n                s.pop();\n            }\n        } catch (java.util.EmptyStackException e) {\n            System.out.println(\"empty\");\n        }\n    }\n}\n"
+      ]
+     ],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "runtime",
+      "command": "java StackCheck",
+      "stdout": "",
+      "text": "Exception in thread \"main\" java.util.EmptyStackException\n\tat ArrayStack.peek(ArrayStack.java:28)\n\tat StackCheck.main(StackCheck.java:7)"
+     },
+     "run": "StackCheck",
+     "output": "6 5 4 4\nempty",
+     "testsOutput": null,
+     "solution": [
+      [
+       "StackADT.java",
+       "public interface StackADT<T> {\n    void push(T element);\n\n    T pop();\n\n    T peek();\n\n    boolean isEmpty();\n\n    int size();\n}\n"
+      ],
+      [
+       "ArrayStack.java",
+       "import java.util.EmptyStackException;\n\npublic class ArrayStack<T> implements StackADT<T> {\n    private Object[] stack;\n    private int top;\n\n    public ArrayStack() {\n        stack = new Object[4];\n        top = 0;\n    }\n\n    @Override\n    public void push(T element) {\n        if (top == stack.length) {\n            expandCapacity();\n        }\n        stack[top] = element;\n        top++;\n    }\n\n    @SuppressWarnings(\"unchecked\")\n    @Override\n    public T pop() {\n        if (isEmpty()) {\n            throw new EmptyStackException();\n        }\n        top--;\n        T result = (T) stack[top];\n        stack[top] = null;\n        return result;\n    }\n\n    @SuppressWarnings(\"unchecked\")\n    @Override\n    public T peek() {\n        if (isEmpty()) {\n            throw new EmptyStackException();\n        }\n        return (T) stack[top - 1];\n    }\n\n    @Override\n    public boolean isEmpty() {\n        return top == 0;\n    }\n\n    @Override\n    public int size() {\n        return top;\n    }\n\n    private void expandCapacity() {\n        Object[] bigger = new Object[stack.length * 2];\n        for (int i = 0; i < top; i++) {\n            bigger[i] = stack[i];\n        }\n        stack = bigger;\n    }\n\n    @Override\n    public String toString() {\n        String result = \"bottom [\";\n        for (int i = 0; i < top; i++) {\n            if (i > 0) {\n                result += \", \";\n            }\n            result += stack[i];\n        }\n        return result + \"] top\";\n    }\n\n    // Every slot of the array, for drawing it: _ marks an empty slot.\n    public String arrayString() {\n        String result = \"[\";\n        for (int i = 0; i < stack.length; i++) {\n            if (i > 0) {\n                result += \", \";\n            }\n            result += (stack[i] == null) ? \"_\" : stack[i];\n        }\n        return result + \"] top=\" + top;\n    }\n}\n"
+      ],
+      [
+       "StackCheck.java",
+       "public class StackCheck {\n    public static void main(String[] args) {\n        StackADT<Integer> s = new ArrayStack<>();\n        for (int i = 1; i <= 6; i++) {\n            s.push(i);\n        }\n        System.out.println(s.pop() + \" \" + s.pop() + \" \" + s.size() + \" \" + s.peek());\n        try {\n            while (true) {\n                s.pop();\n            }\n        } catch (java.util.EmptyStackException e) {\n            System.out.println(\"empty\");\n        }\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "ex3-c-recursive",
+     "mode": "independent",
+     "title": "Linked list recursion",
+     "goal": "<code>Recursive.sum</code> is in the editor with a placeholder body. Write it <strong>recursively</strong>, with no loop: an empty list sums to 0; otherwise it's the head's value plus the sum of the rest.",
+     "requirements": [],
+     "files": [
+      "Node.java",
+      "Recursive.java",
+      "RecCheck.java"
+     ],
+     "starter": [
+      [
+       "Node.java",
+       "public class Node {\n    private int data;\n    private Node next;\n\n    public Node(int data) {\n        this.data = data;\n        this.next = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public Node getNext() {\n        return next;\n    }\n\n    public void setNext(Node next) {\n        this.next = next;\n    }\n}\n"
+      ],
+      [
+       "Recursive.java",
+       "public class Recursive {\n    // Returns the sum of the values in the list starting at head, using recursion (no loops).\n    public static int sum(Node head) {\n        return 0;\n    }\n}\n"
+      ],
+      [
+       "RecCheck.java",
+       "public class RecCheck {\n    public static void main(String[] args) {\n        Node head = new Node(3);\n        head.setNext(new Node(4));\n        head.getNext().setNext(new Node(5));\n        System.out.println(Recursive.sum(head) + \" \" + Recursive.sum(null));\n    }\n}\n"
+      ]
+     ],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [
+      {
+       "pattern": "^(?![\\s\\S]*\\b(for|while)\\b)",
+       "message": "Use recursion, not a loop.",
+       "file": "Recursive.java"
+      }
+     ],
+     "starterResult": {
+      "kind": "ok",
+      "command": "java RecCheck",
+      "stdout": "0 0"
+     },
+     "run": "RecCheck",
+     "output": "12 0",
+     "testsOutput": null,
+     "solution": [
+      [
+       "Node.java",
+       "public class Node {\n    private int data;\n    private Node next;\n\n    public Node(int data) {\n        this.data = data;\n        this.next = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public Node getNext() {\n        return next;\n    }\n\n    public void setNext(Node next) {\n        this.next = next;\n    }\n}\n"
+      ],
+      [
+       "Recursive.java",
+       "public class Recursive {\n    // Returns the sum of the values in the list starting at head, using recursion (no loops).\n    public static int sum(Node head) {\n        if (head == null) {\n            return 0;\n        }\n        return head.getData() + sum(head.getNext());\n    }\n}\n"
+      ],
+      [
+       "RecCheck.java",
+       "public class RecCheck {\n    public static void main(String[] args) {\n        Node head = new Node(3);\n        head.setNext(new Node(4));\n        head.getNext().setNext(new Node(5));\n        System.out.println(Recursive.sum(head) + \" \" + Recursive.sum(null));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "ex3-c-onechild",
+     "mode": "independent",
+     "title": "Count nodes with one child",
+     "goal": "<code>OneChild.count</code> is in the editor with a placeholder body. Write it recursively: an empty tree has none; a node counts 1 if exactly one of its children is <code>null</code>; add the counts of both subtrees. The check uses Part A's traversal tree.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "TreeShow.java",
+      "OneChild.java",
+      "OneCheck.java"
+     ],
+     "starter": [
+      [
+       "TreeNode.java",
+       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "OneChild.java",
+       "public class OneChild {\n    // Returns how many nodes in the tree have exactly one child.\n    public static int count(TreeNode node) {\n        return 0;\n    }\n}\n"
+      ],
+      [
+       "OneCheck.java",
+       "public class OneCheck {\n    public static void main(String[] args) {\n        TreeNode root = new TreeNode(6);\n        root.setLeft(new TreeNode(4));\n        root.setRight(new TreeNode(9));\n        root.getLeft().setLeft(new TreeNode(2));\n        root.getLeft().setRight(new TreeNode(5));\n        root.getLeft().getLeft().setRight(new TreeNode(3));\n        root.getRight().setLeft(new TreeNode(7));\n        root.getRight().getLeft().setRight(new TreeNode(8));\n        System.out.println(OneChild.count(root) + \" \" + OneChild.count(null));\n    }\n}\n"
+      ]
+     ],
+     "tests": [],
+     "testsRun": null,
+     "hints": [
+      "In Part A's tree, 2, 7 and 9 each have exactly one child."
+     ],
+     "checks": [],
+     "starterResult": {
+      "kind": "ok",
+      "command": "java OneCheck",
+      "stdout": "0 0"
+     },
+     "run": "OneCheck",
+     "output": "3 0",
+     "testsOutput": null,
+     "solution": [
+      [
+       "TreeNode.java",
+       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "OneChild.java",
+       "public class OneChild {\n    // Returns how many nodes in the tree have exactly one child.\n    public static int count(TreeNode node) {\n        if (node == null) {\n            return 0;\n        }\n        int here = 0;\n        if ((node.getLeft() == null) != (node.getRight() == null)) {\n            here = 1;\n        }\n        return here + count(node.getLeft()) + count(node.getRight());\n    }\n}\n"
+      ],
+      [
+       "OneCheck.java",
+       "public class OneCheck {\n    public static void main(String[] args) {\n        TreeNode root = new TreeNode(6);\n        root.setLeft(new TreeNode(4));\n        root.setRight(new TreeNode(9));\n        root.getLeft().setLeft(new TreeNode(2));\n        root.getLeft().setRight(new TreeNode(5));\n        root.getLeft().getLeft().setRight(new TreeNode(3));\n        root.getRight().setLeft(new TreeNode(7));\n        root.getRight().getLeft().setRight(new TreeNode(8));\n        System.out.println(OneChild.count(root) + \" \" + OneChild.count(null));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "ex3-c-heapinsert",
+     "mode": "independent",
+     "title": "Heap insert",
+     "goal": "<code>MaxHeap</code> is in the editor with the end of <code>insert</code> and the body of <code>heapifyUp</code> missing. Insert first: put the value at index <code>size</code> and grow <code>size</code>, then call <code>heapifyUp(size - 1)</code>. Heapify: while the value isn't at the root and is bigger than its parent at <code>(index - 1) / 2</code>, swap them and move up.",
+     "requirements": [],
+     "files": [
+      "EmptyCollectionException.java",
+      "MaxHeap.java",
+      "HeapCheck.java"
+     ],
+     "starter": [
+      [
+       "EmptyCollectionException.java",
+       "public class EmptyCollectionException extends RuntimeException {\n    public EmptyCollectionException(String collection) {\n        super(\"The \" + collection + \" is empty.\");\n    }\n}\n"
+      ],
+      [
+       "MaxHeap.java",
+       "public class MaxHeap {\n    private int[] heap;\n    private int size;\n\n    public MaxHeap() {\n        heap = new int[8];\n        size = 0;\n    }\n\n    // Insert first (at the next free spot, keeping the tree complete), then heapify up.\n    public void insert(int value) {\n        if (size == heap.length) {\n            int[] bigger = new int[heap.length * 2];\n            for (int i = 0; i < size; i++) {\n                bigger[i] = heap[i];\n            }\n            heap = bigger;\n        }\n        // insert first, then heapify\n    }\n\n    private void heapifyUp(int index) {\n        // swap the value up while it's bigger than its parent\n    }\n\n    // Remove the root: move the last value to the root, then heapify down.\n    public int removeMax() {\n        if (size == 0) {\n            throw new EmptyCollectionException(\"heap\");\n        }\n        int max = heap[0];\n        size--;\n        heap[0] = heap[size];\n        heapifyDown(0);\n        return max;\n    }\n\n    private void heapifyDown(int index) {\n        while (true) {\n            int left = 2 * index + 1;\n            int right = 2 * index + 2;\n            int largest = index;\n            if (left < size && heap[left] > heap[largest]) {\n                largest = left;\n            }\n            if (right < size && heap[right] > heap[largest]) {\n                largest = right;\n            }\n            if (largest == index) {\n                return;\n            }\n            swap(index, largest);\n            index = largest;\n        }\n    }\n\n    private void swap(int i, int j) {\n        int saved = heap[i];\n        heap[i] = heap[j];\n        heap[j] = saved;\n    }\n\n    public int getMax() {\n        if (size == 0) {\n            throw new EmptyCollectionException(\"heap\");\n        }\n        return heap[0];\n    }\n\n    public int size() {\n        return size;\n    }\n\n    public boolean isEmpty() {\n        return size == 0;\n    }\n\n    // The array in index order, for drawing: heap [9, 5, 8, 1, 3]\n    @Override\n    public String toString() {\n        String result = \"heap [\";\n        for (int i = 0; i < size; i++) {\n            if (i > 0) {\n                result += \", \";\n            }\n            result += heap[i];\n        }\n        return result + \"]\";\n    }\n}\n"
+      ],
+      [
+       "HeapCheck.java",
+       "public class HeapCheck {\n    public static void main(String[] args) {\n        MaxHeap h = new MaxHeap();\n        for (int v : new int[] {5, 12, 3, 20, 8}) {\n            h.insert(v);\n        }\n        System.out.println(h + \" \" + h.getMax());\n    }\n}\n"
+      ]
+     ],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "runtime",
+      "command": "java HeapCheck",
+      "stdout": "",
+      "text": "Exception in thread \"main\" EmptyCollectionException: The heap is empty.\n\tat MaxHeap.getMax(MaxHeap.java:65)\n\tat HeapCheck.main(HeapCheck.java:7)"
+     },
+     "run": "HeapCheck",
+     "output": "heap [20, 12, 3, 5, 8] 20",
+     "testsOutput": null,
+     "solution": [
+      [
+       "EmptyCollectionException.java",
+       "public class EmptyCollectionException extends RuntimeException {\n    public EmptyCollectionException(String collection) {\n        super(\"The \" + collection + \" is empty.\");\n    }\n}\n"
+      ],
+      [
+       "MaxHeap.java",
+       "public class MaxHeap {\n    private int[] heap;\n    private int size;\n\n    public MaxHeap() {\n        heap = new int[8];\n        size = 0;\n    }\n\n    // Insert first (at the next free spot, keeping the tree complete), then heapify up.\n    public void insert(int value) {\n        if (size == heap.length) {\n            int[] bigger = new int[heap.length * 2];\n            for (int i = 0; i < size; i++) {\n                bigger[i] = heap[i];\n            }\n            heap = bigger;\n        }\n        heap[size] = value;\n        size++;\n        heapifyUp(size - 1);\n    }\n\n    private void heapifyUp(int index) {\n        while (index > 0) {\n            int parent = (index - 1) / 2;\n            if (heap[index] <= heap[parent]) {\n                return;\n            }\n            swap(index, parent);\n            index = parent;\n        }\n    }\n\n    // Remove the root: move the last value to the root, then heapify down.\n    public int removeMax() {\n        if (size == 0) {\n            throw new EmptyCollectionException(\"heap\");\n        }\n        int max = heap[0];\n        size--;\n        heap[0] = heap[size];\n        heapifyDown(0);\n        return max;\n    }\n\n    private void heapifyDown(int index) {\n        while (true) {\n            int left = 2 * index + 1;\n            int right = 2 * index + 2;\n            int largest = index;\n            if (left < size && heap[left] > heap[largest]) {\n                largest = left;\n            }\n            if (right < size && heap[right] > heap[largest]) {\n                largest = right;\n            }\n            if (largest == index) {\n                return;\n            }\n            swap(index, largest);\n            index = largest;\n        }\n    }\n\n    private void swap(int i, int j) {\n        int saved = heap[i];\n        heap[i] = heap[j];\n        heap[j] = saved;\n    }\n\n    public int getMax() {\n        if (size == 0) {\n            throw new EmptyCollectionException(\"heap\");\n        }\n        return heap[0];\n    }\n\n    public int size() {\n        return size;\n    }\n\n    public boolean isEmpty() {\n        return size == 0;\n    }\n\n    // The array in index order, for drawing: heap [9, 5, 8, 1, 3]\n    @Override\n    public String toString() {\n        String result = \"heap [\";\n        for (int i = 0; i < size; i++) {\n            if (i > 0) {\n                result += \", \";\n            }\n            result += heap[i];\n        }\n        return result + \"]\";\n    }\n}\n"
+      ],
+      [
+       "HeapCheck.java",
+       "public class HeapCheck {\n    public static void main(String[] args) {\n        MaxHeap h = new MaxHeap();\n        for (int v : new int[] {5, 12, 3, 20, 8}) {\n            h.insert(v);\n        }\n        System.out.println(h + \" \" + h.getMax());\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "ex3-c-bigo",
+     "mode": "independent",
+     "title": "Write it at a given big O",
+     "goal": "Write <code>Rates</code> with <code>public static int first(int[] a)</code> in O(1), <code>public static int countOdd(int[] a)</code> in O(n), and <code>public static int countGreaterPairs(int[] a)</code> in O(n\u00b2): the number of pairs <code>i &lt; j</code> with <code>a[i] &gt; a[j]</code>. <code>RatesTester</code> prints all three for <code>{5, 2, 7, 1}</code>.",
+     "requirements": [],
+     "files": [
+      "Rates.java",
+      "RatesTester.java"
+     ],
+     "starter": [],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [],
+     "run": "RatesTester",
+     "output": "5 3 4",
+     "testsOutput": null,
+     "solution": [
+      [
+       "Rates.java",
+       "public class Rates {\n    public static int first(int[] a) {\n        return a[0];\n    }\n\n    public static int countOdd(int[] a) {\n        int count = 0;\n        for (int x : a) {\n            if (x % 2 != 0) {\n                count++;\n            }\n        }\n        return count;\n    }\n\n    public static int countGreaterPairs(int[] a) {\n        int count = 0;\n        for (int i = 0; i < a.length; i++) {\n            for (int j = i + 1; j < a.length; j++) {\n                if (a[i] > a[j]) {\n                    count++;\n                }\n            }\n        }\n        return count;\n    }\n}\n"
+      ],
+      [
+       "RatesTester.java",
+       "public class RatesTester {\n    public static void main(String[] args) {\n        int[] a = {5, 2, 7, 1};\n        System.out.println(Rates.first(a) + \" \" + Rates.countOdd(a) + \" \" + Rates.countGreaterPairs(a));\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "1.3 Bags, Queues, and Stacks",
+     "url": "https://algs4.cs.princeton.edu/13stacks/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": null
+    },
+    {
+     "title": "1.4 Analysis of Algorithms",
+     "url": "https://algs4.cs.princeton.edu/14analysis/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": null
+    },
+    {
+     "title": "2.4 Priority Queues",
+     "url": "https://algs4.cs.princeton.edu/24pq/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": "Binary heaps: complete trees stored in arrays, swim and sink."
+    },
+    {
+     "title": "3.2 Binary Search Trees",
+     "url": "https://algs4.cs.princeton.edu/32bst/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": null
+    },
+    {
+     "title": "Binary Tree Traversals",
+     "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/BinaryTreeTraversal.html",
+     "org": "Virginia Tech, OpenDSA",
+     "note": null
+    },
+    {
+     "title": "Heaps (course notes)",
+     "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3notes/html/Heaps.html",
+     "org": "Virginia Tech, OpenDSA",
+     "note": null
+    },
+    {
+     "title": "Inheritance",
+     "url": "https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html",
+     "org": "Oracle, The Java Tutorials",
+     "note": null
+    },
+    {
+     "title": "Abstract Methods and Classes",
+     "url": "https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html",
+     "org": "Oracle, The Java Tutorials",
+     "note": null
+    },
+    {
+     "title": "Polymorphism",
+     "url": "https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html",
+     "org": "Oracle, The Java Tutorials",
+     "note": null
+    },
+    {
+     "title": "Predefined Annotation Types (@Override)",
+     "url": "https://docs.oracle.com/javase/tutorial/java/annotations/predefined.html",
+     "org": "Oracle, The Java Tutorials",
+     "note": null
+    },
+    {
+     "title": "What Is an Exception?",
+     "url": "https://docs.oracle.com/javase/tutorial/essential/exceptions/definition.html",
+     "org": "Oracle, The Java Tutorials",
+     "note": null
+    },
+    {
+     "title": "Collections: Interfaces",
+     "url": "https://docs.oracle.com/javase/tutorial/collections/interfaces/index.html",
+     "org": "Oracle, The Java Tutorials",
      "note": null
     }
    ]

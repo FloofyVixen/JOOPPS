@@ -82,7 +82,7 @@ LESSON = {
         "Tell an interface, an abstract class and a concrete class apart, and say which can be instantiated",
         "Place `AbstractList` in the hierarchy and say what it's for",
     ],
-    "cos225": "The Exam 2 guide keeps collections to general questions: the hierarchy Collection → List → ArrayList/LinkedList, and the difference between an interface (Collection, List), an abstract class and a concrete class (ArrayList). Sets and Maps aren't on it, so they aren't here either.",
+    "cos225": "The Exam 2 guide keeps collections to general questions: the hierarchy Collection → List → ArrayList/LinkedList, and the difference between an interface (Collection, List), an abstract class and a concrete class (ArrayList). Sets and Maps aren't on it, so they aren't here either. The final exam guide calls `List` \"an abstract class (though it is technically now an interface)\": in Java today `List` is an interface, and the abstract class under it is `AbstractList`. Answer with whichever your instructor asks for.",
     "blocks": [
         {"type": "h", "text": "One family of types"},
         {"type": "p", "text": "Everything you've built in this half of the course (lists, stacks, queues) holds a group of values. Java's own versions are organised as the **Collections Framework**: a set of interfaces that say what each kind of collection can do, and classes that implement them."},

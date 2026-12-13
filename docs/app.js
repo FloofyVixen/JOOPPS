@@ -789,7 +789,9 @@
       "<div><h2>Not yet reviewed</h2><p>No instructor has reviewed this material yet. If something looks wrong, trust the linked sources and your instructor over this site.</p></div>" +
       "</div>" +
       "<h2>What's in the course</h2>" +
-      "<p>" + lessonCount + " lessons are ready. The rest of the outline is planned and will be added unit by unit.</p>";
+      "<p>" + lessonCount + " lessons" + (C.sections.some(function (x) { return x.planned && x.planned.length; })
+        ? " are ready. The rest of the outline is planned and will be added unit by unit."
+        : ", every unit from the first program to hashing, with a workshop in each and three exam-practice checkpoints.") + "</p>";
     var ol = el("ol", { "class": "outline" });
     var unitCount = 0;
     C.sections.forEach(function (s) {

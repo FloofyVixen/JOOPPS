@@ -77,7 +77,7 @@ LESSON = {
         "Drop constants and smaller terms to find an algorithm's big O",
         "Name the six common growth rates and rank them from best to worst",
     ],
-    "cos225": "The Exam 2 guide says the point of big O is **growth rate**, asks for the \"big six\" categories and their order from best to worst, and loves matching problems. This lesson covers all three.",
+    "cos225": "The Exam 2 guide says the point of big O is **growth rate**, asks for the \"big six\" categories and their order from best to worst, and loves matching problems. The final exam guide narrows it to the \"big four\": O(1), O(log n), O(n) and O(n²), and says timing functions won't appear on any exam. This lesson covers all of them.",
     "blocks": [
         {"type": "h", "text": "Counting steps, not seconds"},
         {"type": "p", "text": "The same program runs faster on a fast computer, so seconds don't tell you much about an algorithm. Instead, count its basic steps (comparisons, assignments, array reads) as a function of the input size, `n`. Then ask: when `n` gets bigger, how fast does the count grow?"},
