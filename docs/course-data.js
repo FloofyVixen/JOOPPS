@@ -35195,6 +35195,1096 @@ window.COURSE = {
      "note": null
     }
    ]
+  },
+  "heap-insert": {
+   "id": "heap-insert",
+   "section": "heap-ops",
+   "title": "Inserting: insert first, heapify later",
+   "summary": "To insert into a heap, put the new value in the next free spot, which keeps the tree complete, then swap it up past any smaller parents. That's at most one swap per level: O(log n).",
+   "goals": [
+    "Insert into a max heap: place the value at the end, then heapify up",
+    "Trace an insertion on both the tree and the array",
+    "Explain why insertion is O(log n)"
+   ],
+   "cos225": "Straight from the final exam guide: \"How do we insert into a heap? Remember: insert first. Heapify later. How is heapify performed?\" and \"What does all of this say about its big O?\"",
+   "blocks": [
+    {
+     "type": "h",
+     "html": "Step 1: insert at the end"
+    },
+    {
+     "type": "p",
+     "html": "Completeness says the last level fills left to right, so there's exactly one place a new node can go: the next free spot. In the array, that's index <code>size</code>. Putting the value there keeps the tree complete, but it might break heap order: the new value could be bigger than its parent."
+    },
+    {
+     "type": "h",
+     "html": "Step 2: heapify up"
+    },
+    {
+     "type": "p",
+     "html": "To repair heap order, compare the new value with its parent. If it's bigger, swap them, and compare again from its new position. Stop when it's no bigger than its parent, or when it reaches the root. (This is also called sifting up, bubbling up, or, in Princeton's *Algorithms*, swimming.)"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "InsertSteps.java",
+       "public class InsertSteps {\n    // Shows each step of one insertion: place the value at the end, then swap it up.\n    public static void insertShowingSteps(int[] heap, int size, int value) {\n        heap[size] = value;\n        int i = size;\n        size++;\n        System.out.println(show(heap, size));\n        while (i > 0 && heap[i] > heap[(i - 1) / 2]) {\n            int parent = (i - 1) / 2;\n            int saved = heap[i];\n            heap[i] = heap[parent];\n            heap[parent] = saved;\n            i = parent;\n            System.out.println(show(heap, size));\n        }\n    }\n\n    public static String show(int[] a, int size) {\n        String result = \"heap [\";\n        for (int i = 0; i < size; i++) {\n            result += (i > 0 ? \", \" : \"\") + a[i];\n        }\n        return result + \"]\";\n    }\n\n    public static void main(String[] args) {\n        int[] heap = new int[10];\n        int[] start = {90, 70, 80, 20, 60, 50, 10};\n        for (int i = 0; i < start.length; i++) {\n            heap[i] = start[i];\n        }\n        insertShowingSteps(heap, 7, 85);\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java InsertSteps",
+      "stdout": "heap [90, 70, 80, 20, 60, 50, 10, 85]\nheap [90, 70, 80, 85, 60, 50, 10, 20]\nheap [90, 85, 80, 70, 60, 50, 10, 20]"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "The first line is the heap right after placing 85; each later line is after one more swap."
+    },
+    {
+     "type": "diagram",
+     "kind": "heap",
+     "state": "heap [90, 70, 80, 20, 60, 50, 10, 85]",
+     "label": null,
+     "caption": "Insert first: 85 goes at index 7, the left child of 20. Heap order is broken there."
+    },
+    {
+     "type": "diagram",
+     "kind": "heap",
+     "state": "heap [90, 85, 80, 70, 60, 50, 10, 20]",
+     "label": null,
+     "caption": "Heapify later: 85 swaps with 20, then with 70, and stops below 90."
+    },
+    {
+     "type": "p",
+     "html": "Only values on the path from the new spot up to the root ever move. Everything else stays put."
+    },
+    {
+     "type": "h",
+     "html": "The MaxHeap class"
+    },
+    {
+     "type": "p",
+     "html": "Here's a whole max heap of <code>int</code>s, which the next lesson finishes explaining. <code>insert</code> grows the array if needed, places the value, and calls <code>heapifyUp</code>. When the heap is empty, <code>removeMax</code> and <code>getMax</code> throw <code>EmptyCollectionException</code>, the textbook-style exception for an empty structure."
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "EmptyCollectionException.java",
+       "public class EmptyCollectionException extends RuntimeException {\n    public EmptyCollectionException(String collection) {\n        super(\"The \" + collection + \" is empty.\");\n    }\n}\n"
+      ],
+      [
+       "MaxHeap.java",
+       "public class MaxHeap {\n    private int[] heap;\n    private int size;\n\n    public MaxHeap() {\n        heap = new int[8];\n        size = 0;\n    }\n\n    // Insert first (at the next free spot, keeping the tree complete), then heapify up.\n    public void insert(int value) {\n        if (size == heap.length) {\n            int[] bigger = new int[heap.length * 2];\n            for (int i = 0; i < size; i++) {\n                bigger[i] = heap[i];\n            }\n            heap = bigger;\n        }\n        heap[size] = value;\n        size++;\n        heapifyUp(size - 1);\n    }\n\n    private void heapifyUp(int index) {\n        while (index > 0) {\n            int parent = (index - 1) / 2;\n            if (heap[index] <= heap[parent]) {\n                return;\n            }\n            swap(index, parent);\n            index = parent;\n        }\n    }\n\n    // Remove the root: move the last value to the root, then heapify down.\n    public int removeMax() {\n        if (size == 0) {\n            throw new EmptyCollectionException(\"heap\");\n        }\n        int max = heap[0];\n        size--;\n        heap[0] = heap[size];\n        heapifyDown(0);\n        return max;\n    }\n\n    private void heapifyDown(int index) {\n        while (true) {\n            int left = 2 * index + 1;\n            int right = 2 * index + 2;\n            int largest = index;\n            if (left < size && heap[left] > heap[largest]) {\n                largest = left;\n            }\n            if (right < size && heap[right] > heap[largest]) {\n                largest = right;\n            }\n            if (largest == index) {\n                return;\n            }\n            swap(index, largest);\n            index = largest;\n        }\n    }\n\n    private void swap(int i, int j) {\n        int saved = heap[i];\n        heap[i] = heap[j];\n        heap[j] = saved;\n    }\n\n    public int getMax() {\n        if (size == 0) {\n            throw new EmptyCollectionException(\"heap\");\n        }\n        return heap[0];\n    }\n\n    public int size() {\n        return size;\n    }\n\n    public boolean isEmpty() {\n        return size == 0;\n    }\n\n    // The array in index order, for drawing: heap [9, 5, 8, 1, 3]\n    @Override\n    public String toString() {\n        String result = \"heap [\";\n        for (int i = 0; i < size; i++) {\n            if (i > 0) {\n                result += \", \";\n            }\n            result += heap[i];\n        }\n        return result + \"]\";\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "stdout": ""
+     },
+     "showResult": false,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Inserts.java",
+       "public class Inserts {\n    public static void main(String[] args) {\n        MaxHeap h = new MaxHeap();\n        for (int v : new int[] {40, 70, 20, 90, 60}) {\n            h.insert(v);\n            System.out.println(h);\n        }\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Inserts",
+      "stdout": "heap [40]\nheap [70, 40]\nheap [70, 40, 20]\nheap [90, 70, 20, 40]\nheap [90, 70, 20, 40, 60]"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "h",
+     "html": "Big O"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Placing the value at index <code>size</code> is O(1).",
+      "Heapifying up makes at most one swap per level, and a heap's height is \u230alog\u2082 n\u230b because it's complete. So insert is <strong>O(log n)</strong>, in every case, not just on average.",
+      "Building a heap by inserting n values one at a time is therefore O(n log n)."
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Practice"
+    },
+    {
+     "type": "trace",
+     "id": "hins-trace",
+     "kind": "heap",
+     "prompt": "Insert 10, 30, 20, 50 and 40, in that order, into an empty max heap. Heapify up after each one.",
+     "question": "Which drawing shows the heap at the end?",
+     "files": [
+      [
+       "HeapTrace.java",
+       "public class HeapTrace {\n    public static void main(String[] args) {\n        MaxHeap h = new MaxHeap();\n        for (int v : new int[] {10, 30, 20, 50, 40}) {\n            h.insert(v);\n        }\n        System.out.println(h);\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "heap [50, 40, 20, 10, 30]",
+      "heap [50, 30, 20, 10, 40]",
+      "heap [50, 40, 30, 20, 10]",
+      "heap [10, 30, 20, 50, 40]"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java HeapTrace",
+      "stdout": "heap [50, 40, 20, 10, 30]"
+     },
+     "explain": "10; 30 swaps above 10; 20 stays under 30. 50 goes under 10, swaps with 10, then with 30: [50, 30, 20, 10]. 40 goes under 30 and swaps with it: [50, 40, 20, 10, 30]. A heap isn't sorted: [50, 40, 30, 20, 10] is a heap too, but not the one this insertion order makes."
+    },
+    {
+     "type": "answer",
+     "id": "hins-95",
+     "prompt": "The max heap <code>[88, 72, 60, 41, 70, 13, 5]</code> gets one more value, 95. Write the array after inserting it and heapifying up.",
+     "label": "Array",
+     "files": [],
+     "expected": "[95, 88, 60, 72, 70, 13, 5, 41]",
+     "tokens": [
+      "95",
+      "88",
+      "60",
+      "72",
+      "70",
+      "13",
+      "5",
+      "41"
+     ],
+     "mistakes": [
+      {
+       "tokens": [
+        "88",
+        "72",
+        "60",
+        "41",
+        "70",
+        "13",
+        "5",
+        "95"
+       ],
+       "why": "That's the array with 95 placed at the end but not heapified up. 95 is bigger than its parent, 41."
+      }
+     ],
+     "result": null,
+     "explain": "95 goes at index 7, under 41. It's bigger, so it swaps with 41, then 72, then 88, ending at the root: [95, 88, 60, 72, 70, 13, 5, 41]."
+    },
+    {
+     "type": "quiz",
+     "id": "hins-swaps",
+     "question": "A max heap holds 1,000 values. At most how many swaps can one insert make?",
+     "choices": [
+      "1",
+      "About 10",
+      "About 500",
+      "1,000"
+     ],
+     "answer": 1,
+     "explain": "At most one swap per level, and a complete tree with 1,000 nodes has height \u230alog\u2082 1000\u230b = 9. So 9 swaps at most: O(log n)."
+    },
+    {
+     "type": "h",
+     "html": "Write it yourself"
+    },
+    {
+     "type": "p",
+     "html": "Now write code with no blanks to fill in. Create each file in the editor, write the whole program, and press <strong>Run</strong>. Your code is compiled and run for real, and the task passes when the output and checks match."
+    },
+    {
+     "type": "write",
+     "id": "w-hins-min",
+     "mode": "independent",
+     "title": "A min heap's insert",
+     "goal": "Write <code>MinHeap</code>: an <code>int[]</code> of 8 that doubles when full, a <code>size</code>, and <code>insert(int)</code> that places the value at the end and heapifies <strong>up</strong> while it's <strong>smaller</strong> than its parent. Add <code>getMin()</code> (throw <code>new EmptyCollectionException(&quot;heap&quot;)</code> when empty) and a <code>toString</code> that prints the array like <code>[1, 3, 2]</code>. <code>MinTester</code> inserts 40, 70, 20, 90, 10 and prints the heap and <code>getMin()</code>. <code>EmptyCollectionException</code> is already in the editor.",
+     "requirements": [],
+     "files": [
+      "EmptyCollectionException.java",
+      "MinHeap.java",
+      "MinTester.java"
+     ],
+     "starter": [
+      [
+       "EmptyCollectionException.java",
+       "public class EmptyCollectionException extends RuntimeException {\n    public EmptyCollectionException(String collection) {\n        super(\"The \" + collection + \" is empty.\");\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckMinHeap.java",
+       "public class CheckMinHeap {\n    public static void main(String[] args) {\n        MinHeap h = new MinHeap();\n        try {\n            h.getMin();\n        } catch (EmptyCollectionException e) {\n            System.out.println(e.getMessage());\n        }\n        for (int v = 20; v >= 1; v--) {\n            h.insert(v);\n        }\n        System.out.println(h.getMin());\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckMinHeap",
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac CheckMinHeap.java EmptyCollectionException.java",
+      "text": "CheckMinHeap.java:3: error: cannot find symbol\n        MinHeap h = new MinHeap();\n        ^\n  symbol:   class MinHeap\n  location: class CheckMinHeap\nCheckMinHeap.java:3: error: cannot find symbol\n        MinHeap h = new MinHeap();\n                        ^\n  symbol:   class MinHeap\n  location: class CheckMinHeap\n2 errors"
+     },
+     "run": "MinTester",
+     "output": "[10, 20, 40, 90, 70] 10",
+     "testsOutput": "The heap is empty.\n1",
+     "solution": [
+      [
+       "EmptyCollectionException.java",
+       "public class EmptyCollectionException extends RuntimeException {\n    public EmptyCollectionException(String collection) {\n        super(\"The \" + collection + \" is empty.\");\n    }\n}\n"
+      ],
+      [
+       "MinHeap.java",
+       "public class MinHeap {\n    private int[] heap = new int[8];\n    private int size = 0;\n\n    public void insert(int value) {\n        if (size == heap.length) {\n            int[] bigger = new int[heap.length * 2];\n            for (int i = 0; i < size; i++) {\n                bigger[i] = heap[i];\n            }\n            heap = bigger;\n        }\n        heap[size] = value;\n        int i = size;\n        size++;\n        while (i > 0 && heap[i] < heap[(i - 1) / 2]) {\n            int parent = (i - 1) / 2;\n            int saved = heap[i];\n            heap[i] = heap[parent];\n            heap[parent] = saved;\n            i = parent;\n        }\n    }\n\n    public int getMin() {\n        if (size == 0) {\n            throw new EmptyCollectionException(\"heap\");\n        }\n        return heap[0];\n    }\n\n    @Override\n    public String toString() {\n        String result = \"[\";\n        for (int i = 0; i < size; i++) {\n            result += (i > 0 ? \", \" : \"\") + heap[i];\n        }\n        return result + \"]\";\n    }\n}\n"
+      ],
+      [
+       "MinTester.java",
+       "public class MinTester {\n    public static void main(String[] args) {\n        MinHeap h = new MinHeap();\n        for (int v : new int[] {40, 70, 20, 90, 10}) {\n            h.insert(v);\n        }\n        System.out.println(h + \" \" + h.getMin());\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-hins-swaps",
+     "mode": "independent",
+     "title": "Count the swaps",
+     "goal": "Write <code>SwapCount</code> with <code>public static int insertSwaps(int[] heap, int size, int value)</code>: insert <code>value</code> into the max heap stored in the first <code>size</code> slots of <code>heap</code> (which has room for one more), heapify up, and return how many swaps it took. <code>main</code> prints the swaps for inserting 85 into <code>{90, 70, 80, 20, 60, 50, 10, 0}</code> with size 7, and for inserting 5 into a fresh copy.",
+     "requirements": [],
+     "files": [
+      "SwapCount.java"
+     ],
+     "starter": [],
+     "tests": [
+      [
+       "CheckSwaps.java",
+       "public class CheckSwaps {\n    public static void main(String[] args) {\n        System.out.println(SwapCount.insertSwaps(new int[] {9, 5, 8, 1, 0}, 4, 100) + \" \" + SwapCount.insertSwaps(new int[] {0}, 0, 7));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckSwaps",
+     "hints": [],
+     "checks": [],
+     "run": "SwapCount",
+     "output": "2\n0",
+     "testsOutput": "2 0",
+     "solution": [
+      [
+       "SwapCount.java",
+       "public class SwapCount {\n    public static int insertSwaps(int[] heap, int size, int value) {\n        heap[size] = value;\n        int i = size;\n        int swaps = 0;\n        while (i > 0 && heap[i] > heap[(i - 1) / 2]) {\n            int parent = (i - 1) / 2;\n            int saved = heap[i];\n            heap[i] = heap[parent];\n            heap[parent] = saved;\n            i = parent;\n            swaps++;\n        }\n        return swaps;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(insertSwaps(new int[] {90, 70, 80, 20, 60, 50, 10, 0}, 7, 85));\n        System.out.println(insertSwaps(new int[] {90, 70, 80, 20, 60, 50, 10, 0}, 7, 5));\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "2.4 Priority Queues",
+     "url": "https://algs4.cs.princeton.edu/24pq/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": "Binary heaps: complete trees stored in arrays, swim and sink."
+    },
+    {
+     "title": "Heaps (course notes)",
+     "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3notes/html/Heaps.html",
+     "org": "Virginia Tech, OpenDSA",
+     "note": null
+    }
+   ]
+  },
+  "heap-remove": {
+   "id": "heap-remove",
+   "section": "heap-ops",
+   "title": "Removing the root, then heapify down",
+   "summary": "A heap only ever removes its root, the largest value. Move the last value into the root's place, then swap it down past larger children until heap order holds again. That's O(log n) too.",
+   "goals": [
+    "Remove the root from a max heap and heapify down",
+    "Explain why the value always swaps with its larger child",
+    "Give the big O of every heap operation, and defend it",
+    "Use Java's <code>PriorityQueue</code>"
+   ],
+   "cos225": "The final exam guide: \"How do we remove the root from the heap? Heap removal does not take place anywhere else... But do remember heapify again. What does all of this say about its big O?\"",
+   "blocks": [
+    {
+     "type": "h",
+     "html": "Removing the root"
+    },
+    {
+     "type": "p",
+     "html": "The root holds the largest value, which is the one a heap exists to hand out. Taking it out leaves a hole at the top, and the tree must stay complete, so the node that disappears has to be the <strong>last</strong> one. The fix:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Save the root's value to return.",
+      "Move the <strong>last</strong> value (index <code>size - 1</code>) into the root, and shrink the size by one. The tree is complete again.",
+      "<strong>Heapify down</strong>: while the moved value is smaller than one of its children, swap it with the <strong>larger</strong> child. Stop when it's at least both children, or it's a leaf. (Princeton calls this sinking.)"
+     ]
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "RemoveSteps.java",
+       "public class RemoveSteps {\n    public static String show(int[] a, int size) {\n        String result = \"heap [\";\n        for (int i = 0; i < size; i++) {\n            result += (i > 0 ? \", \" : \"\") + a[i];\n        }\n        return result + \"]\";\n    }\n\n    public static void main(String[] args) {\n        int[] heap = {90, 85, 80, 70, 60, 50, 10, 20};\n        int size = 8;\n        int max = heap[0];\n        size--;\n        heap[0] = heap[size];\n        System.out.println(show(heap, size));\n        int i = 0;\n        while (true) {\n            int left = 2 * i + 1;\n            int right = 2 * i + 2;\n            int largest = i;\n            if (left < size && heap[left] > heap[largest]) {\n                largest = left;\n            }\n            if (right < size && heap[right] > heap[largest]) {\n                largest = right;\n            }\n            if (largest == i) {\n                break;\n            }\n            int saved = heap[i];\n            heap[i] = heap[largest];\n            heap[largest] = saved;\n            i = largest;\n            System.out.println(show(heap, size));\n        }\n        System.out.println(\"removed \" + max);\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java RemoveSteps",
+      "stdout": "heap [20, 85, 80, 70, 60, 50, 10]\nheap [85, 20, 80, 70, 60, 50, 10]\nheap [85, 70, 80, 20, 60, 50, 10]\nremoved 90"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "The first line is right after moving 20 into the root; each line after it is one swap."
+    },
+    {
+     "type": "diagram",
+     "kind": "heap",
+     "state": "heap [20, 85, 80, 70, 60, 50, 10]",
+     "label": null,
+     "caption": "90 is removed and the last value, 20, takes its place. Heap order is broken at the root."
+    },
+    {
+     "type": "diagram",
+     "kind": "heap",
+     "state": "heap [85, 70, 80, 20, 60, 50, 10]",
+     "label": null,
+     "caption": "20 swaps with 85 (the larger of 85 and 80), then with 70 (the larger of 70 and 60), and stops at a leaf."
+    },
+    {
+     "type": "p",
+     "html": "Why the <strong>larger</strong> child? Whatever moves up becomes the parent of the other child. If 80 had moved up instead of 85, 80 would sit above 85, breaking heap order again. The larger child is the only one that can be the parent of both."
+    },
+    {
+     "type": "h",
+     "html": "In the MaxHeap class"
+    },
+    {
+     "type": "p",
+     "html": "<code>removeMax</code> and <code>heapifyDown</code> in last lesson's <code>MaxHeap</code> do exactly this. Removing until the heap is empty gives the values from largest to smallest; one more removal throws <code>EmptyCollectionException</code>:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Drain.java",
+       "public class Drain {\n    public static void main(String[] args) {\n        MaxHeap h = new MaxHeap();\n        for (int v : new int[] {40, 70, 20, 90, 60, 30}) {\n            h.insert(v);\n        }\n        String out = \"\";\n        while (!h.isEmpty()) {\n            out += h.removeMax() + \" \";\n        }\n        System.out.println(out.trim());\n        h.removeMax();\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "runtime",
+      "command": "java Drain",
+      "stdout": "90 70 60 40 30 20",
+      "text": "Exception in thread \"main\" EmptyCollectionException: The heap is empty.\n\tat MaxHeap.removeMax(MaxHeap.java:38)\n\tat Drain.main(Drain.java:12)"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "Inserting n values and then removing them all is a sorting algorithm, <strong>heap sort</strong>: O(n log n)."
+    },
+    {
+     "type": "h",
+     "html": "Big O"
+    },
+    {
+     "type": "match",
+     "id": "hrem-bigo",
+     "prompt": "Match each max heap operation with its big O.",
+     "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+     ],
+     "items": [
+      {
+       "code": null,
+       "html": "<code>insert</code>",
+       "answer": 1,
+       "why": "Place at the end, then at most one swap per level going up."
+      },
+      {
+       "code": null,
+       "html": "<code>removeMax</code>",
+       "answer": 1,
+       "why": "Move the last value to the root, then at most one swap per level going down."
+      },
+      {
+       "code": null,
+       "html": "<code>getMax</code> (look at the root)",
+       "answer": 0,
+       "why": "It's always at index 0."
+      },
+      {
+       "code": null,
+       "html": "Searching a heap for an arbitrary value",
+       "answer": 2,
+       "why": "Heap order says nothing about left versus right, so you may have to look everywhere."
+      },
+      {
+       "code": null,
+       "html": "Removing every value, one <code>removeMax</code> at a time (heap sort)",
+       "answer": 3,
+       "why": "n removals at O(log n) each."
+      }
+     ],
+     "explain": "Insert and remove each walk one path between the root and a leaf, and a complete tree's height is about log\u2082 n."
+    },
+    {
+     "type": "h",
+     "html": "Java's PriorityQueue"
+    },
+    {
+     "type": "p",
+     "html": "Java's <code>PriorityQueue</code> is a heap, but a <strong>min</strong> heap: <code>poll()</code> removes the <strong>smallest</strong> value. <code>add</code> and <code>poll</code> are O(log n); <code>peek</code> is O(1)."
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "JavaHeap.java",
+       "import java.util.PriorityQueue;\n\npublic class JavaHeap {\n    public static void main(String[] args) {\n        PriorityQueue<Integer> pq = new PriorityQueue<>();\n        for (int v : new int[] {40, 70, 20, 90, 60}) {\n            pq.add(v);\n        }\n        System.out.println(pq.peek());\n        String out = \"\";\n        while (!pq.isEmpty()) {\n            out += pq.poll() + \" \";\n        }\n        System.out.println(out.trim());\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java JavaHeap",
+      "stdout": "20\n20 40 60 70 90"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "h",
+     "html": "Practice"
+    },
+    {
+     "type": "trace",
+     "id": "hrem-trace",
+     "kind": "heap",
+     "prompt": "The heap is built by inserting 80, 50, 70, 10, 40, 60 (which gives <code>[80, 50, 70, 10, 40, 60]</code>). Then <code>removeMax</code> runs once.",
+     "question": "Which drawing shows the heap after the removal?",
+     "files": [
+      [
+       "RemoveTrace.java",
+       "public class RemoveTrace {\n    public static void main(String[] args) {\n        MaxHeap h = new MaxHeap();\n        for (int v : new int[] {80, 50, 70, 10, 40, 60}) {\n            h.insert(v);\n        }\n        h.removeMax();\n        System.out.println(h);\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "heap [70, 50, 60, 10, 40]",
+      "heap [60, 50, 70, 10, 40]",
+      "heap [70, 60, 50, 10, 40]",
+      "heap [50, 70, 60, 10, 40]"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java RemoveTrace",
+      "stdout": "heap [70, 50, 60, 10, 40]"
+     },
+     "explain": "80 is removed and the last value, 60, moves to the root. Its children are 50 and 70; it swaps with the larger, 70. At index 2 it has no children left, so it stops."
+    },
+    {
+     "type": "answer",
+     "id": "hrem-two",
+     "prompt": "The max heap <code>[95, 88, 60, 72, 70, 13, 5, 41]</code> has its root removed twice. Write the array afterwards.",
+     "label": "Array",
+     "files": [],
+     "expected": "[72, 70, 60, 41, 5, 13]",
+     "tokens": [
+      "72",
+      "70",
+      "60",
+      "41",
+      "5",
+      "13"
+     ],
+     "mistakes": [
+      {
+       "tokens": [
+        "88",
+        "72",
+        "60",
+        "41",
+        "70",
+        "13",
+        "5"
+       ],
+       "why": "That's after one removal. Remove the root again: 5 moves up and sinks."
+      }
+     ],
+     "result": null,
+     "explain": "First removal: 41 moves to the root and sinks past 88 and 72: [88, 72, 60, 41, 70, 13, 5]. Second: 5 moves to the root and sinks past 72 (larger than 60), then 70 (larger than 41): [72, 70, 60, 41, 5, 13]."
+    },
+    {
+     "type": "blanks",
+     "id": "hrem-sink",
+     "title": "Heapify down",
+     "prompt": "Fill in the blanks in <code>heapifyDown</code>. Each test array starts with 10 at the root, out of place.",
+     "files": [
+      [
+       "Sink.java",
+       "public class Sink {\n    public static void heapifyDown(int[] heap, int size, int i) {\n        while (true) {\n            int left = [[left]];\n            int right = left + 1;\n            int largest = i;\n            if (left < size && heap[left] > heap[largest]) {\n                largest = left;\n            }\n            if (right < size && heap[right] > heap[[[cmp]]]) {\n                largest = right;\n            }\n            if (largest == i) {\n                return;\n            }\n            int saved = heap[i];\n            heap[i] = heap[largest];\n            heap[largest] = saved;\n            i = [[next]];\n        }\n    }\n\n    public static void main(String[] args) {\n        int[][] tests = {{10, 70, 80, 50, 40, 60, 75}, {10, 80, 70, 50, 40, 60}};\n        for (int[] heap : tests) {\n            heapifyDown(heap, heap.length, 0);\n            String out = \"\";\n            for (int v : heap) {\n                out += v + \" \";\n            }\n            System.out.println(out.trim());\n        }\n    }\n}\n"
+      ]
+     ],
+     "run": "Sink",
+     "blanks": {
+      "left": {
+       "accept": [
+        "2*i+1",
+        "2*i+1",
+        "i*2+1"
+       ],
+       "solution": "2 * i + 1",
+       "hint": "The left child of index <code>i</code>.",
+       "exact": false,
+       "wrong": [
+        {
+         "answer": "2*i",
+         "shown": "2 * i",
+         "why": "That's the formula for heaps whose root is at index 1. Here the root's left child would come out as index 0, the root itself.",
+         "result": {
+          "kind": "ok",
+          "command": "java Sink",
+          "stdout": "70 80 60 50 40 10 75\n80 70 60 50 40 10"
+         }
+        }
+       ],
+       "width": 9
+      },
+      "cmp": {
+       "accept": [
+        "largest"
+       ],
+       "solution": "largest",
+       "hint": "Compare with the biggest value found so far, not with <code>i</code>.",
+       "exact": false,
+       "wrong": [
+        {
+         "answer": "i",
+         "shown": "i",
+         "why": "Then the right child wins whenever it beats the parent, even if the left child is larger still, and the larger child ends up below the smaller one.",
+         "result": {
+          "kind": "ok",
+          "command": "java Sink",
+          "stdout": "80 70 75 50 40 60 10\n70 80 60 50 40 10"
+         }
+        }
+       ],
+       "width": 7
+      },
+      "next": {
+       "accept": [
+        "largest"
+       ],
+       "solution": "largest",
+       "hint": "Follow the value down to where it moved.",
+       "exact": false,
+       "wrong": [
+        {
+         "answer": "left",
+         "shown": "left",
+         "why": "If the swap went right, the moved value isn't at <code>left</code>, so the loop keeps fixing the wrong subtree.",
+         "result": {
+          "kind": "ok",
+          "command": "java Sink",
+          "stdout": "80 70 10 50 40 60 75\n80 50 70 10 40 60"
+         }
+        }
+       ],
+       "width": 7
+      }
+     },
+     "result": {
+      "kind": "ok",
+      "command": "java Sink",
+      "stdout": "80 70 75 50 40 60 10\n80 50 70 10 40 60"
+     },
+     "explain": "Find the larger child (comparing against <code>largest</code>), swap if it beats the parent, and continue from the child's index."
+    },
+    {
+     "type": "h",
+     "html": "Write it yourself"
+    },
+    {
+     "type": "p",
+     "html": "Now write code with no blanks to fill in. Create each file in the editor, write the whole program, and press <strong>Run</strong>. Your code is compiled and run for real, and the task passes when the output and checks match."
+    },
+    {
+     "type": "write",
+     "id": "w-hrem-sort",
+     "mode": "independent",
+     "title": "Heap sort",
+     "goal": "Write <code>HeapSort</code> with <code>public static int[] sortDescending(int[] values)</code>: insert every value into a <code>MaxHeap</code>, then fill a new array by calling <code>removeMax()</code> until the heap is empty. <code>main</code> prints the sorted result of <code>{31, 4, 15, 92, 65, 35}</code> with <code>java.util.Arrays.toString</code>. <code>MaxHeap</code> and <code>EmptyCollectionException</code> from the lessons are already in the editor.",
+     "requirements": [],
+     "files": [
+      "EmptyCollectionException.java",
+      "MaxHeap.java",
+      "HeapSort.java"
+     ],
+     "starter": [
+      [
+       "EmptyCollectionException.java",
+       "public class EmptyCollectionException extends RuntimeException {\n    public EmptyCollectionException(String collection) {\n        super(\"The \" + collection + \" is empty.\");\n    }\n}\n"
+      ],
+      [
+       "MaxHeap.java",
+       "public class MaxHeap {\n    private int[] heap;\n    private int size;\n\n    public MaxHeap() {\n        heap = new int[8];\n        size = 0;\n    }\n\n    // Insert first (at the next free spot, keeping the tree complete), then heapify up.\n    public void insert(int value) {\n        if (size == heap.length) {\n            int[] bigger = new int[heap.length * 2];\n            for (int i = 0; i < size; i++) {\n                bigger[i] = heap[i];\n            }\n            heap = bigger;\n        }\n        heap[size] = value;\n        size++;\n        heapifyUp(size - 1);\n    }\n\n    private void heapifyUp(int index) {\n        while (index > 0) {\n            int parent = (index - 1) / 2;\n            if (heap[index] <= heap[parent]) {\n                return;\n            }\n            swap(index, parent);\n            index = parent;\n        }\n    }\n\n    // Remove the root: move the last value to the root, then heapify down.\n    public int removeMax() {\n        if (size == 0) {\n            throw new EmptyCollectionException(\"heap\");\n        }\n        int max = heap[0];\n        size--;\n        heap[0] = heap[size];\n        heapifyDown(0);\n        return max;\n    }\n\n    private void heapifyDown(int index) {\n        while (true) {\n            int left = 2 * index + 1;\n            int right = 2 * index + 2;\n            int largest = index;\n            if (left < size && heap[left] > heap[largest]) {\n                largest = left;\n            }\n            if (right < size && heap[right] > heap[largest]) {\n                largest = right;\n            }\n            if (largest == index) {\n                return;\n            }\n            swap(index, largest);\n            index = largest;\n        }\n    }\n\n    private void swap(int i, int j) {\n        int saved = heap[i];\n        heap[i] = heap[j];\n        heap[j] = saved;\n    }\n\n    public int getMax() {\n        if (size == 0) {\n            throw new EmptyCollectionException(\"heap\");\n        }\n        return heap[0];\n    }\n\n    public int size() {\n        return size;\n    }\n\n    public boolean isEmpty() {\n        return size == 0;\n    }\n\n    // The array in index order, for drawing: heap [9, 5, 8, 1, 3]\n    @Override\n    public String toString() {\n        String result = \"heap [\";\n        for (int i = 0; i < size; i++) {\n            if (i > 0) {\n                result += \", \";\n            }\n            result += heap[i];\n        }\n        return result + \"]\";\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckHeapSort.java",
+       "import java.util.Arrays;\n\npublic class CheckHeapSort {\n    public static void main(String[] args) {\n        System.out.println(Arrays.toString(HeapSort.sortDescending(new int[] {})) + Arrays.toString(HeapSort.sortDescending(new int[] {2, 2, 1, 3})));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckHeapSort",
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac CheckHeapSort.java EmptyCollectionException.java MaxHeap.java",
+      "text": "CheckHeapSort.java:5: error: cannot find symbol\n        System.out.println(Arrays.toString(HeapSort.sortDescending(new int[] {})) + Arrays.toString(HeapSort.sortDescending(new int[] {2, 2, 1, 3})));\n                                           ^\n  symbol:   variable HeapSort\n  location: class CheckHeapSort\nCheckHeapSort.java:5: error: cannot find symbol\n        System.out.println(Arrays.toString(HeapSort.sortDescending(new int[] {})) + Arrays.toString(HeapSort.sortDescending(new int[] {2, 2, 1, 3})));\n                                                                                                    ^\n  symbol:   variable HeapSort\n  location: class CheckHeapSort\n2 errors"
+     },
+     "run": "HeapSort",
+     "output": "[92, 65, 35, 31, 15, 4]",
+     "testsOutput": "[][3, 2, 2, 1]",
+     "solution": [
+      [
+       "EmptyCollectionException.java",
+       "public class EmptyCollectionException extends RuntimeException {\n    public EmptyCollectionException(String collection) {\n        super(\"The \" + collection + \" is empty.\");\n    }\n}\n"
+      ],
+      [
+       "MaxHeap.java",
+       "public class MaxHeap {\n    private int[] heap;\n    private int size;\n\n    public MaxHeap() {\n        heap = new int[8];\n        size = 0;\n    }\n\n    // Insert first (at the next free spot, keeping the tree complete), then heapify up.\n    public void insert(int value) {\n        if (size == heap.length) {\n            int[] bigger = new int[heap.length * 2];\n            for (int i = 0; i < size; i++) {\n                bigger[i] = heap[i];\n            }\n            heap = bigger;\n        }\n        heap[size] = value;\n        size++;\n        heapifyUp(size - 1);\n    }\n\n    private void heapifyUp(int index) {\n        while (index > 0) {\n            int parent = (index - 1) / 2;\n            if (heap[index] <= heap[parent]) {\n                return;\n            }\n            swap(index, parent);\n            index = parent;\n        }\n    }\n\n    // Remove the root: move the last value to the root, then heapify down.\n    public int removeMax() {\n        if (size == 0) {\n            throw new EmptyCollectionException(\"heap\");\n        }\n        int max = heap[0];\n        size--;\n        heap[0] = heap[size];\n        heapifyDown(0);\n        return max;\n    }\n\n    private void heapifyDown(int index) {\n        while (true) {\n            int left = 2 * index + 1;\n            int right = 2 * index + 2;\n            int largest = index;\n            if (left < size && heap[left] > heap[largest]) {\n                largest = left;\n            }\n            if (right < size && heap[right] > heap[largest]) {\n                largest = right;\n            }\n            if (largest == index) {\n                return;\n            }\n            swap(index, largest);\n            index = largest;\n        }\n    }\n\n    private void swap(int i, int j) {\n        int saved = heap[i];\n        heap[i] = heap[j];\n        heap[j] = saved;\n    }\n\n    public int getMax() {\n        if (size == 0) {\n            throw new EmptyCollectionException(\"heap\");\n        }\n        return heap[0];\n    }\n\n    public int size() {\n        return size;\n    }\n\n    public boolean isEmpty() {\n        return size == 0;\n    }\n\n    // The array in index order, for drawing: heap [9, 5, 8, 1, 3]\n    @Override\n    public String toString() {\n        String result = \"heap [\";\n        for (int i = 0; i < size; i++) {\n            if (i > 0) {\n                result += \", \";\n            }\n            result += heap[i];\n        }\n        return result + \"]\";\n    }\n}\n"
+      ],
+      [
+       "HeapSort.java",
+       "import java.util.Arrays;\n\npublic class HeapSort {\n    public static int[] sortDescending(int[] values) {\n        MaxHeap heap = new MaxHeap();\n        for (int v : values) {\n            heap.insert(v);\n        }\n        int[] sorted = new int[values.length];\n        for (int i = 0; i < sorted.length; i++) {\n            sorted[i] = heap.removeMax();\n        }\n        return sorted;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(Arrays.toString(sortDescending(new int[] {31, 4, 15, 92, 65, 35})));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-hrem-min",
+     "mode": "independent",
+     "title": "A min heap's remove",
+     "goal": "<code>MinHeap</code> from the last task is in the editor. Add <code>removeMin()</code>: save the root, move the last value to the root, shrink <code>size</code>, then heapify <strong>down</strong>, swapping with the <strong>smaller</strong> child while that child is smaller. Throw <code>EmptyCollectionException(&quot;heap&quot;)</code> when empty. Add <code>isEmpty()</code> too. <code>DrainTester</code> inserts 40, 70, 20, 90, 10, 60 and removes everything onto one line.",
+     "requirements": [],
+     "files": [
+      "EmptyCollectionException.java",
+      "MinHeap.java",
+      "DrainTester.java"
+     ],
+     "starter": [
+      [
+       "EmptyCollectionException.java",
+       "public class EmptyCollectionException extends RuntimeException {\n    public EmptyCollectionException(String collection) {\n        super(\"The \" + collection + \" is empty.\");\n    }\n}\n"
+      ],
+      [
+       "MinHeap.java",
+       "public class MinHeap {\n    private int[] heap = new int[8];\n    private int size = 0;\n\n    public void insert(int value) {\n        if (size == heap.length) {\n            int[] bigger = new int[heap.length * 2];\n            for (int i = 0; i < size; i++) {\n                bigger[i] = heap[i];\n            }\n            heap = bigger;\n        }\n        heap[size] = value;\n        int i = size;\n        size++;\n        while (i > 0 && heap[i] < heap[(i - 1) / 2]) {\n            int parent = (i - 1) / 2;\n            int saved = heap[i];\n            heap[i] = heap[parent];\n            heap[parent] = saved;\n            i = parent;\n        }\n    }\n\n    public int getMin() {\n        if (size == 0) {\n            throw new EmptyCollectionException(\"heap\");\n        }\n        return heap[0];\n    }\n\n    @Override\n    public String toString() {\n        String result = \"[\";\n        for (int i = 0; i < size; i++) {\n            result += (i > 0 ? \", \" : \"\") + heap[i];\n        }\n        return result + \"]\";\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckDrain.java",
+       "public class CheckDrain {\n    public static void main(String[] args) {\n        MinHeap h = new MinHeap();\n        h.insert(3);\n        System.out.println(h.removeMin() + \" \" + h.isEmpty());\n        try {\n            h.removeMin();\n        } catch (EmptyCollectionException e) {\n            System.out.println(e.getMessage());\n        }\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckDrain",
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac CheckDrain.java EmptyCollectionException.java MinHeap.java",
+      "text": "CheckDrain.java:5: error: cannot find symbol\n        System.out.println(h.removeMin() + \" \" + h.isEmpty());\n                            ^\n  symbol:   method removeMin()\n  location: variable h of type MinHeap\nCheckDrain.java:5: error: cannot find symbol\n        System.out.println(h.removeMin() + \" \" + h.isEmpty());\n                                                  ^\n  symbol:   method isEmpty()\n  location: variable h of type MinHeap\nCheckDrain.java:7: error: cannot find symbol\n            h.removeMin();\n             ^\n  symbol:   method removeMin()\n  location: variable h of type MinHeap\n3 errors"
+     },
+     "run": "DrainTester",
+     "output": "10 20 40 60 70 90",
+     "testsOutput": "3 true\nThe heap is empty.",
+     "solution": [
+      [
+       "EmptyCollectionException.java",
+       "public class EmptyCollectionException extends RuntimeException {\n    public EmptyCollectionException(String collection) {\n        super(\"The \" + collection + \" is empty.\");\n    }\n}\n"
+      ],
+      [
+       "MinHeap.java",
+       "public class MinHeap {\n    private int[] heap = new int[8];\n    private int size = 0;\n\n    public void insert(int value) {\n        if (size == heap.length) {\n            int[] bigger = new int[heap.length * 2];\n            for (int i = 0; i < size; i++) {\n                bigger[i] = heap[i];\n            }\n            heap = bigger;\n        }\n        heap[size] = value;\n        int i = size;\n        size++;\n        while (i > 0 && heap[i] < heap[(i - 1) / 2]) {\n            int parent = (i - 1) / 2;\n            int saved = heap[i];\n            heap[i] = heap[parent];\n            heap[parent] = saved;\n            i = parent;\n        }\n    }\n\n    public int removeMin() {\n        if (size == 0) {\n            throw new EmptyCollectionException(\"heap\");\n        }\n        int min = heap[0];\n        size--;\n        heap[0] = heap[size];\n        int i = 0;\n        while (true) {\n            int left = 2 * i + 1;\n            int right = 2 * i + 2;\n            int smallest = i;\n            if (left < size && heap[left] < heap[smallest]) {\n                smallest = left;\n            }\n            if (right < size && heap[right] < heap[smallest]) {\n                smallest = right;\n            }\n            if (smallest == i) {\n                return min;\n            }\n            int saved = heap[i];\n            heap[i] = heap[smallest];\n            heap[smallest] = saved;\n            i = smallest;\n        }\n    }\n\n    public boolean isEmpty() {\n        return size == 0;\n    }\n\n    public int getMin() {\n        if (size == 0) {\n            throw new EmptyCollectionException(\"heap\");\n        }\n        return heap[0];\n    }\n\n    @Override\n    public String toString() {\n        String result = \"[\";\n        for (int i = 0; i < size; i++) {\n            result += (i > 0 ? \", \" : \"\") + heap[i];\n        }\n        return result + \"]\";\n    }\n}\n"
+      ],
+      [
+       "DrainTester.java",
+       "public class DrainTester {\n    public static void main(String[] args) {\n        MinHeap h = new MinHeap();\n        for (int v : new int[] {40, 70, 20, 90, 10, 60}) {\n            h.insert(v);\n        }\n        String out = \"\";\n        while (!h.isEmpty()) {\n            out += h.removeMin() + \" \";\n        }\n        System.out.println(out.trim());\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-hrem-pq",
+     "mode": "independent",
+     "title": "The three smallest with PriorityQueue",
+     "goal": "Write <code>Smallest</code> with <code>public static String smallest(int[] values, int k)</code>: add every value to a <code>java.util.PriorityQueue&lt;Integer&gt;</code> (a min heap), then <code>poll()</code> <code>k</code> times (or until it's empty), joining the results with spaces. <code>main</code> prints <code>smallest({42, 7, 19, 3, 88, 25}, 3)</code>.",
+     "requirements": [],
+     "files": [
+      "Smallest.java"
+     ],
+     "starter": [],
+     "tests": [
+      [
+       "CheckSmallest.java",
+       "public class CheckSmallest {\n    public static void main(String[] args) {\n        System.out.println(\"[\" + Smallest.smallest(new int[] {5, 1}, 4) + \"]\");\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckSmallest",
+     "hints": [],
+     "checks": [
+      {
+       "pattern": "PriorityQueue",
+       "message": "Use a <code>PriorityQueue</code>.",
+       "file": null
+      }
+     ],
+     "run": "Smallest",
+     "output": "3 7 19",
+     "testsOutput": "[1 5]",
+     "solution": [
+      [
+       "Smallest.java",
+       "import java.util.PriorityQueue;\n\npublic class Smallest {\n    public static String smallest(int[] values, int k) {\n        PriorityQueue<Integer> pq = new PriorityQueue<>();\n        for (int v : values) {\n            pq.add(v);\n        }\n        String out = \"\";\n        for (int i = 0; i < k && !pq.isEmpty(); i++) {\n            out += pq.poll() + \" \";\n        }\n        return out.trim();\n    }\n\n    public static void main(String[] args) {\n        System.out.println(smallest(new int[] {42, 7, 19, 3, 88, 25}, 3));\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "2.4 Priority Queues",
+     "url": "https://algs4.cs.princeton.edu/24pq/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": "Binary heaps: complete trees stored in arrays, swim and sink."
+    },
+    {
+     "title": "Heaps (course notes)",
+     "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3notes/html/Heaps.html",
+     "org": "Virginia Tech, OpenDSA",
+     "note": null
+    },
+    {
+     "title": "PriorityQueue<E>",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html",
+     "org": "Oracle, Java SE 21 API docs",
+     "note": null
+    }
+   ]
+  },
+  "ws-heap-ops": {
+   "id": "ws-heap-ops",
+   "section": "heap-ops",
+   "title": "Workshop: heaps at work",
+   "summary": "Write a max heap from scratch, then use Java's heap-based <code>PriorityQueue</code> to run an emergency-room waiting list, and solve two \"largest\" problems with heaps.",
+   "goals": [
+    "Insert first, heapify up; remove the root, heapify down",
+    "Use <code>PriorityQueue</code> with your own <code>Comparable</code> class",
+    "Choose a heap when you repeatedly need the largest or smallest value"
+   ],
+   "cos225": null,
+   "blocks": [
+    {
+     "type": "h",
+     "html": "How this workshop works"
+    },
+    {
+     "type": "p",
+     "html": "Two guided tasks build a program one step at a time; a step is done when your output matches, and your code carries over to the next step. Then two independent tasks give you only the goal, the expected output and a test file. Create every file yourself with <strong>New file</strong>."
+    },
+    {
+     "type": "h",
+     "html": "Guided 1: A max heap from scratch"
+    },
+    {
+     "type": "write",
+     "id": "ws-u26-heap",
+     "mode": "guided",
+     "title": "A max heap from scratch",
+     "goal": "Write the whole heap of <code>int</code>s. Create <code>EmptyCollectionException</code> too: a <code>RuntimeException</code> whose constructor takes the collection's name and passes <code>&quot;The &quot; + collection + &quot; is empty.&quot;</code> to <code>super</code>.",
+     "requirements": [],
+     "files": [
+      "EmptyCollectionException.java",
+      "Heap.java",
+      "HeapTester.java"
+     ],
+     "starter": [],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [],
+     "steps": [
+      {
+       "title": "Insert",
+       "text": "In <code>Heap</code>, keep an <code>int[]</code> of 4 (doubling when full) and a <code>size</code>. <code>insert</code> places the value at index <code>size</code>, then swaps it up while it's bigger than its parent. Add a <code>toString</code> printing the array.",
+       "hint": null,
+       "files": [
+        "EmptyCollectionException.java",
+        "Heap.java",
+        "HeapTester.java"
+       ],
+       "run": "HeapTester",
+       "output": "[5]\n[12, 5]\n[12, 5, 3]\n[20, 12, 3, 5]\n[20, 12, 3, 5, 8]\n[20, 12, 15, 5, 8, 3]",
+       "checks": [],
+       "solution": [
+        [
+         "EmptyCollectionException.java",
+         "public class EmptyCollectionException extends RuntimeException {\n    public EmptyCollectionException(String collection) {\n        super(\"The \" + collection + \" is empty.\");\n    }\n}\n"
+        ],
+        [
+         "Heap.java",
+         "public class Heap {\n    private int[] heap = new int[4];\n    private int size = 0;\n\n    public void insert(int value) {\n        if (size == heap.length) {\n            int[] bigger = new int[heap.length * 2];\n            for (int i = 0; i < size; i++) {\n                bigger[i] = heap[i];\n            }\n            heap = bigger;\n        }\n        heap[size] = value;\n        int i = size;\n        size++;\n        while (i > 0 && heap[i] > heap[(i - 1) / 2]) {\n            swap(i, (i - 1) / 2);\n            i = (i - 1) / 2;\n        }\n    }\n\n    private void swap(int i, int j) {\n        int saved = heap[i];\n        heap[i] = heap[j];\n        heap[j] = saved;\n    }\n\n    @Override\n    public String toString() {\n        String result = \"[\";\n        for (int i = 0; i < size; i++) {\n            result += (i > 0 ? \", \" : \"\") + heap[i];\n        }\n        return result + \"]\";\n    }\n}\n"
+        ],
+        [
+         "HeapTester.java",
+         "public class HeapTester {\n    public static void main(String[] args) {\n        Heap h = new Heap();\n        for (int v : new int[] {5, 12, 3, 20, 8, 15}) {\n            h.insert(v);\n            System.out.println(h);\n        }\n    }\n}\n"
+        ]
+       ]
+      },
+      {
+       "title": "Remove the root",
+       "text": "Add <code>removeMax</code>: throw <code>EmptyCollectionException(&quot;heap&quot;)</code> if empty; otherwise save the root, move the last value to the root, shrink <code>size</code>, and swap it down with its larger child while that child is bigger. Add <code>isEmpty</code>.",
+       "hint": null,
+       "files": [
+        "EmptyCollectionException.java",
+        "Heap.java",
+        "HeapTester.java"
+       ],
+       "run": "HeapTester",
+       "output": "[20, 12, 15, 5, 8, 3]\n20 [15, 12, 3, 5, 8]\n15 12 8 5 3\nThe heap is empty.",
+       "checks": [],
+       "solution": [
+        [
+         "EmptyCollectionException.java",
+         "public class EmptyCollectionException extends RuntimeException {\n    public EmptyCollectionException(String collection) {\n        super(\"The \" + collection + \" is empty.\");\n    }\n}\n"
+        ],
+        [
+         "Heap.java",
+         "public class Heap {\n    private int[] heap = new int[4];\n    private int size = 0;\n\n    public void insert(int value) {\n        if (size == heap.length) {\n            int[] bigger = new int[heap.length * 2];\n            for (int i = 0; i < size; i++) {\n                bigger[i] = heap[i];\n            }\n            heap = bigger;\n        }\n        heap[size] = value;\n        int i = size;\n        size++;\n        while (i > 0 && heap[i] > heap[(i - 1) / 2]) {\n            swap(i, (i - 1) / 2);\n            i = (i - 1) / 2;\n        }\n    }\n\n    public int removeMax() {\n        if (size == 0) {\n            throw new EmptyCollectionException(\"heap\");\n        }\n        int max = heap[0];\n        size--;\n        heap[0] = heap[size];\n        int i = 0;\n        while (true) {\n            int left = 2 * i + 1;\n            int right = 2 * i + 2;\n            int largest = i;\n            if (left < size && heap[left] > heap[largest]) {\n                largest = left;\n            }\n            if (right < size && heap[right] > heap[largest]) {\n                largest = right;\n            }\n            if (largest == i) {\n                return max;\n            }\n            swap(i, largest);\n            i = largest;\n        }\n    }\n\n    public boolean isEmpty() {\n        return size == 0;\n    }\n\n    private void swap(int i, int j) {\n        int saved = heap[i];\n        heap[i] = heap[j];\n        heap[j] = saved;\n    }\n\n    @Override\n    public String toString() {\n        String result = \"[\";\n        for (int i = 0; i < size; i++) {\n            result += (i > 0 ? \", \" : \"\") + heap[i];\n        }\n        return result + \"]\";\n    }\n}\n"
+        ],
+        [
+         "HeapTester.java",
+         "public class HeapTester {\n    public static void main(String[] args) {\n        Heap h = new Heap();\n        for (int v : new int[] {5, 12, 3, 20, 8, 15}) {\n            h.insert(v);\n        }\n        System.out.println(h);\n        System.out.println(h.removeMax() + \" \" + h);\n        String rest = \"\";\n        while (!h.isEmpty()) {\n            rest += h.removeMax() + \" \";\n        }\n        System.out.println(rest.trim());\n        try {\n            h.removeMax();\n        } catch (EmptyCollectionException e) {\n            System.out.println(e.getMessage());\n        }\n    }\n}\n"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Guided 2: An emergency-room waiting list"
+    },
+    {
+     "type": "write",
+     "id": "ws-u26-er",
+     "mode": "guided",
+     "title": "An emergency-room waiting list",
+     "goal": "Patients are seen by urgency (5 is most urgent), and patients with the same urgency in order of arrival. Java's <code>PriorityQueue</code> keeps them in a heap ordered by <code>compareTo</code>.",
+     "requirements": [],
+     "files": [
+      "Patient.java",
+      "Triage.java",
+      "ER.java"
+     ],
+     "starter": [],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [],
+     "steps": [
+      {
+       "title": "Comparable patients",
+       "text": "Write <code>Patient</code> (name, urgency, arrival number) implementing <code>Comparable&lt;Patient&gt;</code>. <code>PriorityQueue</code> polls the <strong>smallest</strong> first, so <code>compareTo</code> must treat higher urgency as smaller: <code>other.urgency - urgency</code>, and for equal urgency, <code>arrival - other.arrival</code>. Add all four patients, then poll them.",
+       "hint": "Ana and Cy are both urgency 2; Ana arrived first, so she's seen first.",
+       "files": [
+        "Patient.java",
+        "Triage.java"
+       ],
+       "run": "Triage",
+       "output": "seeing Ben(5)\nseeing Dee(4)\nseeing Ana(2)\nseeing Cy(2)",
+       "checks": [],
+       "solution": [
+        [
+         "Patient.java",
+         "public class Patient implements Comparable<Patient> {\n    private String name;\n    private int urgency;\n    private int arrival;\n\n    public Patient(String name, int urgency, int arrival) {\n        this.name = name;\n        this.urgency = urgency;\n        this.arrival = arrival;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    // \"Smaller\" means \"seen first\": higher urgency first, then earlier arrival.\n    @Override\n    public int compareTo(Patient other) {\n        if (urgency != other.urgency) {\n            return other.urgency - urgency;\n        }\n        return arrival - other.arrival;\n    }\n\n    @Override\n    public String toString() {\n        return name + \"(\" + urgency + \")\";\n    }\n}\n"
+        ],
+        [
+         "Triage.java",
+         "import java.util.PriorityQueue;\n\npublic class Triage {\n    public static void main(String[] args) {\n        PriorityQueue<Patient> waiting = new PriorityQueue<>();\n        waiting.add(new Patient(\"Ana\", 2, 1));\n        waiting.add(new Patient(\"Ben\", 5, 2));\n        waiting.add(new Patient(\"Cy\", 2, 3));\n        waiting.add(new Patient(\"Dee\", 4, 4));\n        while (!waiting.isEmpty()) {\n            System.out.println(\"seeing \" + waiting.poll());\n        }\n    }\n}\n"
+        ]
+       ]
+      },
+      {
+       "title": "A waiting room class",
+       "text": "Write <code>ER</code> with a private <code>PriorityQueue&lt;Patient&gt;</code> and an arrival counter. <code>arrive(name, urgency)</code> numbers each patient as they come in; <code>next()</code> polls, or returns <code>nobody waiting</code>. Patients now arrive while others are being seen.",
+       "hint": null,
+       "files": [
+        "Patient.java",
+        "ER.java",
+        "Triage.java"
+       ],
+       "run": "Triage",
+       "output": "seeing Ben(5)\nseeing Dee(4)\nseeing Ana(2)\nseeing Cy(2)\nnobody waiting",
+       "checks": [],
+       "solution": [
+        [
+         "Patient.java",
+         "public class Patient implements Comparable<Patient> {\n    private String name;\n    private int urgency;\n    private int arrival;\n\n    public Patient(String name, int urgency, int arrival) {\n        this.name = name;\n        this.urgency = urgency;\n        this.arrival = arrival;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    // \"Smaller\" means \"seen first\": higher urgency first, then earlier arrival.\n    @Override\n    public int compareTo(Patient other) {\n        if (urgency != other.urgency) {\n            return other.urgency - urgency;\n        }\n        return arrival - other.arrival;\n    }\n\n    @Override\n    public String toString() {\n        return name + \"(\" + urgency + \")\";\n    }\n}\n"
+        ],
+        [
+         "ER.java",
+         "import java.util.PriorityQueue;\n\npublic class ER {\n    private PriorityQueue<Patient> waiting = new PriorityQueue<>();\n    private int arrivals = 0;\n\n    public void arrive(String name, int urgency) {\n        arrivals++;\n        waiting.add(new Patient(name, urgency, arrivals));\n    }\n\n    public String next() {\n        if (waiting.isEmpty()) {\n            return \"nobody waiting\";\n        }\n        return \"seeing \" + waiting.poll();\n    }\n}\n"
+        ],
+        [
+         "Triage.java",
+         "public class Triage {\n    public static void main(String[] args) {\n        ER er = new ER();\n        er.arrive(\"Ana\", 2);\n        er.arrive(\"Ben\", 5);\n        System.out.println(er.next());\n        er.arrive(\"Cy\", 2);\n        er.arrive(\"Dee\", 4);\n        System.out.println(er.next());\n        System.out.println(er.next());\n        System.out.println(er.next());\n        System.out.println(er.next());\n    }\n}\n"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Independent 1: The k largest, with a small heap"
+    },
+    {
+     "type": "write",
+     "id": "ws-u26-topk",
+     "mode": "independent",
+     "title": "The k largest, with a small heap",
+     "goal": "To find the <code>k</code> largest of many values without sorting them all, keep a <strong>min</strong> heap of at most <code>k</code> values: add each value, and if the heap grows past <code>k</code>, <code>poll()</code> its smallest. What's left is the <code>k</code> largest, for O(n log k) work. Write <code>TopK</code> with <code>public static String largest(int[] values, int k)</code> using a <code>PriorityQueue&lt;Integer&gt;</code>; at the end, poll the heap empty and join the values with spaces (they come out smallest first). <code>main</code> prints <code>largest({5, 1, 9, 3, 7, 8, 2}, 3)</code>.",
+     "requirements": [],
+     "files": [
+      "TopK.java"
+     ],
+     "starter": [],
+     "tests": [
+      [
+       "CheckTopK.java",
+       "public class CheckTopK {\n    public static void main(String[] args) {\n        System.out.println(\"[\" + TopK.largest(new int[] {4, 4, 1}, 2) + \"] [\" + TopK.largest(new int[] {6}, 3) + \"]\");\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckTopK",
+     "hints": [],
+     "checks": [
+      {
+       "pattern": "size\\(\\)\\s*>\\s*k",
+       "message": "Keep the heap at no more than <code>k</code> values: poll when <code>size() &gt; k</code>.",
+       "file": null
+      }
+     ],
+     "run": "TopK",
+     "output": "7 8 9",
+     "testsOutput": "[4 4] [6]",
+     "solution": [
+      [
+       "TopK.java",
+       "import java.util.PriorityQueue;\n\npublic class TopK {\n    public static String largest(int[] values, int k) {\n        PriorityQueue<Integer> heap = new PriorityQueue<>();\n        for (int v : values) {\n            heap.add(v);\n            if (heap.size() > k) {\n                heap.poll();\n            }\n        }\n        String out = \"\";\n        while (!heap.isEmpty()) {\n            out += heap.poll() + \" \";\n        }\n        return out.trim();\n    }\n\n    public static void main(String[] args) {\n        System.out.println(largest(new int[] {5, 1, 9, 3, 7, 8, 2}, 3));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Independent 2: The k-th largest"
+    },
+    {
+     "type": "write",
+     "id": "ws-u26-kth",
+     "mode": "independent",
+     "title": "The k-th largest",
+     "goal": "Write <code>Kth</code> with <code>public static int kthLargest(int[] values, int k)</code> using the lesson's <code>MaxHeap</code>: insert everything, call <code>removeMax()</code> <code>k - 1</code> times, then return <code>getMax()</code>. <code>main</code> prints the 1st, 2nd and 4th largest of <code>{12, 40, 7, 40, 25}</code> on one line. <code>MaxHeap</code> and <code>EmptyCollectionException</code> are already in the editor.",
+     "requirements": [],
+     "files": [
+      "EmptyCollectionException.java",
+      "MaxHeap.java",
+      "Kth.java"
+     ],
+     "starter": [
+      [
+       "EmptyCollectionException.java",
+       "public class EmptyCollectionException extends RuntimeException {\n    public EmptyCollectionException(String collection) {\n        super(\"The \" + collection + \" is empty.\");\n    }\n}\n"
+      ],
+      [
+       "MaxHeap.java",
+       "public class MaxHeap {\n    private int[] heap;\n    private int size;\n\n    public MaxHeap() {\n        heap = new int[8];\n        size = 0;\n    }\n\n    // Insert first (at the next free spot, keeping the tree complete), then heapify up.\n    public void insert(int value) {\n        if (size == heap.length) {\n            int[] bigger = new int[heap.length * 2];\n            for (int i = 0; i < size; i++) {\n                bigger[i] = heap[i];\n            }\n            heap = bigger;\n        }\n        heap[size] = value;\n        size++;\n        heapifyUp(size - 1);\n    }\n\n    private void heapifyUp(int index) {\n        while (index > 0) {\n            int parent = (index - 1) / 2;\n            if (heap[index] <= heap[parent]) {\n                return;\n            }\n            swap(index, parent);\n            index = parent;\n        }\n    }\n\n    // Remove the root: move the last value to the root, then heapify down.\n    public int removeMax() {\n        if (size == 0) {\n            throw new EmptyCollectionException(\"heap\");\n        }\n        int max = heap[0];\n        size--;\n        heap[0] = heap[size];\n        heapifyDown(0);\n        return max;\n    }\n\n    private void heapifyDown(int index) {\n        while (true) {\n            int left = 2 * index + 1;\n            int right = 2 * index + 2;\n            int largest = index;\n            if (left < size && heap[left] > heap[largest]) {\n                largest = left;\n            }\n            if (right < size && heap[right] > heap[largest]) {\n                largest = right;\n            }\n            if (largest == index) {\n                return;\n            }\n            swap(index, largest);\n            index = largest;\n        }\n    }\n\n    private void swap(int i, int j) {\n        int saved = heap[i];\n        heap[i] = heap[j];\n        heap[j] = saved;\n    }\n\n    public int getMax() {\n        if (size == 0) {\n            throw new EmptyCollectionException(\"heap\");\n        }\n        return heap[0];\n    }\n\n    public int size() {\n        return size;\n    }\n\n    public boolean isEmpty() {\n        return size == 0;\n    }\n\n    // The array in index order, for drawing: heap [9, 5, 8, 1, 3]\n    @Override\n    public String toString() {\n        String result = \"heap [\";\n        for (int i = 0; i < size; i++) {\n            if (i > 0) {\n                result += \", \";\n            }\n            result += heap[i];\n        }\n        return result + \"]\";\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckKth.java",
+       "public class CheckKth {\n    public static void main(String[] args) {\n        try {\n            Kth.kthLargest(new int[] {1}, 2);\n        } catch (EmptyCollectionException e) {\n            System.out.println(e.getMessage());\n        }\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckKth",
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac CheckKth.java EmptyCollectionException.java MaxHeap.java",
+      "text": "CheckKth.java:4: error: cannot find symbol\n            Kth.kthLargest(new int[] {1}, 2);\n            ^\n  symbol:   variable Kth\n  location: class CheckKth\n1 error"
+     },
+     "run": "Kth",
+     "output": "40 40 12",
+     "testsOutput": "The heap is empty.",
+     "solution": [
+      [
+       "EmptyCollectionException.java",
+       "public class EmptyCollectionException extends RuntimeException {\n    public EmptyCollectionException(String collection) {\n        super(\"The \" + collection + \" is empty.\");\n    }\n}\n"
+      ],
+      [
+       "MaxHeap.java",
+       "public class MaxHeap {\n    private int[] heap;\n    private int size;\n\n    public MaxHeap() {\n        heap = new int[8];\n        size = 0;\n    }\n\n    // Insert first (at the next free spot, keeping the tree complete), then heapify up.\n    public void insert(int value) {\n        if (size == heap.length) {\n            int[] bigger = new int[heap.length * 2];\n            for (int i = 0; i < size; i++) {\n                bigger[i] = heap[i];\n            }\n            heap = bigger;\n        }\n        heap[size] = value;\n        size++;\n        heapifyUp(size - 1);\n    }\n\n    private void heapifyUp(int index) {\n        while (index > 0) {\n            int parent = (index - 1) / 2;\n            if (heap[index] <= heap[parent]) {\n                return;\n            }\n            swap(index, parent);\n            index = parent;\n        }\n    }\n\n    // Remove the root: move the last value to the root, then heapify down.\n    public int removeMax() {\n        if (size == 0) {\n            throw new EmptyCollectionException(\"heap\");\n        }\n        int max = heap[0];\n        size--;\n        heap[0] = heap[size];\n        heapifyDown(0);\n        return max;\n    }\n\n    private void heapifyDown(int index) {\n        while (true) {\n            int left = 2 * index + 1;\n            int right = 2 * index + 2;\n            int largest = index;\n            if (left < size && heap[left] > heap[largest]) {\n                largest = left;\n            }\n            if (right < size && heap[right] > heap[largest]) {\n                largest = right;\n            }\n            if (largest == index) {\n                return;\n            }\n            swap(index, largest);\n            index = largest;\n        }\n    }\n\n    private void swap(int i, int j) {\n        int saved = heap[i];\n        heap[i] = heap[j];\n        heap[j] = saved;\n    }\n\n    public int getMax() {\n        if (size == 0) {\n            throw new EmptyCollectionException(\"heap\");\n        }\n        return heap[0];\n    }\n\n    public int size() {\n        return size;\n    }\n\n    public boolean isEmpty() {\n        return size == 0;\n    }\n\n    // The array in index order, for drawing: heap [9, 5, 8, 1, 3]\n    @Override\n    public String toString() {\n        String result = \"heap [\";\n        for (int i = 0; i < size; i++) {\n            if (i > 0) {\n                result += \", \";\n            }\n            result += heap[i];\n        }\n        return result + \"]\";\n    }\n}\n"
+      ],
+      [
+       "Kth.java",
+       "public class Kth {\n    public static int kthLargest(int[] values, int k) {\n        MaxHeap heap = new MaxHeap();\n        for (int v : values) {\n            heap.insert(v);\n        }\n        for (int i = 0; i < k - 1; i++) {\n            heap.removeMax();\n        }\n        return heap.getMax();\n    }\n\n    public static void main(String[] args) {\n        int[] v = {12, 40, 7, 40, 25};\n        System.out.println(kthLargest(v, 1) + \" \" + kthLargest(v, 2) + \" \" + kthLargest(v, 4));\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "2.4 Priority Queues",
+     "url": "https://algs4.cs.princeton.edu/24pq/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": "Binary heaps: complete trees stored in arrays, swim and sink."
+    },
+    {
+     "title": "Heaps (course notes)",
+     "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3notes/html/Heaps.html",
+     "org": "Virginia Tech, OpenDSA",
+     "note": null
+    },
+    {
+     "title": "PriorityQueue<E>",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html",
+     "org": "Oracle, Java SE 21 API docs",
+     "note": null
+    },
+    {
+     "title": "Comparable<T>",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Comparable.html",
+     "org": "Oracle, Java SE 21 API docs",
+     "note": null
+    }
+   ]
   }
  }
 };

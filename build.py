@@ -436,12 +436,13 @@ def process_block(lesson_id, i, b, verified_sources):
         res = run_java(b["files"], b["run"])
         if res["kind"] != "ok":
             fail(where, f"answer program must run: {res}")
-        expected = state_line(where, res["stdout"], b.get("line", -1))
+        # A heap prints as "heap [..]"; the answer is just the array.
+        expected = re.sub(r"^heap (?=\[)", "", state_line(where, res["stdout"], b.get("line", -1)))
         if not answer_tokens(expected):
             fail(where, "the expected answer is empty")
         mistakes = []
         for m in b.get("mistakes", []):
-            text = state_line(where, res["stdout"], m["line"]) if "line" in m else m["answer"]
+            text = re.sub(r"^heap (?=\[)", "", state_line(where, res["stdout"], m["line"])) if "line" in m else m["answer"]
             if answer_tokens(text) == answer_tokens(expected):
                 fail(where, f"mistake {text!r} is the same as the answer")
             mistakes.append({"tokens": answer_tokens(text), "why": inline(m["why"])})
