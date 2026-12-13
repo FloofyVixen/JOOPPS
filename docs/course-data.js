@@ -32412,6 +32412,1934 @@ window.COURSE = {
      "note": null
     }
    ]
+  },
+  "tops-traversals": {
+   "id": "tops-traversals",
+   "section": "tree-ops",
+   "title": "Preorder, inorder and postorder",
+   "summary": "A traversal visits every node of a tree once. The three classic orders differ only in when a node is visited compared with its two subtrees.",
+   "goals": [
+    "Perform preorder, inorder and postorder traversals by hand and write them as lists",
+    "Write the three traversals recursively",
+    "Do a level-order traversal with a queue",
+    "Explain why inorder gives a binary search tree's values in sorted order"
+   ],
+   "cos225": "The final exam guide says it will \"heavily challenge you on tree traversals\": preorder, inorder and postorder, answered as a list of numbers. This lesson has plenty of practice in exactly that form.",
+   "blocks": [
+    {
+     "type": "h",
+     "html": "Three orders, one pattern"
+    },
+    {
+     "type": "p",
+     "html": "Every recursive traversal does three things at each node: visit the node itself, traverse its left subtree, traverse its right subtree. Left always comes before right. The only question is where the visit goes:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "<strong>Preorder</strong>: node, left, right. The node comes *pre*, before its subtrees.",
+      "<strong>Inorder</strong>: left, node, right. The node comes *in* between them.",
+      "<strong>Postorder</strong>: left, right, node. The node comes *post*, after them."
+     ]
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Traversals.java",
+       "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class Traversals {\n    // Node, then left subtree, then right subtree.\n    public static String preorder(TreeNode node) {\n        if (node == null) {\n            return \"\";\n        }\n        return node.getData() + \" \" + preorder(node.getLeft()) + preorder(node.getRight());\n    }\n\n    // Left subtree, then node, then right subtree.\n    public static String inorder(TreeNode node) {\n        if (node == null) {\n            return \"\";\n        }\n        return inorder(node.getLeft()) + node.getData() + \" \" + inorder(node.getRight());\n    }\n\n    // Left subtree, then right subtree, then node.\n    public static String postorder(TreeNode node) {\n        if (node == null) {\n            return \"\";\n        }\n        return postorder(node.getLeft()) + postorder(node.getRight()) + node.getData() + \" \";\n    }\n\n    // Level by level, left to right, using a queue.\n    public static String levelOrder(TreeNode root) {\n        String result = \"\";\n        Queue<TreeNode> toVisit = new ArrayDeque<>();\n        if (root != null) {\n            toVisit.add(root);\n        }\n        while (!toVisit.isEmpty()) {\n            TreeNode node = toVisit.remove();\n            result += node.getData() + \" \";\n            if (node.getLeft() != null) {\n                toVisit.add(node.getLeft());\n            }\n            if (node.getRight() != null) {\n                toVisit.add(node.getRight());\n            }\n        }\n        return result;\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "stdout": ""
+     },
+     "showResult": false,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "p",
+     "html": "Here they are on the example tree from unit 22, with level order last:"
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "8(3(1,6(4,7)),10(,14(13,)))",
+     "label": null,
+     "caption": null
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "AllOrders.java",
+       "public class AllOrders {\n    public static void main(String[] args) {\n        TreeNode root = Sample.build();\n        System.out.println(TreeShow.shape(root));\n        System.out.println(Traversals.preorder(root).trim());\n        System.out.println(Traversals.inorder(root).trim());\n        System.out.println(Traversals.postorder(root).trim());\n        System.out.println(Traversals.levelOrder(root).trim());\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java AllOrders",
+      "stdout": "8(3(1,6(4,7)),10(,14(13,)))\n8 3 1 6 4 7 10 14 13\n1 3 4 6 7 8 10 13 14\n1 4 7 6 3 13 14 10 8\n8 3 10 1 6 14 4 7 13"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "h",
+     "html": "Doing it by hand"
+    },
+    {
+     "type": "p",
+     "html": "On paper, apply the rule recursively. For preorder of the example: write 8, then do the whole left subtree (3, then its left subtree 1, then its right subtree 6, 4, 7), then the whole right subtree (10, 14, 13). Finish one subtree completely before starting the next."
+    },
+    {
+     "type": "p",
+     "html": "A quick check: trace a line around the outside of the tree, starting left of the root and keeping the tree on your right. Preorder lists each node the first time you pass it (on its left side), inorder when you pass underneath it, and postorder the last time (on its right side)."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Preorder always starts with the root. Postorder always ends with it.",
+      "In postorder, every node comes after all of its descendants, so leaves come before their parents.",
+      "In a binary search tree, <strong>inorder lists the values in sorted order</strong>: everything smaller (the left subtree) comes before the node, and everything larger after. The example tree is a BST, so its inorder is 1 3 4 6 7 8 10 13 14."
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Level order"
+    },
+    {
+     "type": "p",
+     "html": "Level order isn't recursive. It uses a queue, exactly like breadth-first search: take a node from the front, visit it, add its children to the back. Nodes come out one level at a time, left to right."
+    },
+    {
+     "type": "h",
+     "html": "Practice: tree A"
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "50(30(20,40(35,)),70(60,80))",
+     "label": null,
+     "caption": null
+    },
+    {
+     "type": "answer",
+     "id": "trav-a-pre",
+     "prompt": "Write the <strong>preorder</strong> traversal of the tree drawn above.",
+     "label": "Preorder",
+     "files": [],
+     "expected": "50 30 20 40 35 70 60 80",
+     "tokens": [
+      "50",
+      "30",
+      "20",
+      "40",
+      "35",
+      "70",
+      "60",
+      "80"
+     ],
+     "mistakes": [
+      {
+       "tokens": [
+        "20",
+        "30",
+        "35",
+        "40",
+        "50",
+        "60",
+        "70",
+        "80"
+       ],
+       "why": "That's the inorder traversal."
+      },
+      {
+       "tokens": [
+        "20",
+        "35",
+        "40",
+        "30",
+        "60",
+        "80",
+        "70",
+        "50"
+       ],
+       "why": "That's the postorder traversal."
+      },
+      {
+       "tokens": [
+        "50",
+        "30",
+        "70",
+        "20",
+        "40",
+        "60",
+        "80",
+        "35"
+       ],
+       "why": "That's the level order traversal."
+      }
+     ],
+     "result": null,
+     "explain": "Preorder visits each node before its subtrees: root first, then everything on the left, then everything on the right."
+    },
+    {
+     "type": "answer",
+     "id": "trav-a-in",
+     "prompt": "Write the <strong>inorder</strong> traversal of the tree drawn above. (Is this tree a BST? Your answer will tell you.)",
+     "label": "Inorder",
+     "files": [],
+     "expected": "20 30 35 40 50 60 70 80",
+     "tokens": [
+      "20",
+      "30",
+      "35",
+      "40",
+      "50",
+      "60",
+      "70",
+      "80"
+     ],
+     "mistakes": [
+      {
+       "tokens": [
+        "50",
+        "30",
+        "20",
+        "40",
+        "35",
+        "70",
+        "60",
+        "80"
+       ],
+       "why": "That's the preorder traversal."
+      },
+      {
+       "tokens": [
+        "20",
+        "35",
+        "40",
+        "30",
+        "60",
+        "80",
+        "70",
+        "50"
+       ],
+       "why": "That's the postorder traversal."
+      },
+      {
+       "tokens": [
+        "50",
+        "30",
+        "70",
+        "20",
+        "40",
+        "60",
+        "80",
+        "35"
+       ],
+       "why": "That's the level order traversal."
+      }
+     ],
+     "result": null,
+     "explain": "Inorder visits the whole left subtree, then the node, then the right subtree. Reading the drawing left to right gives the same order."
+    },
+    {
+     "type": "answer",
+     "id": "trav-a-post",
+     "prompt": "Write the <strong>postorder</strong> traversal of the tree drawn above.",
+     "label": "Postorder",
+     "files": [],
+     "expected": "20 35 40 30 60 80 70 50",
+     "tokens": [
+      "20",
+      "35",
+      "40",
+      "30",
+      "60",
+      "80",
+      "70",
+      "50"
+     ],
+     "mistakes": [
+      {
+       "tokens": [
+        "50",
+        "30",
+        "20",
+        "40",
+        "35",
+        "70",
+        "60",
+        "80"
+       ],
+       "why": "That's the preorder traversal."
+      },
+      {
+       "tokens": [
+        "20",
+        "30",
+        "35",
+        "40",
+        "50",
+        "60",
+        "70",
+        "80"
+       ],
+       "why": "That's the inorder traversal."
+      },
+      {
+       "tokens": [
+        "50",
+        "30",
+        "70",
+        "20",
+        "40",
+        "60",
+        "80",
+        "35"
+       ],
+       "why": "That's the level order traversal."
+      }
+     ],
+     "result": null,
+     "explain": "Postorder visits both subtrees before the node, so the root comes last and every leaf comes before its parent."
+    },
+    {
+     "type": "h",
+     "html": "Practice: tree B"
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "1(2(4,5(7,8)),3(,6))",
+     "label": null,
+     "caption": null
+    },
+    {
+     "type": "answer",
+     "id": "trav-b-pre",
+     "prompt": "Write the <strong>preorder</strong> traversal of the tree drawn above.",
+     "label": "Preorder",
+     "files": [],
+     "expected": "1 2 4 5 7 8 3 6",
+     "tokens": [
+      "1",
+      "2",
+      "4",
+      "5",
+      "7",
+      "8",
+      "3",
+      "6"
+     ],
+     "mistakes": [
+      {
+       "tokens": [
+        "4",
+        "2",
+        "7",
+        "5",
+        "8",
+        "1",
+        "3",
+        "6"
+       ],
+       "why": "That's the inorder traversal."
+      },
+      {
+       "tokens": [
+        "4",
+        "7",
+        "8",
+        "5",
+        "2",
+        "6",
+        "3",
+        "1"
+       ],
+       "why": "That's the postorder traversal."
+      },
+      {
+       "tokens": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ],
+       "why": "That's the level order traversal."
+      }
+     ],
+     "result": null,
+     "explain": "Preorder visits each node before its subtrees: root first, then everything on the left, then everything on the right."
+    },
+    {
+     "type": "answer",
+     "id": "trav-b-in",
+     "prompt": "Write the <strong>inorder</strong> traversal of the tree drawn above.",
+     "label": "Inorder",
+     "files": [],
+     "expected": "4 2 7 5 8 1 3 6",
+     "tokens": [
+      "4",
+      "2",
+      "7",
+      "5",
+      "8",
+      "1",
+      "3",
+      "6"
+     ],
+     "mistakes": [
+      {
+       "tokens": [
+        "1",
+        "2",
+        "4",
+        "5",
+        "7",
+        "8",
+        "3",
+        "6"
+       ],
+       "why": "That's the preorder traversal."
+      },
+      {
+       "tokens": [
+        "4",
+        "7",
+        "8",
+        "5",
+        "2",
+        "6",
+        "3",
+        "1"
+       ],
+       "why": "That's the postorder traversal."
+      },
+      {
+       "tokens": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ],
+       "why": "That's the level order traversal."
+      }
+     ],
+     "result": null,
+     "explain": "Inorder visits the whole left subtree, then the node, then the right subtree. Reading the drawing left to right gives the same order."
+    },
+    {
+     "type": "answer",
+     "id": "trav-b-post",
+     "prompt": "Write the <strong>postorder</strong> traversal of the tree drawn above.",
+     "label": "Postorder",
+     "files": [],
+     "expected": "4 7 8 5 2 6 3 1",
+     "tokens": [
+      "4",
+      "7",
+      "8",
+      "5",
+      "2",
+      "6",
+      "3",
+      "1"
+     ],
+     "mistakes": [
+      {
+       "tokens": [
+        "1",
+        "2",
+        "4",
+        "5",
+        "7",
+        "8",
+        "3",
+        "6"
+       ],
+       "why": "That's the preorder traversal."
+      },
+      {
+       "tokens": [
+        "4",
+        "2",
+        "7",
+        "5",
+        "8",
+        "1",
+        "3",
+        "6"
+       ],
+       "why": "That's the inorder traversal."
+      },
+      {
+       "tokens": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ],
+       "why": "That's the level order traversal."
+      }
+     ],
+     "result": null,
+     "explain": "Postorder visits both subtrees before the node, so the root comes last and every leaf comes before its parent."
+    },
+    {
+     "type": "answer",
+     "id": "trav-b-level",
+     "prompt": "Write the <strong>level order</strong> traversal of the tree drawn above.",
+     "label": "Level order",
+     "files": [],
+     "expected": "1 2 3 4 5 6 7 8",
+     "tokens": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "mistakes": [
+      {
+       "tokens": [
+        "1",
+        "2",
+        "4",
+        "5",
+        "7",
+        "8",
+        "3",
+        "6"
+       ],
+       "why": "That's the preorder traversal."
+      },
+      {
+       "tokens": [
+        "4",
+        "2",
+        "7",
+        "5",
+        "8",
+        "1",
+        "3",
+        "6"
+       ],
+       "why": "That's the inorder traversal."
+      },
+      {
+       "tokens": [
+        "4",
+        "7",
+        "8",
+        "5",
+        "2",
+        "6",
+        "3",
+        "1"
+       ],
+       "why": "That's the postorder traversal."
+      }
+     ],
+     "result": null,
+     "explain": "Level order reads the tree like a page: top level first, each level left to right."
+    },
+    {
+     "type": "quiz",
+     "id": "trav-which",
+     "question": "A traversal of some binary tree lists <code>4 9 2 7 5</code>. If it was a postorder traversal, which value is the root?",
+     "choices": [
+      "4",
+      "9",
+      "5",
+      "You can't tell"
+     ],
+     "answer": 2,
+     "explain": "Postorder visits the root last, so the last value, 5, is the root. (If it had been preorder, the root would be the first value, 4.)"
+    },
+    {
+     "type": "h",
+     "html": "Write it yourself"
+    },
+    {
+     "type": "p",
+     "html": "Now write code with no blanks to fill in. Create each file in the editor, write the whole program, and press <strong>Run</strong>. Your code is compiled and run for real, and the task passes when the output and checks match."
+    },
+    {
+     "type": "write",
+     "id": "w-trav-prelist",
+     "mode": "independent",
+     "title": "Preorder into a list",
+     "goal": "Write <code>Pre</code> with <code>public static ArrayList&lt;Integer&gt; preorder(TreeNode root)</code>, returning the preorder traversal as a list. Use a private recursive helper <code>preorder(TreeNode node, ArrayList&lt;Integer&gt; out)</code> that adds to the one list as it goes. <code>main</code> prints the list for the example tree. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> (whose <code>build()</code> returns the example tree rooted at 8) are already in the editor.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "TreeShow.java",
+      "Sample.java",
+      "Pre.java"
+     ],
+     "starter": [
+      [
+       "TreeNode.java",
+       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "Sample.java",
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckPre.java",
+       "public class CheckPre {\n    public static void main(String[] args) {\n        TreeNode t = new TreeNode(2);\n        t.setRight(new TreeNode(9));\n        System.out.println(Pre.preorder(null) + \" \" + Pre.preorder(t));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckPre",
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac CheckPre.java Sample.java TreeNode.java TreeShow.java",
+      "text": "CheckPre.java:5: error: cannot find symbol\n        System.out.println(Pre.preorder(null) + \" \" + Pre.preorder(t));\n                           ^\n  symbol:   variable Pre\n  location: class CheckPre\nCheckPre.java:5: error: cannot find symbol\n        System.out.println(Pre.preorder(null) + \" \" + Pre.preorder(t));\n                                                      ^\n  symbol:   variable Pre\n  location: class CheckPre\n2 errors"
+     },
+     "run": "Pre",
+     "output": "[8, 3, 1, 6, 4, 7, 10, 14, 13]",
+     "testsOutput": "[] [2, 9]",
+     "solution": [
+      [
+       "TreeNode.java",
+       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "Sample.java",
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+      ],
+      [
+       "Pre.java",
+       "import java.util.ArrayList;\n\npublic class Pre {\n    public static ArrayList<Integer> preorder(TreeNode root) {\n        ArrayList<Integer> out = new ArrayList<>();\n        preorder(root, out);\n        return out;\n    }\n\n    private static void preorder(TreeNode node, ArrayList<Integer> out) {\n        if (node == null) {\n            return;\n        }\n        out.add(node.getData());\n        preorder(node.getLeft(), out);\n        preorder(node.getRight(), out);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(preorder(Sample.build()));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-trav-postlist",
+     "mode": "independent",
+     "title": "Postorder into a list",
+     "goal": "Write <code>Post</code> with <code>public static ArrayList&lt;Integer&gt; postorder(TreeNode root)</code>, the same way as preorder but adding each node <strong>after</strong> its two subtrees. <code>main</code> prints the list for the example tree. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> (whose <code>build()</code> returns the example tree rooted at 8) are already in the editor.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "TreeShow.java",
+      "Sample.java",
+      "Post.java"
+     ],
+     "starter": [
+      [
+       "TreeNode.java",
+       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "Sample.java",
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+      ]
+     ],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "runtime",
+      "command": "java Post",
+      "stdout": "",
+      "text": "Error: Could not find or load main class Post\nCaused by: java.lang.ClassNotFoundException: Post"
+     },
+     "run": "Post",
+     "output": "[1, 4, 7, 6, 3, 13, 14, 10, 8]",
+     "testsOutput": null,
+     "solution": [
+      [
+       "TreeNode.java",
+       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "Sample.java",
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+      ],
+      [
+       "Post.java",
+       "import java.util.ArrayList;\n\npublic class Post {\n    public static ArrayList<Integer> postorder(TreeNode root) {\n        ArrayList<Integer> out = new ArrayList<>();\n        postorder(root, out);\n        return out;\n    }\n\n    private static void postorder(TreeNode node, ArrayList<Integer> out) {\n        if (node == null) {\n            return;\n        }\n        postorder(node.getLeft(), out);\n        postorder(node.getRight(), out);\n        out.add(node.getData());\n    }\n\n    public static void main(String[] args) {\n        System.out.println(postorder(Sample.build()));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-trav-level",
+     "mode": "independent",
+     "title": "Level order with a queue",
+     "goal": "Write <code>Levels</code> with <code>public static ArrayList&lt;Integer&gt; levelOrder(TreeNode root)</code>, using a <code>Queue&lt;TreeNode&gt;</code>: remove a node, add its value to the list, then add its non-null children to the queue. <code>main</code> prints the list for the example tree. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> (whose <code>build()</code> returns the example tree rooted at 8) are already in the editor.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "TreeShow.java",
+      "Sample.java",
+      "Levels.java"
+     ],
+     "starter": [
+      [
+       "TreeNode.java",
+       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "Sample.java",
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckLevels.java",
+       "public class CheckLevels {\n    public static void main(String[] args) {\n        System.out.println(Levels.levelOrder(null));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckLevels",
+     "hints": [],
+     "checks": [
+      {
+       "pattern": "Queue<TreeNode>",
+       "message": "Use a <code>Queue&lt;TreeNode&gt;</code>.",
+       "file": null
+      }
+     ],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac CheckLevels.java Sample.java TreeNode.java TreeShow.java",
+      "text": "CheckLevels.java:3: error: cannot find symbol\n        System.out.println(Levels.levelOrder(null));\n                           ^\n  symbol:   variable Levels\n  location: class CheckLevels\n1 error"
+     },
+     "run": "Levels",
+     "output": "[8, 3, 10, 1, 6, 14, 4, 7, 13]",
+     "testsOutput": "[]",
+     "solution": [
+      [
+       "TreeNode.java",
+       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "Sample.java",
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+      ],
+      [
+       "Levels.java",
+       "import java.util.ArrayDeque;\nimport java.util.ArrayList;\nimport java.util.Queue;\n\npublic class Levels {\n    public static ArrayList<Integer> levelOrder(TreeNode root) {\n        ArrayList<Integer> out = new ArrayList<>();\n        Queue<TreeNode> toVisit = new ArrayDeque<>();\n        if (root != null) {\n            toVisit.add(root);\n        }\n        while (!toVisit.isEmpty()) {\n            TreeNode node = toVisit.remove();\n            out.add(node.getData());\n            if (node.getLeft() != null) {\n                toVisit.add(node.getLeft());\n            }\n            if (node.getRight() != null) {\n                toVisit.add(node.getRight());\n            }\n        }\n        return out;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(levelOrder(Sample.build()));\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Binary Tree Traversals",
+     "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/BinaryTreeTraversal.html",
+     "org": "Virginia Tech, OpenDSA",
+     "note": null
+    },
+    {
+     "title": "3.2 Binary Search Trees",
+     "url": "https://algs4.cs.princeton.edu/32bst/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": null
+    },
+    {
+     "title": "2.3 Recursion",
+     "url": "https://introcs.cs.princeton.edu/java/23recursion/",
+     "org": "Princeton University, Computer Science: An Interdisciplinary Approach (Sedgewick & Wayne)",
+     "note": null
+    },
+    {
+     "title": "The Queue Interface",
+     "url": "https://docs.oracle.com/javase/tutorial/collections/interfaces/queue.html",
+     "org": "Oracle, The Java Tutorials",
+     "note": null
+    }
+   ]
+  },
+  "tops-general": {
+   "id": "tops-general",
+   "section": "tree-ops",
+   "title": "Trees with any number of children",
+   "summary": "A general tree lets each node have any number of children, kept in a list. Preorder, postorder and level order still work; inorder doesn't, because there's no single \"between\".",
+   "goals": [
+    "Store a node's children in an <code>ArrayList</code>",
+    "Find a node's immediate descendants and add a child",
+    "Do preorder, postorder and level-order traversals of a general tree",
+    "Compute size and height with a loop over the children"
+   ],
+   "cos225": "This unit's title in the course outline is non-binary tree operations. The traversals and the idea of immediate descendants carry over from binary trees, and exam questions may use either kind.",
+   "blocks": [
+    {
+     "type": "h",
+     "html": "A list of children"
+    },
+    {
+     "type": "p",
+     "html": "Folders can hold any number of folders, and a manager can have any number of reports. For trees like these, a node keeps its children in a list instead of in <code>left</code> and <code>right</code> fields. Its immediate descendants are simply that list."
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "GTreeNode.java",
+       "import java.util.ArrayList;\n\npublic class GTreeNode {\n    private String name;\n    private ArrayList<GTreeNode> children;\n\n    public GTreeNode(String name) {\n        this.name = name;\n        this.children = new ArrayList<>();\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public ArrayList<GTreeNode> getChildren() {\n        return children;\n    }\n\n    // Adds a new child at the end of the list and returns it.\n    public GTreeNode addChild(String childName) {\n        GTreeNode child = new GTreeNode(childName);\n        children.add(child);\n        return child;\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "stdout": ""
+     },
+     "showResult": false,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "p",
+     "html": "Here's a small folder tree, built with <code>addChild</code>, and the operations on it:"
+    },
+    {
+     "type": "diagram",
+     "kind": "gtree",
+     "state": "home(docs(cv,school(essay,notes)),pics(cat),todo)",
+     "label": null,
+     "caption": null
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Walk.java",
+       "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class Walk {\n    public static String preorder(GTreeNode node) {\n        String result = node.getName() + \" \";\n        for (GTreeNode child : node.getChildren()) {\n            result += preorder(child);\n        }\n        return result;\n    }\n\n    public static String postorder(GTreeNode node) {\n        String result = \"\";\n        for (GTreeNode child : node.getChildren()) {\n            result += postorder(child);\n        }\n        return result + node.getName() + \" \";\n    }\n\n    public static String levelOrder(GTreeNode root) {\n        String result = \"\";\n        Queue<GTreeNode> toVisit = new ArrayDeque<>();\n        toVisit.add(root);\n        while (!toVisit.isEmpty()) {\n            GTreeNode node = toVisit.remove();\n            result += node.getName() + \" \";\n            for (GTreeNode child : node.getChildren()) {\n                toVisit.add(child);\n            }\n        }\n        return result;\n    }\n\n    public static int size(GTreeNode node) {\n        int count = 1;\n        for (GTreeNode child : node.getChildren()) {\n            count += size(child);\n        }\n        return count;\n    }\n\n    public static int height(GTreeNode node) {\n        int tallest = -1;\n        for (GTreeNode child : node.getChildren()) {\n            tallest = Math.max(tallest, height(child));\n        }\n        return tallest + 1;\n    }\n\n    // Preorder with indentation: a folder listing.\n    public static void list(GTreeNode node, int depth) {\n        System.out.println(\"  \".repeat(depth) + node.getName());\n        for (GTreeNode child : node.getChildren()) {\n            list(child, depth + 1);\n        }\n    }\n}\n"
+      ],
+      [
+       "Folders.java",
+       "public class Folders {\n    public static void main(String[] args) {\n        GTreeNode root = new GTreeNode(\"home\");\n        GTreeNode docs = root.addChild(\"docs\");\n        GTreeNode pics = root.addChild(\"pics\");\n        root.addChild(\"todo\");\n        docs.addChild(\"cv\");\n        GTreeNode school = docs.addChild(\"school\");\n        school.addChild(\"essay\");\n        school.addChild(\"notes\");\n        pics.addChild(\"cat\");\n        System.out.println(GShow.shape(root));\n        System.out.println(Walk.preorder(root).trim());\n        System.out.println(Walk.postorder(root).trim());\n        System.out.println(Walk.levelOrder(root).trim());\n        System.out.println(\"size \" + Walk.size(root) + \", height \" + Walk.height(root));\n        System.out.println(\"children of docs: \" + docs.getChildren().size());\n        Walk.list(root, 0);\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Folders",
+      "stdout": "home(docs(cv,school(essay,notes)),pics(cat),todo)\nhome docs cv school essay notes pics cat todo\ncv essay notes school docs cat pics todo home\nhome docs pics todo cv school cat essay notes\nsize 9, height 3\nchildren of docs: 2\nhome\n  docs\n    cv\n    school\n      essay\n      notes\n  pics\n    cat\n  todo"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "h",
+     "html": "Traversals"
+    },
+    {
+     "type": "list",
+     "items": [
+      "<strong>Preorder</strong>: the node, then each child's subtree in order. The indented folder listing at the end of the output is a preorder traversal, with the depth shown as indentation.",
+      "<strong>Postorder</strong>: each child's subtree, then the node. You'd use this to add up folder sizes: a folder's total is only known after all its contents are counted.",
+      "<strong>Level order</strong>: a queue, as before, adding all of a node's children instead of just two.",
+      "There's <strong>no inorder</strong> for a general tree. With three or more children, there's no single place \"between\" the left and right where the node would go."
+     ]
+    },
+    {
+     "type": "p",
+     "html": "The recursive methods all loop over <code>getChildren()</code> and recurse into each child. A leaf has an empty list, so the loop does nothing: that's the base case, without any <code>null</code> check."
+    },
+    {
+     "type": "p",
+     "html": "Height works the same way as for binary trees: one more than the tallest child's subtree. Starting <code>tallest</code> at \u22121 makes a leaf's height 0."
+    },
+    {
+     "type": "h",
+     "html": "Practice"
+    },
+    {
+     "type": "diagram",
+     "kind": "gtree",
+     "state": "A(B(E,F),C,D(G,H(J),I))",
+     "label": null,
+     "caption": null
+    },
+    {
+     "type": "answer",
+     "id": "gen-pre",
+     "prompt": "Write the <strong>preorder</strong> traversal of the tree above.",
+     "label": "Preorder",
+     "files": [],
+     "expected": "A B E F C D G H J I",
+     "tokens": [
+      "A",
+      "B",
+      "E",
+      "F",
+      "C",
+      "D",
+      "G",
+      "H",
+      "J",
+      "I"
+     ],
+     "mistakes": [
+      {
+       "tokens": [
+        "E",
+        "F",
+        "B",
+        "C",
+        "G",
+        "J",
+        "H",
+        "I",
+        "D",
+        "A"
+       ],
+       "why": "That's the postorder traversal."
+      },
+      {
+       "tokens": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J"
+       ],
+       "why": "That's level order."
+      }
+     ],
+     "result": null,
+     "explain": "A, then B's subtree (B E F), then C, then D's subtree (D G H J I)."
+    },
+    {
+     "type": "answer",
+     "id": "gen-post",
+     "prompt": "Write the <strong>postorder</strong> traversal of the same tree.",
+     "label": "Postorder",
+     "files": [],
+     "expected": "E F B C G J H I D A",
+     "tokens": [
+      "E",
+      "F",
+      "B",
+      "C",
+      "G",
+      "J",
+      "H",
+      "I",
+      "D",
+      "A"
+     ],
+     "mistakes": [
+      {
+       "tokens": [
+        "A",
+        "B",
+        "E",
+        "F",
+        "C",
+        "D",
+        "G",
+        "H",
+        "J",
+        "I"
+       ],
+       "why": "That's the preorder traversal."
+      },
+      {
+       "tokens": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J"
+       ],
+       "why": "That's level order."
+      }
+     ],
+     "result": null,
+     "explain": "Each node comes after all its descendants: E F B, C, G J H I D, and A last."
+    },
+    {
+     "type": "answer",
+     "id": "gen-level",
+     "prompt": "And the <strong>level-order</strong> traversal.",
+     "label": "Level order",
+     "files": [],
+     "expected": "A B C D E F G H I J",
+     "tokens": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J"
+     ],
+     "mistakes": [
+      {
+       "tokens": [
+        "A",
+        "B",
+        "E",
+        "F",
+        "C",
+        "D",
+        "G",
+        "H",
+        "J",
+        "I"
+       ],
+       "why": "That's the preorder traversal."
+      }
+     ],
+     "result": null,
+     "explain": "Level 0: A. Level 1: B C D. Level 2: E F G H I. Level 3: J."
+    },
+    {
+     "type": "trace",
+     "id": "gen-add",
+     "kind": "gtree",
+     "prompt": "<code>addChild</code> adds at the end of the children list. <code>getChildren().get(1)</code> is the second child.",
+     "question": "Which drawing shows the tree?",
+     "files": [
+      [
+       "AddTrace.java",
+       "public class AddTrace {\n    public static void main(String[] args) {\n        GTreeNode root = new GTreeNode(\"r\");\n        GTreeNode x = root.addChild(\"x\");\n        root.addChild(\"y\");\n        x.addChild(\"z\");\n        root.getChildren().get(1).addChild(\"w\");\n        root.addChild(\"v\");\n        System.out.println(GShow.shape(root));\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "r(x(z),y(w),v)",
+      "r(x(z,w),y,v)",
+      "r(v,y(w),x(z))",
+      "r(x(z),y,v(w))"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java AddTrace",
+      "stdout": "r(x(z),y(w),v)"
+     },
+     "explain": "r's children are x, y, v in the order added. z goes under x; <code>get(1)</code> is y, so w goes under y."
+    },
+    {
+     "type": "quiz",
+     "id": "gen-inorder",
+     "question": "Why don't general trees have an inorder traversal?",
+     "choices": [
+      "Because their nodes can't hold numbers",
+      "Because with any number of children there's no single place \"between left and right\" to visit the node",
+      "Because they can't be traversed recursively",
+      "Because inorder needs a queue"
+     ],
+     "answer": 1,
+     "explain": "Inorder means left subtree, node, right subtree. With three children, should the node go after the first or the second? There's no standard answer."
+    },
+    {
+     "type": "h",
+     "html": "Write it yourself"
+    },
+    {
+     "type": "p",
+     "html": "Now write code with no blanks to fill in. Create each file in the editor, write the whole program, and press <strong>Run</strong>. Your code is compiled and run for real, and the task passes when the output and checks match."
+    },
+    {
+     "type": "write",
+     "id": "w-gen-leaves",
+     "mode": "independent",
+     "title": "Leaves of a general tree",
+     "goal": "Write <code>GLeaves</code> with a recursive <code>public static int countLeaves(GTreeNode node)</code>: a node with no children is one leaf; otherwise add up its children's counts. <code>main</code> builds <code>a(b(c,d),e,f(g))</code> with <code>addChild</code> and prints the count. <code>GTreeNode</code> and <code>GShow</code> are already in the editor.",
+     "requirements": [],
+     "files": [
+      "GTreeNode.java",
+      "GShow.java",
+      "GLeaves.java"
+     ],
+     "starter": [
+      [
+       "GTreeNode.java",
+       "import java.util.ArrayList;\n\npublic class GTreeNode {\n    private String name;\n    private ArrayList<GTreeNode> children;\n\n    public GTreeNode(String name) {\n        this.name = name;\n        this.children = new ArrayList<>();\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public ArrayList<GTreeNode> getChildren() {\n        return children;\n    }\n\n    // Adds a new child at the end of the list and returns it.\n    public GTreeNode addChild(String childName) {\n        GTreeNode child = new GTreeNode(childName);\n        children.add(child);\n        return child;\n    }\n}\n"
+      ],
+      [
+       "GShow.java",
+       "public class GShow {\n    // Writes a tree as text, for drawing it: a(b(c,d),e) means a has children b and e,\n    // and b has children c and d.\n    public static String shape(GTreeNode node) {\n        if (node.getChildren().isEmpty()) {\n            return node.getName();\n        }\n        String result = node.getName() + \"(\";\n        for (int i = 0; i < node.getChildren().size(); i++) {\n            if (i > 0) {\n                result += \",\";\n            }\n            result += shape(node.getChildren().get(i));\n        }\n        return result + \")\";\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckGLeaves.java",
+       "public class CheckGLeaves {\n    public static void main(String[] args) {\n        System.out.println(GLeaves.countLeaves(new GTreeNode(\"solo\")));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckGLeaves",
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac CheckGLeaves.java GShow.java GTreeNode.java",
+      "text": "CheckGLeaves.java:3: error: cannot find symbol\n        System.out.println(GLeaves.countLeaves(new GTreeNode(\"solo\")));\n                           ^\n  symbol:   variable GLeaves\n  location: class CheckGLeaves\n1 error"
+     },
+     "run": "GLeaves",
+     "output": "4",
+     "testsOutput": "1",
+     "solution": [
+      [
+       "GTreeNode.java",
+       "import java.util.ArrayList;\n\npublic class GTreeNode {\n    private String name;\n    private ArrayList<GTreeNode> children;\n\n    public GTreeNode(String name) {\n        this.name = name;\n        this.children = new ArrayList<>();\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public ArrayList<GTreeNode> getChildren() {\n        return children;\n    }\n\n    // Adds a new child at the end of the list and returns it.\n    public GTreeNode addChild(String childName) {\n        GTreeNode child = new GTreeNode(childName);\n        children.add(child);\n        return child;\n    }\n}\n"
+      ],
+      [
+       "GShow.java",
+       "public class GShow {\n    // Writes a tree as text, for drawing it: a(b(c,d),e) means a has children b and e,\n    // and b has children c and d.\n    public static String shape(GTreeNode node) {\n        if (node.getChildren().isEmpty()) {\n            return node.getName();\n        }\n        String result = node.getName() + \"(\";\n        for (int i = 0; i < node.getChildren().size(); i++) {\n            if (i > 0) {\n                result += \",\";\n            }\n            result += shape(node.getChildren().get(i));\n        }\n        return result + \")\";\n    }\n}\n"
+      ],
+      [
+       "GLeaves.java",
+       "public class GLeaves {\n    public static int countLeaves(GTreeNode node) {\n        if (node.getChildren().isEmpty()) {\n            return 1;\n        }\n        int total = 0;\n        for (GTreeNode child : node.getChildren()) {\n            total += countLeaves(child);\n        }\n        return total;\n    }\n\n    public static void main(String[] args) {\n        GTreeNode a = new GTreeNode(\"a\");\n        GTreeNode b = a.addChild(\"b\");\n        b.addChild(\"c\");\n        b.addChild(\"d\");\n        a.addChild(\"e\");\n        a.addChild(\"f\").addChild(\"g\");\n        System.out.println(countLeaves(a));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-gen-find",
+     "mode": "independent",
+     "title": "Find a node and add under it",
+     "goal": "Write <code>Find</code> with a recursive <code>public static GTreeNode find(GTreeNode node, String name)</code>: the first node in preorder whose name <code>equals</code> <code>name</code>, or <code>null</code>. Check the node itself, then search each child's subtree, returning as soon as one finds it. <code>main</code> builds <code>home(docs(cv),pics)</code>, finds <code>docs</code>, adds <code>notes</code> under it, and prints <code>GShow.shape</code>; then prints whether <code>find</code> returns <code>null</code> for <code>music</code>. <code>GTreeNode</code> and <code>GShow</code> are already in the editor.",
+     "requirements": [],
+     "files": [
+      "GTreeNode.java",
+      "GShow.java",
+      "Find.java"
+     ],
+     "starter": [
+      [
+       "GTreeNode.java",
+       "import java.util.ArrayList;\n\npublic class GTreeNode {\n    private String name;\n    private ArrayList<GTreeNode> children;\n\n    public GTreeNode(String name) {\n        this.name = name;\n        this.children = new ArrayList<>();\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public ArrayList<GTreeNode> getChildren() {\n        return children;\n    }\n\n    // Adds a new child at the end of the list and returns it.\n    public GTreeNode addChild(String childName) {\n        GTreeNode child = new GTreeNode(childName);\n        children.add(child);\n        return child;\n    }\n}\n"
+      ],
+      [
+       "GShow.java",
+       "public class GShow {\n    // Writes a tree as text, for drawing it: a(b(c,d),e) means a has children b and e,\n    // and b has children c and d.\n    public static String shape(GTreeNode node) {\n        if (node.getChildren().isEmpty()) {\n            return node.getName();\n        }\n        String result = node.getName() + \"(\";\n        for (int i = 0; i < node.getChildren().size(); i++) {\n            if (i > 0) {\n                result += \",\";\n            }\n            result += shape(node.getChildren().get(i));\n        }\n        return result + \")\";\n    }\n}\n"
+      ]
+     ],
+     "tests": [],
+     "testsRun": null,
+     "hints": [
+      "Don't return the result of the first child's search straight away: if it's <code>null</code>, the other children still need searching."
+     ],
+     "checks": [],
+     "starterResult": {
+      "kind": "runtime",
+      "command": "java Find",
+      "stdout": "",
+      "text": "Error: Could not find or load main class Find\nCaused by: java.lang.ClassNotFoundException: Find"
+     },
+     "run": "Find",
+     "output": "home(docs(cv,notes),pics)\ntrue",
+     "testsOutput": null,
+     "solution": [
+      [
+       "GTreeNode.java",
+       "import java.util.ArrayList;\n\npublic class GTreeNode {\n    private String name;\n    private ArrayList<GTreeNode> children;\n\n    public GTreeNode(String name) {\n        this.name = name;\n        this.children = new ArrayList<>();\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public ArrayList<GTreeNode> getChildren() {\n        return children;\n    }\n\n    // Adds a new child at the end of the list and returns it.\n    public GTreeNode addChild(String childName) {\n        GTreeNode child = new GTreeNode(childName);\n        children.add(child);\n        return child;\n    }\n}\n"
+      ],
+      [
+       "GShow.java",
+       "public class GShow {\n    // Writes a tree as text, for drawing it: a(b(c,d),e) means a has children b and e,\n    // and b has children c and d.\n    public static String shape(GTreeNode node) {\n        if (node.getChildren().isEmpty()) {\n            return node.getName();\n        }\n        String result = node.getName() + \"(\";\n        for (int i = 0; i < node.getChildren().size(); i++) {\n            if (i > 0) {\n                result += \",\";\n            }\n            result += shape(node.getChildren().get(i));\n        }\n        return result + \")\";\n    }\n}\n"
+      ],
+      [
+       "Find.java",
+       "public class Find {\n    public static GTreeNode find(GTreeNode node, String name) {\n        if (node.getName().equals(name)) {\n            return node;\n        }\n        for (GTreeNode child : node.getChildren()) {\n            GTreeNode found = find(child, name);\n            if (found != null) {\n                return found;\n            }\n        }\n        return null;\n    }\n\n    public static void main(String[] args) {\n        GTreeNode home = new GTreeNode(\"home\");\n        home.addChild(\"docs\").addChild(\"cv\");\n        home.addChild(\"pics\");\n        find(home, \"docs\").addChild(\"notes\");\n        System.out.println(GShow.shape(home));\n        System.out.println(find(home, \"music\") == null);\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Binary Tree Traversals",
+     "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/BinaryTreeTraversal.html",
+     "org": "Virginia Tech, OpenDSA",
+     "note": null
+    },
+    {
+     "title": "ArrayList<E>",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html",
+     "org": "Oracle, Java SE 21 API docs",
+     "note": null
+    },
+    {
+     "title": "2.3 Recursion",
+     "url": "https://introcs.cs.princeton.edu/java/23recursion/",
+     "org": "Princeton University, Computer Science: An Interdisciplinary Approach (Sedgewick & Wayne)",
+     "note": null
+    },
+    {
+     "title": "The Queue Interface",
+     "url": "https://docs.oracle.com/javase/tutorial/collections/interfaces/queue.html",
+     "org": "Oracle, The Java Tutorials",
+     "note": null
+    }
+   ]
+  },
+  "tops-balance": {
+   "id": "tops-balance",
+   "section": "tree-ops",
+   "title": "Balance and height",
+   "summary": "A balanced tree keeps its height close to log\u2082 n, which keeps search and insert fast. This lesson covers what balanced means, how height is calculated, the strategies that keep a tree balanced, and the big O of tree operations.",
+   "goals": [
+    "Define a balanced binary tree and check a drawing for balance",
+    "Calculate the height of a tree and of each subtree",
+    "Describe, at a high level, strategies that keep a tree balanced",
+    "Give the big O of common tree operations, and defend it"
+   ],
+   "cos225": "The final exam guide asks what it means to balance a tree and which strategies work, with a high-level description rather than code, and how height is calculated. It also says to be ready to interpret the big O of all things trees, and that you may have to defend a big O answer.",
+   "blocks": [
+    {
+     "type": "h",
+     "html": "What balanced means"
+    },
+    {
+     "type": "p",
+     "html": "A binary tree is <strong>balanced</strong> when, at <strong>every</strong> node, the heights of the left and right subtrees differ by at most 1. Checking only the root isn't enough: a lopsided subtree anywhere makes the tree unbalanced. (An empty subtree has height \u22121, counting edges.)"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Balance.java",
+       "public class Balance {\n    public static int height(TreeNode node) {\n        if (node == null) {\n            return -1;\n        }\n        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));\n    }\n\n    // Balanced: at every node, the two subtrees' heights differ by at most 1.\n    public static boolean isBalanced(TreeNode node) {\n        if (node == null) {\n            return true;\n        }\n        int difference = Math.abs(height(node.getLeft()) - height(node.getRight()));\n        return difference <= 1 && isBalanced(node.getLeft()) && isBalanced(node.getRight());\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "stdout": ""
+     },
+     "showResult": false,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Examples.java",
+       "public class Examples {\n    public static void main(String[] args) {\n        TreeNode a = new TreeNode(5);\n        a.setLeft(new TreeNode(3));\n        a.setRight(new TreeNode(8));\n        a.getLeft().setLeft(new TreeNode(1));\n        TreeNode b = new TreeNode(5);\n        b.setLeft(new TreeNode(3));\n        b.setRight(new TreeNode(8));\n        b.getLeft().setLeft(new TreeNode(1));\n        b.getLeft().getLeft().setLeft(new TreeNode(0));\n        TreeNode c = new TreeNode(5);\n        c.setLeft(new TreeNode(3));\n        c.getLeft().setLeft(new TreeNode(1));\n        System.out.println(TreeShow.shape(a) + \" \" + Balance.isBalanced(a));\n        System.out.println(TreeShow.shape(b) + \" \" + Balance.isBalanced(b));\n        System.out.println(TreeShow.shape(c) + \" \" + Balance.isBalanced(c));\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Examples",
+      "stdout": "5(3(1,),8) true\n5(3(1(0,),),8) false\n5(3(1,),) false"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "5(3(1,),8)",
+     "label": "Balanced",
+     "caption": "Balanced. At 5: left height 1, right height 0. At 3: left 0, right \u22121. Every difference is at most 1."
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "5(3(1(0,),),8)",
+     "label": "Not balanced",
+     "caption": "Not balanced. At 5: left height 2, right height 0, a difference of 2. (At 3, too: 1 versus \u22121.)"
+    },
+    {
+     "type": "h",
+     "html": "Calculating height"
+    },
+    {
+     "type": "p",
+     "html": "Height is calculated bottom-up: an empty tree is \u22121 (so a leaf is 0), and every other node is 1 more than the taller of its two subtrees. That's the recursive <code>height</code> method from unit 22. Balance checks need the height of each subtree, which is why the two ideas always come together."
+    },
+    {
+     "type": "h",
+     "html": "Strategies that keep a tree balanced"
+    },
+    {
+     "type": "list",
+     "items": [
+      "<strong>Fill it level by level.</strong> If the tree has no ordering rule, put each new node in the shallowest, leftmost free spot (unit 23). The tree stays complete, so it's always balanced. Heaps work this way.",
+      "<strong>Insert in a good order.</strong> For a binary search tree, inserting the middle value first, then the middles of each half, gives a balanced tree. Inserting sorted data gives the worst possible tree, a chain.",
+      "<strong>Rebuild it.</strong> Read the values out with an inorder traversal (they come out sorted), then build a new tree from the sorted list, middle first (unit 23's workshop). That costs O(n), so it's done occasionally, not after every insert.",
+      "<strong>Rebalance as you go.</strong> Self-balancing search trees (AVL trees, red-black trees) check the balance after each insert or removal and fix it with <strong>rotations</strong>: small rearrangements that lift one child up into its parent's place and move the parent down, keeping the BST order. Each fix touches only a few nodes along the insert path, so insert stays O(log n)."
+     ]
+    },
+    {
+     "type": "p",
+     "html": "One rotation, for illustration. The chain 1, 2, 3 (inserted in order into a BST) becomes balanced by lifting 2 up to be the root:"
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "1(,2(,3))",
+     "label": null,
+     "caption": "Before: height 2, and 1's subtrees have heights \u22121 and 1."
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "2(1,3)",
+     "label": null,
+     "caption": "After a left rotation at 1: height 1, and still a valid BST (1 &lt; 2 &lt; 3)."
+    },
+    {
+     "type": "h",
+     "html": "The big O of trees"
+    },
+    {
+     "type": "p",
+     "html": "Almost every tree answer comes down to one of two things: does the operation follow <strong>one path</strong> from the root (cost proportional to the height), or does it <strong>visit every node</strong> (O(n))? Then ask whether the tree is balanced (height about log\u2082 n) or could be a chain (height n \u2212 1). That reasoning is also how you defend your answer on the exam."
+    },
+    {
+     "type": "match",
+     "id": "bal-bigo",
+     "prompt": "Match each tree operation with its big O (n is the number of nodes).",
+     "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)"
+     ],
+     "items": [
+      {
+       "code": null,
+       "html": "Searching a balanced binary search tree",
+       "answer": 1,
+       "why": "One path from root to leaf, and the height is about log\u2082 n."
+      },
+      {
+       "code": null,
+       "html": "Searching a binary search tree in the worst case (a chain)",
+       "answer": 2,
+       "why": "The path can include every node."
+      },
+      {
+       "code": null,
+       "html": "Inserting into a balanced binary search tree",
+       "answer": 1,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "Any traversal (preorder, inorder, postorder, level order)",
+       "answer": 2,
+       "why": "Every node is visited once."
+      },
+      {
+       "code": null,
+       "html": "Computing a tree's height or size recursively",
+       "answer": 2,
+       "why": "Every node is visited once."
+      },
+      {
+       "code": null,
+       "html": "Reading the root's value",
+       "answer": 0,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "Inserting level by level into a linked tree, finding the spot with a queue",
+       "answer": 2,
+       "why": "The queue may visit every node before finding the free spot."
+      },
+      {
+       "code": null,
+       "html": "Searching an unordered binary tree for a value",
+       "answer": 2,
+       "why": "Without the BST rule, the value could be anywhere, so you may have to look at every node."
+      }
+     ],
+     "explain": "One path in a balanced tree: O(log n). One path in a chain, or every node: O(n). A single node: O(1)."
+    },
+    {
+     "type": "h",
+     "html": "Practice"
+    },
+    {
+     "type": "quiz",
+     "id": "bal-c",
+     "question": "Is the tree <code>5(3(1,),)</code>, three nodes in a left chain under 5, balanced?",
+     "choices": [
+      "Yes: it has only three nodes",
+      "No: at 5, the left subtree has height 1 and the empty right subtree has height \u22121, a difference of 2",
+      "Yes: every node has at most one child",
+      "No: a balanced tree must have an odd number of nodes"
+     ],
+     "answer": 1,
+     "explain": "The program above prints <code>false</code> for it. Small trees can be unbalanced too; what matters is the height difference at each node."
+    },
+    {
+     "type": "quiz",
+     "id": "bal-strategy",
+     "question": "You must insert 1,000 sorted values into an empty binary search tree. Which plan keeps it balanced without any rotation code?",
+     "choices": [
+      "Insert them from smallest to largest",
+      "Insert them from largest to smallest",
+      "Insert the middle value first, then the middle of each half, and so on",
+      "Insert them in any order; a BST balances itself"
+     ],
+     "answer": 2,
+     "explain": "Sorted order in either direction makes a chain. Middle-first insertion builds a balanced tree. A plain BST never rebalances itself."
+    },
+    {
+     "type": "h",
+     "html": "Write it yourself"
+    },
+    {
+     "type": "p",
+     "html": "Now write code with no blanks to fill in. Create each file in the editor, write the whole program, and press <strong>Run</strong>. Your code is compiled and run for real, and the task passes when the output and checks match."
+    },
+    {
+     "type": "write",
+     "id": "w-bal-check",
+     "mode": "independent",
+     "title": "Is it balanced?",
+     "goal": "Write <code>Balanced</code> with <code>public static int height(TreeNode node)</code> (edges; empty is -1) and <code>public static boolean isBalanced(TreeNode node)</code>: at every node, the two subtrees' heights differ by at most 1. <code>main</code> prints <code>isBalanced</code> for the example tree, then for the example tree after removing 8's left subtree (<code>root.setLeft(null)</code>). <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> (whose <code>build()</code> returns the example tree rooted at 8) are already in the editor.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "TreeShow.java",
+      "Sample.java",
+      "Balanced.java"
+     ],
+     "starter": [
+      [
+       "TreeNode.java",
+       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "Sample.java",
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckBalanced.java",
+       "public class CheckBalanced {\n    public static void main(String[] args) {\n        TreeNode t = new TreeNode(2);\n        t.setLeft(new TreeNode(1));\n        t.setRight(new TreeNode(3));\n        System.out.println(Balanced.isBalanced(t) + \" \" + Balanced.isBalanced(null));\n        t.getLeft().setLeft(new TreeNode(0));\n        System.out.println(Balanced.isBalanced(t));\n        t.getLeft().getLeft().setLeft(new TreeNode(-1));\n        System.out.println(Balanced.isBalanced(t));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckBalanced",
+     "hints": [
+      "The example tree is unbalanced at 10: its left subtree is empty (\u22121) and its right has height 1."
+     ],
+     "checks": [],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac CheckBalanced.java Sample.java TreeNode.java TreeShow.java",
+      "text": "CheckBalanced.java:6: error: cannot find symbol\n        System.out.println(Balanced.isBalanced(t) + \" \" + Balanced.isBalanced(null));\n                           ^\n  symbol:   variable Balanced\n  location: class CheckBalanced\nCheckBalanced.java:6: error: cannot find symbol\n        System.out.println(Balanced.isBalanced(t) + \" \" + Balanced.isBalanced(null));\n                                                          ^\n  symbol:   variable Balanced\n  location: class CheckBalanced\nCheckBalanced.java:8: error: cannot find symbol\n        System.out.println(Balanced.isBalanced(t));\n                           ^\n  symbol:   variable Balanced\n  location: class CheckBalanced\nCheckBalanced.java:10: error: cannot find symbol\n        System.out.println(Balanced.isBalanced(t));\n                           ^\n  symbol:   variable Balanced\n  location: class CheckBalanced\n4 errors"
+     },
+     "run": "Balanced",
+     "output": "false\nfalse",
+     "testsOutput": "true true\ntrue\nfalse",
+     "solution": [
+      [
+       "TreeNode.java",
+       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "Sample.java",
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+      ],
+      [
+       "Balanced.java",
+       "public class Balanced {\n    public static int height(TreeNode node) {\n        if (node == null) {\n            return -1;\n        }\n        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));\n    }\n\n    public static boolean isBalanced(TreeNode node) {\n        if (node == null) {\n            return true;\n        }\n        int difference = Math.abs(height(node.getLeft()) - height(node.getRight()));\n        return difference <= 1 && isBalanced(node.getLeft()) && isBalanced(node.getRight());\n    }\n\n    public static void main(String[] args) {\n        TreeNode root = Sample.build();\n        System.out.println(isBalanced(root));\n        root.setLeft(null);\n        System.out.println(isBalanced(root));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-bal-rebuild",
+     "mode": "independent",
+     "title": "Rebuild a lopsided tree",
+     "goal": "Write <code>Rebuild</code> with <code>public static TreeNode rebuild(TreeNode root)</code> for a binary search tree: collect its values with an inorder traversal into an <code>ArrayList&lt;Integer&gt;</code> (they come out sorted), then build a new balanced tree from the list, middle first, with a recursive helper <code>build(ArrayList&lt;Integer&gt; values, int low, int high)</code>. <code>main</code> builds the chain <code>1(,2(,3(,4(,5))))</code> by hand and prints <code>TreeShow.shape(rebuild(root))</code>. <code>TreeNode</code> and <code>TreeShow</code> are already in the editor.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "TreeShow.java",
+      "Rebuild.java"
+     ],
+     "starter": [
+      [
+       "TreeNode.java",
+       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckRebuild.java",
+       "public class CheckRebuild {\n    public static void main(String[] args) {\n        System.out.println(TreeShow.shape(Rebuild.rebuild(null)) + \" \" + TreeShow.shape(Rebuild.rebuild(new TreeNode(7))));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckRebuild",
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac CheckRebuild.java TreeNode.java TreeShow.java",
+      "text": "CheckRebuild.java:3: error: cannot find symbol\n        System.out.println(TreeShow.shape(Rebuild.rebuild(null)) + \" \" + TreeShow.shape(Rebuild.rebuild(new TreeNode(7))));\n                                          ^\n  symbol:   variable Rebuild\n  location: class CheckRebuild\nCheckRebuild.java:3: error: cannot find symbol\n        System.out.println(TreeShow.shape(Rebuild.rebuild(null)) + \" \" + TreeShow.shape(Rebuild.rebuild(new TreeNode(7))));\n                                                                                        ^\n  symbol:   variable Rebuild\n  location: class CheckRebuild\n2 errors"
+     },
+     "run": "Rebuild",
+     "output": "3(1(,2),4(,5))",
+     "testsOutput": "empty 7",
+     "solution": [
+      [
+       "TreeNode.java",
+       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "Rebuild.java",
+       "import java.util.ArrayList;\n\npublic class Rebuild {\n    private static void inorder(TreeNode node, ArrayList<Integer> out) {\n        if (node == null) {\n            return;\n        }\n        inorder(node.getLeft(), out);\n        out.add(node.getData());\n        inorder(node.getRight(), out);\n    }\n\n    private static TreeNode build(ArrayList<Integer> values, int low, int high) {\n        if (low > high) {\n            return null;\n        }\n        int mid = (low + high) / 2;\n        TreeNode node = new TreeNode(values.get(mid));\n        node.setLeft(build(values, low, mid - 1));\n        node.setRight(build(values, mid + 1, high));\n        return node;\n    }\n\n    public static TreeNode rebuild(TreeNode root) {\n        ArrayList<Integer> values = new ArrayList<>();\n        inorder(root, values);\n        return build(values, 0, values.size() - 1);\n    }\n\n    public static void main(String[] args) {\n        TreeNode root = new TreeNode(1);\n        TreeNode current = root;\n        for (int v = 2; v <= 5; v++) {\n            current.setRight(new TreeNode(v));\n            current = current.getRight();\n        }\n        System.out.println(TreeShow.shape(rebuild(root)));\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "3.2 Binary Search Trees",
+     "url": "https://algs4.cs.princeton.edu/32bst/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": null
+    },
+    {
+     "title": "3.3 Balanced Search Trees",
+     "url": "https://algs4.cs.princeton.edu/33balanced/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": null
+    },
+    {
+     "title": "Binary Tree Traversals",
+     "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/BinaryTreeTraversal.html",
+     "org": "Virginia Tech, OpenDSA",
+     "note": null
+    }
+   ]
+  },
+  "ws-tree-ops": {
+   "id": "ws-tree-ops",
+   "section": "tree-ops",
+   "title": "Workshop: traversals at work",
+   "summary": "Use traversals for real jobs: turn an expression tree into prefix, infix and postfix and evaluate it, add up folder sizes in a general tree, count nodes on a level and list every root-to-leaf path.",
+   "goals": [
+    "Choose the traversal order a job needs",
+    "Combine results from subtrees in postorder",
+    "Pass information down the tree with an extra parameter"
+   ],
+   "cos225": null,
+   "blocks": [
+    {
+     "type": "h",
+     "html": "How this workshop works"
+    },
+    {
+     "type": "p",
+     "html": "Two guided tasks build a program one step at a time; a step is done when your output matches, and your code carries over to the next step. Then two independent tasks give you only the goal, the expected output and a test file. Create every file yourself with <strong>New file</strong>."
+    },
+    {
+     "type": "h",
+     "html": "Guided 1: Expression trees"
+    },
+    {
+     "type": "write",
+     "id": "ws-u24-expr",
+     "mode": "guided",
+     "title": "Expression trees",
+     "goal": "An arithmetic expression is a binary tree: numbers are leaves, operators are internal nodes with their two operands as children. The three traversals give the three notations.",
+     "requirements": [],
+     "files": [
+      "ExprNode.java",
+      "Expressions.java"
+     ],
+     "starter": [],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [],
+     "steps": [
+      {
+       "title": "Prefix and postfix",
+       "text": "Create <code>ExprNode</code> (a <code>String token</code>, left and right). In <code>Expressions</code>, build the tree for (3 + 4) \u00d7 (10 \u2212 2) and write <code>prefix</code> (a preorder) and <code>postfix</code> (a postorder).",
+       "hint": "The postfix output is exactly what unit 13's postfix calculator reads.",
+       "files": [
+        "ExprNode.java",
+        "Expressions.java"
+       ],
+       "run": "Expressions",
+       "output": "* + 3 4 - 10 2\n3 4 + 10 2 - *",
+       "checks": [],
+       "solution": [
+        [
+         "ExprNode.java",
+         "public class ExprNode {\n    private String token;\n    private ExprNode left;\n    private ExprNode right;\n\n    // A number is a leaf; an operator has two operands.\n    public ExprNode(String token, ExprNode left, ExprNode right) {\n        this.token = token;\n        this.left = left;\n        this.right = right;\n    }\n\n    public ExprNode(String number) {\n        this(number, null, null);\n    }\n\n    public String getToken() {\n        return token;\n    }\n\n    public ExprNode getLeft() {\n        return left;\n    }\n\n    public ExprNode getRight() {\n        return right;\n    }\n}\n"
+        ],
+        [
+         "Expressions.java",
+         "public class Expressions {\n    public static String prefix(ExprNode node) {\n        if (node == null) {\n            return \"\";\n        }\n        return node.getToken() + \" \" + prefix(node.getLeft()) + prefix(node.getRight());\n    }\n\n    public static String postfix(ExprNode node) {\n        if (node == null) {\n            return \"\";\n        }\n        return postfix(node.getLeft()) + postfix(node.getRight()) + node.getToken() + \" \";\n    }\n\n    public static void main(String[] args) {\n        // (3 + 4) * (10 - 2)\n        ExprNode tree = new ExprNode(\"*\",\n                new ExprNode(\"+\", new ExprNode(\"3\"), new ExprNode(\"4\")),\n                new ExprNode(\"-\", new ExprNode(\"10\"), new ExprNode(\"2\")));\n        System.out.println(prefix(tree).trim());\n        System.out.println(postfix(tree).trim());\n    }\n}\n"
+        ]
+       ]
+      },
+      {
+       "title": "Infix with brackets",
+       "text": "Write <code>infix</code>, an inorder traversal that wraps each operator node's result in brackets. A leaf (no left child) is just its number.",
+       "hint": null,
+       "files": [
+        "ExprNode.java",
+        "Expressions.java"
+       ],
+       "run": "Expressions",
+       "output": "* + 3 4 - 10 2\n3 4 + 10 2 - *\n((3 + 4) * (10 - 2))",
+       "checks": [],
+       "solution": [
+        [
+         "ExprNode.java",
+         "public class ExprNode {\n    private String token;\n    private ExprNode left;\n    private ExprNode right;\n\n    // A number is a leaf; an operator has two operands.\n    public ExprNode(String token, ExprNode left, ExprNode right) {\n        this.token = token;\n        this.left = left;\n        this.right = right;\n    }\n\n    public ExprNode(String number) {\n        this(number, null, null);\n    }\n\n    public String getToken() {\n        return token;\n    }\n\n    public ExprNode getLeft() {\n        return left;\n    }\n\n    public ExprNode getRight() {\n        return right;\n    }\n}\n"
+        ],
+        [
+         "Expressions.java",
+         "public class Expressions {\n    public static String prefix(ExprNode node) {\n        if (node == null) {\n            return \"\";\n        }\n        return node.getToken() + \" \" + prefix(node.getLeft()) + prefix(node.getRight());\n    }\n\n    public static String postfix(ExprNode node) {\n        if (node == null) {\n            return \"\";\n        }\n        return postfix(node.getLeft()) + postfix(node.getRight()) + node.getToken() + \" \";\n    }\n\n    public static String infix(ExprNode node) {\n        if (node.getLeft() == null) {\n            return node.getToken();\n        }\n        return \"(\" + infix(node.getLeft()) + \" \" + node.getToken() + \" \" + infix(node.getRight()) + \")\";\n    }\n\n    public static void main(String[] args) {\n        // (3 + 4) * (10 - 2)\n        ExprNode tree = new ExprNode(\"*\",\n                new ExprNode(\"+\", new ExprNode(\"3\"), new ExprNode(\"4\")),\n                new ExprNode(\"-\", new ExprNode(\"10\"), new ExprNode(\"2\")));\n        System.out.println(prefix(tree).trim());\n        System.out.println(postfix(tree).trim());\n        System.out.println(infix(tree));\n    }\n}\n"
+        ]
+       ]
+      },
+      {
+       "title": "Evaluate",
+       "text": "Write a recursive <code>evaluate</code>: a leaf's value is its number; an operator node evaluates both children <strong>first</strong>, then applies its operator. That's a postorder: children before the node.",
+       "hint": null,
+       "files": [
+        "ExprNode.java",
+        "Expressions.java"
+       ],
+       "run": "Expressions",
+       "output": "* + 3 4 - 10 2\n3 4 + 10 2 - *\n((3 + 4) * (10 - 2)) = 56",
+       "checks": [],
+       "solution": [
+        [
+         "ExprNode.java",
+         "public class ExprNode {\n    private String token;\n    private ExprNode left;\n    private ExprNode right;\n\n    // A number is a leaf; an operator has two operands.\n    public ExprNode(String token, ExprNode left, ExprNode right) {\n        this.token = token;\n        this.left = left;\n        this.right = right;\n    }\n\n    public ExprNode(String number) {\n        this(number, null, null);\n    }\n\n    public String getToken() {\n        return token;\n    }\n\n    public ExprNode getLeft() {\n        return left;\n    }\n\n    public ExprNode getRight() {\n        return right;\n    }\n}\n"
+        ],
+        [
+         "Expressions.java",
+         "public class Expressions {\n    public static String prefix(ExprNode node) {\n        if (node == null) {\n            return \"\";\n        }\n        return node.getToken() + \" \" + prefix(node.getLeft()) + prefix(node.getRight());\n    }\n\n    public static String postfix(ExprNode node) {\n        if (node == null) {\n            return \"\";\n        }\n        return postfix(node.getLeft()) + postfix(node.getRight()) + node.getToken() + \" \";\n    }\n\n    public static String infix(ExprNode node) {\n        if (node.getLeft() == null) {\n            return node.getToken();\n        }\n        return \"(\" + infix(node.getLeft()) + \" \" + node.getToken() + \" \" + infix(node.getRight()) + \")\";\n    }\n\n    public static int evaluate(ExprNode node) {\n        if (node.getLeft() == null) {\n            return Integer.parseInt(node.getToken());\n        }\n        int a = evaluate(node.getLeft());\n        int b = evaluate(node.getRight());\n        switch (node.getToken()) {\n            case \"+\":\n                return a + b;\n            case \"-\":\n                return a - b;\n            case \"*\":\n                return a * b;\n            default:\n                return a / b;\n        }\n    }\n\n    public static void main(String[] args) {\n        // (3 + 4) * (10 - 2)\n        ExprNode tree = new ExprNode(\"*\",\n                new ExprNode(\"+\", new ExprNode(\"3\"), new ExprNode(\"4\")),\n                new ExprNode(\"-\", new ExprNode(\"10\"), new ExprNode(\"2\")));\n        System.out.println(prefix(tree).trim());\n        System.out.println(postfix(tree).trim());\n        System.out.println(infix(tree) + \" = \" + evaluate(tree));\n    }\n}\n"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Guided 2: Folder sizes"
+    },
+    {
+     "type": "write",
+     "id": "ws-u24-disk",
+     "mode": "guided",
+     "title": "Folder sizes",
+     "goal": "A general tree of folders, each with the size of its own files. A folder's total is its own size plus every subfolder's total.",
+     "requirements": [],
+     "files": [
+      "Folder.java",
+      "Disk.java"
+     ],
+     "starter": [],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [],
+     "steps": [
+      {
+       "title": "Count folders",
+       "text": "Create <code>Folder</code> (a name, its own size, and an <code>ArrayList&lt;Folder&gt;</code> of children, with <code>add</code> returning the new child). In <code>Disk</code>, build the sample tree and count its folders recursively.",
+       "hint": null,
+       "files": [
+        "Folder.java",
+        "Disk.java"
+       ],
+       "run": "Disk",
+       "output": "6 folders",
+       "checks": [],
+       "solution": [
+        [
+         "Folder.java",
+         "import java.util.ArrayList;\n\npublic class Folder {\n    private String name;\n    private int ownSize;\n    private ArrayList<Folder> children = new ArrayList<>();\n\n    public Folder(String name, int ownSize) {\n        this.name = name;\n        this.ownSize = ownSize;\n    }\n\n    public Folder add(String childName, int childSize) {\n        Folder child = new Folder(childName, childSize);\n        children.add(child);\n        return child;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public int getOwnSize() {\n        return ownSize;\n    }\n\n    public ArrayList<Folder> getChildren() {\n        return children;\n    }\n}\n"
+        ],
+        [
+         "Disk.java",
+         "public class Disk {\n    public static Folder sample() {\n        Folder home = new Folder(\"home\", 2);\n        Folder docs = home.add(\"docs\", 10);\n        docs.add(\"taxes\", 40);\n        docs.add(\"school\", 25).add(\"cos225\", 60);\n        home.add(\"pics\", 300);\n        return home;\n    }\n\n    public static int countFolders(Folder f) {\n        int count = 1;\n        for (Folder child : f.getChildren()) {\n            count += countFolders(child);\n        }\n        return count;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(countFolders(sample()) + \" folders\");\n    }\n}\n"
+        ]
+       ]
+      },
+      {
+       "title": "Total size",
+       "text": "Write <code>totalSize</code>: own size plus the totals of the children. Each child's total is computed before the parent's, so this is a postorder.",
+       "hint": null,
+       "files": [
+        "Folder.java",
+        "Disk.java"
+       ],
+       "run": "Disk",
+       "output": "6 folders, 437 MB",
+       "checks": [],
+       "solution": [
+        [
+         "Folder.java",
+         "import java.util.ArrayList;\n\npublic class Folder {\n    private String name;\n    private int ownSize;\n    private ArrayList<Folder> children = new ArrayList<>();\n\n    public Folder(String name, int ownSize) {\n        this.name = name;\n        this.ownSize = ownSize;\n    }\n\n    public Folder add(String childName, int childSize) {\n        Folder child = new Folder(childName, childSize);\n        children.add(child);\n        return child;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public int getOwnSize() {\n        return ownSize;\n    }\n\n    public ArrayList<Folder> getChildren() {\n        return children;\n    }\n}\n"
+        ],
+        [
+         "Disk.java",
+         "public class Disk {\n    public static Folder sample() {\n        Folder home = new Folder(\"home\", 2);\n        Folder docs = home.add(\"docs\", 10);\n        docs.add(\"taxes\", 40);\n        docs.add(\"school\", 25).add(\"cos225\", 60);\n        home.add(\"pics\", 300);\n        return home;\n    }\n\n    public static int countFolders(Folder f) {\n        int count = 1;\n        for (Folder child : f.getChildren()) {\n            count += countFolders(child);\n        }\n        return count;\n    }\n\n    public static int totalSize(Folder f) {\n        int total = f.getOwnSize();\n        for (Folder child : f.getChildren()) {\n            total += totalSize(child);\n        }\n        return total;\n    }\n\n    public static void main(String[] args) {\n        Folder home = sample();\n        System.out.println(countFolders(home) + \" folders, \" + totalSize(home) + \" MB\");\n    }\n}\n"
+        ]
+       ]
+      },
+      {
+       "title": "A size report",
+       "text": "Write <code>report(Folder f, int depth)</code>: print the folder's name and total, indented by depth, then report each child one level deeper. The printing order is preorder; each total is a postorder underneath.",
+       "hint": "Calling <code>totalSize</code> at every folder revisits subtrees, which is O(n\u00b2) in the worst case. Fine for a report this size; a faster version would compute each total once.",
+       "files": [
+        "Folder.java",
+        "Disk.java"
+       ],
+       "run": "Disk",
+       "output": "home 437 MB\n  docs 135 MB\n    taxes 40 MB\n    school 85 MB\n      cos225 60 MB\n  pics 300 MB",
+       "checks": [],
+       "solution": [
+        [
+         "Folder.java",
+         "import java.util.ArrayList;\n\npublic class Folder {\n    private String name;\n    private int ownSize;\n    private ArrayList<Folder> children = new ArrayList<>();\n\n    public Folder(String name, int ownSize) {\n        this.name = name;\n        this.ownSize = ownSize;\n    }\n\n    public Folder add(String childName, int childSize) {\n        Folder child = new Folder(childName, childSize);\n        children.add(child);\n        return child;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public int getOwnSize() {\n        return ownSize;\n    }\n\n    public ArrayList<Folder> getChildren() {\n        return children;\n    }\n}\n"
+        ],
+        [
+         "Disk.java",
+         "public class Disk {\n    public static Folder sample() {\n        Folder home = new Folder(\"home\", 2);\n        Folder docs = home.add(\"docs\", 10);\n        docs.add(\"taxes\", 40);\n        docs.add(\"school\", 25).add(\"cos225\", 60);\n        home.add(\"pics\", 300);\n        return home;\n    }\n\n    public static int countFolders(Folder f) {\n        int count = 1;\n        for (Folder child : f.getChildren()) {\n            count += countFolders(child);\n        }\n        return count;\n    }\n\n    public static int totalSize(Folder f) {\n        int total = f.getOwnSize();\n        for (Folder child : f.getChildren()) {\n            total += totalSize(child);\n        }\n        return total;\n    }\n\n    public static void report(Folder f, int depth) {\n        System.out.println(\"  \".repeat(depth) + f.getName() + \" \" + totalSize(f) + \" MB\");\n        for (Folder child : f.getChildren()) {\n            report(child, depth + 1);\n        }\n    }\n\n    public static void main(String[] args) {\n        Folder home = sample();\n        report(home, 0);\n    }\n}\n"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Independent 1: Count the nodes on a level"
+    },
+    {
+     "type": "write",
+     "id": "ws-u24-level",
+     "mode": "independent",
+     "title": "Count the nodes on a level",
+     "goal": "Write <code>Level</code> with a recursive <code>public static int countAtDepth(TreeNode node, int depth)</code>: how many nodes are exactly <code>depth</code> edges below <code>node</code>. Base cases: an empty tree has none; depth 0 means just this node. Otherwise ask both children for <code>depth - 1</code>. <code>main</code> prints the counts for depths 0 to 4 of the example tree on one line. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> are already in the editor.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "TreeShow.java",
+      "Sample.java",
+      "Level.java"
+     ],
+     "starter": [
+      [
+       "TreeNode.java",
+       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "Sample.java",
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+      ]
+     ],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "runtime",
+      "command": "java Level",
+      "stdout": "",
+      "text": "Error: Could not find or load main class Level\nCaused by: java.lang.ClassNotFoundException: Level"
+     },
+     "run": "Level",
+     "output": "1 2 3 3 0",
+     "testsOutput": null,
+     "solution": [
+      [
+       "TreeNode.java",
+       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "Sample.java",
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+      ],
+      [
+       "Level.java",
+       "public class Level {\n    public static int countAtDepth(TreeNode node, int depth) {\n        if (node == null) {\n            return 0;\n        }\n        if (depth == 0) {\n            return 1;\n        }\n        return countAtDepth(node.getLeft(), depth - 1) + countAtDepth(node.getRight(), depth - 1);\n    }\n\n    public static void main(String[] args) {\n        TreeNode root = Sample.build();\n        String out = \"\";\n        for (int d = 0; d <= 4; d++) {\n            out += countAtDepth(root, d) + \" \";\n        }\n        System.out.println(out.trim());\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Independent 2: Every root-to-leaf path"
+    },
+    {
+     "type": "write",
+     "id": "ws-u24-paths",
+     "mode": "independent",
+     "title": "Every root-to-leaf path",
+     "goal": "Write <code>Paths</code> with a recursive <code>public static void printPaths(TreeNode node, String soFar)</code>: add the node's value to the path so far; at a leaf, print the path; otherwise continue into each non-empty child. The paths come out in preorder. <code>main</code> calls <code>printPaths(Sample.build(), &quot;&quot;)</code>. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> are already in the editor.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "TreeShow.java",
+      "Sample.java",
+      "Paths.java"
+     ],
+     "starter": [
+      [
+       "TreeNode.java",
+       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "Sample.java",
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+      ]
+     ],
+     "tests": [],
+     "testsRun": null,
+     "hints": [
+      "The path is passed <strong>down</strong> as a parameter, so each branch gets its own copy and nothing has to be undone."
+     ],
+     "checks": [],
+     "starterResult": {
+      "kind": "runtime",
+      "command": "java Paths",
+      "stdout": "",
+      "text": "Error: Could not find or load main class Paths\nCaused by: java.lang.ClassNotFoundException: Paths"
+     },
+     "run": "Paths",
+     "output": "8 3 1\n8 3 6 4\n8 3 6 7\n8 10 14 13",
+     "testsOutput": null,
+     "solution": [
+      [
+       "TreeNode.java",
+       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "Sample.java",
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+      ],
+      [
+       "Paths.java",
+       "public class Paths {\n    public static void printPaths(TreeNode node, String soFar) {\n        if (node == null) {\n            return;\n        }\n        String path = soFar + node.getData();\n        if (node.getLeft() == null && node.getRight() == null) {\n            System.out.println(path);\n            return;\n        }\n        printPaths(node.getLeft(), path + \" \");\n        printPaths(node.getRight(), path + \" \");\n    }\n\n    public static void main(String[] args) {\n        printPaths(Sample.build(), \"\");\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Binary Tree Traversals",
+     "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/BinaryTreeTraversal.html",
+     "org": "Virginia Tech, OpenDSA",
+     "note": null
+    },
+    {
+     "title": "3.2 Binary Search Trees",
+     "url": "https://algs4.cs.princeton.edu/32bst/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": null
+    },
+    {
+     "title": "2.3 Recursion",
+     "url": "https://introcs.cs.princeton.edu/java/23recursion/",
+     "org": "Princeton University, Computer Science: An Interdisciplinary Approach (Sedgewick & Wayne)",
+     "note": null
+    }
+   ]
   }
  }
 };

@@ -575,7 +575,10 @@
       n.x = (n.kids[0].x + n.kids[n.kids.length - 1].x) / 2;
     }
     if (binary) placeBinary(root, 0); else placeGeneral(root, 0);
-    var gapX = 44, gapY = 58, r = 17, pad = 22;
+    var r = 17, pad = 22, gapY = 58;
+    function nodeWidth(n) { return Math.max(2 * r, String(n.value).length * 8.6 + 16); }
+    var widest = Math.max.apply(null, all.map(nodeWidth));
+    var gapX = Math.max(44, widest + 8);
     var width = Math.max(1, next) * gapX + pad, height = depthMax * gapY + 2 * r + 14;
     var svg = svgEl("svg", { "class": "dg-tree", width: width, height: height, viewBox: "0 0 " + width + " " + height, "aria-hidden": "true" });
     function px(n) { return pad / 2 + n.x * gapX + gapX / 2; }
@@ -586,7 +589,9 @@
       });
     });
     all.forEach(function (n) {
-      svg.appendChild(svgEl("circle", { cx: px(n), cy: py(n), r: r, "class": "dg-tnode" }));
+      var w = nodeWidth(n);
+      if (w > 2 * r) svg.appendChild(svgEl("rect", { x: px(n) - w / 2, y: py(n) - r, width: w, height: 2 * r, rx: r, "class": "dg-tnode" }));
+      else svg.appendChild(svgEl("circle", { cx: px(n), cy: py(n), r: r, "class": "dg-tnode" }));
       var t = svgEl("text", { x: px(n), y: py(n), "class": "dg-tlabel", "text-anchor": "middle", "dominant-baseline": "central" });
       t.textContent = n.value;
       svg.appendChild(t);

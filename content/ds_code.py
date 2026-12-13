@@ -707,3 +707,112 @@ SAMPLE_STATE = "8(3(1,6(4,7)),10(,14(13,)))"
 
 def tree_main(name, *stmts, imports=""):
     return main_class(name, lines(*stmts), imports)
+
+TRAVERSALS = """import java.util.ArrayDeque;
+import java.util.Queue;
+
+public class Traversals {
+    // Node, then left subtree, then right subtree.
+    public static String preorder(TreeNode node) {
+        if (node == null) {
+            return "";
+        }
+        return node.getData() + " " + preorder(node.getLeft()) + preorder(node.getRight());
+    }
+
+    // Left subtree, then node, then right subtree.
+    public static String inorder(TreeNode node) {
+        if (node == null) {
+            return "";
+        }
+        return inorder(node.getLeft()) + node.getData() + " " + inorder(node.getRight());
+    }
+
+    // Left subtree, then right subtree, then node.
+    public static String postorder(TreeNode node) {
+        if (node == null) {
+            return "";
+        }
+        return postorder(node.getLeft()) + postorder(node.getRight()) + node.getData() + " ";
+    }
+
+    // Level by level, left to right, using a queue.
+    public static String levelOrder(TreeNode root) {
+        String result = "";
+        Queue<TreeNode> toVisit = new ArrayDeque<>();
+        if (root != null) {
+            toVisit.add(root);
+        }
+        while (!toVisit.isEmpty()) {
+            TreeNode node = toVisit.remove();
+            result += node.getData() + " ";
+            if (node.getLeft() != null) {
+                toVisit.add(node.getLeft());
+            }
+            if (node.getRight() != null) {
+                toVisit.add(node.getRight());
+            }
+        }
+        return result;
+    }
+}
+"""
+TRAV_FILES = {**TREE_FILES, "Traversals.java": TRAVERSALS}
+
+
+def all_orders(name, build_stmts):
+    """A program that builds a tree and prints its shape, then pre-, in-, post- and level order (lines 0-4)."""
+    return main_class(name, lines(*build_stmts,
+        'System.out.println(TreeShow.shape(root));',
+        'System.out.println(Traversals.preorder(root).trim());',
+        'System.out.println(Traversals.inorder(root).trim());',
+        'System.out.println(Traversals.postorder(root).trim());',
+        'System.out.println(Traversals.levelOrder(root).trim());'))
+
+GTREE_NODE = """import java.util.ArrayList;
+
+public class GTreeNode {
+    private String name;
+    private ArrayList<GTreeNode> children;
+
+    public GTreeNode(String name) {
+        this.name = name;
+        this.children = new ArrayList<>();
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public ArrayList<GTreeNode> getChildren() {
+        return children;
+    }
+
+    // Adds a new child at the end of the list and returns it.
+    public GTreeNode addChild(String childName) {
+        GTreeNode child = new GTreeNode(childName);
+        children.add(child);
+        return child;
+    }
+}
+"""
+GSHOW = """public class GShow {
+    // Writes a tree as text, for drawing it: a(b(c,d),e) means a has children b and e,
+    // and b has children c and d.
+    public static String shape(GTreeNode node) {
+        if (node.getChildren().isEmpty()) {
+            return node.getName();
+        }
+        String result = node.getName() + "(";
+        for (int i = 0; i < node.getChildren().size(); i++) {
+            if (i > 0) {
+                result += ",";
+            }
+            result += shape(node.getChildren().get(i));
+        }
+        return result + ")";
+    }
+}
+"""
+GTREE_FILES = {"GTreeNode.java": GTREE_NODE, "GShow.java": GSHOW}
+GTREE_HIDE = ["GTreeNode.java", "GShow.java"]
