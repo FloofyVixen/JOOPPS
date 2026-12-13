@@ -1,6 +1,7 @@
 from sources import OBJECT_TOSTRING, OBJECT_TUT, OVERRIDE_TUT, HEL_4_1
 
-SONG_NO_TS = """public class Song {
+SONG_NO_TS = """// This version of Song has no toString method.
+public class Song {
     public String title;
     public String artist;
     public int seconds;
@@ -16,6 +17,7 @@ SONG_NO_TS = """public class Song {
 TESTER = """public class SongTester {
     public static void main(String[] args) {
         Song first = new Song("Blue Hour", "The Lanterns", 214);
+        // Printing an object calls its toString. Song has none of its own yet, so Java's built-in one runs.
         System.out.println(first);
     }
 }
@@ -32,6 +34,7 @@ SONG_TS = """public class Song {
         this.seconds = seconds;
     }
 
+    // toString builds a description and returns it. It doesn't print anything itself.
     @Override
     public String toString() {
         return title + " by " + artist + " (" + seconds + "s)";
@@ -44,9 +47,12 @@ TESTER2 = """public class SongTester {
         Song first = new Song("Blue Hour", "The Lanterns", 214);
         Song second = new Song("Low Tide", "Mira Holt", 187);
 
+        // println calls toString for you...
         System.out.println(first);
+        // ...and so does joining an object to text with +.
         System.out.println("Up next: " + second);
 
+        // You can also call it yourself. What comes back is an ordinary String.
         String label = first.toString();
         System.out.println(label.length() + " characters");
     }
@@ -154,6 +160,48 @@ LESSON = {
          "choices": ["`System.out.println(s);`", "`String t = \"Song: \" + s;`", "`System.out.println(s.title);`", "`String u = s.toString();`"],
          "answer": 2,
          "explain": "`s.title` is already a `String` field, so it's printed directly. The other three need `s` as text: printing it, joining it with `+`, or calling the method yourself."},
+        {"type": "quiz", "id": "tostring-default",
+         "question": "A class has no `toString` method. What does `System.out.println(song);` show?",
+         "choices": ["Nothing", "The values of all the fields", "The class name, an `@`, and a code, something like `Song@1b6d3586`", "A compile error"],
+         "answer": 2,
+         "explain": "Every object has a built-in `toString` that gives the class name and a hash code. It's rarely what you want, which is why classes write their own."},
+        {"type": "quiz", "id": "tostring-header",
+         "question": "Which header is right for `toString`?",
+         "choices": ["`public String toString()`", "`public void toString()`", "`public String tostring()`", "`public static String toString(Song s)`"],
+         "answer": 0,
+         "explain": "It returns a `String`, takes no parameters, and is spelled with a capital S. Anything else is a different method that `println` won't use."},
+        {"type": "predict", "id": "tostring-join",
+         "prompt": "What does this print?",
+         "files": {"Tea.java": """public class Tea {
+    public String kind;
+    public int minutes;
+
+    public Tea(String kind, int minutes) {
+        this.kind = kind;
+        this.minutes = minutes;
+    }
+
+    @Override
+    public String toString() {
+        return kind + " (" + minutes + " min)";
+    }
+}
+""", "TeaTester.java": """public class TeaTester {
+    public static void main(String[] args) {
+        Tea tea = new Tea("mint", 4);
+        System.out.println("Brew: " + tea);
+    }
+}
+"""},
+         "run": "TeaTester",
+         "choices": ["Brew: Tea", "Brew: mint (4 min)", "Brew: mint 4", "Brew: tea"],
+         "answer": 1,
+         "explain": "Joining an object to text with `+` calls its `toString`, and the text it returns is added to the line."},
+        {"type": "quiz", "id": "tostring-override",
+         "question": "What is `@Override` above `toString` for?",
+         "choices": ["It makes the method run faster", "It prints the object automatically", "It's required, or the method won't compile", "It asks the compiler to check that this method really replaces an existing one, so a typo in the name is caught"],
+         "answer": 3,
+         "explain": "Without it, a misspelled `tostring()` compiles as a brand-new method and `println` goes on using the built-in one."},
     ],
     "sources": [OBJECT_TOSTRING, OBJECT_TUT, OVERRIDE_TUT, HEL_4_1],
 }

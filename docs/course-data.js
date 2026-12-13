@@ -350,7 +350,7 @@ window.COURSE = {
      "files": [
       [
        "Hello.java",
-       "public class Hello {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, Java!\");\n        System.out.println(\"This is my first program.\");\n    }\n}\n"
+       "// The class holds the whole program. Its name matches the file name: Hello.java.\npublic class Hello {\n    // Java starts running here, in main.\n    public static void main(String[] args) {\n        // Statements run in order, top to bottom. Each one ends with a semicolon.\n        System.out.println(\"Hello, Java!\");\n        System.out.println(\"This is my first program.\");\n    }\n}\n"
       ]
      ],
      "result": {
@@ -362,6 +362,11 @@ window.COURSE = {
      "collapsed": false,
      "caption": "The file must be named <code>Hello.java</code>, because the class is named <code>Hello</code>.",
      "after": null
+    },
+    {
+     "type": "note",
+     "label": "Lines that start with //",
+     "html": "The grey lines beginning with <code>//</code> are <strong>comments</strong>: notes for the person reading the code. Java ignores everything from <code>//</code> to the end of the line, so comments never change what a program does. The examples on this site use them to say what the code is doing and why it's there. You don't have to type them when you write your own."
     },
     {
      "type": "list",
@@ -423,7 +428,7 @@ window.COURSE = {
      "files": [
       [
        "PrintDemo.java",
-       "public class PrintDemo {\n    public static void main(String[] args) {\n        System.out.print(\"Same \");\n        System.out.print(\"line. \");\n        System.out.println(\"Now end the line.\");\n        System.out.println(\"This starts a new line.\");\n    }\n}\n"
+       "public class PrintDemo {\n    public static void main(String[] args) {\n        // print leaves the cursor where it is, so the next output continues on the same line.\n        System.out.print(\"Same \");\n        System.out.print(\"line. \");\n        // println prints its text and then moves to a new line.\n        System.out.println(\"Now end the line.\");\n        System.out.println(\"This starts a new line.\");\n    }\n}\n"
       ]
      ],
      "result": {
@@ -558,6 +563,69 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "Statements end with a semicolon, <code>System</code> starts with a capital S, and text must be inside double quotes. Without quotes, Java reads <code>Hi</code> as the name of a variable."
+    },
+    {
+     "type": "quiz",
+     "id": "first-filename",
+     "question": "A file's code begins <code>public class Greeting {</code>. What must the file be called?",
+     "choices": [
+      "<code>greeting.java</code>",
+      "<code>Greeting.class</code>",
+      "<code>Greeting.java</code>",
+      "Any name ending in <code>.java</code>"
+     ],
+     "answer": 2,
+     "explain": "A public class goes in a file with exactly the same name, including capital letters, plus <code>.java</code>. The <code>.class</code> file is what <code>javac</code> produces."
+    },
+    {
+     "type": "quiz",
+     "id": "first-start",
+     "question": "When you run a Java program, where does it start?",
+     "choices": [
+      "At the first statement inside <code>main</code>",
+      "At the first line of the file",
+      "At the last method in the class",
+      "At whichever <code>println</code> comes first"
+     ],
+     "answer": 0,
+     "explain": "Java looks for <code>public static void main(String[] args)</code> and runs its statements from the top down."
+    },
+    {
+     "type": "quiz",
+     "id": "first-run",
+     "question": "<code>javac Hello.java</code> finished without printing anything. Which command runs the program?",
+     "choices": [
+      "<code>java Hello.java.class</code>",
+      "<code>run Hello</code>",
+      "<code>javac Hello</code>",
+      "<code>java Hello</code>"
+     ],
+     "answer": 3,
+     "explain": "No output from <code>javac</code> means it worked and wrote <code>Hello.class</code>. <code>java Hello</code> runs it: the class name, with no extension."
+    },
+    {
+     "type": "predict",
+     "id": "first-print-mix",
+     "prompt": "Watch which calls are <code>print</code> and which are <code>println</code>. What does this print?",
+     "files": [
+      [
+       "Mix.java",
+       "public class Mix {\n    public static void main(String[] args) {\n        System.out.print(\"A\");\n        System.out.println(\"B\");\n        System.out.print(\"C\");\n        System.out.println(\"D\");\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "AB\nCD",
+      "A\nB\nC\nD",
+      "ABCD",
+      "A\nBC\nD"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java Mix",
+      "stdout": "AB\nCD"
+     },
+     "explain": "<code>print</code> stays on the line, so B follows A. <code>println</code> then ends the line, and C and D share the next one."
     },
     {
      "type": "h",
@@ -736,7 +804,7 @@ window.COURSE = {
      "files": [
       [
        "Variables.java",
-       "public class Variables {\n    public static void main(String[] args) {\n        int age = 19;\n        double gpa = 3.4;\n        boolean enrolled = true;\n        String name = \"Riley\";\n\n        System.out.println(name + \" is \" + age + \" years old.\");\n        System.out.println(\"GPA: \" + gpa);\n        System.out.println(\"Enrolled: \" + enrolled);\n\n        age = age + 1;\n        System.out.println(\"Next year \" + name + \" will be \" + age + \".\");\n    }\n}\n"
+       "public class Variables {\n    public static void main(String[] args) {\n        // Declare each variable once: a type, a name and a starting value.\n        int age = 19;\n        double gpa = 3.4;\n        boolean enrolled = true;\n        String name = \"Riley\";\n\n        // + joins text and values into one piece of text.\n        System.out.println(name + \" is \" + age + \" years old.\");\n        System.out.println(\"GPA: \" + gpa);\n        System.out.println(\"Enrolled: \" + enrolled);\n\n        // No type this time: age already exists, so this just changes its value.\n        age = age + 1;\n        System.out.println(\"Next year \" + name + \" will be \" + age + \".\");\n    }\n}\n"
       ]
      ],
      "result": {
@@ -961,6 +1029,69 @@ window.COURSE = {
      "explain": "After a variable is declared, assign to it with just its name and <code>=</code>. Writing <code>int</code> again would try to make a second variable with the same name, which is an error. <code>==</code> compares values; it doesn't assign."
     },
     {
+     "type": "quiz",
+     "id": "vars-pick-type",
+     "question": "Which type fits a price such as 3.75?",
+     "choices": [
+      "<code>int</code>",
+      "<code>double</code>",
+      "<code>boolean</code>",
+      "<code>String</code>"
+     ],
+     "answer": 1,
+     "explain": "<code>double</code> holds numbers with a decimal point. <code>int</code> holds whole numbers only."
+    },
+    {
+     "type": "quiz",
+     "id": "vars-remainder",
+     "question": "What are <code>17 / 5</code> and <code>17 % 5</code>, when both numbers are <code>int</code>s?",
+     "choices": [
+      "3.4 and 2",
+      "3 and 2",
+      "3 and 0.4",
+      "4 and 2"
+     ],
+     "answer": 1,
+     "explain": "Dividing two <code>int</code>s drops the fraction: 17 / 5 is 3. <code>%</code> gives what's left over: 17 \u2212 15 = 2."
+    },
+    {
+     "type": "quiz",
+     "id": "vars-bool",
+     "question": "Which line correctly declares a <code>boolean</code>?",
+     "choices": [
+      "<code>boolean open = &quot;true&quot;;</code>",
+      "<code>bool open = true;</code>",
+      "<code>boolean open = 1;</code>",
+      "<code>boolean open = true;</code>"
+     ],
+     "answer": 3,
+     "explain": "A <code>boolean</code> holds <code>true</code> or <code>false</code>, written without quotes. <code>&quot;true&quot;</code> in quotes is a <code>String</code>, and Java doesn't use 1 and 0 for booleans."
+    },
+    {
+     "type": "predict",
+     "id": "vars-join",
+     "prompt": "What does this print?",
+     "files": [
+      [
+       "Join.java",
+       "public class Join {\n    public static void main(String[] args) {\n        int apples = 4;\n        apples = apples + 3;\n        System.out.println(\"Apples: \" + apples);\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "Apples: 4",
+      "Apples: apples",
+      "Apples: 7",
+      "Apples: 43"
+     ],
+     "answer": 2,
+     "result": {
+      "kind": "ok",
+      "command": "java Join",
+      "stdout": "Apples: 7"
+     },
+     "explain": "<code>apples</code> is changed to 7 before the print. <code>+</code> then joins the text and the value."
+    },
+    {
      "type": "h",
      "html": "Write it yourself"
     },
@@ -1164,7 +1295,7 @@ window.COURSE = {
      "files": [
       [
        "Grade.java",
-       "public class Grade {\n    public static void main(String[] args) {\n        int score = 84;\n\n        if (score >= 90) {\n            System.out.println(\"A\");\n        } else if (score >= 80) {\n            System.out.println(\"B\");\n        } else {\n            System.out.println(\"Below B\");\n        }\n\n        boolean onTime = true;\n        if (score >= 70 && onTime) {\n            System.out.println(\"Passed and on time\");\n        }\n    }\n}\n"
+       "public class Grade {\n    public static void main(String[] args) {\n        int score = 84;\n\n        // Checked from the top. The first condition that is true runs its block; the rest are skipped.\n        if (score >= 90) {\n            System.out.println(\"A\");\n        } else if (score >= 80) {\n            System.out.println(\"B\");\n        } else {  // runs only when none of the conditions above was true\n            System.out.println(\"Below B\");\n        }\n\n        boolean onTime = true;\n        // && means both sides must be true.\n        if (score >= 70 && onTime) {\n            System.out.println(\"Passed and on time\");\n        }\n    }\n}\n"
       ]
      ],
      "result": {
@@ -1199,7 +1330,7 @@ window.COURSE = {
      "files": [
       [
        "CountUp.java",
-       "public class CountUp {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 5; i++) {\n            System.out.println(\"Lap \" + i);\n        }\n    }\n}\n"
+       "public class CountUp {\n    public static void main(String[] args) {\n        // Start i at 1; repeat while i <= 5; add 1 to i after every lap.\n        for (int i = 1; i <= 5; i++) {\n            System.out.println(\"Lap \" + i);\n        }\n    }\n}\n"
       ]
      ],
      "result": {
@@ -1225,7 +1356,7 @@ window.COURSE = {
      "files": [
       [
        "Countdown.java",
-       "public class Countdown {\n    public static void main(String[] args) {\n        int seconds = 3;\n        while (seconds > 0) {\n            System.out.println(seconds + \"...\");\n            seconds = seconds - 1;\n        }\n        System.out.println(\"Go!\");\n    }\n}\n"
+       "public class Countdown {\n    public static void main(String[] args) {\n        int seconds = 3;\n        // The condition is checked before every lap. The loop ends when it is false.\n        while (seconds > 0) {\n            System.out.println(seconds + \"...\");\n            seconds = seconds - 1;  // without this change, the condition would stay true forever\n        }\n        System.out.println(\"Go!\");\n    }\n}\n"
       ]
      ],
      "result": {
@@ -1387,6 +1518,69 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "20 isn't less than 8, but it is greater than 18. With <code>||</code>, one true side is enough. The first choice needs both sides to be true, and 20 isn't less than 17."
+    },
+    {
+     "type": "quiz",
+     "id": "loops-count",
+     "question": "How many times does the body of <code>for (int i = 0; i &lt; 4; i++)</code> run?",
+     "choices": [
+      "3",
+      "5",
+      "4",
+      "It never stops"
+     ],
+     "answer": 2,
+     "explain": "<code>i</code> takes the values 0, 1, 2 and 3. When it reaches 4, <code>i &lt; 4</code> is false and the loop ends."
+    },
+    {
+     "type": "predict",
+     "id": "loops-first-true",
+     "prompt": "Both conditions are true for 95. What does this print?",
+     "files": [
+      [
+       "Chain.java",
+       "public class Chain {\n    public static void main(String[] args) {\n        int score = 95;\n        if (score >= 90) {\n            System.out.println(\"A\");\n        } else if (score >= 80) {\n            System.out.println(\"B\");\n        } else {\n            System.out.println(\"C\");\n        }\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "A\nB",
+      "A",
+      "B",
+      "A\nB\nC"
+     ],
+     "answer": 1,
+     "result": {
+      "kind": "ok",
+      "command": "java Chain",
+      "stdout": "A"
+     },
+     "explain": "In an <code>if</code> / <code>else if</code> chain only the first true branch runs. Java never gets as far as checking <code>score &gt;= 80</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "loops-equals",
+     "question": "Which condition checks whether <code>count</code> is equal to 10?",
+     "choices": [
+      "<code>count == 10</code>",
+      "<code>count = 10</code>",
+      "<code>count === 10</code>",
+      "<code>count equals 10</code>"
+     ],
+     "answer": 0,
+     "explain": "<code>==</code> compares. A single <code>=</code> assigns a value, which is why <code>if (count = 10)</code> doesn't compile."
+    },
+    {
+     "type": "quiz",
+     "id": "loops-while-stop",
+     "question": "A <code>while</code> loop's condition becomes false halfway through the body. When does the loop stop?",
+     "choices": [
+      "Immediately, in the middle of the body",
+      "It doesn't; <code>while</code> loops run a fixed number of times",
+      "After one extra full lap",
+      "After the body finishes, when the condition is checked again"
+     ],
+     "answer": 3,
+     "explain": "The condition is only checked at the top, before each lap. The current lap finishes first."
     },
     {
      "type": "h",
@@ -1582,7 +1776,7 @@ window.COURSE = {
      "files": [
       [
        "Methods.java",
-       "public class Methods {\n    public static void greet(String name) {\n        System.out.println(\"Hi, \" + name + \"!\");\n    }\n\n    public static int square(int n) {\n        return n * n;\n    }\n\n    public static void main(String[] args) {\n        greet(\"Sam\");\n        greet(\"Ana\");\n\n        int result = square(6);\n        System.out.println(\"6 squared is \" + result);\n        System.out.println(\"3 squared is \" + square(3));\n    }\n}\n"
+       "public class Methods {\n    // void: this method does a job and gives nothing back. name is its parameter.\n    public static void greet(String name) {\n        System.out.println(\"Hi, \" + name + \"!\");\n    }\n\n    // int: this method hands an int back to whoever called it.\n    public static int square(int n) {\n        return n * n;\n    }\n\n    public static void main(String[] args) {\n        // A call runs the method. The value in the brackets is copied into the parameter.\n        greet(\"Sam\");\n        greet(\"Ana\");\n\n        // A returned value can be stored in a variable, or used straight away.\n        int result = square(6);\n        System.out.println(\"6 squared is \" + result);\n        System.out.println(\"3 squared is \" + square(3));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -1742,6 +1936,69 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "<code>greet</code> is <code>void</code>, so it returns nothing that could be stored in <code>s</code>. The other calls pass a <code>String</code>, which is what the parameter expects."
+    },
+    {
+     "type": "quiz",
+     "id": "methods-header",
+     "question": "In the header <code>public static int square(int n)</code>, what does the first <code>int</code> say?",
+     "choices": [
+      "The method takes an <code>int</code>",
+      "The method's name",
+      "The method returns an <code>int</code>",
+      "The method can be called only once"
+     ],
+     "answer": 2,
+     "explain": "The type just before the name is the return type. The <code>int n</code> in the brackets is the parameter."
+    },
+    {
+     "type": "quiz",
+     "id": "methods-argument",
+     "question": "In the call <code>greet(&quot;Sam&quot;)</code> to <code>public static void greet(String name)</code>, what is <code>&quot;Sam&quot;</code>?",
+     "choices": [
+      "The argument: the value copied into the parameter <code>name</code>",
+      "The return value",
+      "The method's name",
+      "The return type"
+     ],
+     "answer": 0,
+     "explain": "The parameter is the variable in the header. The argument is the value a particular call supplies for it."
+    },
+    {
+     "type": "predict",
+     "id": "methods-twice",
+     "prompt": "What does this print?",
+     "files": [
+      [
+       "Twice.java",
+       "public class Twice {\n    public static int twice(int n) {\n        return n * 2;\n    }\n\n    public static void main(String[] args) {\n        int a = twice(5);\n        System.out.println(a + twice(1));\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "102",
+      "10",
+      "7",
+      "12"
+     ],
+     "answer": 3,
+     "result": {
+      "kind": "ok",
+      "command": "java Twice",
+      "stdout": "12"
+     },
+     "explain": "<code>twice(5)</code> returns 10 and <code>twice(1)</code> returns 2. Both are <code>int</code>s, so <code>+</code> adds them: 12."
+    },
+    {
+     "type": "quiz",
+     "id": "methods-return",
+     "question": "What does a <code>return</code> statement do?",
+     "choices": [
+      "Prints a value on the screen",
+      "Ends the method and hands a value back to the caller",
+      "Starts the method again from the top",
+      "Declares a new variable"
+     ],
+     "answer": 1,
+     "explain": "Returning isn't printing: the value goes back to the line that called the method, which can store it, print it or use it in a calculation."
     },
     {
      "type": "h",
@@ -1916,7 +2173,7 @@ window.COURSE = {
      "files": [
       [
        "Weather.java",
-       "public class Weather {\n    public static void main(String[] args) {\n        int high = 72\n        System.out.println(\"High: \" + high);\n    }\n}\n"
+       "public class Weather {  // line 3 below is missing its semicolon\n    public static void main(String[] args) {\n        int high = 72\n        System.out.println(\"High: \" + high);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -1951,7 +2208,7 @@ window.COURSE = {
      "files": [
       [
        "Totals.java",
-       "public class Totals {\n    public static void main(String[] args) {\n        int itemCount = 3;\n        System.out.println(\"Items: \" + itemcount);\n    }\n}\n"
+       "public class Totals {\n    public static void main(String[] args) {\n        int itemCount = 3;  // declared with a capital C\n        System.out.println(\"Items: \" + itemcount);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -1977,7 +2234,7 @@ window.COURSE = {
      "files": [
       [
        "Cascade.java",
-       "public class Cascade {\n    public static void main(String[] args) {\n        System.out.println(\"Start\");\n        if (true) {\n            System.out.println(\"Inside\");\n\n    }\n}\n"
+       "public class Cascade {\n    public static void main(String[] args) {\n        System.out.println(\"Start\");\n        if (true) {  // this brace is never closed\n            System.out.println(\"Inside\");\n\n    }\n}\n"
       ]
      ],
      "result": {
@@ -1999,7 +2256,7 @@ window.COURSE = {
      "files": [
       [
        "Scores.java",
-       "public class Scores {\n    public static void main(String[] args) {\n        int[] scores = {90, 85, 77};\n        System.out.println(\"First: \" + scores[0]);\n        System.out.println(\"Fourth: \" + scores[3]);\n        System.out.println(\"Done\");\n    }\n}\n"
+       "public class Scores {\n    public static void main(String[] args) {\n        int[] scores = {90, 85, 77};\n        System.out.println(\"First: \" + scores[0]);\n        System.out.println(\"Fourth: \" + scores[3]);  // an array of 3 values has indexes 0, 1 and 2: there is no index 3\n        System.out.println(\"Done\");\n    }\n}\n"
       ]
      ],
      "result": {
@@ -2114,6 +2371,58 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "Anything that prints output first must have compiled successfully. An exception is a runtime error: valid code that hit an impossible situation while running."
+    },
+    {
+     "type": "quiz",
+     "id": "errors-line-number",
+     "question": "A message starts <code>Totals.java:4: error: cannot find symbol</code>. What does the 4 tell you?",
+     "choices": [
+      "There are 4 errors",
+      "The error is in the fourth file",
+      "The line of <code>Totals.java</code> where the compiler noticed the problem",
+      "The program ran for 4 seconds"
+     ],
+     "answer": 2,
+     "explain": "The message begins with the file name, then the line number. Start reading your code there."
+    },
+    {
+     "type": "quiz",
+     "id": "errors-symbol-cause",
+     "question": "What most often causes <code>cannot find symbol</code>?",
+     "choices": [
+      "A missing semicolon",
+      "A name that's misspelled, or capitalised differently from where it was declared",
+      "Dividing by zero",
+      "A file that's too long"
+     ],
+     "answer": 1,
+     "explain": "The compiler met a name it has no declaration for. <code>itemcount</code> and <code>itemCount</code> are different names to Java."
+    },
+    {
+     "type": "quiz",
+     "id": "errors-first",
+     "question": "<code>javac</code> reports five errors. What's the best next step?",
+     "choices": [
+      "Fix the last one first",
+      "Fix the first one, then compile again",
+      "Rewrite the whole file",
+      "Run the program anyway"
+     ],
+     "answer": 1,
+     "explain": "One mistake often confuses the compiler about the lines after it, so later errors can disappear once the first is fixed."
+    },
+    {
+     "type": "quiz",
+     "id": "errors-at-line",
+     "question": "A stack trace contains <code>at Scores.main(Scores.java:5)</code>. What does that line say?",
+     "choices": [
+      "The exception was thrown in <code>main</code>, at line 5 of <code>Scores.java</code>",
+      "The program has 5 methods",
+      "<code>Scores.java</code> failed to compile",
+      "Line 5 is the last line of the file"
+     ],
+     "answer": 0,
+     "explain": "Each <code>at</code> line names a method, and the file and line number where the program was when the exception happened."
     },
     {
      "type": "h",
@@ -2663,7 +2972,7 @@ window.COURSE = {
      "files": [
       [
        "Song.java",
-       "public class Song {\n    public String title;\n    public String artist;\n    public int seconds;\n\n    public void play() {\n        System.out.println(\"Now playing: \" + title + \" by \" + artist);\n    }\n}\n"
+       "public class Song {\n    // Fields: every Song object gets its own title, artist and seconds.\n    public String title;\n    public String artist;\n    public int seconds;\n\n    // A method: something every Song can do. It uses the fields of the Song it was called on.\n    public void play() {\n        System.out.println(\"Now playing: \" + title + \" by \" + artist);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -2696,11 +3005,11 @@ window.COURSE = {
      "files": [
       [
        "Song.java",
-       "public class Song {\n    public String title;\n    public String artist;\n    public int seconds;\n\n    public void play() {\n        System.out.println(\"Now playing: \" + title + \" by \" + artist);\n    }\n}\n"
+       "public class Song {\n    // Fields: every Song object gets its own title, artist and seconds.\n    public String title;\n    public String artist;\n    public int seconds;\n\n    // A method: something every Song can do. It uses the fields of the Song it was called on.\n    public void play() {\n        System.out.println(\"Now playing: \" + title + \" by \" + artist);\n    }\n}\n"
       ],
       [
        "SongTester.java",
-       "public class SongTester {\n    public static void main(String[] args) {\n        Song first = new Song();\n        first.title = \"Blue Hour\";\n        first.artist = \"The Lanterns\";\n        first.seconds = 214;\n\n        Song second = new Song();\n        second.title = \"Low Tide\";\n        second.artist = \"Mira Holt\";\n        second.seconds = 187;\n\n        first.play();\n        second.play();\n        System.out.println(first.title + \" is \" + first.seconds + \" seconds long.\");\n    }\n}\n"
+       "public class SongTester {\n    public static void main(String[] args) {\n        // new builds a Song object. The variable first refers to it.\n        Song first = new Song();\n        // The dot reaches inside the object: this sets the first song's title.\n        first.title = \"Blue Hour\";\n        first.artist = \"The Lanterns\";\n        first.seconds = 214;\n\n        // A second, separate object with its own three fields.\n        Song second = new Song();\n        second.title = \"Low Tide\";\n        second.artist = \"Mira Holt\";\n        second.seconds = 187;\n\n        // The same method, called on different objects, uses different values.\n        first.play();\n        second.play();\n        System.out.println(first.title + \" is \" + first.seconds + \" seconds long.\");\n    }\n}\n"
       ]
      ],
      "result": {
@@ -2730,11 +3039,11 @@ window.COURSE = {
      "files": [
       [
        "Song.java",
-       "public class Song {\n    public String title;\n    public String artist;\n    public int seconds;\n\n    public void play() {\n        System.out.println(\"Now playing: \" + title + \" by \" + artist);\n    }\n}\n"
+       "public class Song {\n    // Fields: every Song object gets its own title, artist and seconds.\n    public String title;\n    public String artist;\n    public int seconds;\n\n    // A method: something every Song can do. It uses the fields of the Song it was called on.\n    public void play() {\n        System.out.println(\"Now playing: \" + title + \" by \" + artist);\n    }\n}\n"
       ],
       [
        "DefaultsTester.java",
-       "public class DefaultsTester {\n    public static void main(String[] args) {\n        Song empty = new Song();\n        System.out.println(empty.title);\n        System.out.println(empty.seconds);\n    }\n}\n"
+       "public class DefaultsTester {\n    public static void main(String[] args) {\n        // Nothing is set on this Song, so its fields keep the values Java starts them with.\n        Song empty = new Song();\n        System.out.println(empty.title);\n        System.out.println(empty.seconds);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -2879,6 +3188,73 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "The class is the blueprint, and objects are built from it. Only the class you run needs a <code>main</code> method; <code>Song</code> has none."
+    },
+    {
+     "type": "quiz",
+     "id": "class-defaults",
+     "question": "A class has the fields <code>public int seconds;</code> and <code>public String title;</code>. A new object is created and nothing is set. What do the two fields hold?",
+     "choices": [
+      "0 and <code>null</code>",
+      "0 and an empty string",
+      "Nothing: reading them is a compile error",
+      "Random leftover values"
+     ],
+     "answer": 0,
+     "explain": "Java gives every field a starting value: 0 for numbers, <code>false</code> for booleans, and <code>null</code> (no object) for <code>String</code> and other object types."
+    },
+    {
+     "type": "predict",
+     "id": "class-separate",
+     "prompt": "Two objects of the same class. What does this print?",
+     "files": [
+      [
+       "Counter.java",
+       "public class Counter {\n    public int count;\n\n    public void click() {\n        count = count + 1;\n    }\n}\n"
+      ],
+      [
+       "Clicks.java",
+       "public class Clicks {\n    public static void main(String[] args) {\n        Counter door = new Counter();\n        Counter gate = new Counter();\n        door.click();\n        door.click();\n        gate.click();\n        System.out.println(door.count + \" \" + gate.count);\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "3 3",
+      "2 1",
+      "1 1",
+      "2 2"
+     ],
+     "answer": 1,
+     "result": {
+      "kind": "ok",
+      "command": "java Clicks",
+      "stdout": "2 1"
+     },
+     "explain": "Each object has its own <code>count</code>. Clicking <code>door</code> twice changes only <code>door</code>'s field."
+    },
+    {
+     "type": "quiz",
+     "id": "class-dot",
+     "question": "<code>s</code> refers to a <code>Song</code>. Which line calls its <code>play</code> method?",
+     "choices": [
+      "<code>play(s);</code>",
+      "<code>Song.play;</code>",
+      "<code>s.play();</code>",
+      "<code>s-&gt;play();</code>"
+     ],
+     "answer": 2,
+     "explain": "Object, dot, method name, parentheses. The method then works with that object's fields."
+    },
+    {
+     "type": "quiz",
+     "id": "class-blueprint",
+     "question": "What does writing <code>public class Song { ... }</code> create on its own?",
+     "choices": [
+      "One <code>Song</code> object",
+      "A description of what every <code>Song</code> object will have and do; no objects yet",
+      "A variable called <code>Song</code>",
+      "A method"
+     ],
+     "answer": 1,
+     "explain": "A class is the plan. Objects only exist once <code>new Song()</code> runs, and you can make as many as you like from one class."
     },
     {
      "type": "h",
@@ -3393,11 +3769,11 @@ window.COURSE = {
      "files": [
       [
        "Song.java",
-       "public class Song {\n    public String title;\n    public String artist;\n    public int seconds;\n\n    public Song(String title, String artist, int seconds) {\n        this.title = title;\n        this.artist = artist;\n        this.seconds = seconds;\n    }\n\n    public void play() {\n        System.out.println(\"Now playing: \" + title + \" by \" + artist);\n    }\n}\n"
+       "public class Song {\n    public String title;\n    public String artist;\n    public int seconds;\n\n    // The constructor: same name as the class, no return type. It runs once for every new Song.\n    public Song(String title, String artist, int seconds) {\n        // this.title is the object's field; plain title is the parameter. Copy one into the other.\n        this.title = title;\n        this.artist = artist;\n        this.seconds = seconds;\n    }\n\n    public void play() {\n        System.out.println(\"Now playing: \" + title + \" by \" + artist);\n    }\n}\n"
       ],
       [
        "SongTester.java",
-       "public class SongTester {\n    public static void main(String[] args) {\n        Song first = new Song(\"Blue Hour\", \"The Lanterns\", 214);\n        Song second = new Song(\"Low Tide\", \"Mira Holt\", 187);\n\n        first.play();\n        second.play();\n    }\n}\n"
+       "public class SongTester {\n    public static void main(String[] args) {\n        // One line now creates the object and fills in all three fields.\n        Song first = new Song(\"Blue Hour\", \"The Lanterns\", 214);\n        Song second = new Song(\"Low Tide\", \"Mira Holt\", 187);\n\n        first.play();\n        second.play();\n    }\n}\n"
       ]
      ],
      "result": {
@@ -3442,7 +3818,7 @@ window.COURSE = {
       ],
       [
        "SongTester.java",
-       "public class SongTester {\n    public static void main(String[] args) {\n        Song first = new Song(\"Blue Hour\", \"The Lanterns\", 214);\n        Song second = new Song(\"Low Tide\", \"Mira Holt\", 187);\n\n        first.play();\n        second.play();\n    }\n}\n"
+       "public class SongTester {\n    public static void main(String[] args) {\n        // One line now creates the object and fills in all three fields.\n        Song first = new Song(\"Blue Hour\", \"The Lanterns\", 214);\n        Song second = new Song(\"Low Tide\", \"Mira Holt\", 187);\n\n        first.play();\n        second.play();\n    }\n}\n"
       ]
      ],
      "choices": [
@@ -3472,11 +3848,11 @@ window.COURSE = {
      "files": [
       [
        "Song.java",
-       "public class Song {\n    public String title;\n    public String artist;\n    public int seconds;\n\n    public Song() {\n        title = \"Untitled\";\n        artist = \"Unknown artist\";\n        seconds = 0;\n    }\n\n    public Song(String title, String artist, int seconds) {\n        this.title = title;\n        this.artist = artist;\n        this.seconds = seconds;\n    }\n\n    public void play() {\n        System.out.println(\"Now playing: \" + title + \" by \" + artist);\n    }\n}\n"
+       "public class Song {\n    public String title;\n    public String artist;\n    public int seconds;\n\n    // Default constructor: no parameters, so it fills in standard values.\n    public Song() {\n        title = \"Untitled\";\n        artist = \"Unknown artist\";\n        seconds = 0;\n    }\n\n    // Parameterized constructor: the caller supplies the values.\n    public Song(String title, String artist, int seconds) {\n        this.title = title;\n        this.artist = artist;\n        this.seconds = seconds;\n    }\n\n    public void play() {\n        System.out.println(\"Now playing: \" + title + \" by \" + artist);\n    }\n}\n"
       ],
       [
        "SongTester.java",
-       "public class SongTester {\n    public static void main(String[] args) {\n        Song draft = new Song();\n        Song finished = new Song(\"Blue Hour\", \"The Lanterns\", 214);\n\n        draft.play();\n        finished.play();\n    }\n}\n"
+       "public class SongTester {\n    public static void main(String[] args) {\n        // Java picks the constructor whose parameters match the arguments you give.\n        Song draft = new Song();\n        Song finished = new Song(\"Blue Hour\", \"The Lanterns\", 214);\n\n        draft.play();\n        finished.play();\n    }\n}\n"
       ]
      ],
      "result": {
@@ -3501,7 +3877,7 @@ window.COURSE = {
      "files": [
       [
        "Song.java",
-       "public class Song {\n    public String title;\n    public String artist;\n    public int seconds;\n\n    public Song(String title, String artist, int seconds) {\n        this.title = title;\n        this.artist = artist;\n        this.seconds = seconds;\n    }\n\n    public void play() {\n        System.out.println(\"Now playing: \" + title + \" by \" + artist);\n    }\n}\n"
+       "public class Song {\n    public String title;\n    public String artist;\n    public int seconds;\n\n    // The constructor: same name as the class, no return type. It runs once for every new Song.\n    public Song(String title, String artist, int seconds) {\n        // this.title is the object's field; plain title is the parameter. Copy one into the other.\n        this.title = title;\n        this.artist = artist;\n        this.seconds = seconds;\n    }\n\n    public void play() {\n        System.out.println(\"Now playing: \" + title + \" by \" + artist);\n    }\n}\n"
       ],
       [
        "SongTester.java",
@@ -3525,7 +3901,7 @@ window.COURSE = {
      "fixedFiles": [
       [
        "Song.java",
-       "public class Song {\n    public String title;\n    public String artist;\n    public int seconds;\n\n    public Song(String title, String artist, int seconds) {\n        this.title = title;\n        this.artist = artist;\n        this.seconds = seconds;\n    }\n\n    public void play() {\n        System.out.println(\"Now playing: \" + title + \" by \" + artist);\n    }\n}\n"
+       "public class Song {\n    public String title;\n    public String artist;\n    public int seconds;\n\n    // The constructor: same name as the class, no return type. It runs once for every new Song.\n    public Song(String title, String artist, int seconds) {\n        // this.title is the object's field; plain title is the parameter. Copy one into the other.\n        this.title = title;\n        this.artist = artist;\n        this.seconds = seconds;\n    }\n\n    public void play() {\n        System.out.println(\"Now playing: \" + title + \" by \" + artist);\n    }\n}\n"
       ],
       [
        "SongTester.java",
@@ -3641,6 +4017,73 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "A constructor has the class's exact name and no return type. The other choices are methods (or invalid code), so <code>new Lamp()</code> would not run them."
+    },
+    {
+     "type": "quiz",
+     "id": "ctor-when",
+     "question": "When does a constructor run?",
+     "choices": [
+      "Once, when the program starts",
+      "Every time <code>new</code> creates an object of the class",
+      "Whenever a field is read",
+      "Only when you call it by name, like a method"
+     ],
+     "answer": 1,
+     "explain": "<code>new Song(...)</code> makes the object and immediately runs the matching constructor to set it up."
+    },
+    {
+     "type": "quiz",
+     "id": "ctor-this-means",
+     "question": "Inside a constructor with a parameter named <code>title</code>, what does <code>this.title = title;</code> do?",
+     "choices": [
+      "Copies the field into the parameter",
+      "Compares the two values",
+      "Copies the parameter's value into the object's field",
+      "Creates a second field"
+     ],
+     "answer": 2,
+     "explain": "<code>this.title</code> is the field of the object being built. Plain <code>title</code> is the nearest variable with that name, the parameter."
+    },
+    {
+     "type": "quiz",
+     "id": "ctor-which",
+     "question": "<code>Lamp</code> has exactly one constructor: <code>public Lamp(int watts)</code>. Which line compiles?",
+     "choices": [
+      "<code>Lamp a = new Lamp();</code>",
+      "<code>Lamp a = new Lamp(&quot;60&quot;);</code>",
+      "<code>Lamp a = Lamp(60);</code>",
+      "<code>Lamp a = new Lamp(60);</code>"
+     ],
+     "answer": 3,
+     "explain": "The arguments must match a constructor's parameters: one <code>int</code>. With no no-argument constructor written, <code>new Lamp()</code> has nothing to call."
+    },
+    {
+     "type": "predict",
+     "id": "ctor-two",
+     "prompt": "<code>Mug</code> has two constructors. What does this print?",
+     "files": [
+      [
+       "Mug.java",
+       "public class Mug {\n    public String colour;\n    public int ml;\n\n    public Mug() {\n        colour = \"white\";\n        ml = 300;\n    }\n\n    public Mug(String colour, int ml) {\n        this.colour = colour;\n        this.ml = ml;\n    }\n}\n"
+      ],
+      [
+       "MugTester.java",
+       "public class MugTester {\n    public static void main(String[] args) {\n        Mug a = new Mug();\n        Mug b = new Mug(\"green\", 450);\n        System.out.println(a.colour + \" \" + b.ml);\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "green 450",
+      "null 450",
+      "white 450",
+      "white 300"
+     ],
+     "answer": 2,
+     "result": {
+      "kind": "ok",
+      "command": "java MugTester",
+      "stdout": "white 450"
+     },
+     "explain": "<code>new Mug()</code> runs the default constructor, so <code>a</code> is white. <code>new Mug(&quot;green&quot;, 450)</code> runs the other one."
     },
     {
      "type": "h",
@@ -3828,11 +4271,11 @@ window.COURSE = {
      "files": [
       [
        "Song.java",
-       "public class Song {\n    public String title;\n    public String artist;\n    public int seconds;\n\n    public Song(String title, String artist, int seconds) {\n        this.title = title;\n        this.artist = artist;\n        this.seconds = seconds;\n    }\n}\n"
+       "// This version of Song has no toString method.\npublic class Song {\n    public String title;\n    public String artist;\n    public int seconds;\n\n    public Song(String title, String artist, int seconds) {\n        this.title = title;\n        this.artist = artist;\n        this.seconds = seconds;\n    }\n}\n"
       ],
       [
        "SongTester.java",
-       "public class SongTester {\n    public static void main(String[] args) {\n        Song first = new Song(\"Blue Hour\", \"The Lanterns\", 214);\n        System.out.println(first);\n    }\n}\n"
+       "public class SongTester {\n    public static void main(String[] args) {\n        Song first = new Song(\"Blue Hour\", \"The Lanterns\", 214);\n        // Printing an object calls its toString. Song has none of its own yet, so Java's built-in one runs.\n        System.out.println(first);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -3862,11 +4305,11 @@ window.COURSE = {
      "files": [
       [
        "Song.java",
-       "public class Song {\n    public String title;\n    public String artist;\n    public int seconds;\n\n    public Song(String title, String artist, int seconds) {\n        this.title = title;\n        this.artist = artist;\n        this.seconds = seconds;\n    }\n\n    @Override\n    public String toString() {\n        return title + \" by \" + artist + \" (\" + seconds + \"s)\";\n    }\n}\n"
+       "public class Song {\n    public String title;\n    public String artist;\n    public int seconds;\n\n    public Song(String title, String artist, int seconds) {\n        this.title = title;\n        this.artist = artist;\n        this.seconds = seconds;\n    }\n\n    // toString builds a description and returns it. It doesn't print anything itself.\n    @Override\n    public String toString() {\n        return title + \" by \" + artist + \" (\" + seconds + \"s)\";\n    }\n}\n"
       ],
       [
        "SongTester.java",
-       "public class SongTester {\n    public static void main(String[] args) {\n        Song first = new Song(\"Blue Hour\", \"The Lanterns\", 214);\n        Song second = new Song(\"Low Tide\", \"Mira Holt\", 187);\n\n        System.out.println(first);\n        System.out.println(\"Up next: \" + second);\n\n        String label = first.toString();\n        System.out.println(label.length() + \" characters\");\n    }\n}\n"
+       "public class SongTester {\n    public static void main(String[] args) {\n        Song first = new Song(\"Blue Hour\", \"The Lanterns\", 214);\n        Song second = new Song(\"Low Tide\", \"Mira Holt\", 187);\n\n        // println calls toString for you...\n        System.out.println(first);\n        // ...and so does joining an object to text with +.\n        System.out.println(\"Up next: \" + second);\n\n        // You can also call it yourself. What comes back is an ordinary String.\n        String label = first.toString();\n        System.out.println(label.length() + \" characters\");\n    }\n}\n"
       ]
      ],
      "result": {
@@ -4051,6 +4494,73 @@ window.COURSE = {
      ],
      "answer": 2,
      "explain": "<code>s.title</code> is already a <code>String</code> field, so it's printed directly. The other three need <code>s</code> as text: printing it, joining it with <code>+</code>, or calling the method yourself."
+    },
+    {
+     "type": "quiz",
+     "id": "tostring-default",
+     "question": "A class has no <code>toString</code> method. What does <code>System.out.println(song);</code> show?",
+     "choices": [
+      "Nothing",
+      "The values of all the fields",
+      "The class name, an <code>@</code>, and a code, something like <code>Song@1b6d3586</code>",
+      "A compile error"
+     ],
+     "answer": 2,
+     "explain": "Every object has a built-in <code>toString</code> that gives the class name and a hash code. It's rarely what you want, which is why classes write their own."
+    },
+    {
+     "type": "quiz",
+     "id": "tostring-header",
+     "question": "Which header is right for <code>toString</code>?",
+     "choices": [
+      "<code>public String toString()</code>",
+      "<code>public void toString()</code>",
+      "<code>public String tostring()</code>",
+      "<code>public static String toString(Song s)</code>"
+     ],
+     "answer": 0,
+     "explain": "It returns a <code>String</code>, takes no parameters, and is spelled with a capital S. Anything else is a different method that <code>println</code> won't use."
+    },
+    {
+     "type": "predict",
+     "id": "tostring-join",
+     "prompt": "What does this print?",
+     "files": [
+      [
+       "Tea.java",
+       "public class Tea {\n    public String kind;\n    public int minutes;\n\n    public Tea(String kind, int minutes) {\n        this.kind = kind;\n        this.minutes = minutes;\n    }\n\n    @Override\n    public String toString() {\n        return kind + \" (\" + minutes + \" min)\";\n    }\n}\n"
+      ],
+      [
+       "TeaTester.java",
+       "public class TeaTester {\n    public static void main(String[] args) {\n        Tea tea = new Tea(\"mint\", 4);\n        System.out.println(\"Brew: \" + tea);\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "Brew: Tea",
+      "Brew: mint (4 min)",
+      "Brew: mint 4",
+      "Brew: tea"
+     ],
+     "answer": 1,
+     "result": {
+      "kind": "ok",
+      "command": "java TeaTester",
+      "stdout": "Brew: mint (4 min)"
+     },
+     "explain": "Joining an object to text with <code>+</code> calls its <code>toString</code>, and the text it returns is added to the line."
+    },
+    {
+     "type": "quiz",
+     "id": "tostring-override",
+     "question": "What is <code>@Override</code> above <code>toString</code> for?",
+     "choices": [
+      "It makes the method run faster",
+      "It prints the object automatically",
+      "It's required, or the method won't compile",
+      "It asks the compiler to check that this method really replaces an existing one, so a typo in the name is caught"
+     ],
+     "answer": 3,
+     "explain": "Without it, a misspelled <code>tostring()</code> compiles as a brand-new method and <code>println</code> goes on using the built-in one."
     },
     {
      "type": "h",
@@ -4577,11 +5087,11 @@ window.COURSE = {
      "files": [
       [
        "Thermostat.java",
-       "public class Thermostat {\n    private int temperature;\n\n    public Thermostat() {\n        temperature = 68;\n    }\n\n    public int getTemperature() {\n        return temperature;\n    }\n\n    public void setTemperature(int temperature) {\n        if (temperature >= 50 && temperature <= 90) {\n            this.temperature = temperature;\n        } else {\n            System.out.println(temperature + \" is out of range (50 to 90).\");\n        }\n    }\n}\n"
+       "public class Thermostat {\n    // private: only code inside this class can use the field by name.\n    private int temperature;\n\n    public Thermostat() {\n        temperature = 68;\n    }\n\n    // Getter: lets other classes read the value.\n    public int getTemperature() {\n        return temperature;\n    }\n\n    // Setter: the only way to change the value, so it can refuse values that make no sense.\n    public void setTemperature(int temperature) {\n        if (temperature >= 50 && temperature <= 90) {\n            this.temperature = temperature;\n        } else {\n            System.out.println(temperature + \" is out of range (50 to 90).\");\n        }\n    }\n}\n"
       ],
       [
        "ThermostatTester.java",
-       "public class ThermostatTester {\n    public static void main(String[] args) {\n        Thermostat hall = new Thermostat();\n        System.out.println(\"Starts at \" + hall.getTemperature());\n\n        hall.setTemperature(72);\n        System.out.println(\"Now \" + hall.getTemperature());\n\n        hall.setTemperature(450);\n        System.out.println(\"Still \" + hall.getTemperature());\n    }\n}\n"
+       "public class ThermostatTester {\n    public static void main(String[] args) {\n        Thermostat hall = new Thermostat();\n        System.out.println(\"Starts at \" + hall.getTemperature());\n\n        hall.setTemperature(72);\n        System.out.println(\"Now \" + hall.getTemperature());\n\n        // Out of range: the setter prints a message and leaves the field alone.\n        hall.setTemperature(450);\n        System.out.println(\"Still \" + hall.getTemperature());\n    }\n}\n"
       ]
      ],
      "result": {
@@ -4611,11 +5121,11 @@ window.COURSE = {
      "files": [
       [
        "Thermostat.java",
-       "public class Thermostat {\n    private int temperature;\n\n    public Thermostat() {\n        temperature = 68;\n    }\n\n    public int getTemperature() {\n        return temperature;\n    }\n\n    public void setTemperature(int temperature) {\n        if (temperature >= 50 && temperature <= 90) {\n            this.temperature = temperature;\n        } else {\n            System.out.println(temperature + \" is out of range (50 to 90).\");\n        }\n    }\n}\n"
+       "public class Thermostat {\n    // private: only code inside this class can use the field by name.\n    private int temperature;\n\n    public Thermostat() {\n        temperature = 68;\n    }\n\n    // Getter: lets other classes read the value.\n    public int getTemperature() {\n        return temperature;\n    }\n\n    // Setter: the only way to change the value, so it can refuse values that make no sense.\n    public void setTemperature(int temperature) {\n        if (temperature >= 50 && temperature <= 90) {\n            this.temperature = temperature;\n        } else {\n            System.out.println(temperature + \" is out of range (50 to 90).\");\n        }\n    }\n}\n"
       ],
       [
        "ThermostatTester.java",
-       "public class ThermostatTester {\n    public static void main(String[] args) {\n        Thermostat hall = new Thermostat();\n        hall.temperature = 450;\n    }\n}\n"
+       "public class ThermostatTester {\n    public static void main(String[] args) {\n        Thermostat hall = new Thermostat();  // the next line tries to use the private field from outside its class\n        hall.temperature = 450;\n    }\n}\n"
       ]
      ],
      "result": {
@@ -4767,6 +5277,60 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "<code>private</code> limits a member to the class that declares it. Other classes have to go through the methods <code>Counter</code> chooses to make <code>public</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "encap-getter-name",
+     "question": "A class has <code>private double balance;</code>. By convention, what is its getter?",
+     "choices": [
+      "<code>public void getBalance()</code>",
+      "<code>public double balance()</code>",
+      "<code>public double getBalance()</code>",
+      "<code>private double getBalance()</code>"
+     ],
+     "answer": 2,
+     "explain": "<code>get</code> plus the field name with a capital letter, returning the field's type. It's <code>public</code> so other classes can call it."
+    },
+    {
+     "type": "quiz",
+     "id": "encap-why-setter",
+     "question": "What can a setter do that a public field can't?",
+     "choices": [
+      "Check the new value and refuse it if it makes no sense",
+      "Store more than one value",
+      "Make the program compile faster",
+      "Nothing; they are the same"
+     ],
+     "answer": 0,
+     "explain": "With a public field, any code can store any value. A setter is the one doorway in, so the rule only has to be written once."
+    },
+    {
+     "type": "predict",
+     "id": "encap-refuse",
+     "prompt": "The setter ignores negative amounts. What does this print?",
+     "files": [
+      [
+       "Jar.java",
+       "public class Jar {\n    private int coins;\n\n    public int getCoins() {\n        return coins;\n    }\n\n    public void setCoins(int coins) {\n        if (coins >= 0) {\n            this.coins = coins;\n        }\n    }\n}\n"
+      ],
+      [
+       "JarTester.java",
+       "public class JarTester {\n    public static void main(String[] args) {\n        Jar jar = new Jar();\n        jar.setCoins(12);\n        jar.setCoins(-5);\n        System.out.println(jar.getCoins());\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "-5",
+      "0",
+      "7",
+      "12"
+     ],
+     "answer": 3,
+     "result": {
+      "kind": "ok",
+      "command": "java JarTester",
+      "stdout": "12"
+     },
+     "explain": "The second call fails the <code>coins &gt;= 0</code> check, so the field keeps the 12 it was given first."
     },
     {
      "type": "h",
@@ -5303,7 +5867,7 @@ window.COURSE = {
      "files": [
       [
        "Laps.java",
-       "public class Laps {\n    public static void main(String[] args) {\n        int[] laps = new int[3];\n        laps[0] = 62;\n        laps[1] = 58;\n\n        System.out.println(\"Number of laps: \" + laps.length);\n        for (int i = 0; i < laps.length; i++) {\n            System.out.println(\"Lap \" + i + \": \" + laps[i]);\n        }\n    }\n}\n"
+       "public class Laps {\n    public static void main(String[] args) {\n        // An array of 3 ints. Its slots are numbered 0, 1 and 2, and each one starts at 0.\n        int[] laps = new int[3];\n        laps[0] = 62;\n        laps[1] = 58;\n\n        System.out.println(\"Number of laps: \" + laps.length);\n        // length is the number of slots, so i takes the values 0, 1 and 2.\n        for (int i = 0; i < laps.length; i++) {\n            System.out.println(\"Lap \" + i + \": \" + laps[i]);\n        }\n    }\n}\n"
       ]
      ],
      "result": {
@@ -5354,7 +5918,7 @@ window.COURSE = {
       ],
       [
        "ArrayDemo.java",
-       "public class ArrayDemo {\n    public static void main(String[] args) {\n        Song[] songs = new Song[3];\n        songs[0] = new Song(\"Blue Hour\", \"The Lanterns\", 214);\n        songs[2] = new Song(\"Low Tide\", \"Mira Holt\", 187);\n\n        for (int i = 0; i < songs.length; i++) {\n            System.out.println(i + \": \" + songs[i]);\n        }\n    }\n}\n"
+       "public class ArrayDemo {\n    public static void main(String[] args) {\n        // This makes 3 slots that can refer to Songs. It makes no Song objects: every slot starts as null.\n        Song[] songs = new Song[3];\n        songs[0] = new Song(\"Blue Hour\", \"The Lanterns\", 214);\n        songs[2] = new Song(\"Low Tide\", \"Mira Holt\", 187);  // slot 1 is skipped, so it stays null\n\n        for (int i = 0; i < songs.length; i++) {\n            System.out.println(i + \": \" + songs[i]);\n        }\n    }\n}\n"
       ]
      ],
      "result": {
@@ -5384,11 +5948,11 @@ window.COURSE = {
       ],
       [
        "Playlist.java",
-       "public class Playlist {\n    private Song[] songs;\n\n    public Playlist(int size) {\n        songs = new Song[size];\n    }\n\n    public void set(int slot, Song song) {\n        songs[slot] = song;\n    }\n\n    public int totalSeconds() {\n        int total = 0;\n        for (int i = 0; i < songs.length; i++) {\n            if (songs[i] != null) {\n                total = total + songs[i].getSeconds();\n            }\n        }\n        return total;\n    }\n\n    @Override\n    public String toString() {\n        String result = \"\";\n        for (Song song : songs) {\n            if (song != null) {\n                result = result + song + \"\\n\";\n            }\n        }\n        return result + \"Total: \" + totalSeconds() + \" seconds\";\n    }\n}\n"
+       "public class Playlist {\n    private Song[] songs;  // the playlist's one field: an array of Songs\n\n    public Playlist(int size) {\n        songs = new Song[size];  // every slot starts as null\n    }\n\n    public void set(int slot, Song song) {\n        songs[slot] = song;\n    }\n\n    public int totalSeconds() {\n        int total = 0;\n        for (int i = 0; i < songs.length; i++) {\n            if (songs[i] != null) {\n                total = total + songs[i].getSeconds();\n            }\n        }\n        return total;\n    }\n\n    @Override\n    public String toString() {\n        String result = \"\";\n        for (Song song : songs) {  // for-each: song is each slot's value in turn\n            if (song != null) {  // skip the empty slots\n                result = result + song + \"\\n\";\n            }\n        }\n        return result + \"Total: \" + totalSeconds() + \" seconds\";\n    }\n}\n"
       ],
       [
        "PlaylistTester.java",
-       "public class PlaylistTester {\n    public static void main(String[] args) {\n        Playlist roadTrip = new Playlist(4);\n        roadTrip.set(0, new Song(\"Blue Hour\", \"The Lanterns\", 214));\n        roadTrip.set(1, new Song(\"Low Tide\", \"Mira Holt\", 187));\n        roadTrip.set(3, new Song(\"Northbound\", \"Kesh\", 240));\n\n        System.out.println(roadTrip);\n    }\n}\n"
+       "public class PlaylistTester {\n    public static void main(String[] args) {\n        Playlist roadTrip = new Playlist(4);\n        roadTrip.set(0, new Song(\"Blue Hour\", \"The Lanterns\", 214));\n        roadTrip.set(1, new Song(\"Low Tide\", \"Mira Holt\", 187));\n        roadTrip.set(3, new Song(\"Northbound\", \"Kesh\", 240));  // slot 2 is never filled\n\n        System.out.println(roadTrip);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -5425,11 +5989,11 @@ window.COURSE = {
       ],
       [
        "Playlist.java",
-       "public class Playlist {\n    private Song[] songs;\n\n    public Playlist(int size) {\n        songs = new Song[size];\n    }\n\n    public void set(int slot, Song song) {\n        songs[slot] = song;\n    }\n\n    public int totalSeconds() {\n        int total = 0;\n        for (int i = 0; i < songs.length; i++) {\n            total = total + songs[i].getSeconds();\n        }\n        return total;\n    }\n\n    @Override\n    public String toString() {\n        String result = \"\";\n        for (Song song : songs) {\n            if (song != null) {\n                result = result + song + \"\\n\";\n            }\n        }\n        return result + \"Total: \" + totalSeconds() + \" seconds\";\n    }\n}\n"
+       "public class Playlist {\n    private Song[] songs;  // the playlist's one field: an array of Songs\n\n    public Playlist(int size) {\n        songs = new Song[size];  // every slot starts as null\n    }\n\n    public void set(int slot, Song song) {\n        songs[slot] = song;\n    }\n\n    public int totalSeconds() {\n        int total = 0;\n        for (int i = 0; i < songs.length; i++) {\n            total = total + songs[i].getSeconds();\n        }\n        return total;\n    }\n\n    @Override\n    public String toString() {\n        String result = \"\";\n        for (Song song : songs) {  // for-each: song is each slot's value in turn\n            if (song != null) {  // skip the empty slots\n                result = result + song + \"\\n\";\n            }\n        }\n        return result + \"Total: \" + totalSeconds() + \" seconds\";\n    }\n}\n"
       ],
       [
        "PlaylistTester.java",
-       "public class PlaylistTester {\n    public static void main(String[] args) {\n        Playlist roadTrip = new Playlist(4);\n        roadTrip.set(0, new Song(\"Blue Hour\", \"The Lanterns\", 214));\n        roadTrip.set(1, new Song(\"Low Tide\", \"Mira Holt\", 187));\n        roadTrip.set(3, new Song(\"Northbound\", \"Kesh\", 240));\n\n        System.out.println(roadTrip);\n    }\n}\n"
+       "public class PlaylistTester {\n    public static void main(String[] args) {\n        Playlist roadTrip = new Playlist(4);\n        roadTrip.set(0, new Song(\"Blue Hour\", \"The Lanterns\", 214));\n        roadTrip.set(1, new Song(\"Low Tide\", \"Mira Holt\", 187));\n        roadTrip.set(3, new Song(\"Northbound\", \"Kesh\", 240));  // slot 2 is never filled\n\n        System.out.println(roadTrip);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -5454,11 +6018,11 @@ window.COURSE = {
       ],
       [
        "Playlist.java",
-       "public class Playlist {\n    private Song[] songs;\n\n    public Playlist(int size) {\n        songs = new Song[size];\n    }\n\n    public void set(int slot, Song song) {\n        songs[slot] = song;\n    }\n\n    public int totalSeconds() {\n        int total = 0;\n        for (int i = 0; i < songs.length; i++) {\n            if (songs[i] != null) {\n                total = total + songs[i].getSeconds();\n            }\n        }\n        return total;\n    }\n\n    @Override\n    public String toString() {\n        String result = \"\";\n        for (Song song : songs) {\n            if (song != null) {\n                result = result + song + \"\\n\";\n            }\n        }\n        return result + \"Total: \" + totalSeconds() + \" seconds\";\n    }\n}\n"
+       "public class Playlist {\n    private Song[] songs;  // the playlist's one field: an array of Songs\n\n    public Playlist(int size) {\n        songs = new Song[size];  // every slot starts as null\n    }\n\n    public void set(int slot, Song song) {\n        songs[slot] = song;\n    }\n\n    public int totalSeconds() {\n        int total = 0;\n        for (int i = 0; i < songs.length; i++) {\n            if (songs[i] != null) {\n                total = total + songs[i].getSeconds();\n            }\n        }\n        return total;\n    }\n\n    @Override\n    public String toString() {\n        String result = \"\";\n        for (Song song : songs) {  // for-each: song is each slot's value in turn\n            if (song != null) {  // skip the empty slots\n                result = result + song + \"\\n\";\n            }\n        }\n        return result + \"Total: \" + totalSeconds() + \" seconds\";\n    }\n}\n"
       ],
       [
        "PlaylistTester.java",
-       "public class PlaylistTester {\n    public static void main(String[] args) {\n        Playlist roadTrip = new Playlist(4);\n        roadTrip.set(0, new Song(\"Blue Hour\", \"The Lanterns\", 214));\n        roadTrip.set(1, new Song(\"Low Tide\", \"Mira Holt\", 187));\n        roadTrip.set(3, new Song(\"Northbound\", \"Kesh\", 240));\n\n        System.out.println(roadTrip);\n    }\n}\n"
+       "public class PlaylistTester {\n    public static void main(String[] args) {\n        Playlist roadTrip = new Playlist(4);\n        roadTrip.set(0, new Song(\"Blue Hour\", \"The Lanterns\", 214));\n        roadTrip.set(1, new Song(\"Low Tide\", \"Mira Holt\", 187));\n        roadTrip.set(3, new Song(\"Northbound\", \"Kesh\", 240));  // slot 2 is never filled\n\n        System.out.println(roadTrip);\n    }\n}\n"
       ]
      ],
      "fixedResult": {
@@ -5514,7 +6078,7 @@ window.COURSE = {
       ],
       [
        "Playlist.java",
-       "public class Playlist {\n    private Song[] songs;\n\n    public Playlist(int size) {\n        songs = new Song[size];\n    }\n\n    public void set(int slot, Song song) {\n        songs[slot] = song;\n    }\n\n    public int totalSeconds() {\n        int total = 0;\n        for (int i = 0; i < songs.length; i++) {\n            if (songs[i] != null) {\n                total = total + songs[i].getSeconds();\n            }\n        }\n        return total;\n    }\n\n    public Song find(String title) {\n        for (int i = 0; i < songs.length; i++) {\n            if (songs[i] [[check]] null && songs[i].getTitle().[[same]](title)) {\n                return songs[i];\n            }\n        }\n        return [[none]];\n    }\n\n    @Override\n    public String toString() {\n        String result = \"\";\n        for (Song song : songs) {\n            if (song != null) {\n                result = result + song + \"\\n\";\n            }\n        }\n        return result + \"Total: \" + totalSeconds() + \" seconds\";\n    }\n}\n"
+       "public class Playlist {\n    private Song[] songs;  // the playlist's one field: an array of Songs\n\n    public Playlist(int size) {\n        songs = new Song[size];  // every slot starts as null\n    }\n\n    public void set(int slot, Song song) {\n        songs[slot] = song;\n    }\n\n    public int totalSeconds() {\n        int total = 0;\n        for (int i = 0; i < songs.length; i++) {\n            if (songs[i] != null) {\n                total = total + songs[i].getSeconds();\n            }\n        }\n        return total;\n    }\n\n    public Song find(String title) {\n        for (int i = 0; i < songs.length; i++) {\n            if (songs[i] [[check]] null && songs[i].getTitle().[[same]](title)) {\n                return songs[i];\n            }\n        }\n        return [[none]];\n    }\n\n    @Override\n    public String toString() {\n        String result = \"\";\n        for (Song song : songs) {  // for-each: song is each slot's value in turn\n            if (song != null) {  // skip the empty slots\n                result = result + song + \"\\n\";\n            }\n        }\n        return result + \"Total: \" + totalSeconds() + \" seconds\";\n    }\n}\n"
       ],
       [
        "FindTester.java",
@@ -5622,6 +6186,69 @@ window.COURSE = {
      ],
      "answer": 2,
      "explain": "<code>new Song[5]</code> creates an array with 5 empty slots, each holding <code>null</code>. No <code>Song</code> constructor runs until you write <code>new Song(...)</code> for a slot."
+    },
+    {
+     "type": "quiz",
+     "id": "arrays-indexes",
+     "question": "<code>int[] laps = new int[3];</code> Which indexes can you use?",
+     "choices": [
+      "1, 2 and 3",
+      "0, 1, 2 and 3",
+      "0, 1 and 2",
+      "Any index: arrays grow as needed"
+     ],
+     "answer": 2,
+     "explain": "Indexes start at 0, so an array of length 3 ends at index 2. Index 3 throws <code>ArrayIndexOutOfBoundsException</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "arrays-null-slot",
+     "question": "Right after <code>Song[] songs = new Song[3];</code>, what does <code>songs[1]</code> hold?",
+     "choices": [
+      "<code>null</code>",
+      "An empty <code>Song</code>",
+      "0",
+      "A copy of <code>songs[0]</code>"
+     ],
+     "answer": 0,
+     "explain": "<code>new Song[3]</code> makes the slots, not the songs. Each slot is <code>null</code> until you store an object in it."
+    },
+    {
+     "type": "quiz",
+     "id": "arrays-npe-kind",
+     "question": "A loop calls <code>songs[i].getTitle()</code> and slot 2 is <code>null</code>. What happens?",
+     "choices": [
+      "The program doesn't compile",
+      "<code>getTitle()</code> returns an empty string",
+      "The loop skips slot 2 automatically",
+      "It compiles, then throws <code>NullPointerException</code> when it reaches slot 2"
+     ],
+     "answer": 3,
+     "explain": "The compiler can't know which slots are empty. At run time, calling a method on <code>null</code> throws the exception, which is why the loops check <code>!= null</code> first."
+    },
+    {
+     "type": "predict",
+     "id": "arrays-count",
+     "prompt": "Two of the four slots are filled. What does this print?",
+     "files": [
+      [
+       "Names.java",
+       "public class Names {\n    public static void main(String[] args) {\n        String[] names = new String[4];\n        names[0] = \"Ana\";\n        names[2] = \"Cy\";\n\n        int count = 0;\n        for (String name : names) {\n            if (name != null) {\n                count++;\n            }\n        }\n        System.out.println(count + \" of \" + names.length);\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "4 of 4",
+      "2 of 2",
+      "2 of 4",
+      "0 of 4"
+     ],
+     "answer": 2,
+     "result": {
+      "kind": "ok",
+      "command": "java Names",
+      "stdout": "2 of 4"
+     },
+     "explain": "<code>length</code> is the number of slots, 4, however many are filled. The loop counts only the slots that aren't <code>null</code>."
     },
     {
      "type": "h",
@@ -6471,7 +7098,7 @@ window.COURSE = {
       ],
       [
        "ParkingLot.java",
-       "public class ParkingLot {\n    private Car[] spots;\n    private String name;\n\n    public ParkingLot(String name) {\n        this.name = name;\n        spots = new Car[6];\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public int park(Car car) {\n        for (int i = 0; i < spots.length; i++) {\n            if (spots[i] [[empty]] null) {\n                spots[i] = [[what]];\n                return i;\n            }\n        }\n        return [[full]];\n    }\n\n    @Override\n    public String toString() {\n        int parked = 0;\n        for (int i = 0; i < spots.length; i++) {\n            if (spots[i] != null) {\n                parked++;\n            }\n        }\n        return \"\" + parked;\n    }\n}\n"
+       "public class ParkingLot {\n    // One slot per parking spot. An empty spot holds null.\n    private Car[] spots;\n    private String name;\n\n    public ParkingLot(String name) {\n        this.name = name;\n        spots = new Car[6];\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public int park(Car car) {\n        for (int i = 0; i < spots.length; i++) {\n            if (spots[i] [[empty]] null) {\n                spots[i] = [[what]];\n                return i;\n            }\n        }\n        return [[full]];\n    }\n\n    @Override\n    public String toString() {\n        // Count the spots that hold a car.\n        int parked = 0;\n        for (int i = 0; i < spots.length; i++) {\n            if (spots[i] != null) {\n                parked++;\n            }\n        }\n        return \"\" + parked;\n    }\n}\n"
       ],
       [
        "ParkingLotTester.java",
@@ -6505,7 +7132,7 @@ window.COURSE = {
          "result": {
           "kind": "compile",
           "command": "javac Car.java ParkingLot.java ParkingLotTester.java",
-          "text": "ParkingLot.java:16: error: incompatible types: Car cannot be converted to boolean\n            if (spots[i] = null) {\n                         ^\n1 error"
+          "text": "ParkingLot.java:17: error: incompatible types: Car cannot be converted to boolean\n            if (spots[i] = null) {\n                         ^\n1 error"
          }
         }
        ],
@@ -6526,7 +7153,7 @@ window.COURSE = {
          "result": {
           "kind": "compile",
           "command": "javac Car.java ParkingLot.java ParkingLotTester.java",
-          "text": "ParkingLot.java:17: error: cannot find symbol\n                spots[i] = Car;\n                           ^\n  symbol:   variable Car\n  location: class ParkingLot\n1 error"
+          "text": "ParkingLot.java:18: error: cannot find symbol\n                spots[i] = Car;\n                           ^\n  symbol:   variable Car\n  location: class ParkingLot\n1 error"
          }
         },
         {
@@ -6536,7 +7163,7 @@ window.COURSE = {
          "result": {
           "kind": "compile",
           "command": "javac Car.java ParkingLot.java ParkingLotTester.java",
-          "text": "ParkingLot.java:17: error: constructor Car in class Car cannot be applied to given types;\n                spots[i] = new Car();\n                           ^\n  required: String,String\n  found:    no arguments\n  reason: actual and formal argument lists differ in length\n1 error"
+          "text": "ParkingLot.java:18: error: constructor Car in class Car cannot be applied to given types;\n                spots[i] = new Car();\n                           ^\n  required: String,String\n  found:    no arguments\n  reason: actual and formal argument lists differ in length\n1 error"
          }
         }
        ],
@@ -6591,7 +7218,7 @@ window.COURSE = {
       ],
       [
        "ParkingLot.java",
-       "public class ParkingLot {\n    private Car[] spots;\n    private String name;\n\n    public ParkingLot(String name) {\n        this.name = name;\n        spots = new Car[6];\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public int park(Car car) {\n        for (int i = 0; i < spots.length; i++) {\n            if (spots[i] == null) {\n                spots[i] = car;\n                return i;\n            }\n        }\n        return -1;\n    }\n\n    public Car leave(int spot) {\n        if (spot < 0 || spot >= [[len]]) {\n            return null;\n        }\n        Car gone = spots[spot];\n        spots[spot] = [[clear]];\n        return [[back]];\n    }\n\n    @Override\n    public String toString() {\n        int parked = 0;\n        for (int i = 0; i < spots.length; i++) {\n            if (spots[i] != null) {\n                parked++;\n            }\n        }\n        return \"\" + parked;\n    }\n}\n"
+       "public class ParkingLot {\n    // One slot per parking spot. An empty spot holds null.\n    private Car[] spots;\n    private String name;\n\n    public ParkingLot(String name) {\n        this.name = name;\n        spots = new Car[6];\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    // Puts the car in the first empty spot and reports which one. -1 means the lot is full.\n    public int park(Car car) {\n        for (int i = 0; i < spots.length; i++) {\n            if (spots[i] == null) {\n                spots[i] = car;\n                return i;  // stop at the first empty spot\n            }\n        }\n        return -1;\n    }\n\n    public Car leave(int spot) {\n        if (spot < 0 || spot >= [[len]]) {\n            return null;\n        }\n        Car gone = spots[spot];\n        spots[spot] = [[clear]];\n        return [[back]];\n    }\n\n    @Override\n    public String toString() {\n        // Count the spots that hold a car.\n        int parked = 0;\n        for (int i = 0; i < spots.length; i++) {\n            if (spots[i] != null) {\n                parked++;\n            }\n        }\n        return \"\" + parked;\n    }\n}\n"
       ],
       [
        "ParkingLotTester.java",
@@ -6615,7 +7242,7 @@ window.COURSE = {
          "result": {
           "kind": "compile",
           "command": "javac Car.java ParkingLot.java ParkingLotTester.java",
-          "text": "ParkingLot.java:25: error: cannot find symbol\n        if (spot < 0 || spot >= spots.length()) {\n                                     ^\n  symbol:   method length()\n  location: variable spots of type Car[]\n1 error"
+          "text": "ParkingLot.java:27: error: cannot find symbol\n        if (spot < 0 || spot >= spots.length()) {\n                                     ^\n  symbol:   method length()\n  location: variable spots of type Car[]\n1 error"
          }
         },
         {
@@ -6625,7 +7252,7 @@ window.COURSE = {
          "result": {
           "kind": "compile",
           "command": "javac Car.java ParkingLot.java ParkingLotTester.java",
-          "text": "ParkingLot.java:25: error: cannot find symbol\n        if (spot < 0 || spot >= spots.size()) {\n                                     ^\n  symbol:   method size()\n  location: variable spots of type Car[]\n1 error"
+          "text": "ParkingLot.java:27: error: cannot find symbol\n        if (spot < 0 || spot >= spots.size()) {\n                                     ^\n  symbol:   method size()\n  location: variable spots of type Car[]\n1 error"
          }
         }
        ],
@@ -6646,7 +7273,7 @@ window.COURSE = {
          "result": {
           "kind": "compile",
           "command": "javac Car.java ParkingLot.java ParkingLotTester.java",
-          "text": "ParkingLot.java:29: error: incompatible types: int cannot be converted to Car\n        spots[spot] = 0;\n                      ^\n1 error"
+          "text": "ParkingLot.java:31: error: incompatible types: int cannot be converted to Car\n        spots[spot] = 0;\n                      ^\n1 error"
          }
         }
        ],
@@ -6694,7 +7321,7 @@ window.COURSE = {
      "files": [
       [
        "ParkingLot.java",
-       "public class ParkingLot {\n    private Car[] spots;\n    private String name;\n\n    public ParkingLot(String name) {\n        this.name = name;\n        spots = new Car[6];\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public int park(Car car) {\n        for (int i = 0; i < spots.length; i++) {\n            if (spots[i] == null) {\n                spots[i] = car;\n                return i;\n            }\n        }\n        return -1;\n    }\n\n    public Car leave(int spot) {\n        if (spot < 0 || spot >= spots.length) {\n            return null;\n        }\n        Car gone = spots[spot];\n        spots[spot] = null;\n        return gone;\n    }\n\n    @Override\n    public String toString() {\n        int parked = 0;\n        for (int i = 0; i < spots.length; i++) {\n            if (spots[i] != null) {\n                parked++;\n            }\n        }\n        return \"\" + parked;\n    }\n}\n"
+       "public class ParkingLot {\n    // One slot per parking spot. An empty spot holds null.\n    private Car[] spots;\n    private String name;\n\n    public ParkingLot(String name) {\n        this.name = name;\n        spots = new Car[6];\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    // Puts the car in the first empty spot and reports which one. -1 means the lot is full.\n    public int park(Car car) {\n        for (int i = 0; i < spots.length; i++) {\n            if (spots[i] == null) {\n                spots[i] = car;\n                return i;  // stop at the first empty spot\n            }\n        }\n        return -1;\n    }\n\n    // Empties a spot and hands back the car that was in it.\n    public Car leave(int spot) {\n        if (spot < 0 || spot >= spots.length) {\n            return null;\n        }\n        // Remember the car before the spot is cleared, or there would be nothing to return.\n        Car gone = spots[spot];\n        spots[spot] = null;\n        return gone;\n    }\n\n    @Override\n    public String toString() {\n        // Count the spots that hold a car.\n        int parked = 0;\n        for (int i = 0; i < spots.length; i++) {\n            if (spots[i] != null) {\n                parked++;\n            }\n        }\n        return \"\" + parked;\n    }\n}\n"
       ]
      ],
      "result": {
@@ -6717,7 +7344,7 @@ window.COURSE = {
       ],
       [
        "ParkingLot.java",
-       "public class ParkingLot {\n    private Car[] spots;\n    private String name;\n\n    public ParkingLot(String name) {\n        this.name = name;\n        spots = new Car[6];\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public int park(Car car) {\n        for (int i = 0; i < spots.length; i++) {\n            if (spots[i] == null) {\n                spots[i] = car;\n                return i;\n            }\n        }\n        return -1;\n    }\n\n    public Car leave(int spot) {\n        if (spot < 0 || spot >= spots.length) {\n            return null;\n        }\n        Car gone = spots[spot];\n        spots[spot] = null;\n        return gone;\n    }\n\n    @Override\n    public String toString() {\n        int parked = 0;\n        for (int i = 0; i < spots.length; i++) {\n            if (spots[i] != null) {\n                parked++;\n            }\n        }\n        return \"\" + parked;\n    }\n}\n"
+       "public class ParkingLot {\n    // One slot per parking spot. An empty spot holds null.\n    private Car[] spots;\n    private String name;\n\n    public ParkingLot(String name) {\n        this.name = name;\n        spots = new Car[6];\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    // Puts the car in the first empty spot and reports which one. -1 means the lot is full.\n    public int park(Car car) {\n        for (int i = 0; i < spots.length; i++) {\n            if (spots[i] == null) {\n                spots[i] = car;\n                return i;  // stop at the first empty spot\n            }\n        }\n        return -1;\n    }\n\n    // Empties a spot and hands back the car that was in it.\n    public Car leave(int spot) {\n        if (spot < 0 || spot >= spots.length) {\n            return null;\n        }\n        // Remember the car before the spot is cleared, or there would be nothing to return.\n        Car gone = spots[spot];\n        spots[spot] = null;\n        return gone;\n    }\n\n    @Override\n    public String toString() {\n        // Count the spots that hold a car.\n        int parked = 0;\n        for (int i = 0; i < spots.length; i++) {\n            if (spots[i] != null) {\n                parked++;\n            }\n        }\n        return \"\" + parked;\n    }\n}\n"
       ],
       [
        "ParkingLotTester.java",
@@ -6755,11 +7382,11 @@ window.COURSE = {
       ],
       [
        "ParkingLot.java",
-       "public class ParkingLot {\n    private Car[] spots;\n    private String name;\n\n    public ParkingLot(String name) {\n        this.name = name;\n        spots = new Car[6];\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public int park(Car car) {\n        for (int i = 0; i < spots.length; i++) {\n            if (spots[i] == null) {\n                spots[i] = car;\n                return i;\n            }\n        }\n        return -1;\n    }\n\n    public Car leave(int spot) {\n        if (spot < 0 || spot >= spots.length) {\n            return null;\n        }\n        Car gone = spots[spot];\n        spots[spot] = null;\n        return gone;\n    }\n\n    public int findPlate(String plate) {\n        for (int i = 0; i < spots.length; i++) {\n            if (spots[i] != null && spots[i].getPlate().equals(plate)) {\n                return i;\n            }\n        }\n        return -1;\n    }\n\n    @Override\n    public String toString() {\n        int parked = 0;\n        for (int i = 0; i < spots.length; i++) {\n            if (spots[i] != null) {\n                parked++;\n            }\n        }\n        return \"\" + parked;\n    }\n}\n"
+       "public class ParkingLot {\n    // One slot per parking spot. An empty spot holds null.\n    private Car[] spots;\n    private String name;\n\n    public ParkingLot(String name) {\n        this.name = name;\n        spots = new Car[6];\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    // Puts the car in the first empty spot and reports which one. -1 means the lot is full.\n    public int park(Car car) {\n        for (int i = 0; i < spots.length; i++) {\n            if (spots[i] == null) {\n                spots[i] = car;\n                return i;  // stop at the first empty spot\n            }\n        }\n        return -1;\n    }\n\n    // Empties a spot and hands back the car that was in it.\n    public Car leave(int spot) {\n        if (spot < 0 || spot >= spots.length) {\n            return null;\n        }\n        // Remember the car before the spot is cleared, or there would be nothing to return.\n        Car gone = spots[spot];\n        spots[spot] = null;\n        return gone;\n    }\n\n    // Searches every spot. The null check comes first, so getPlate() is never called on an empty spot.\n    public int findPlate(String plate) {\n        for (int i = 0; i < spots.length; i++) {\n            if (spots[i] != null && spots[i].getPlate().equals(plate)) {\n                return i;\n            }\n        }\n        return -1;\n    }\n\n    @Override\n    public String toString() {\n        // Count the spots that hold a car.\n        int parked = 0;\n        for (int i = 0; i < spots.length; i++) {\n            if (spots[i] != null) {\n                parked++;\n            }\n        }\n        return \"\" + parked;\n    }\n}\n"
       ],
       [
        "FindTester.java",
-       "public class FindTester {\n    public static void main(String[] args) {\n        ParkingLot lot = new ParkingLot(\"Elm Street Garage\");\n        lot.park(new Car(\"ME-4411\", \"Civic\"));\n        lot.park(new Car(\"NH-2090\", \"Outback\"));\n\n        System.out.println(lot.findPlate(\"NH-2090\"));\n        System.out.println(lot.findPlate(\"ZZ-0000\"));\n    }\n}\n"
+       "public class FindTester {\n    public static void main(String[] args) {\n        ParkingLot lot = new ParkingLot(\"Elm Street Garage\");\n        lot.park(new Car(\"ME-4411\", \"Civic\"));\n        lot.park(new Car(\"NH-2090\", \"Outback\"));\n\n        System.out.println(lot.findPlate(\"NH-2090\"));  // parked second, so it is in spot 1\n        System.out.println(lot.findPlate(\"ZZ-0000\"));  // not in the lot\n    }\n}\n"
       ]
      ],
      "result": {
@@ -6771,6 +7398,58 @@ window.COURSE = {
      "collapsed": true,
      "caption": "One possible solution",
      "after": null
+    },
+    {
+     "type": "quiz",
+     "id": "parking-return-in-loop",
+     "question": "In <code>park</code>, why is <code>return i;</code> inside the loop, right after <code>spots[i] = car;</code>?",
+     "choices": [
+      "So the method stops at the first empty spot instead of putting the car in every empty spot",
+      "Because every loop must contain a <code>return</code>",
+      "To make the loop start again",
+      "It makes no difference where it goes"
+     ],
+     "answer": 0,
+     "explain": "<code>return</code> ends the method at once. Without it, the loop would carry on and store the same car in all the remaining empty spots."
+    },
+    {
+     "type": "quiz",
+     "id": "parking-minus-one",
+     "question": "Why does <code>park</code> return -1 when the lot is full?",
+     "choices": [
+      "Because the lot has -1 spots left",
+      "-1 is the default value of an <code>int</code>",
+      "It can never be a real spot number, so the caller can tell that parking failed",
+      "Java requires it"
+     ],
+     "answer": 2,
+     "explain": "Real spot numbers are 0 to 5. Returning a value outside that range is a common way to say \"not found\" or \"no room\"."
+    },
+    {
+     "type": "quiz",
+     "id": "parking-save-first",
+     "question": "In <code>leave</code>, why is the car stored in a variable before <code>spots[spot] = null;</code>?",
+     "choices": [
+      "To make a copy of the car",
+      "Because once the spot is set to <code>null</code>, the array no longer refers to the car, so there'd be nothing to return",
+      "Because <code>null</code> can't be assigned to an array slot",
+      "To check whether the lot is full"
+     ],
+     "answer": 1,
+     "explain": "The variable <code>gone</code> keeps hold of the car after the spot is cleared, so the method can hand it back."
+    },
+    {
+     "type": "quiz",
+     "id": "parking-range",
+     "question": "The lot has 6 spots. Which values of <code>spot</code> pass the check <code>spot &lt; 0 || spot &gt;= spots.length</code> (that is, make it true and get rejected)?",
+     "choices": [
+      "0 and 5",
+      "Only negative numbers",
+      "1 to 6",
+      "Anything below 0, and anything from 6 upwards"
+     ],
+     "answer": 3,
+     "explain": "Valid spots are 0 to 5. The check is true for everything else, and <code>leave</code> returns <code>null</code> before touching the array."
     },
     {
      "type": "h",
@@ -7371,11 +8050,11 @@ window.COURSE = {
      "files": [
       [
        "Dog.java",
-       "public class Dog {\n    private String name;\n\n    public Dog(String name) {\n        this.name = name;\n    }\n\n    public void eat() {\n        System.out.println(name + \" is eating.\");\n    }\n\n    public void fetch() {\n        System.out.println(name + \" fetches the ball.\");\n    }\n}\n"
+       "public class Dog {\n    // The field, the constructor and eat() are exactly the same in Dog and in Cat.\n    private String name;\n\n    public Dog(String name) {\n        this.name = name;\n    }\n\n    public void eat() {\n        System.out.println(name + \" is eating.\");\n    }\n\n    public void fetch() {\n        System.out.println(name + \" fetches the ball.\");\n    }\n}\n"
       ],
       [
        "Cat.java",
-       "public class Cat {\n    private String name;\n\n    public Cat(String name) {\n        this.name = name;\n    }\n\n    public void eat() {\n        System.out.println(name + \" is eating.\");\n    }\n\n    public void climb() {\n        System.out.println(name + \" climbs the shelf.\");\n    }\n}\n"
+       "public class Cat {\n    private String name;\n\n    public Cat(String name) {\n        this.name = name;\n    }\n\n    public void eat() {\n        System.out.println(name + \" is eating.\");\n    }\n\n    // Only this method is different from Dog.\n    public void climb() {\n        System.out.println(name + \" climbs the shelf.\");\n    }\n}\n"
       ],
       [
        "PetTester.java",
@@ -7405,15 +8084,15 @@ window.COURSE = {
      "files": [
       [
        "Animal.java",
-       "public class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void eat() {\n        System.out.println(name + \" is eating.\");\n    }\n}\n"
+       "// The superclass: what every animal has in common is written once, here.\npublic class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void eat() {\n        System.out.println(name + \" is eating.\");\n    }\n}\n"
       ],
       [
        "Dog.java",
-       "public class Dog extends Animal {\n    public Dog(String name) {\n        super(name);\n    }\n\n    public void fetch() {\n        System.out.println(getName() + \" fetches the ball.\");\n    }\n}\n"
+       "// extends: a Dog is an Animal. It gets getName() and eat() without repeating them.\npublic class Dog extends Animal {\n    public Dog(String name) {\n        // Pass the name up to Animal's constructor, which stores it.\n        super(name);\n    }\n\n    // Only dogs fetch, so this method is written here and not in Animal.\n    public void fetch() {\n        System.out.println(getName() + \" fetches the ball.\");\n    }\n}\n"
       ],
       [
        "AnimalTester.java",
-       "public class AnimalTester {\n    public static void main(String[] args) {\n        Dog rex = new Dog(\"Rex\");\n        rex.eat();\n        rex.fetch();\n\n        Animal generic = new Animal(\"Generic\");\n        generic.eat();\n    }\n}\n"
+       "public class AnimalTester {\n    public static void main(String[] args) {\n        Dog rex = new Dog(\"Rex\");\n        // eat() isn't written in Dog. It is inherited from Animal.\n        rex.eat();\n        rex.fetch();\n\n        // A plain Animal can eat, but it has no fetch method.\n        Animal generic = new Animal(\"Generic\");\n        generic.eat();\n    }\n}\n"
       ]
      ],
      "result": {
@@ -7459,21 +8138,21 @@ window.COURSE = {
      "files": [
       [
        "Animal.java",
-       "public class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void eat() {\n        System.out.println(name + \" is eating.\");\n    }\n}\n"
+       "// The superclass: what every animal has in common is written once, here.\npublic class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void eat() {\n        System.out.println(name + \" is eating.\");\n    }\n}\n"
       ],
       [
        "Dog.java",
-       "public class Dog extends Animal {\n    public Dog(String name) {\n        super(name);\n    }\n\n    public void fetch() {\n        System.out.println(name + \" fetches the ball.\");\n    }\n}\n"
+       "// extends: a Dog is an Animal. It gets getName() and eat() without repeating them.\npublic class Dog extends Animal {\n    public Dog(String name) {\n        // Pass the name up to Animal's constructor, which stores it.\n        super(name);\n    }\n\n    // Only dogs fetch, so this method is written here and not in Animal.\n    public void fetch() {\n        System.out.println(name + \" fetches the ball.\");\n    }\n}\n"
       ],
       [
        "AnimalTester.java",
-       "public class AnimalTester {\n    public static void main(String[] args) {\n        Dog rex = new Dog(\"Rex\");\n        rex.eat();\n        rex.fetch();\n\n        Animal generic = new Animal(\"Generic\");\n        generic.eat();\n    }\n}\n"
+       "public class AnimalTester {\n    public static void main(String[] args) {\n        Dog rex = new Dog(\"Rex\");\n        // eat() isn't written in Dog. It is inherited from Animal.\n        rex.eat();\n        rex.fetch();\n\n        // A plain Animal can eat, but it has no fetch method.\n        Animal generic = new Animal(\"Generic\");\n        generic.eat();\n    }\n}\n"
       ]
      ],
      "result": {
       "kind": "compile",
       "command": "javac Animal.java AnimalTester.java Dog.java",
-      "text": "Dog.java:7: error: name has private access in Animal\n        System.out.println(name + \" fetches the ball.\");\n                           ^\n1 error"
+      "text": "Dog.java:10: error: name has private access in Animal\n        System.out.println(name + \" fetches the ball.\");\n                           ^\n1 error"
      },
      "question": "What's the best fix?",
      "choices": [
@@ -7487,15 +8166,15 @@ window.COURSE = {
      "fixedFiles": [
       [
        "Animal.java",
-       "public class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void eat() {\n        System.out.println(name + \" is eating.\");\n    }\n}\n"
+       "// The superclass: what every animal has in common is written once, here.\npublic class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void eat() {\n        System.out.println(name + \" is eating.\");\n    }\n}\n"
       ],
       [
        "Dog.java",
-       "public class Dog extends Animal {\n    public Dog(String name) {\n        super(name);\n    }\n\n    public void fetch() {\n        System.out.println(getName() + \" fetches the ball.\");\n    }\n}\n"
+       "// extends: a Dog is an Animal. It gets getName() and eat() without repeating them.\npublic class Dog extends Animal {\n    public Dog(String name) {\n        // Pass the name up to Animal's constructor, which stores it.\n        super(name);\n    }\n\n    // Only dogs fetch, so this method is written here and not in Animal.\n    public void fetch() {\n        System.out.println(getName() + \" fetches the ball.\");\n    }\n}\n"
       ],
       [
        "AnimalTester.java",
-       "public class AnimalTester {\n    public static void main(String[] args) {\n        Dog rex = new Dog(\"Rex\");\n        rex.eat();\n        rex.fetch();\n\n        Animal generic = new Animal(\"Generic\");\n        generic.eat();\n    }\n}\n"
+       "public class AnimalTester {\n    public static void main(String[] args) {\n        Dog rex = new Dog(\"Rex\");\n        // eat() isn't written in Dog. It is inherited from Animal.\n        rex.eat();\n        rex.fetch();\n\n        // A plain Animal can eat, but it has no fetch method.\n        Animal generic = new Animal(\"Generic\");\n        generic.eat();\n    }\n}\n"
       ]
      ],
      "fixedResult": {
@@ -7516,7 +8195,7 @@ window.COURSE = {
      "files": [
       [
        "Animal.java",
-       "public class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void eat() {\n        System.out.println(name + \" is eating.\");\n    }\n}\n"
+       "// The superclass: what every animal has in common is written once, here.\npublic class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void eat() {\n        System.out.println(name + \" is eating.\");\n    }\n}\n"
       ],
       [
        "Cat.java",
@@ -7637,11 +8316,11 @@ window.COURSE = {
      "files": [
       [
        "Animal.java",
-       "public class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void eat() {\n        System.out.println(name + \" is eating.\");\n    }\n}\n"
+       "// The superclass: what every animal has in common is written once, here.\npublic class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void eat() {\n        System.out.println(name + \" is eating.\");\n    }\n}\n"
       ],
       [
        "Dog.java",
-       "public class Dog extends Animal {\n    public Dog(String name) {\n        super(name);\n    }\n\n    public void fetch() {\n        System.out.println(getName() + \" fetches the ball.\");\n    }\n}\n"
+       "// extends: a Dog is an Animal. It gets getName() and eat() without repeating them.\npublic class Dog extends Animal {\n    public Dog(String name) {\n        // Pass the name up to Animal's constructor, which stores it.\n        super(name);\n    }\n\n    // Only dogs fetch, so this method is written here and not in Animal.\n    public void fetch() {\n        System.out.println(getName() + \" fetches the ball.\");\n    }\n}\n"
       ],
       [
        "AnimalTester.java",
@@ -7665,11 +8344,11 @@ window.COURSE = {
      "fixedFiles": [
       [
        "Animal.java",
-       "public class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void eat() {\n        System.out.println(name + \" is eating.\");\n    }\n}\n"
+       "// The superclass: what every animal has in common is written once, here.\npublic class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void eat() {\n        System.out.println(name + \" is eating.\");\n    }\n}\n"
       ],
       [
        "Dog.java",
-       "public class Dog extends Animal {\n    public Dog(String name) {\n        super(name);\n    }\n\n    public void fetch() {\n        System.out.println(getName() + \" fetches the ball.\");\n    }\n}\n"
+       "// extends: a Dog is an Animal. It gets getName() and eat() without repeating them.\npublic class Dog extends Animal {\n    public Dog(String name) {\n        // Pass the name up to Animal's constructor, which stores it.\n        super(name);\n    }\n\n    // Only dogs fetch, so this method is written here and not in Animal.\n    public void fetch() {\n        System.out.println(getName() + \" fetches the ball.\");\n    }\n}\n"
       ],
       [
        "AnimalTester.java",
@@ -7707,6 +8386,45 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "A square is a shape. A wheel is part of a car, a garage holds cars and a playlist holds songs. Those are \"has-a\" relationships, which are better modeled with fields, like the manager classes in the OOP units."
+    },
+    {
+     "type": "quiz",
+     "id": "ext-inherits",
+     "question": "<code>Dog extends Animal</code>, and <code>Animal</code> has public methods <code>getName()</code> and <code>eat()</code>. Which calls work on a <code>Dog</code> object?",
+     "choices": [
+      "Only <code>fetch()</code>",
+      "<code>getName()</code>, <code>eat()</code> and <code>fetch()</code>",
+      "Only <code>getName()</code> and <code>eat()</code>",
+      "None, until <code>Dog</code> rewrites them"
+     ],
+     "answer": 1,
+     "explain": "A subclass has everything public from its superclass, plus whatever it adds."
+    },
+    {
+     "type": "quiz",
+     "id": "ext-private-why",
+     "question": "<code>Animal</code> has <code>private String name;</code>. Inside <code>Dog</code>, how can a method read the dog's name?",
+     "choices": [
+      "With <code>name</code>, because <code>Dog</code> inherits it",
+      "With <code>Animal.name</code>",
+      "With <code>getName()</code>",
+      "It can't be read at all"
+     ],
+     "answer": 2,
+     "explain": "The field is part of every <code>Dog</code> object, but <code>private</code> means only code written inside <code>Animal</code> can use it by name. <code>Dog</code> goes through the public getter."
+    },
+    {
+     "type": "quiz",
+     "id": "ext-why",
+     "question": "What is the main reason to move shared code into a superclass?",
+     "choices": [
+      "Programs run faster",
+      "The shared code is written once, so there's one place to fix or change it",
+      "Subclasses no longer need constructors",
+      "It makes all fields public"
+     ],
+     "answer": 1,
+     "explain": "With <code>eat()</code> copied into <code>Dog</code> and <code>Cat</code>, every change has to be made twice. In <code>Animal</code>, it's made once and both inherit it."
     },
     {
      "type": "h",
@@ -7930,11 +8648,11 @@ window.COURSE = {
       ],
       [
        "Employee.java",
-       "public class Employee extends Person {\n    private double salary;\n\n    public Employee(String name, int age, double salary) {\n        super(name, age);\n        this.salary = salary;\n    }\n\n    public double getSalary() {\n        return salary;\n    }\n}\n"
+       "public class Employee extends Person {\n    // The one field Employee adds. name and age belong to the Person part of the object.\n    private double salary;\n\n    // Person's constructor sets name and age (through super). Employee sets only its own field.\n    public Employee(String name, int age, double salary) {\n        super(name, age);\n        this.salary = salary;\n    }\n\n    public double getSalary() {\n        return salary;\n    }\n}\n"
       ],
       [
        "EmployeeTester.java",
-       "public class EmployeeTester {\n    public static void main(String[] args) {\n        Employee jo = new Employee(\"Jo\", 34, 52000.0);\n        System.out.println(jo.getName() + \", \" + jo.getAge());\n        System.out.println(\"Salary: \" + jo.getSalary());\n    }\n}\n"
+       "public class EmployeeTester {\n    public static void main(String[] args) {\n        Employee jo = new Employee(\"Jo\", 34, 52000.0);\n        // getName() and getAge() are inherited from Person.\n        System.out.println(jo.getName() + \", \" + jo.getAge());\n        System.out.println(\"Salary: \" + jo.getSalary());\n    }\n}\n"
       ]
      ],
      "result": {
@@ -8018,17 +8736,17 @@ window.COURSE = {
       ],
       [
        "Employee.java",
-       "public class Employee extends Person {\n    private double salary;\n\n    public Employee(String name, int age, double salary) {\n        this.salary = salary;\n    }\n\n    public double getSalary() {\n        return salary;\n    }\n}\n"
+       "public class Employee extends Person {\n    // The one field Employee adds. name and age belong to the Person part of the object.\n    private double salary;\n\n    // Person's constructor sets name and age (through super). Employee sets only its own field.\n    public Employee(String name, int age, double salary) {\n        this.salary = salary;\n    }\n\n    public double getSalary() {\n        return salary;\n    }\n}\n"
       ],
       [
        "EmployeeTester.java",
-       "public class EmployeeTester {\n    public static void main(String[] args) {\n        Employee jo = new Employee(\"Jo\", 34, 52000.0);\n        System.out.println(jo.getName() + \", \" + jo.getAge());\n        System.out.println(\"Salary: \" + jo.getSalary());\n    }\n}\n"
+       "public class EmployeeTester {\n    public static void main(String[] args) {\n        Employee jo = new Employee(\"Jo\", 34, 52000.0);\n        // getName() and getAge() are inherited from Person.\n        System.out.println(jo.getName() + \", \" + jo.getAge());\n        System.out.println(\"Salary: \" + jo.getSalary());\n    }\n}\n"
       ]
      ],
      "result": {
       "kind": "compile",
       "command": "javac Employee.java EmployeeTester.java Person.java",
-      "text": "Employee.java:4: error: constructor Person in class Person cannot be applied to given types;\n    public Employee(String name, int age, double salary) {\n                                                         ^\n  required: String,int\n  found:    no arguments\n  reason: actual and formal argument lists differ in length\n1 error"
+      "text": "Employee.java:6: error: constructor Person in class Person cannot be applied to given types;\n    public Employee(String name, int age, double salary) {\n                                                         ^\n  required: String,int\n  found:    no arguments\n  reason: actual and formal argument lists differ in length\n1 error"
      },
      "question": "Why does the compiler talk about <code>Person</code>'s constructor when the mistake is in <code>Employee</code>?",
      "choices": [
@@ -8046,11 +8764,11 @@ window.COURSE = {
       ],
       [
        "Employee.java",
-       "public class Employee extends Person {\n    private double salary;\n\n    public Employee(String name, int age, double salary) {\n        super(name, age);\n        this.salary = salary;\n    }\n\n    public double getSalary() {\n        return salary;\n    }\n}\n"
+       "public class Employee extends Person {\n    // The one field Employee adds. name and age belong to the Person part of the object.\n    private double salary;\n\n    // Person's constructor sets name and age (through super). Employee sets only its own field.\n    public Employee(String name, int age, double salary) {\n        super(name, age);\n        this.salary = salary;\n    }\n\n    public double getSalary() {\n        return salary;\n    }\n}\n"
       ],
       [
        "EmployeeTester.java",
-       "public class EmployeeTester {\n    public static void main(String[] args) {\n        Employee jo = new Employee(\"Jo\", 34, 52000.0);\n        System.out.println(jo.getName() + \", \" + jo.getAge());\n        System.out.println(\"Salary: \" + jo.getSalary());\n    }\n}\n"
+       "public class EmployeeTester {\n    public static void main(String[] args) {\n        Employee jo = new Employee(\"Jo\", 34, 52000.0);\n        // getName() and getAge() are inherited from Person.\n        System.out.println(jo.getName() + \", \" + jo.getAge());\n        System.out.println(\"Salary: \" + jo.getSalary());\n    }\n}\n"
       ]
      ],
      "fixedResult": {
@@ -8070,17 +8788,17 @@ window.COURSE = {
       ],
       [
        "Employee.java",
-       "public class Employee extends Person {\n    private double salary;\n\n    public Employee(String name, int age, double salary) {\n        this.salary = salary;\n        super(name, age);\n    }\n\n    public double getSalary() {\n        return salary;\n    }\n}\n"
+       "public class Employee extends Person {\n    // The one field Employee adds. name and age belong to the Person part of the object.\n    private double salary;\n\n    // Person's constructor sets name and age (through super). Employee sets only its own field.\n    public Employee(String name, int age, double salary) {\n        this.salary = salary;\n        super(name, age);\n    }\n\n    public double getSalary() {\n        return salary;\n    }\n}\n"
       ],
       [
        "EmployeeTester.java",
-       "public class EmployeeTester {\n    public static void main(String[] args) {\n        Employee jo = new Employee(\"Jo\", 34, 52000.0);\n        System.out.println(jo.getName() + \", \" + jo.getAge());\n        System.out.println(\"Salary: \" + jo.getSalary());\n    }\n}\n"
+       "public class EmployeeTester {\n    public static void main(String[] args) {\n        Employee jo = new Employee(\"Jo\", 34, 52000.0);\n        // getName() and getAge() are inherited from Person.\n        System.out.println(jo.getName() + \", \" + jo.getAge());\n        System.out.println(\"Salary: \" + jo.getSalary());\n    }\n}\n"
       ]
      ],
      "result": {
       "kind": "compile",
       "command": "javac Employee.java EmployeeTester.java Person.java",
-      "text": "Employee.java:6: error: call to super must be first statement in constructor\n        super(name, age);\n             ^\n1 error"
+      "text": "Employee.java:8: error: call to super must be first statement in constructor\n        super(name, age);\n             ^\n1 error"
      },
      "question": "How do you fix it?",
      "choices": [
@@ -8098,11 +8816,11 @@ window.COURSE = {
       ],
       [
        "Employee.java",
-       "public class Employee extends Person {\n    private double salary;\n\n    public Employee(String name, int age, double salary) {\n        super(name, age);\n        this.salary = salary;\n    }\n\n    public double getSalary() {\n        return salary;\n    }\n}\n"
+       "public class Employee extends Person {\n    // The one field Employee adds. name and age belong to the Person part of the object.\n    private double salary;\n\n    // Person's constructor sets name and age (through super). Employee sets only its own field.\n    public Employee(String name, int age, double salary) {\n        super(name, age);\n        this.salary = salary;\n    }\n\n    public double getSalary() {\n        return salary;\n    }\n}\n"
       ],
       [
        "EmployeeTester.java",
-       "public class EmployeeTester {\n    public static void main(String[] args) {\n        Employee jo = new Employee(\"Jo\", 34, 52000.0);\n        System.out.println(jo.getName() + \", \" + jo.getAge());\n        System.out.println(\"Salary: \" + jo.getSalary());\n    }\n}\n"
+       "public class EmployeeTester {\n    public static void main(String[] args) {\n        Employee jo = new Employee(\"Jo\", 34, 52000.0);\n        // getName() and getAge() are inherited from Person.\n        System.out.println(jo.getName() + \", \" + jo.getAge());\n        System.out.println(\"Salary: \" + jo.getSalary());\n    }\n}\n"
       ]
      ],
      "fixedResult": {
@@ -8132,7 +8850,7 @@ window.COURSE = {
       ],
       [
        "Employee.java",
-       "public class Employee extends Person {\n    private double salary;\n\n    public Employee(String name, int age, double salary) {\n        super(name, age);\n        this.salary = salary;\n    }\n\n    public double getSalary() {\n        return salary;\n    }\n}\n"
+       "public class Employee extends Person {\n    // The one field Employee adds. name and age belong to the Person part of the object.\n    private double salary;\n\n    // Person's constructor sets name and age (through super). Employee sets only its own field.\n    public Employee(String name, int age, double salary) {\n        super(name, age);\n        this.salary = salary;\n    }\n\n    public double getSalary() {\n        return salary;\n    }\n}\n"
       ],
       [
        "Manager.java",
@@ -8217,6 +8935,45 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "<code>super(...)</code> comes first. Leave it out and Java inserts a call to the superclass's no-parameter constructor, which is a compile error if that constructor doesn't exist. Calling another constructor of the same class is <code>this(...)</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "super-does",
+     "question": "In <code>Employee</code>'s constructor, what does <code>super(name, age);</code> do?",
+     "choices": [
+      "Creates a second <code>Person</code> object",
+      "Calls <code>Person</code>'s constructor, which stores the name and age in its private fields",
+      "Copies <code>Employee</code>'s fields into <code>Person</code>",
+      "Prints the name and age"
+     ],
+     "answer": 1,
+     "explain": "<code>Employee</code> can't set <code>Person</code>'s private fields itself, so it hands the values to the constructor that can."
+    },
+    {
+     "type": "quiz",
+     "id": "super-implicit",
+     "question": "A subclass constructor doesn't mention <code>super</code> at all. What does Java do?",
+     "choices": [
+      "Skips the superclass's constructor",
+      "Refuses to compile, always",
+      "Calls the superclass constructor with the same parameters",
+      "Inserts a call to <code>super()</code> with no arguments as the first statement"
+     ],
+     "answer": 3,
+     "explain": "That automatic call only works if the superclass has a constructor with no parameters. If it doesn't, you get a compile error that mentions the superclass's constructor."
+    },
+    {
+     "type": "quiz",
+     "id": "super-own-fields",
+     "question": "<code>Manager extends Employee</code> and adds a <code>teamSize</code> field. Which fields should <code>Manager</code>'s constructor assign directly?",
+     "choices": [
+      "Only <code>teamSize</code>; the rest go to <code>super(...)</code>",
+      "All of them",
+      "None of them",
+      "Only <code>name</code> and <code>age</code>"
+     ],
+     "answer": 0,
+     "explain": "Each class sets up its own fields. Everything that belongs to a superclass is passed up the chain with <code>super(...)</code>."
     },
     {
      "type": "h",
@@ -8828,7 +9585,7 @@ window.COURSE = {
      "files": [
       [
        "Animal.java",
-       "public class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void speak() {\n        System.out.println(name + \" makes a sound.\");\n    }\n}\n"
+       "public class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    // Every Animal can speak. A subclass may replace this version with its own.\n    public void speak() {\n        System.out.println(name + \" makes a sound.\");\n    }\n}\n"
       ],
       [
        "Dog.java",
@@ -8836,7 +9593,7 @@ window.COURSE = {
       ],
       [
        "Cow.java",
-       "public class Cow extends Animal {\n    public Cow(String name) {\n        super(name);\n    }\n}\n"
+       "// Cow writes no speak() of its own, so it uses the one it inherits from Animal.\npublic class Cow extends Animal {\n    public Cow(String name) {\n        super(name);\n    }\n}\n"
       ],
       [
        "SpeakTester.java",
@@ -8872,7 +9629,7 @@ window.COURSE = {
      "files": [
       [
        "Animal.java",
-       "public class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void speak() {\n        System.out.println(name + \" makes a sound.\");\n    }\n}\n"
+       "public class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    // Every Animal can speak. A subclass may replace this version with its own.\n    public void speak() {\n        System.out.println(name + \" makes a sound.\");\n    }\n}\n"
       ],
       [
        "Dog.java",
@@ -8880,7 +9637,7 @@ window.COURSE = {
       ],
       [
        "Cow.java",
-       "public class Cow extends Animal {\n    public Cow(String name) {\n        super(name);\n    }\n}\n"
+       "// Cow writes no speak() of its own, so it uses the one it inherits from Animal.\npublic class Cow extends Animal {\n    public Cow(String name) {\n        super(name);\n    }\n}\n"
       ],
       [
        "SpeakTester.java",
@@ -8904,7 +9661,7 @@ window.COURSE = {
      "fixedFiles": [
       [
        "Animal.java",
-       "public class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void speak() {\n        System.out.println(name + \" makes a sound.\");\n    }\n}\n"
+       "public class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    // Every Animal can speak. A subclass may replace this version with its own.\n    public void speak() {\n        System.out.println(name + \" makes a sound.\");\n    }\n}\n"
       ],
       [
        "Dog.java",
@@ -8912,7 +9669,7 @@ window.COURSE = {
       ],
       [
        "Cow.java",
-       "public class Cow extends Animal {\n    public Cow(String name) {\n        super(name);\n    }\n}\n"
+       "// Cow writes no speak() of its own, so it uses the one it inherits from Animal.\npublic class Cow extends Animal {\n    public Cow(String name) {\n        super(name);\n    }\n}\n"
       ],
       [
        "SpeakTester.java",
@@ -8934,7 +9691,7 @@ window.COURSE = {
      "files": [
       [
        "Animal.java",
-       "public class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void speak() {\n        System.out.println(name + \" makes a sound.\");\n    }\n}\n"
+       "public class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    // Every Animal can speak. A subclass may replace this version with its own.\n    public void speak() {\n        System.out.println(name + \" makes a sound.\");\n    }\n}\n"
       ],
       [
        "Dog.java",
@@ -8942,7 +9699,7 @@ window.COURSE = {
       ],
       [
        "Cow.java",
-       "public class Cow extends Animal {\n    public Cow(String name) {\n        super(name);\n    }\n}\n"
+       "// Cow writes no speak() of its own, so it uses the one it inherits from Animal.\npublic class Cow extends Animal {\n    public Cow(String name) {\n        super(name);\n    }\n}\n"
       ],
       [
        "SpeakTester.java",
@@ -8976,11 +9733,11 @@ window.COURSE = {
       ],
       [
        "SaleProduct.java",
-       "public class SaleProduct extends Product {\n    private int percentOff;\n\n    public SaleProduct(String name, double price, int percentOff) {\n        super(name, price);\n        this.percentOff = percentOff;\n    }\n\n    @Override\n    public String toString() {\n        return super.toString() + \" (\" + percentOff + \"% off)\";\n    }\n}\n"
+       "public class SaleProduct extends Product {\n    private int percentOff;\n\n    public SaleProduct(String name, double price, int percentOff) {\n        super(name, price);\n        this.percentOff = percentOff;\n    }\n\n    // Reuse Product's description and add to it, instead of writing it all out again.\n    @Override\n    public String toString() {\n        // super.toString() runs Product's version. This method adds the discount to the end.\n        return super.toString() + \" (\" + percentOff + \"% off)\";\n    }\n}\n"
       ],
       [
        "StoreTester.java",
-       "public class StoreTester {\n    public static void main(String[] args) {\n        System.out.println(new Product(\"Lamp\", 30.0));\n        System.out.println(new SaleProduct(\"Rug\", 80.0, 25));\n    }\n}\n"
+       "public class StoreTester {\n    public static void main(String[] args) {\n        System.out.println(new Product(\"Lamp\", 30.0));\n        // Printing calls toString: Product's version for the Lamp, SaleProduct's for the Rug.\n        System.out.println(new SaleProduct(\"Rug\", 80.0, 25));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -9019,7 +9776,7 @@ window.COURSE = {
      "files": [
       [
        "Animal.java",
-       "public class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void speak() {\n        System.out.println(name + \" makes a sound.\");\n    }\n}\n"
+       "public class Animal {\n    private String name;\n\n    public Animal(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    // Every Animal can speak. A subclass may replace this version with its own.\n    public void speak() {\n        System.out.println(name + \" makes a sound.\");\n    }\n}\n"
       ],
       [
        "Dog.java",
@@ -9142,6 +9899,90 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "Only the exact same name and parameter list overrides. <code>speak(String)</code> overloads it (a different method), and <code>Speak</code> is a different name, because Java is case-sensitive."
+    },
+    {
+     "type": "quiz",
+     "id": "override-annotation",
+     "question": "A method is marked <code>@Override</code>, but its name is misspelled, so it doesn't match any inherited method. What happens?",
+     "choices": [
+      "It compiles, and the inherited method is replaced anyway",
+      "The compiler reports an error, because the method doesn't override anything",
+      "The program stops with an exception when the method is called",
+      "<code>@Override</code> is ignored"
+     ],
+     "answer": 1,
+     "explain": "That check is the whole point of <code>@Override</code>. Without the annotation, the misspelled method would compile as a separate, new method."
+    },
+    {
+     "type": "quiz",
+     "id": "override-inherited",
+     "question": "<code>Cow extends Animal</code> and has no <code>speak()</code> of its own. What does <code>new Cow(&quot;Bessie&quot;).speak();</code> do?",
+     "choices": [
+      "Runs <code>Animal</code>'s <code>speak()</code>",
+      "Fails to compile",
+      "Does nothing",
+      "Runs <code>Dog</code>'s <code>speak()</code>"
+     ],
+     "answer": 0,
+     "explain": "A subclass that doesn't override a method simply inherits the superclass's version."
+    },
+    {
+     "type": "quiz",
+     "id": "override-super-dot",
+     "question": "Inside <code>SaleProduct</code>'s <code>toString</code>, what does <code>super.toString()</code> call?",
+     "choices": [
+      "<code>SaleProduct</code>'s own <code>toString</code>, again",
+      "<code>Object</code>'s <code>toString</code>, always",
+      "The <code>toString</code> of <code>Product</code>, its superclass",
+      "Nothing; <code>super</code> only works in constructors"
+     ],
+     "answer": 2,
+     "explain": "<code>super.</code> reaches the parent's version of an overridden method, so the subclass can add to it instead of rewriting it."
+    },
+    {
+     "type": "predict",
+     "id": "override-extend",
+     "prompt": "<code>LoudBell</code> overrides <code>ring</code> and uses the parent's version. What does this print?",
+     "files": [
+      [
+       "Bell.java",
+       "public class Bell {\n    public String ring() {\n        return \"ding\";\n    }\n}\n"
+      ],
+      [
+       "LoudBell.java",
+       "public class LoudBell extends Bell {\n    @Override\n    public String ring() {\n        return super.ring() + \" DONG\";\n    }\n}\n"
+      ],
+      [
+       "BellTester.java",
+       "public class BellTester {\n    public static void main(String[] args) {\n        System.out.println(new Bell().ring());\n        System.out.println(new LoudBell().ring());\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "ding\nDONG",
+      "ding DONG\nding DONG",
+      "ding\nding",
+      "ding\nding DONG"
+     ],
+     "answer": 3,
+     "result": {
+      "kind": "ok",
+      "command": "java BellTester",
+      "stdout": "ding\nding DONG"
+     },
+     "explain": "A plain <code>Bell</code> uses its own <code>ring</code>. A <code>LoudBell</code> runs the overriding version, which starts with what <code>super.ring()</code> returns."
+    },
+    {
+     "type": "quiz",
+     "id": "override-overload-def",
+     "question": "Which of these is <strong>overloading</strong>?",
+     "choices": [
+      "A subclass writing a method with the same name and parameters as one it inherits",
+      "One class having <code>area(int side)</code> and <code>area(int width, int height)</code>",
+      "Calling <code>super.speak()</code>",
+      "Marking a method <code>@Override</code>"
+     ],
+     "answer": 1,
+     "explain": "Overloading is several methods with the same name and different parameter lists. Overriding is a subclass replacing an inherited method that has the same name and parameters."
     },
     {
      "type": "h",
@@ -9370,7 +10211,7 @@ window.COURSE = {
       ],
       [
        "Shelter.java",
-       "public class Shelter {\n    public static void main(String[] args) {\n        Animal[] animals = new Animal[3];\n        animals[0] = new Dog(\"Rex\");\n        animals[1] = new Cat(\"Tom\");\n        animals[2] = new Animal(\"Hoppy\");\n\n        for (Animal a : animals) {\n            a.speak();\n        }\n    }\n}\n"
+       "public class Shelter {\n    public static void main(String[] args) {\n        // An Animal slot can hold any kind of Animal: a Dog, a Cat or a plain Animal.\n        Animal[] animals = new Animal[3];\n        animals[0] = new Dog(\"Rex\");\n        animals[1] = new Cat(\"Tom\");\n        animals[2] = new Animal(\"Hoppy\");\n\n        for (Animal a : animals) {\n            // One call, three behaviours: Java runs the speak() of the object that is really in the slot.\n            a.speak();\n        }\n    }\n}\n"
       ]
      ],
      "result": {
@@ -9468,7 +10309,7 @@ window.COURSE = {
       ],
       [
        "Walk.java",
-       "public class Walk {\n    public static void main(String[] args) {\n        Animal[] animals = {new Dog(\"Rex\"), new Cat(\"Tom\"), new Dog(\"Fido\")};\n        for (Animal a : animals) {\n            if (a instanceof Dog) {\n                Dog d = (Dog) a;\n                d.fetch();\n            }\n        }\n    }\n}\n"
+       "public class Walk {\n    public static void main(String[] args) {\n        Animal[] animals = {new Dog(\"Rex\"), new Cat(\"Tom\"), new Dog(\"Fido\")};\n        for (Animal a : animals) {\n            // instanceof asks whether this object really is a Dog.\n            if (a instanceof Dog) {\n                // The cast gives a Dog-typed variable for the same object, so fetch() can be called on it.\n                Dog d = (Dog) a;\n                d.fetch();\n            }\n        }\n    }\n}\n"
       ]
      ],
      "result": {
@@ -9502,7 +10343,7 @@ window.COURSE = {
       ],
       [
        "CatInSweater.java",
-       "public class CatInSweater extends Cat {\n    private String color;\n\n    public CatInSweater(String name, String color) {\n        super(name);\n        this.color = color;\n    }\n\n    @Override\n    public String toString() {\n        return super.toString() + \" in a \" + color + \" sweater\";\n    }\n}\n"
+       "public class CatInSweater extends Cat {\n    private String color;\n\n    public CatInSweater(String name, String color) {\n        super(name);\n        this.color = color;\n    }\n\n    @Override\n    public String toString() {\n        // Each class adds its own part to whatever its parent's toString returns.\n        return super.toString() + \" in a \" + color + \" sweater\";\n    }\n}\n"
       ],
       [
        "ProgrammerCat.java",
@@ -9510,7 +10351,7 @@ window.COURSE = {
       ],
       [
        "CatTester.java",
-       "public class CatTester {\n    public static void main(String[] args) {\n        ProgrammerCat byte1 = new ProgrammerCat(\"Byte\", \"green\", \"Java\");\n        CatInSweater asSweater = byte1;\n        Cat asCat = byte1;\n        Object asObject = byte1;\n\n        System.out.println(byte1);\n        System.out.println(asCat);\n        System.out.println(asObject);\n        System.out.println(asObject instanceof Cat);\n    }\n}\n"
+       "public class CatTester {\n    public static void main(String[] args) {\n        ProgrammerCat byte1 = new ProgrammerCat(\"Byte\", \"green\", \"Java\");\n        // No new objects here: these variables have different types but all refer to the same ProgrammerCat.\n        CatInSweater asSweater = byte1;\n        Cat asCat = byte1;\n        Object asObject = byte1;\n\n        System.out.println(byte1);\n        // Whatever the variable's type, the object's own toString is the one that runs.\n        System.out.println(asCat);\n        System.out.println(asObject);\n        System.out.println(asObject instanceof Cat);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -9694,6 +10535,84 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "Encapsulation: private data, managed by the object's own methods. Abstraction is about leaving out details (like how each car starts), inheritance about extending a class, and polymorphism about using subclasses where a superclass is expected."
+    },
+    {
+     "type": "quiz",
+     "id": "poly-which-runs",
+     "question": "<code>Animal a = new Dog(&quot;Rex&quot;);</code> Both classes have <code>speak()</code>. Which version does <code>a.speak();</code> run?",
+     "choices": [
+      "<code>Animal</code>'s, because the variable is an <code>Animal</code>",
+      "<code>Dog</code>'s, because the object is a <code>Dog</code>",
+      "Both, <code>Animal</code>'s first",
+      "Neither: it doesn't compile"
+     ],
+     "answer": 1,
+     "explain": "For an overridden method, the object's real class decides which version runs, not the variable's type."
+    },
+    {
+     "type": "quiz",
+     "id": "poly-compile-type",
+     "question": "<code>Animal a = new Dog(&quot;Rex&quot;);</code> Only <code>Dog</code> has <code>fetch()</code>. What happens with <code>a.fetch();</code>?",
+     "choices": [
+      "It runs <code>Dog</code>'s <code>fetch()</code>",
+      "It throws an exception at run time",
+      "It doesn't compile: the compiler only allows methods that the variable's type, <code>Animal</code>, has",
+      "It does nothing"
+     ],
+     "answer": 2,
+     "explain": "The variable's type decides what you may call. To call <code>fetch()</code>, check with <code>instanceof</code> and cast to <code>Dog</code> first."
+    },
+    {
+     "type": "quiz",
+     "id": "poly-assign",
+     "question": "<code>Dog extends Animal</code>. Which line does <strong>not</strong> compile?",
+     "choices": [
+      "<code>Animal a = new Dog(&quot;Rex&quot;);</code>",
+      "<code>Object o = new Dog(&quot;Rex&quot;);</code>",
+      "<code>Dog d = new Animal(&quot;Generic&quot;);</code>",
+      "<code>Animal a = new Animal(&quot;Generic&quot;);</code>"
+     ],
+     "answer": 2,
+     "explain": "Every <code>Dog</code> is an <code>Animal</code>, but not every <code>Animal</code> is a <code>Dog</code>, so an <code>Animal</code> can't be stored in a <code>Dog</code> variable."
+    },
+    {
+     "type": "quiz",
+     "id": "poly-instanceof",
+     "question": "What does <code>a instanceof Dog</code> evaluate to?",
+     "choices": [
+      "<code>true</code> if the object <code>a</code> refers to is a <code>Dog</code> (or a subclass of <code>Dog</code>)",
+      "The name of the object's class",
+      "A new <code>Dog</code> object",
+      "<code>true</code> only if the variable was declared as <code>Dog</code>"
+     ],
+     "answer": 0,
+     "explain": "It's a yes-or-no question about the object, whatever the variable's type. It's the safe check to make before a cast."
+    },
+    {
+     "type": "quiz",
+     "id": "poly-pillar-abstraction",
+     "question": "\"A car could be many things, but we represent it without knowing everything.\" Which core idea of OOP is that?",
+     "choices": [
+      "Inheritance",
+      "Encapsulation",
+      "Polymorphism",
+      "Abstraction"
+     ],
+     "answer": 3,
+     "explain": "Abstraction means modelling only what matters for the program and leaving the rest out."
+    },
+    {
+     "type": "quiz",
+     "id": "poly-pillar-poly",
+     "question": "A cat and a dog are both animals, and each can be used wherever an <code>Animal</code> is expected, behaving in its own way. Which core idea is that?",
+     "choices": [
+      "Polymorphism",
+      "Encapsulation",
+      "Abstraction",
+      "Overloading"
+     ],
+     "answer": 0,
+     "explain": "One type, many forms. Inheritance is what makes them animals; polymorphism is being able to treat them all as <code>Animal</code> while each keeps its own behaviour."
     },
     {
      "type": "h",
@@ -10365,15 +11284,15 @@ window.COURSE = {
      "files": [
       [
        "Playable.java",
-       "public interface Playable {\n    void play();\n}\n"
+       "public interface Playable {\n    // No body: an interface says what a Playable can do, not how it does it.\n    void play();\n}\n"
       ],
       [
        "Song.java",
-       "public class Song implements Playable {\n    private String title;\n\n    public Song(String title) {\n        this.title = title;\n    }\n\n    @Override\n    public void play() {\n        System.out.println(\"Playing song: \" + title);\n    }\n}\n"
+       "public class Song implements Playable {\n    private String title;\n\n    public Song(String title) {\n        this.title = title;\n    }\n\n    // Song keeps the promise by writing the play() that Playable asks for.\n    @Override\n    public void play() {\n        System.out.println(\"Playing song: \" + title);\n    }\n}\n"
       ],
       [
        "Podcast.java",
-       "public class Podcast implements Playable {\n    private String show;\n    private int episode;\n\n    public Podcast(String show, int episode) {\n        this.show = show;\n        this.episode = episode;\n    }\n\n    @Override\n    public void play() {\n        System.out.println(\"Playing \" + show + \", episode \" + episode);\n    }\n}\n"
+       "// A completely different class makes the same promise, in its own way.\npublic class Podcast implements Playable {\n    private String show;\n    private int episode;\n\n    public Podcast(String show, int episode) {\n        this.show = show;\n        this.episode = episode;\n    }\n\n    @Override\n    public void play() {\n        System.out.println(\"Playing \" + show + \", episode \" + episode);\n    }\n}\n"
       ],
       [
        "PlayTester.java",
@@ -10419,7 +11338,7 @@ window.COURSE = {
      "files": [
       [
        "Playable.java",
-       "public interface Playable {\n    void play();\n}\n"
+       "public interface Playable {\n    // No body: an interface says what a Playable can do, not how it does it.\n    void play();\n}\n"
       ],
       [
        "Audiobook.java",
@@ -10447,7 +11366,7 @@ window.COURSE = {
      "fixedFiles": [
       [
        "Playable.java",
-       "public interface Playable {\n    void play();\n}\n"
+       "public interface Playable {\n    // No body: an interface says what a Playable can do, not how it does it.\n    void play();\n}\n"
       ],
       [
        "Audiobook.java",
@@ -10473,11 +11392,11 @@ window.COURSE = {
      "files": [
       [
        "Playable.java",
-       "public interface Playable {\n    void play();\n}\n"
+       "public interface Playable {\n    // No body: an interface says what a Playable can do, not how it does it.\n    void play();\n}\n"
       ],
       [
        "Song.java",
-       "public class Song implements Playable {\n    private String title;\n\n    public Song(String title) {\n        this.title = title;\n    }\n\n    @Override\n    void play() {\n        System.out.println(\"Playing song: \" + title);\n    }\n}\n"
+       "public class Song implements Playable {\n    private String title;\n\n    public Song(String title) {\n        this.title = title;\n    }\n\n    // Song keeps the promise by writing the play() that Playable asks for.\n    @Override\n    void play() {\n        System.out.println(\"Playing song: \" + title);\n    }\n}\n"
       ],
       [
        "PlayTester.java",
@@ -10487,7 +11406,7 @@ window.COURSE = {
      "result": {
       "kind": "compile",
       "command": "javac PlayTester.java Playable.java Song.java",
-      "text": "Song.java:9: error: play() in Song cannot implement play() in Playable\n    void play() {\n         ^\n  attempting to assign weaker access privileges; was public\n1 error"
+      "text": "Song.java:10: error: play() in Song cannot implement play() in Playable\n    void play() {\n         ^\n  attempting to assign weaker access privileges; was public\n1 error"
      },
      "showResult": true,
      "collapsed": false,
@@ -10503,7 +11422,7 @@ window.COURSE = {
      "files": [
       [
        "Playable.java",
-       "public interface Playable {\n    void play();\n}\n"
+       "public interface Playable {\n    // No body: an interface says what a Playable can do, not how it does it.\n    void play();\n}\n"
       ],
       [
        "MakePlayable.java",
@@ -10651,6 +11570,58 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "You can't write <code>new Playable()</code>, but you can use <code>Playable</code> as a variable type for any object that implements it. The \"Using an interface as a type\" lesson builds on this."
+    },
+    {
+     "type": "quiz",
+     "id": "iface-keyword",
+     "question": "Which keyword does a class use to promise it has an interface's methods?",
+     "choices": [
+      "<code>extends</code>",
+      "<code>interface</code>",
+      "<code>implements</code>",
+      "<code>promises</code>"
+     ],
+     "answer": 2,
+     "explain": "<code>public class Song implements Playable</code>. <code>interface</code> declares the interface itself, and <code>extends</code> is for a superclass."
+    },
+    {
+     "type": "quiz",
+     "id": "iface-forgot",
+     "question": "A class says <code>implements Playable</code> but doesn't write <code>play()</code>. What happens?",
+     "choices": [
+      "The compiler reports an error: the class doesn't provide a method it promised",
+      "It compiles, and <code>play()</code> does nothing",
+      "It compiles, but throws an exception when <code>play()</code> is called",
+      "Java writes <code>play()</code> automatically"
+     ],
+     "answer": 0,
+     "explain": "The compiler checks every promise. That's what makes it safe to call <code>play()</code> on anything <code>Playable</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "iface-public",
+     "question": "Why does a method that implements an interface method have to be <code>public</code>?",
+     "choices": [
+      "It doesn't; any access works",
+      "Because interfaces can only be used inside one file",
+      "Because <code>@Override</code> requires it for every method",
+      "Because interface methods are public, and an implementing method can't be less accessible than the one it implements"
+     ],
+     "answer": 3,
+     "explain": "Leaving <code>public</code> off gives the method weaker access than the interface promised, and the compiler rejects it."
+    },
+    {
+     "type": "quiz",
+     "id": "iface-instantiate",
+     "question": "Why doesn't <code>new Playable()</code> compile?",
+     "choices": [
+      "<code>Playable</code> has no fields",
+      "An interface has no method bodies, so there's nothing for such an object to run; you create objects of classes that implement it",
+      "The name is too long",
+      "It does compile"
+     ],
+     "answer": 1,
+     "explain": "An interface is a list of promises, not a thing that can be built. <code>new Song(...)</code> gives you an object that is <code>Playable</code>."
     },
     {
      "type": "h",
@@ -10902,7 +11873,7 @@ window.COURSE = {
       ],
       [
        "SmartSpeaker.java",
-       "public class SmartSpeaker extends Device implements MusicPlayer, Alarm {\n    public SmartSpeaker(String name) {\n        super(name);\n    }\n\n    @Override\n    public void playMusic(String song) {\n        System.out.println(getName() + \" plays \" + song + \".\");\n    }\n\n    @Override\n    public void setAlarm(int hour) {\n        System.out.println(getName() + \" will ring at \" + hour + \":00.\");\n    }\n}\n"
+       "// One superclass after extends, then any number of interfaces after implements.\npublic class SmartSpeaker extends Device implements MusicPlayer, Alarm {\n    public SmartSpeaker(String name) {\n        super(name);\n    }\n\n    // Every method of every interface has to be written here, and has to be public.\n    @Override\n    public void playMusic(String song) {\n        System.out.println(getName() + \" plays \" + song + \".\");\n    }\n\n    @Override\n    public void setAlarm(int hour) {\n        System.out.println(getName() + \" will ring at \" + hour + \":00.\");\n    }\n}\n"
       ],
       [
        "SpeakerTester.java",
@@ -10984,7 +11955,7 @@ window.COURSE = {
       ],
       [
        "SmartSpeaker.java",
-       "public class SmartSpeaker extends Device implements MusicPlayer, Alarm {\n    public SmartSpeaker(String name) {\n        super(name);\n    }\n\n    @Override\n    public void playMusic(String song) {\n        System.out.println(getName() + \" plays \" + song + \".\");\n    }\n}\n"
+       "// One superclass after extends, then any number of interfaces after implements.\npublic class SmartSpeaker extends Device implements MusicPlayer, Alarm {\n    public SmartSpeaker(String name) {\n        super(name);\n    }\n\n    // Every method of every interface has to be written here, and has to be public.\n    @Override\n    public void playMusic(String song) {\n        System.out.println(getName() + \" plays \" + song + \".\");\n    }\n}\n"
       ],
       [
        "SpeakerTester.java",
@@ -10994,7 +11965,7 @@ window.COURSE = {
      "result": {
       "kind": "compile",
       "command": "javac Alarm.java Device.java MusicPlayer.java SmartSpeaker.java SpeakerTester.java",
-      "text": "SmartSpeaker.java:1: error: SmartSpeaker is not abstract and does not override abstract method setAlarm(int) in Alarm\npublic class SmartSpeaker extends Device implements MusicPlayer, Alarm {\n       ^\n1 error"
+      "text": "SmartSpeaker.java:2: error: SmartSpeaker is not abstract and does not override abstract method setAlarm(int) in Alarm\npublic class SmartSpeaker extends Device implements MusicPlayer, Alarm {\n       ^\n1 error"
      },
      "question": "What's missing?",
      "choices": [
@@ -11020,7 +11991,7 @@ window.COURSE = {
       ],
       [
        "SmartSpeaker.java",
-       "public class SmartSpeaker extends Device implements MusicPlayer, Alarm {\n    public SmartSpeaker(String name) {\n        super(name);\n    }\n\n    @Override\n    public void playMusic(String song) {\n        System.out.println(getName() + \" plays \" + song + \".\");\n    }\n\n    @Override\n    public void setAlarm(int hour) {\n        System.out.println(getName() + \" will ring at \" + hour + \":00.\");\n    }\n}\n"
+       "// One superclass after extends, then any number of interfaces after implements.\npublic class SmartSpeaker extends Device implements MusicPlayer, Alarm {\n    public SmartSpeaker(String name) {\n        super(name);\n    }\n\n    // Every method of every interface has to be written here, and has to be public.\n    @Override\n    public void playMusic(String song) {\n        System.out.println(getName() + \" plays \" + song + \".\");\n    }\n\n    @Override\n    public void setAlarm(int hour) {\n        System.out.println(getName() + \" will ring at \" + hour + \":00.\");\n    }\n}\n"
       ],
       [
        "SpeakerTester.java",
@@ -11172,6 +12143,45 @@ window.COURSE = {
      ],
      "answer": 2,
      "explain": "With <code>extends</code> you inherit working code. With <code>implements</code> you take on a list of method headers and provide every body yourself."
+    },
+    {
+     "type": "quiz",
+     "id": "imult-how-many",
+     "question": "How many classes can a Java class extend, and how many interfaces can it implement?",
+     "choices": [
+      "One class; one interface",
+      "Any number of each",
+      "One class; any number of interfaces",
+      "Any number of classes; one interface"
+     ],
+     "answer": 2,
+     "explain": "A class has exactly one superclass, but it can make as many promises as it likes."
+    },
+    {
+     "type": "quiz",
+     "id": "imult-order",
+     "question": "A class has a superclass and two interfaces. In what order do they appear in the header?",
+     "choices": [
+      "<code>extends</code> first, then <code>implements</code> with the interfaces separated by commas",
+      "<code>implements</code> first, then <code>extends</code>",
+      "Any order",
+      "Each on its own line with its own <code>class</code> keyword"
+     ],
+     "answer": 0,
+     "explain": "<code>public class SmartSpeaker extends Device implements MusicPlayer, Alarm</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "imult-difference",
+     "question": "What is the difference between <code>extends</code> and <code>implements</code>?",
+     "choices": [
+      "There is none",
+      "<code>extends</code> is for interfaces and <code>implements</code> is for classes",
+      "<code>implements</code> copies code into the class; <code>extends</code> doesn't",
+      "<code>extends</code> inherits a superclass's working methods; <code>implements</code> promises to write the methods an interface lists"
+     ],
+     "answer": 3,
+     "explain": "Inheriting gives you code. Implementing gives you an obligation, and in return your objects can be used wherever that interface type is expected."
     },
     {
      "type": "h",
@@ -11412,19 +12422,19 @@ window.COURSE = {
      "files": [
       [
        "Chargeable.java",
-       "public interface Chargeable {\n    void charge(int minutes);\n\n    int batteryPercent();\n}\n"
+       "public interface Chargeable {\n    // Anything Chargeable must have these two methods.\n    void charge(int minutes);\n\n    int batteryPercent();\n}\n"
       ],
       [
        "Phone.java",
-       "public class Phone implements Chargeable {\n    private int battery;\n\n    public Phone(int battery) {\n        this.battery = battery;\n    }\n\n    @Override\n    public void charge(int minutes) {\n        battery = Math.min(100, battery + minutes);\n    }\n\n    @Override\n    public int batteryPercent() {\n        return battery;\n    }\n\n    public void call(String who) {\n        System.out.println(\"Calling \" + who);\n    }\n}\n"
+       "public class Phone implements Chargeable {\n    private int battery;\n\n    public Phone(int battery) {\n        this.battery = battery;\n    }\n\n    @Override\n    public void charge(int minutes) {\n        // Math.min stops the battery going past 100.\n        battery = Math.min(100, battery + minutes);\n    }\n\n    @Override\n    public int batteryPercent() {\n        return battery;\n    }\n\n    public void call(String who) {\n        System.out.println(\"Calling \" + who);\n    }\n}\n"
       ],
       [
        "ElectricCar.java",
-       "public class ElectricCar implements Chargeable {\n    private int battery;\n\n    public ElectricCar(int battery) {\n        this.battery = battery;\n    }\n\n    @Override\n    public void charge(int minutes) {\n        battery = Math.min(100, battery + minutes / 3);\n    }\n\n    @Override\n    public int batteryPercent() {\n        return battery;\n    }\n}\n"
+       "public class ElectricCar implements Chargeable {\n    private int battery;\n\n    public ElectricCar(int battery) {\n        this.battery = battery;\n    }\n\n    @Override\n    public void charge(int minutes) {\n        // A car charges more slowly than a phone.\n        battery = Math.min(100, battery + minutes / 3);\n    }\n\n    @Override\n    public int batteryPercent() {\n        return battery;\n    }\n}\n"
       ],
       [
        "ChargingStation.java",
-       "public class ChargingStation {\n    public static void chargeAll(Chargeable[] items, int minutes) {\n        for (Chargeable c : items) {\n            c.charge(minutes);\n        }\n    }\n\n    public static void main(String[] args) {\n        Chargeable[] plugged = {new Phone(40), new ElectricCar(10), new Phone(95)};\n        chargeAll(plugged, 30);\n        for (Chargeable c : plugged) {\n            System.out.println(c.batteryPercent() + \"%\");\n        }\n    }\n}\n"
+       "public class ChargingStation {\n    // The parameter's type is the interface, so this works on any mix of Chargeable things.\n    public static void chargeAll(Chargeable[] items, int minutes) {\n        for (Chargeable c : items) {\n            c.charge(minutes);\n        }\n    }\n\n    public static void main(String[] args) {\n        // Phones and cars are unrelated classes, but both are Chargeable, so they fit in one array.\n        Chargeable[] plugged = {new Phone(40), new ElectricCar(10), new Phone(95)};\n        chargeAll(plugged, 30);\n        for (Chargeable c : plugged) {\n            System.out.println(c.batteryPercent() + \"%\");\n        }\n    }\n}\n"
       ]
      ],
      "result": {
@@ -11464,11 +12474,11 @@ window.COURSE = {
      "files": [
       [
        "Chargeable.java",
-       "public interface Chargeable {\n    void charge(int minutes);\n\n    int batteryPercent();\n}\n"
+       "public interface Chargeable {\n    // Anything Chargeable must have these two methods.\n    void charge(int minutes);\n\n    int batteryPercent();\n}\n"
       ],
       [
        "Phone.java",
-       "public class Phone implements Chargeable {\n    private int battery;\n\n    public Phone(int battery) {\n        this.battery = battery;\n    }\n\n    @Override\n    public void charge(int minutes) {\n        battery = Math.min(100, battery + minutes);\n    }\n\n    @Override\n    public int batteryPercent() {\n        return battery;\n    }\n\n    public void call(String who) {\n        System.out.println(\"Calling \" + who);\n    }\n}\n"
+       "public class Phone implements Chargeable {\n    private int battery;\n\n    public Phone(int battery) {\n        this.battery = battery;\n    }\n\n    @Override\n    public void charge(int minutes) {\n        // Math.min stops the battery going past 100.\n        battery = Math.min(100, battery + minutes);\n    }\n\n    @Override\n    public int batteryPercent() {\n        return battery;\n    }\n\n    public void call(String who) {\n        System.out.println(\"Calling \" + who);\n    }\n}\n"
       ],
       [
        "CallTester.java",
@@ -11492,11 +12502,11 @@ window.COURSE = {
      "fixedFiles": [
       [
        "Chargeable.java",
-       "public interface Chargeable {\n    void charge(int minutes);\n\n    int batteryPercent();\n}\n"
+       "public interface Chargeable {\n    // Anything Chargeable must have these two methods.\n    void charge(int minutes);\n\n    int batteryPercent();\n}\n"
       ],
       [
        "Phone.java",
-       "public class Phone implements Chargeable {\n    private int battery;\n\n    public Phone(int battery) {\n        this.battery = battery;\n    }\n\n    @Override\n    public void charge(int minutes) {\n        battery = Math.min(100, battery + minutes);\n    }\n\n    @Override\n    public int batteryPercent() {\n        return battery;\n    }\n\n    public void call(String who) {\n        System.out.println(\"Calling \" + who);\n    }\n}\n"
+       "public class Phone implements Chargeable {\n    private int battery;\n\n    public Phone(int battery) {\n        this.battery = battery;\n    }\n\n    @Override\n    public void charge(int minutes) {\n        // Math.min stops the battery going past 100.\n        battery = Math.min(100, battery + minutes);\n    }\n\n    @Override\n    public int batteryPercent() {\n        return battery;\n    }\n\n    public void call(String who) {\n        System.out.println(\"Calling \" + who);\n    }\n}\n"
       ],
       [
        "CallTester.java",
@@ -11537,15 +12547,15 @@ window.COURSE = {
      "files": [
       [
        "Chargeable.java",
-       "public interface Chargeable {\n    void charge(int minutes);\n\n    int batteryPercent();\n}\n"
+       "public interface Chargeable {\n    // Anything Chargeable must have these two methods.\n    void charge(int minutes);\n\n    int batteryPercent();\n}\n"
       ],
       [
        "Phone.java",
-       "public class Phone implements Chargeable {\n    private int battery;\n\n    public Phone(int battery) {\n        this.battery = battery;\n    }\n\n    @Override\n    public void charge(int minutes) {\n        battery = Math.min(100, battery + minutes);\n    }\n\n    @Override\n    public int batteryPercent() {\n        return battery;\n    }\n\n    public void call(String who) {\n        System.out.println(\"Calling \" + who);\n    }\n}\n"
+       "public class Phone implements Chargeable {\n    private int battery;\n\n    public Phone(int battery) {\n        this.battery = battery;\n    }\n\n    @Override\n    public void charge(int minutes) {\n        // Math.min stops the battery going past 100.\n        battery = Math.min(100, battery + minutes);\n    }\n\n    @Override\n    public int batteryPercent() {\n        return battery;\n    }\n\n    public void call(String who) {\n        System.out.println(\"Calling \" + who);\n    }\n}\n"
       ],
       [
        "ElectricCar.java",
-       "public class ElectricCar implements Chargeable {\n    private int battery;\n\n    public ElectricCar(int battery) {\n        this.battery = battery;\n    }\n\n    @Override\n    public void charge(int minutes) {\n        battery = Math.min(100, battery + minutes / 3);\n    }\n\n    @Override\n    public int batteryPercent() {\n        return battery;\n    }\n}\n"
+       "public class ElectricCar implements Chargeable {\n    private int battery;\n\n    public ElectricCar(int battery) {\n        this.battery = battery;\n    }\n\n    @Override\n    public void charge(int minutes) {\n        // A car charges more slowly than a phone.\n        battery = Math.min(100, battery + minutes / 3);\n    }\n\n    @Override\n    public int batteryPercent() {\n        return battery;\n    }\n}\n"
       ],
       [
        "Sort.java",
@@ -11574,15 +12584,15 @@ window.COURSE = {
      "files": [
       [
        "Chargeable.java",
-       "public interface Chargeable {\n    void charge(int minutes);\n\n    int batteryPercent();\n}\n"
+       "public interface Chargeable {\n    // Anything Chargeable must have these two methods.\n    void charge(int minutes);\n\n    int batteryPercent();\n}\n"
       ],
       [
        "Phone.java",
-       "public class Phone implements Chargeable {\n    private int battery;\n\n    public Phone(int battery) {\n        this.battery = battery;\n    }\n\n    @Override\n    public void charge(int minutes) {\n        battery = Math.min(100, battery + minutes);\n    }\n\n    @Override\n    public int batteryPercent() {\n        return battery;\n    }\n\n    public void call(String who) {\n        System.out.println(\"Calling \" + who);\n    }\n}\n"
+       "public class Phone implements Chargeable {\n    private int battery;\n\n    public Phone(int battery) {\n        this.battery = battery;\n    }\n\n    @Override\n    public void charge(int minutes) {\n        // Math.min stops the battery going past 100.\n        battery = Math.min(100, battery + minutes);\n    }\n\n    @Override\n    public int batteryPercent() {\n        return battery;\n    }\n\n    public void call(String who) {\n        System.out.println(\"Calling \" + who);\n    }\n}\n"
       ],
       [
        "ElectricCar.java",
-       "public class ElectricCar implements Chargeable {\n    private int battery;\n\n    public ElectricCar(int battery) {\n        this.battery = battery;\n    }\n\n    @Override\n    public void charge(int minutes) {\n        battery = Math.min(100, battery + minutes / 3);\n    }\n\n    @Override\n    public int batteryPercent() {\n        return battery;\n    }\n}\n"
+       "public class ElectricCar implements Chargeable {\n    private int battery;\n\n    public ElectricCar(int battery) {\n        this.battery = battery;\n    }\n\n    @Override\n    public void charge(int minutes) {\n        // A car charges more slowly than a phone.\n        battery = Math.min(100, battery + minutes / 3);\n    }\n\n    @Override\n    public int batteryPercent() {\n        return battery;\n    }\n}\n"
       ],
       [
        "Lowest.java",
@@ -11663,6 +12673,45 @@ window.COURSE = {
      ],
      "answer": 2,
      "explain": "Through an <code>Object</code> variable you can only call <code>Object</code>'s methods, and <code>toString()</code> is one of them. (At run time, <code>Phone</code>'s own <code>toString</code> would run if it had one.)"
+    },
+    {
+     "type": "quiz",
+     "id": "itype-which-call",
+     "question": "<code>Chargeable c = new Phone(50);</code> and only <code>Phone</code> has <code>call(String)</code>. Which line compiles?",
+     "choices": [
+      "<code>c.call(&quot;Sam&quot;);</code>",
+      "<code>c.charge(10);</code>",
+      "<code>c.battery = 60;</code>",
+      "<code>c.new Phone(60);</code>"
+     ],
+     "answer": 1,
+     "explain": "Through a <code>Chargeable</code> variable you can call only what <code>Chargeable</code> lists: <code>charge</code> and <code>batteryPercent</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "itype-array",
+     "question": "<code>Phone</code> and <code>ElectricCar</code> have no superclass in common except <code>Object</code>. Why can both go in a <code>Chargeable[]</code>?",
+     "choices": [
+      "Arrays accept any object",
+      "Because both have a <code>battery</code> field",
+      "Because both classes implement <code>Chargeable</code>",
+      "They can't"
+     ],
+     "answer": 2,
+     "explain": "An interface type accepts objects of any class that implements it, however unrelated the classes are otherwise."
+    },
+    {
+     "type": "quiz",
+     "id": "itype-param-accepts",
+     "question": "A method is declared <code>static void top(Chargeable item)</code>. What can you pass to it?",
+     "choices": [
+      "An object of any class that implements <code>Chargeable</code>",
+      "Only <code>Phone</code> objects",
+      "Only <code>Chargeable</code> objects made with <code>new Chargeable()</code>",
+      "Any object at all"
+     ],
+     "answer": 0,
+     "explain": "Writing the parameter as the interface type lets one method serve phones, cars, and classes that haven't been written yet."
     },
     {
      "type": "h",
@@ -11884,11 +12933,11 @@ window.COURSE = {
      "files": [
       [
        "Song.java",
-       "public class Song implements Comparable<Song> {\n    private String title;\n    private int seconds;\n\n    public Song(String title, int seconds) {\n        this.title = title;\n        this.seconds = seconds;\n    }\n\n    @Override\n    public int compareTo(Song other) {\n        return Integer.compare(seconds, other.seconds);\n    }\n\n    @Override\n    public String toString() {\n        return title + \" (\" + seconds + \"s)\";\n    }\n}\n"
+       "// Comparable<Song>: a Song can be compared with another Song.\npublic class Song implements Comparable<Song> {\n    private String title;\n    private int seconds;\n\n    public Song(String title, int seconds) {\n        this.title = title;\n        this.seconds = seconds;\n    }\n\n    @Override\n    public int compareTo(Song other) {\n        // Negative if this song is shorter than the other, zero if equal, positive if longer.\n        return Integer.compare(seconds, other.seconds);\n    }\n\n    @Override\n    public String toString() {\n        return title + \" (\" + seconds + \"s)\";\n    }\n}\n"
       ],
       [
        "SortSongs.java",
-       "import java.util.Arrays;\n\npublic class SortSongs {\n    public static void main(String[] args) {\n        Song[] songs = {\n            new Song(\"Northbound\", 240),\n            new Song(\"Low Tide\", 187),\n            new Song(\"Blue Hour\", 214)\n        };\n        Arrays.sort(songs);\n        for (Song s : songs) {\n            System.out.println(s);\n        }\n    }\n}\n"
+       "import java.util.Arrays;\n\npublic class SortSongs {\n    public static void main(String[] args) {\n        Song[] songs = {\n            new Song(\"Northbound\", 240),\n            new Song(\"Low Tide\", 187),\n            new Song(\"Blue Hour\", 214)\n        };\n        Arrays.sort(songs);  // sort calls compareTo to decide which song goes first\n        for (Song s : songs) {\n            System.out.println(s);\n        }\n    }\n}\n"
       ]
      ],
      "result": {
@@ -11915,11 +12964,11 @@ window.COURSE = {
      "files": [
       [
        "Song.java",
-       "public class Song implements Comparable<Song> {\n    private String title;\n    private int seconds;\n\n    public Song(String title, int seconds) {\n        this.title = title;\n        this.seconds = seconds;\n    }\n\n    @Override\n    public int compareTo(Song other) {\n        return Integer.compare(seconds, other.seconds);\n    }\n\n    @Override\n    public String toString() {\n        return title + \" (\" + seconds + \"s)\";\n    }\n}\n"
+       "// Comparable<Song>: a Song can be compared with another Song.\npublic class Song implements Comparable<Song> {\n    private String title;\n    private int seconds;\n\n    public Song(String title, int seconds) {\n        this.title = title;\n        this.seconds = seconds;\n    }\n\n    @Override\n    public int compareTo(Song other) {\n        // Negative if this song is shorter than the other, zero if equal, positive if longer.\n        return Integer.compare(seconds, other.seconds);\n    }\n\n    @Override\n    public String toString() {\n        return title + \" (\" + seconds + \"s)\";\n    }\n}\n"
       ],
       [
        "CompareDemo.java",
-       "public class CompareDemo {\n    public static void main(String[] args) {\n        Song a = new Song(\"Low Tide\", 187);\n        Song b = new Song(\"Blue Hour\", 214);\n        System.out.println(a.compareTo(b) < 0);\n        System.out.println(b.compareTo(a) > 0);\n        System.out.println(a.compareTo(a) == 0);\n        System.out.println(\"apple\".compareTo(\"banana\") < 0);\n    }\n}\n"
+       "public class CompareDemo {\n    public static void main(String[] args) {\n        Song a = new Song(\"Low Tide\", 187);\n        Song b = new Song(\"Blue Hour\", 214);\n        System.out.println(a.compareTo(b) < 0);  // negative: a is shorter, so a comes first\n        System.out.println(b.compareTo(a) > 0);  // positive: b comes after a\n        System.out.println(a.compareTo(a) == 0);  // zero: the same length\n        System.out.println(\"apple\".compareTo(\"banana\") < 0);  // String has compareTo too: alphabetical order\n    }\n}\n"
       ]
      ],
      "result": {
@@ -11945,11 +12994,11 @@ window.COURSE = {
      "files": [
       [
        "Song.java",
-       "public class Song {\n    private String title;\n    private int seconds;\n\n    public Song(String title, int seconds) {\n        this.title = title;\n        this.seconds = seconds;\n    }\n\n    @Override\n    public String toString() {\n        return title + \" (\" + seconds + \"s)\";\n    }\n}\n"
+       "// Comparable<Song>: a Song can be compared with another Song.\npublic class Song {\n    private String title;\n    private int seconds;\n\n    public Song(String title, int seconds) {\n        this.title = title;\n        this.seconds = seconds;\n    }\n\n    @Override\n    public String toString() {\n        return title + \" (\" + seconds + \"s)\";\n    }\n}\n"
       ],
       [
        "SortSongs.java",
-       "import java.util.Arrays;\n\npublic class SortSongs {\n    public static void main(String[] args) {\n        Song[] songs = {\n            new Song(\"Northbound\", 240),\n            new Song(\"Low Tide\", 187),\n            new Song(\"Blue Hour\", 214)\n        };\n        Arrays.sort(songs);\n        for (Song s : songs) {\n            System.out.println(s);\n        }\n    }\n}\n"
+       "import java.util.Arrays;\n\npublic class SortSongs {\n    public static void main(String[] args) {\n        Song[] songs = {\n            new Song(\"Northbound\", 240),\n            new Song(\"Low Tide\", 187),\n            new Song(\"Blue Hour\", 214)\n        };\n        Arrays.sort(songs);  // sort calls compareTo to decide which song goes first\n        for (Song s : songs) {\n            System.out.println(s);\n        }\n    }\n}\n"
       ]
      ],
      "result": {
@@ -12078,6 +13127,73 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "Only the sign matters: negative means <code>x</code> comes first. The number 3 itself carries no meaning."
+    },
+    {
+     "type": "quiz",
+     "id": "comp-sort-needs",
+     "question": "What does <code>Arrays.sort(songs)</code> need from the <code>Song</code> class?",
+     "choices": [
+      "A <code>sort</code> method",
+      "Public fields",
+      "A <code>toString</code> method",
+      "<code>Song</code> must implement <code>Comparable&lt;Song&gt;</code>, so <code>sort</code> can call <code>compareTo</code>"
+     ],
+     "answer": 3,
+     "explain": "<code>sort</code> doesn't know what makes one song come before another. It asks the objects, through <code>compareTo</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "comp-zero",
+     "question": "<code>a.compareTo(b)</code> returns 0. What does that mean?",
+     "choices": [
+      "<code>a</code> and <code>b</code> are the same object",
+      "<code>a</code> and <code>b</code> are equal as far as the ordering is concerned",
+      "<code>a</code> comes first",
+      "The comparison failed"
+     ],
+     "answer": 1,
+     "explain": "Zero means neither comes before the other. Two different songs of the same length compare as 0 here."
+    },
+    {
+     "type": "predict",
+     "id": "comp-boxes",
+     "prompt": "<code>Box</code> orders itself by size. What does this print?",
+     "files": [
+      [
+       "Box.java",
+       "public class Box implements Comparable<Box> {\n    private int size;\n\n    public Box(int size) {\n        this.size = size;\n    }\n\n    @Override\n    public int compareTo(Box other) {\n        return Integer.compare(size, other.size);\n    }\n\n    @Override\n    public String toString() {\n        return \"\" + size;\n    }\n}\n"
+      ],
+      [
+       "SortBoxes.java",
+       "import java.util.Arrays;\n\npublic class SortBoxes {\n    public static void main(String[] args) {\n        Box[] boxes = {new Box(5), new Box(2), new Box(9)};\n        Arrays.sort(boxes);\n        System.out.println(Arrays.toString(boxes));\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "[5, 2, 9]",
+      "[9, 5, 2]",
+      "[2, 5, 9]",
+      "[2, 9, 5]"
+     ],
+     "answer": 2,
+     "result": {
+      "kind": "ok",
+      "command": "java SortBoxes",
+      "stdout": "[2, 5, 9]"
+     },
+     "explain": "<code>compareTo</code> is negative when this box is smaller, so smaller boxes come first."
+    },
+    {
+     "type": "quiz",
+     "id": "comp-reverse",
+     "question": "<code>compareTo</code> returns <code>Integer.compare(seconds, other.seconds)</code>, which sorts shortest first. How do you sort longest first?",
+     "choices": [
+      "Return <code>Integer.compare(other.seconds, seconds)</code>",
+      "Call <code>Arrays.sort</code> twice",
+      "Remove <code>@Override</code>",
+      "Return 0"
+     ],
+     "answer": 0,
+     "explain": "Swapping the two values flips the sign of every comparison, which reverses the order."
     },
     {
      "type": "h",
@@ -12694,11 +13810,11 @@ window.COURSE = {
      "files": [
       [
        "Shape.java",
-       "public abstract class Shape {\n    private String name;\n\n    public Shape(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public abstract double area();\n\n    public void describe() {\n        System.out.println(name + \" with area \" + area());\n    }\n}\n"
+       "// abstract: Shape is a starting point for real shapes. You can't create a plain Shape object.\npublic abstract class Shape {\n    private String name;\n\n    public Shape(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    // No body: every kind of shape works out its area differently, so each subclass must write this method.\n    public abstract double area();\n\n    // An ordinary method. It can call area() because every real shape is guaranteed to have one.\n    public void describe() {\n        System.out.println(name + \" with area \" + area());\n    }\n}\n"
       ],
       [
        "Rectangle.java",
-       "public class Rectangle extends Shape {\n    private double width;\n    private double height;\n\n    public Rectangle(double width, double height) {\n        super(\"Rectangle\");\n        this.width = width;\n        this.height = height;\n    }\n\n    @Override\n    public double area() {\n        return width * height;\n    }\n}\n"
+       "public class Rectangle extends Shape {\n    private double width;\n    private double height;\n\n    public Rectangle(double width, double height) {\n        super(\"Rectangle\");\n        this.width = width;\n        this.height = height;\n    }\n\n    // Rectangle supplies the method that Shape left unwritten.\n    @Override\n    public double area() {\n        return width * height;\n    }\n}\n"
       ],
       [
        "Triangle.java",
@@ -12706,7 +13822,7 @@ window.COURSE = {
       ],
       [
        "ShapeTester.java",
-       "public class ShapeTester {\n    public static void main(String[] args) {\n        Rectangle r = new Rectangle(3, 4);\n        Triangle t = new Triangle(6, 5);\n        r.describe();\n        t.describe();\n    }\n}\n"
+       "public class ShapeTester {\n    public static void main(String[] args) {\n        Rectangle r = new Rectangle(3, 4);\n        Triangle t = new Triangle(6, 5);\n        // describe() is written once, in Shape, and uses each object's own area().\n        r.describe();\n        t.describe();\n    }\n}\n"
       ]
      ],
      "result": {
@@ -12741,7 +13857,7 @@ window.COURSE = {
      "files": [
       [
        "Shape.java",
-       "public abstract class Shape {\n    private String name;\n\n    public Shape(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public abstract double area();\n\n    public void describe() {\n        System.out.println(name + \" with area \" + area());\n    }\n}\n"
+       "// abstract: Shape is a starting point for real shapes. You can't create a plain Shape object.\npublic abstract class Shape {\n    private String name;\n\n    public Shape(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    // No body: every kind of shape works out its area differently, so each subclass must write this method.\n    public abstract double area();\n\n    // An ordinary method. It can call area() because every real shape is guaranteed to have one.\n    public void describe() {\n        System.out.println(name + \" with area \" + area());\n    }\n}\n"
       ],
       [
        "MakeShape.java",
@@ -12769,7 +13885,7 @@ window.COURSE = {
      "files": [
       [
        "Shape.java",
-       "public abstract class Shape {\n    private String name;\n\n    public Shape(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public abstract double area();\n\n    public void describe() {\n        System.out.println(name + \" with area \" + area());\n    }\n}\n"
+       "// abstract: Shape is a starting point for real shapes. You can't create a plain Shape object.\npublic abstract class Shape {\n    private String name;\n\n    public Shape(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    // No body: every kind of shape works out its area differently, so each subclass must write this method.\n    public abstract double area();\n\n    // An ordinary method. It can call area() because every real shape is guaranteed to have one.\n    public void describe() {\n        System.out.println(name + \" with area \" + area());\n    }\n}\n"
       ],
       [
        "Circle.java",
@@ -12797,7 +13913,7 @@ window.COURSE = {
      "fixedFiles": [
       [
        "Shape.java",
-       "public abstract class Shape {\n    private String name;\n\n    public Shape(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public abstract double area();\n\n    public void describe() {\n        System.out.println(name + \" with area \" + area());\n    }\n}\n"
+       "// abstract: Shape is a starting point for real shapes. You can't create a plain Shape object.\npublic abstract class Shape {\n    private String name;\n\n    public Shape(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    // No body: every kind of shape works out its area differently, so each subclass must write this method.\n    public abstract double area();\n\n    // An ordinary method. It can call area() because every real shape is guaranteed to have one.\n    public void describe() {\n        System.out.println(name + \" with area \" + area());\n    }\n}\n"
       ],
       [
        "Circle.java",
@@ -12939,6 +14055,58 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "A concrete (non-abstract) class must implement every abstract method it inherits. A subclass that's also <code>abstract</code> can leave some for its own subclasses."
+    },
+    {
+     "type": "quiz",
+     "id": "abstract-method-def",
+     "question": "What is an abstract method?",
+     "choices": [
+      "A method that is private",
+      "A method header with no body, which subclasses have to implement",
+      "A method that can't be overridden",
+      "A method that returns nothing"
+     ],
+     "answer": 1,
+     "explain": "<code>public abstract double area();</code> ends with a semicolon where the body would be. It says every subclass will have this method, without saying how it works."
+    },
+    {
+     "type": "quiz",
+     "id": "abstract-variable",
+     "question": "<code>Shape</code> is abstract and <code>Rectangle extends Shape</code>. Does <code>Shape s = new Rectangle(3, 4);</code> compile?",
+     "choices": [
+      "No: <code>Shape</code> can't be used as a type",
+      "No: abstract classes can't have subclasses",
+      "Yes: only <code>new Shape(...)</code> is forbidden. A <code>Shape</code> variable can refer to any concrete shape",
+      "Only inside the <code>Shape</code> class"
+     ],
+     "answer": 2,
+     "explain": "You can't create a plain <code>Shape</code>, but the type is exactly what you want for variables, parameters and arrays that hold all kinds of shape."
+    },
+    {
+     "type": "quiz",
+     "id": "abstract-call",
+     "question": "<code>Shape</code>'s <code>describe()</code> calls <code>area()</code>, which <code>Shape</code> never writes a body for. Why is that safe?",
+     "choices": [
+      "Every object that exists belongs to a concrete subclass, which must have implemented <code>area()</code>",
+      "Java supplies a default <code>area()</code> that returns 0",
+      "It isn't safe: it throws an exception",
+      "<code>describe()</code> is never actually called"
+     ],
+     "answer": 0,
+     "explain": "No plain <code>Shape</code> can ever be created, so whenever <code>describe()</code> runs, the object is a <code>Rectangle</code>, a <code>Triangle</code> or another class with a real <code>area()</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "abstract-vs-interface",
+     "question": "In this course's terms, how does an abstract class differ from an interface?",
+     "choices": [
+      "There's no difference",
+      "An interface can have fields and constructors; an abstract class can't",
+      "A class can extend several abstract classes but implement only one interface",
+      "An abstract class can have fields, a constructor and finished methods alongside its abstract ones; an interface is only a list of method headers"
+     ],
+     "answer": 3,
+     "explain": "An abstract class is a partly written class. An interface is a pure promise. A concrete class has every method written and is the only kind you can create with <code>new</code>."
     },
     {
      "type": "h",
@@ -13876,7 +15044,7 @@ window.COURSE = {
      "files": [
       [
        "Fleet.java",
-       "public class Fleet {\n    private Vehicle[] vehicles;\n\n    public Fleet(int size) {\n        vehicles = new Vehicle[size];\n    }\n\n    public boolean add(Vehicle v) {\n        for (int i = 0; i < vehicles.length; i++) {\n            if (vehicles[i] == null) {\n                vehicles[i] = v;\n                return true;\n            }\n        }\n        return false;\n    }\n\n    public void quote(int km) {\n        for (Vehicle v : vehicles) {\n            if (v != null) {\n                System.out.println(v + \": $\" + v.costFor(km));\n            }\n        }\n    }\n\n    public Vehicle cheapestFor(int km) {\n        Vehicle best = null;\n        for (Vehicle v : vehicles) {\n            if (v != null && (best == null || v.costFor(km) < best.costFor(km))) {\n                best = v;\n            }\n        }\n        return best;\n    }\n}\n"
+       "public class Fleet {\n    private Vehicle[] vehicles;\n\n    public Fleet(int size) {\n        vehicles = new Vehicle[size];\n    }\n\n    // Stores the vehicle in the first empty slot. false means the fleet is full.\n    public boolean add(Vehicle v) {\n        for (int i = 0; i < vehicles.length; i++) {\n            if (vehicles[i] == null) {\n                vehicles[i] = v;\n                return true;\n            }\n        }\n        return false;\n    }\n\n    // Asks every vehicle for its own price. Fleet never needs to know which kind each one is.\n    public void quote(int km) {\n        for (Vehicle v : vehicles) {\n            if (v != null) {\n                System.out.println(v + \": $\" + v.costFor(km));\n            }\n        }\n    }\n\n    public Vehicle cheapestFor(int km) {\n        // best is the cheapest vehicle seen so far. It starts as null: none seen yet.\n        Vehicle best = null;\n        for (Vehicle v : vehicles) {\n            // The first real vehicle becomes best. After that, a vehicle has to be cheaper to replace it.\n            if (v != null && (best == null || v.costFor(km) < best.costFor(km))) {\n                best = v;\n            }\n        }\n        return best;\n    }\n}\n"
       ]
      ],
      "result": {
@@ -13911,7 +15079,7 @@ window.COURSE = {
       ],
       [
        "Fleet.java",
-       "public class Fleet {\n    private Vehicle[] vehicles;\n\n    public Fleet(int size) {\n        vehicles = new Vehicle[size];\n    }\n\n    public boolean add(Vehicle v) {\n        for (int i = 0; i < vehicles.length; i++) {\n            if (vehicles[i] == null) {\n                vehicles[i] = v;\n                return true;\n            }\n        }\n        return false;\n    }\n\n    public void quote(int km) {\n        for (Vehicle v : vehicles) {\n            if (v != null) {\n                System.out.println(v + \": $\" + v.costFor(km));\n            }\n        }\n    }\n\n    public Vehicle cheapestFor(int km) {\n        Vehicle best = null;\n        for (Vehicle v : vehicles) {\n            if (v != null && (best == null || v.costFor(km) < best.costFor(km))) {\n                best = v;\n            }\n        }\n        return best;\n    }\n}\n"
+       "public class Fleet {\n    private Vehicle[] vehicles;\n\n    public Fleet(int size) {\n        vehicles = new Vehicle[size];\n    }\n\n    // Stores the vehicle in the first empty slot. false means the fleet is full.\n    public boolean add(Vehicle v) {\n        for (int i = 0; i < vehicles.length; i++) {\n            if (vehicles[i] == null) {\n                vehicles[i] = v;\n                return true;\n            }\n        }\n        return false;\n    }\n\n    // Asks every vehicle for its own price. Fleet never needs to know which kind each one is.\n    public void quote(int km) {\n        for (Vehicle v : vehicles) {\n            if (v != null) {\n                System.out.println(v + \": $\" + v.costFor(km));\n            }\n        }\n    }\n\n    public Vehicle cheapestFor(int km) {\n        // best is the cheapest vehicle seen so far. It starts as null: none seen yet.\n        Vehicle best = null;\n        for (Vehicle v : vehicles) {\n            // The first real vehicle becomes best. After that, a vehicle has to be cheaper to replace it.\n            if (v != null && (best == null || v.costFor(km) < best.costFor(km))) {\n                best = v;\n            }\n        }\n        return best;\n    }\n}\n"
       ],
       [
        "FleetTester.java",
@@ -13931,6 +15099,58 @@ window.COURSE = {
       "stdout": "2 km: B1\n30 km: D1\nEmpty fleet: null"
      },
      "explain": "For 2 km: bike $3.00, van $13.00, drone $8.50. For 30 km: bike $17.00, van $55.00, drone $15.50. The drone's low per-km rate wins on long trips. An empty fleet has no vehicles, so <code>best</code> stays <code>null</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "fleet-why-abstract",
+     "question": "Why is <code>Vehicle</code> abstract, with <code>costFor</code> as an abstract method?",
+     "choices": [
+      "To make the program shorter",
+      "Because every vehicle has a cost, but there's no single formula: each kind of vehicle supplies its own",
+      "Because <code>Vehicle</code> has no fields",
+      "Because arrays can only hold abstract classes"
+     ],
+     "answer": 1,
+     "explain": "The abstract method guarantees that every vehicle can be asked for a price, and leaves the calculation to <code>Bike</code>, <code>Van</code> and <code>Drone</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "fleet-which-cost",
+     "question": "In <code>quote</code>, the loop calls <code>v.costFor(km)</code> on a <code>Vehicle</code> variable. Which <code>costFor</code> runs?",
+     "choices": [
+      "<code>Vehicle</code>'s",
+      "The first subclass's, for every vehicle",
+      "The one written in the class of the object <code>v</code> refers to",
+      "None: abstract methods can't be called"
+     ],
+     "answer": 2,
+     "explain": "That's polymorphism: one line of code, and each object answers in its own way."
+    },
+    {
+     "type": "quiz",
+     "id": "fleet-best-null",
+     "question": "In <code>cheapestFor</code>, why does the condition include <code>best == null ||</code> before comparing costs?",
+     "choices": [
+      "So the first vehicle found becomes <code>best</code> without calling <code>costFor</code> on a <code>null</code>",
+      "To skip empty slots",
+      "To stop the loop early",
+      "It has no effect"
+     ],
+     "answer": 0,
+     "explain": "<code>best</code> starts as <code>null</code>. With <code>||</code>, if the left side is true the right side isn't evaluated, so <code>best.costFor(km)</code> only runs once <code>best</code> refers to a vehicle."
+    },
+    {
+     "type": "quiz",
+     "id": "fleet-new-kind",
+     "question": "A new class <code>Truck extends Vehicle</code> is added. What has to change in <code>Fleet</code>?",
+     "choices": [
+      "A new array for trucks",
+      "A new <code>if</code> in <code>quote</code> and in <code>cheapestFor</code>",
+      "Every method has to be rewritten",
+      "Nothing: <code>Fleet</code> only ever uses the <code>Vehicle</code> type"
+     ],
+     "answer": 3,
+     "explain": "Because <code>Fleet</code> relies on the abstract method and not on the kinds of vehicle, new kinds fit in without touching it."
     },
     {
      "type": "h",
@@ -14653,15 +15873,15 @@ window.COURSE = {
      "files": [
       [
        "IntBag.java",
-       "public interface IntBag {\n    void add(int value);\n\n    int size();\n\n    boolean contains(int value);\n}\n"
+       "// The abstract data type: what a bag can do. Nothing here says how the values are stored.\npublic interface IntBag {\n    void add(int value);\n\n    int size();\n\n    boolean contains(int value);\n}\n"
       ],
       [
        "ArrayIntBag.java",
-       "public class ArrayIntBag implements IntBag {\n    private int[] items;\n    private int count;\n\n    public ArrayIntBag(int capacity) {\n        items = new int[capacity];\n        count = 0;\n    }\n\n    @Override\n    public void add(int value) {\n        items[count] = value;\n        count++;\n    }\n\n    @Override\n    public int size() {\n        return count;\n    }\n\n    @Override\n    public boolean contains(int value) {\n        for (int i = 0; i < count; i++) {\n            if (items[i] == value) {\n                return true;\n            }\n        }\n        return false;\n    }\n}\n"
+       "public class ArrayIntBag implements IntBag {\n    private int[] items;  // the data structure: the values are kept in an array\n    private int count;  // how many slots are in use\n\n    public ArrayIntBag(int capacity) {\n        items = new int[capacity];\n        count = 0;\n    }\n\n    @Override\n    public void add(int value) {\n        items[count] = value;  // the next free slot is at index count\n        count++;\n    }\n\n    @Override\n    public int size() {\n        return count;\n    }\n\n    @Override\n    public boolean contains(int value) {\n        for (int i = 0; i < count; i++) {\n            if (items[i] == value) {\n                return true;\n            }\n        }\n        return false;\n    }\n}\n"
       ],
       [
        "BagTester.java",
-       "public class BagTester {\n    public static void main(String[] args) {\n        IntBag bag = new ArrayIntBag(5);\n        bag.add(7);\n        bag.add(3);\n        bag.add(7);\n        System.out.println(\"Size: \" + bag.size());\n        System.out.println(\"Has 3? \" + bag.contains(3));\n        System.out.println(\"Has 9? \" + bag.contains(9));\n    }\n}\n"
+       "public class BagTester {\n    public static void main(String[] args) {\n        // The variable's type is the ADT (IntBag). The object is one particular data structure (ArrayIntBag).\n        IntBag bag = new ArrayIntBag(5);\n        bag.add(7);\n        bag.add(3);\n        bag.add(7);\n        System.out.println(\"Size: \" + bag.size());\n        System.out.println(\"Has 3? \" + bag.contains(3));\n        System.out.println(\"Has 9? \" + bag.contains(9));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -14696,15 +15916,15 @@ window.COURSE = {
      "files": [
       [
        "IntBag.java",
-       "public interface IntBag {\n    void add(int value);\n\n    int size();\n\n    boolean contains(int value);\n}\n"
+       "// The abstract data type: what a bag can do. Nothing here says how the values are stored.\npublic interface IntBag {\n    void add(int value);\n\n    int size();\n\n    boolean contains(int value);\n}\n"
       ],
       [
        "ArrayIntBag.java",
-       "public class ArrayIntBag implements IntBag {\n    private int[] items;\n    private int count;\n\n    public ArrayIntBag(int capacity) {\n        items = new int[capacity];\n        count = 0;\n    }\n\n    @Override\n    public void add(int value) {\n        items[count] = value;\n        count++;\n    }\n\n    @Override\n    public int size() {\n        return count;\n    }\n\n    @Override\n    public boolean contains(int value) {\n        for (int i = 0; i < count; i++) {\n            if (items[i] == value) {\n                return true;\n            }\n        }\n        return false;\n    }\n}\n"
+       "public class ArrayIntBag implements IntBag {\n    private int[] items;  // the data structure: the values are kept in an array\n    private int count;  // how many slots are in use\n\n    public ArrayIntBag(int capacity) {\n        items = new int[capacity];\n        count = 0;\n    }\n\n    @Override\n    public void add(int value) {\n        items[count] = value;  // the next free slot is at index count\n        count++;\n    }\n\n    @Override\n    public int size() {\n        return count;\n    }\n\n    @Override\n    public boolean contains(int value) {\n        for (int i = 0; i < count; i++) {\n            if (items[i] == value) {\n                return true;\n            }\n        }\n        return false;\n    }\n}\n"
       ],
       [
        "Overflow.java",
-       "public class Overflow {\n    public static void main(String[] args) {\n        IntBag bag = new ArrayIntBag(2);\n        bag.add(1);\n        bag.add(2);\n        bag.add(3);\n    }\n}\n"
+       "public class Overflow {\n    public static void main(String[] args) {\n        IntBag bag = new ArrayIntBag(2);\n        bag.add(1);\n        bag.add(2);\n        bag.add(3);  // the array inside has only 2 slots\n    }\n}\n"
       ]
      ],
      "result": {
@@ -14731,7 +15951,7 @@ window.COURSE = {
      "files": [
       [
        "ListDemo.java",
-       "import java.util.ArrayList;\n\npublic class ListDemo {\n    public static void main(String[] args) {\n        ArrayList<String> names = new ArrayList<>();\n        names.add(\"Ana\");\n        names.add(\"Sam\");\n        names.add(\"Lee\");\n        System.out.println(names.size() + \" names, first is \" + names.get(0));\n\n        names.remove(\"Sam\");\n        for (String n : names) {\n            System.out.println(n);\n        }\n        System.out.println(names);\n    }\n}\n"
+       "import java.util.ArrayList;\n\npublic class ListDemo {\n    public static void main(String[] args) {\n        // An ArrayList grows as needed, so there's no capacity to choose.\n        ArrayList<String> names = new ArrayList<>();\n        names.add(\"Ana\");\n        names.add(\"Sam\");\n        names.add(\"Lee\");\n        System.out.println(names.size() + \" names, first is \" + names.get(0));\n\n        // Removing closes the gap: Lee moves up to index 1.\n        names.remove(\"Sam\");\n        for (String n : names) {\n            System.out.println(n);\n        }\n        System.out.println(names);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -14764,11 +15984,11 @@ window.COURSE = {
      "files": [
       [
        "IntBag.java",
-       "public interface IntBag {\n    void add(int value);\n\n    int size();\n\n    boolean contains(int value);\n}\n"
+       "// The abstract data type: what a bag can do. Nothing here says how the values are stored.\npublic interface IntBag {\n    void add(int value);\n\n    int size();\n\n    boolean contains(int value);\n}\n"
       ],
       [
        "ArrayIntBag.java",
-       "public class ArrayIntBag implements IntBag {\n    private int[] items;\n    private int count;\n\n    public ArrayIntBag(int capacity) {\n        items = new int[capacity];\n        count = 0;\n    }\n\n    @Override\n    public void add(int value) {\n        items[count] = value;\n        count++;\n    }\n\n    @Override\n    public int size() {\n        return count;\n    }\n\n    @Override\n    public boolean contains(int value) {\n        for (int i = 0; i < [[limit]]; i++) {\n            if ([[check]] == value) {\n                return true;\n            }\n        }\n        return false;\n    }\n}\n"
+       "public class ArrayIntBag implements IntBag {\n    private int[] items;  // the data structure: the values are kept in an array\n    private int count;  // how many slots are in use\n\n    public ArrayIntBag(int capacity) {\n        items = new int[capacity];\n        count = 0;\n    }\n\n    @Override\n    public void add(int value) {\n        items[count] = value;  // the next free slot is at index count\n        count++;\n    }\n\n    @Override\n    public int size() {\n        return count;\n    }\n\n    @Override\n    public boolean contains(int value) {\n        for (int i = 0; i < [[limit]]; i++) {\n            if ([[check]] == value) {\n                return true;\n            }\n        }\n        return false;\n    }\n}\n"
       ],
       [
        "ZeroTester.java",
@@ -14839,6 +16059,69 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "An ADT is described only by its operations. The array is one concrete way to store the data, a data structure that can implement the ADT."
+    },
+    {
+     "type": "quiz",
+     "id": "adt-vs-ds",
+     "question": "What is the difference between an abstract data type and a data structure?",
+     "choices": [
+      "An ADT says what operations exist; a data structure is a particular way of storing the data to carry them out",
+      "An ADT is faster",
+      "A data structure is written as an interface",
+      "They're two names for the same thing"
+     ],
+     "answer": 0,
+     "explain": "<code>IntBag</code> (add, size, contains) is the what. <code>ArrayIntBag</code>, with its array and its count, is one how."
+    },
+    {
+     "type": "quiz",
+     "id": "adt-declare",
+     "question": "Why write <code>IntBag bag = new ArrayIntBag(5);</code> with the interface as the variable's type?",
+     "choices": [
+      "It's required: class names can't be variable types",
+      "It makes the bag bigger",
+      "The rest of the code then depends only on the bag's operations, so a different implementation could be swapped in by changing one line",
+      "It makes the code run faster"
+     ],
+     "answer": 2,
+     "explain": "Code written against the ADT doesn't care how the values are stored."
+    },
+    {
+     "type": "quiz",
+     "id": "adt-overflow",
+     "question": "<code>new ArrayIntBag(2)</code> is created and <code>add</code> is called three times. What happens on the third call?",
+     "choices": [
+      "The array grows automatically",
+      "<code>ArrayIndexOutOfBoundsException</code>: there is no slot at index 2",
+      "The first value is overwritten",
+      "The value is silently ignored"
+     ],
+     "answer": 1,
+     "explain": "This simple version never checks whether the array is full. The next lessons fix that by growing the array."
+    },
+    {
+     "type": "predict",
+     "id": "adt-arraylist",
+     "prompt": "What does this print?",
+     "files": [
+      [
+       "Pets.java",
+       "import java.util.ArrayList;\n\npublic class Pets {\n    public static void main(String[] args) {\n        ArrayList<String> pets = new ArrayList<>();\n        pets.add(\"cat\");\n        pets.add(\"dog\");\n        pets.add(\"eel\");\n        pets.remove(\"cat\");\n        System.out.println(pets.size() + \" \" + pets.get(0));\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "3 cat",
+      "2 cat",
+      "3 dog",
+      "2 dog"
+     ],
+     "answer": 3,
+     "result": {
+      "kind": "ok",
+      "command": "java Pets",
+      "stdout": "2 dog"
+     },
+     "explain": "Removing <code>cat</code> leaves two elements and moves the others up, so <code>dog</code> is now at index 0."
     },
     {
      "type": "h",
@@ -15067,7 +16350,7 @@ window.COURSE = {
      "files": [
       [
        "ArrayTools.java",
-       "import java.util.Arrays;\n\npublic class ArrayTools {\n    public static void main(String[] args) {\n        int[] a = {4, 8, 15};\n        int[] b = {4, 8, 15};\n        System.out.println(a);\n        System.out.println(Arrays.toString(a));\n        System.out.println(a == b);\n        System.out.println(Arrays.equals(a, b));\n\n        int[] bigger = Arrays.copyOf(a, 5);\n        System.out.println(Arrays.toString(bigger));\n    }\n}\n"
+       "import java.util.Arrays;\n\npublic class ArrayTools {\n    public static void main(String[] args) {\n        int[] a = {4, 8, 15};\n        int[] b = {4, 8, 15};\n        System.out.println(a);  // prints the array's type and a hash code, not its contents\n        System.out.println(Arrays.toString(a));\n        System.out.println(a == b);  // false: == asks whether a and b are the same array object\n        System.out.println(Arrays.equals(a, b));  // true: same length and the same values\n\n        // copyOf makes a new array of length 5 and copies the values in. The extra slots are 0.\n        int[] bigger = Arrays.copyOf(a, 5);\n        System.out.println(Arrays.toString(bigger));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -15093,7 +16376,7 @@ window.COURSE = {
      "files": [
       [
        "Shift.java",
-       "import java.util.Arrays;\n\npublic class Shift {\n    public static void main(String[] args) {\n        int[] data = {10, 20, 30, 40, 0};\n        int size = 4;\n\n        int index = 1;\n        for (int i = size; i > index; i--) {\n            data[i] = data[i - 1];\n        }\n        data[index] = 15;\n        size++;\n\n        System.out.println(Arrays.toString(data) + \" size \" + size);\n    }\n}\n"
+       "import java.util.Arrays;\n\npublic class Shift {\n    public static void main(String[] args) {\n        int[] data = {10, 20, 30, 40, 0};\n        int size = 4;\n\n        int index = 1;\n        // Starting at the right-hand end, move each value one slot to the right. That opens a gap at index.\n        for (int i = size; i > index; i--) {\n            data[i] = data[i - 1];\n        }\n        data[index] = 15;  // the gap is free, so the new value goes in\n        size++;\n\n        System.out.println(Arrays.toString(data) + \" size \" + size);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -15190,6 +16473,58 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "Indexing jumps straight to the slot. Inserting or removing at the front shifts nearly every value, and an array can't grow: you'd have to create a new one and copy everything."
+    },
+    {
+     "type": "quiz",
+     "id": "mem-equals",
+     "question": "<code>a</code> and <code>b</code> are two separate arrays holding the same values. What do <code>a == b</code> and <code>Arrays.equals(a, b)</code> give?",
+     "choices": [
+      "<code>true</code> and <code>true</code>",
+      "<code>false</code> and <code>false</code>",
+      "<code>false</code> and <code>true</code>",
+      "<code>true</code> and <code>false</code>"
+     ],
+     "answer": 2,
+     "explain": "<code>==</code> on arrays asks whether both variables refer to the same array object. <code>Arrays.equals</code> compares the contents."
+    },
+    {
+     "type": "quiz",
+     "id": "mem-shift-count",
+     "question": "An array holds n values in its first n slots. Inserting a new value at index 0 means moving how many values?",
+     "choices": [
+      "None",
+      "All n of them",
+      "One",
+      "Half of them"
+     ],
+     "answer": 1,
+     "explain": "Every existing value has to move one slot to the right to free index 0. Inserting at the end moves none."
+    },
+    {
+     "type": "quiz",
+     "id": "mem-shift-direction",
+     "question": "When shifting values to the right to open a gap, why does the loop start from the right-hand end?",
+     "choices": [
+      "It's faster",
+      "Arrays can only be read backwards",
+      "It doesn't matter which end it starts from",
+      "Starting from the left would overwrite each value before it had been moved"
+     ],
+     "answer": 3,
+     "explain": "Copying <code>data[1]</code> into <code>data[2]</code> first would destroy the old <code>data[2]</code>. Going from the right, each value moves into a slot whose old contents have already been copied on."
+    },
+    {
+     "type": "quiz",
+     "id": "mem-copyof",
+     "question": "<code>int[] a = {4, 8, 15};</code> What is <code>Arrays.copyOf(a, 5)</code>?",
+     "choices": [
+      "A new array <code>[4, 8, 15, 0, 0]</code>; <code>a</code> itself is unchanged",
+      "The same array <code>a</code>, made longer",
+      "An error, because 5 is more than 3",
+      "<code>[4, 8, 15, 4, 8]</code>"
+     ],
+     "answer": 0,
+     "explain": "An array's length can never change. <code>copyOf</code> makes a new array of the length you ask for, copies what fits, and leaves the rest at 0."
     },
     {
      "type": "h",
@@ -15361,11 +16696,11 @@ window.COURSE = {
      "files": [
       [
        "IntList.java",
-       "public class IntList {\n    private int[] data;\n    private int size;\n\n    public IntList() {\n        data = new int[2];\n        size = 0;\n    }\n\n    public void add(int value) {\n        if (size == data.length) {\n            grow();\n        }\n        data[size] = value;\n        size++;\n    }\n\n    private void grow() {\n        int[] bigger = new int[data.length * 2];\n        for (int i = 0; i < size; i++) {\n            bigger[i] = data[i];\n        }\n        data = bigger;\n    }\n\n    public int get(int index) {\n        if (index < 0 || index >= size) {\n            throw new IndexOutOfBoundsException(\"Index \" + index + \", size \" + size);\n        }\n        return data[index];\n    }\n\n    public int size() {\n        return size;\n    }\n\n    public int capacity() {\n        return data.length;\n    }\n}\n"
+       "public class IntList {\n    // data.length is the capacity (slots available). size is how many of them hold real values.\n    private int[] data;\n    private int size;\n\n    public IntList() {\n        data = new int[2];\n        size = 0;\n    }\n\n    public void add(int value) {\n        // Full? Make room first, then add as usual.\n        if (size == data.length) {\n            grow();\n        }\n        data[size] = value;\n        size++;\n    }\n\n    // Makes an array twice as big, copies the values across, and switches to it.\n    private void grow() {\n        int[] bigger = new int[data.length * 2];\n        for (int i = 0; i < size; i++) {\n            bigger[i] = data[i];\n        }\n        data = bigger;\n    }\n\n    public int get(int index) {\n        // index >= size) { || Slots from size onwards exist in the array but hold no real values, so they are refused too.\n        if (index < 0 || index >= size) {\n            throw new IndexOutOfBoundsException(\"Index \" + index + \", size \" + size);\n        }\n        return data[index];\n    }\n\n    public int size() {\n        return size;\n    }\n\n    public int capacity() {\n        return data.length;\n    }\n}\n"
       ],
       [
        "ListTester.java",
-       "public class ListTester {\n    public static void main(String[] args) {\n        IntList list = new IntList();\n        for (int i = 1; i <= 5; i++) {\n            list.add(i * 10);\n            System.out.println(\"size \" + list.size() + \", capacity \" + list.capacity());\n        }\n        System.out.println(list.get(4));\n    }\n}\n"
+       "public class ListTester {\n    public static void main(String[] args) {\n        IntList list = new IntList();\n        for (int i = 1; i <= 5; i++) {\n            // Watch the capacity: it doubles each time the array is full (2, then 4, then 8).\n            list.add(i * 10);\n            System.out.println(\"size \" + list.size() + \", capacity \" + list.capacity());\n        }\n        System.out.println(list.get(4));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -15399,18 +16734,18 @@ window.COURSE = {
      "files": [
       [
        "IntList.java",
-       "public class IntList {\n    private int[] data;\n    private int size;\n\n    public IntList() {\n        data = new int[2];\n        size = 0;\n    }\n\n    public void add(int value) {\n        if (size == data.length) {\n            grow();\n        }\n        data[size] = value;\n        size++;\n    }\n\n    private void grow() {\n        int[] bigger = new int[data.length * 2];\n        for (int i = 0; i < size; i++) {\n            bigger[i] = data[i];\n        }\n        data = bigger;\n    }\n\n    public int get(int index) {\n        if (index < 0 || index >= size) {\n            throw new IndexOutOfBoundsException(\"Index \" + index + \", size \" + size);\n        }\n        return data[index];\n    }\n\n    public int size() {\n        return size;\n    }\n\n    public int capacity() {\n        return data.length;\n    }\n}\n"
+       "public class IntList {\n    // data.length is the capacity (slots available). size is how many of them hold real values.\n    private int[] data;\n    private int size;\n\n    public IntList() {\n        data = new int[2];\n        size = 0;\n    }\n\n    public void add(int value) {\n        // Full? Make room first, then add as usual.\n        if (size == data.length) {\n            grow();\n        }\n        data[size] = value;\n        size++;\n    }\n\n    // Makes an array twice as big, copies the values across, and switches to it.\n    private void grow() {\n        int[] bigger = new int[data.length * 2];\n        for (int i = 0; i < size; i++) {\n            bigger[i] = data[i];\n        }\n        data = bigger;\n    }\n\n    public int get(int index) {\n        // index >= size) { || Slots from size onwards exist in the array but hold no real values, so they are refused too.\n        if (index < 0 || index >= size) {\n            throw new IndexOutOfBoundsException(\"Index \" + index + \", size \" + size);\n        }\n        return data[index];\n    }\n\n    public int size() {\n        return size;\n    }\n\n    public int capacity() {\n        return data.length;\n    }\n}\n"
       ],
       [
        "BadIndex.java",
-       "public class BadIndex {\n    public static void main(String[] args) {\n        IntList list = new IntList();\n        list.add(7);\n        System.out.println(list.get(0));\n        System.out.println(list.get(1));\n    }\n}\n"
+       "public class BadIndex {\n    public static void main(String[] args) {\n        IntList list = new IntList();\n        list.add(7);\n        System.out.println(list.get(0));\n        System.out.println(list.get(1));  // only index 0 is in use\n    }\n}\n"
       ]
      ],
      "result": {
       "kind": "runtime",
       "command": "java BadIndex",
       "stdout": "7",
-      "text": "Exception in thread \"main\" java.lang.IndexOutOfBoundsException: Index 1, size 1\n\tat IntList.get(IntList.java:28)\n\tat BadIndex.main(BadIndex.java:6)"
+      "text": "Exception in thread \"main\" java.lang.IndexOutOfBoundsException: Index 1, size 1\n\tat IntList.get(IntList.java:32)\n\tat BadIndex.main(BadIndex.java:6)"
      },
      "showResult": true,
      "collapsed": false,
@@ -15429,7 +16764,7 @@ window.COURSE = {
      "files": [
       [
        "IntList.java",
-       "public class IntList {\n    private int[] data;\n    private int size;\n\n    public IntList() {\n        data = new int[2];\n        size = 0;\n    }\n\n    public void add(int value) {\n        if (size == data.length) {\n            grow();\n        }\n        data[size] = value;\n        size++;\n    }\n\n    private void grow() {\n        int[] bigger = new int[[[cap]]];\n        for (int i = 0; i < size; i++) {\n            [[copy]];\n        }\n        [[swap]];\n    }\n\n    public int get(int index) {\n        if (index < 0 || index >= size) {\n            throw new IndexOutOfBoundsException(\"Index \" + index + \", size \" + size);\n        }\n        return data[index];\n    }\n\n    public int size() {\n        return size;\n    }\n\n    public int capacity() {\n        return data.length;\n    }\n}\n"
+       "public class IntList {\n    // data.length is the capacity (slots available). size is how many of them hold real values.\n    private int[] data;\n    private int size;\n\n    public IntList() {\n        data = new int[2];\n        size = 0;\n    }\n\n    public void add(int value) {\n        // Full? Make room first, then add as usual.\n        if (size == data.length) {\n            grow();\n        }\n        data[size] = value;\n        size++;\n    }\n\n    // Makes an array twice as big, copies the values across, and switches to it.\n    private void grow() {\n        int[] bigger = new int[[[cap]]];\n        for (int i = 0; i < size; i++) {\n            [[copy]];\n        }\n        [[swap]];\n    }\n\n    public int get(int index) {\n        // index >= size) { || Slots from size onwards exist in the array but hold no real values, so they are refused too.\n        if (index < 0 || index >= size) {\n            throw new IndexOutOfBoundsException(\"Index \" + index + \", size \" + size);\n        }\n        return data[index];\n    }\n\n    public int size() {\n        return size;\n    }\n\n    public int capacity() {\n        return data.length;\n    }\n}\n"
       ],
       [
        "ListTester.java",
@@ -15497,7 +16832,7 @@ window.COURSE = {
           "kind": "runtime",
           "command": "java ListTester",
           "stdout": "",
-          "text": "Exception in thread \"main\" java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat IntList.add(IntList.java:14)\n\tat ListTester.main(ListTester.java:5)"
+          "text": "Exception in thread \"main\" java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat IntList.add(IntList.java:16)\n\tat ListTester.main(ListTester.java:5)"
          }
         }
        ],
@@ -15523,6 +16858,58 @@ window.COURSE = {
      ],
      "answer": 2,
      "explain": "It grows 2 \u2192 4 (3rd add) \u2192 8 (5th add) \u2192 16 (9th add). Size is 9; capacity is 16."
+    },
+    {
+     "type": "quiz",
+     "id": "resize-size-cap",
+     "question": "An <code>IntList</code> has <code>size</code> 3 and <code>data.length</code> 4. What do those two numbers mean?",
+     "choices": [
+      "It holds 3 values and has room for 4 before it must grow",
+      "It holds 4 values and 3 of them are zero",
+      "It has grown 3 times",
+      "It holds 7 values"
+     ],
+     "answer": 0,
+     "explain": "Size counts the values stored. Capacity is the length of the array behind them."
+    },
+    {
+     "type": "quiz",
+     "id": "resize-why-double",
+     "question": "Why does <code>grow</code> double the array instead of adding one slot?",
+     "choices": [
+      "Doubling uses less memory",
+      "Arrays can only have even lengths",
+      "Every grow copies all the values, so growing rarely (by doubling) means far less copying than growing on every add",
+      "It makes <code>get</code> faster"
+     ],
+     "answer": 2,
+     "explain": "Adding one slot at a time would copy the whole list on every single <code>add</code>. With doubling, most adds copy nothing."
+    },
+    {
+     "type": "quiz",
+     "id": "resize-get-check",
+     "question": "<code>size</code> is 3 and the array's length is 4. Why does <code>get(3)</code> throw an exception, when the array does have an index 3?",
+     "choices": [
+      "Because index 3 is odd",
+      "Because that slot isn't in use: only indexes 0 to <code>size \u2212 1</code> hold real values",
+      "Because the array is full",
+      "It doesn't throw; it returns 0"
+     ],
+     "answer": 1,
+     "explain": "The spare capacity is an implementation detail. Returning the 0 that happens to be there would look like a real value."
+    },
+    {
+     "type": "quiz",
+     "id": "resize-old-array",
+     "question": "After <code>grow</code> runs <code>data = bigger;</code>, what has happened to the old, smaller array?",
+     "choices": [
+      "It's still used for the first half of the values",
+      "It was made longer",
+      "Both arrays are kept and searched in turn",
+      "Nothing refers to it any more; its values were copied into the new array, which <code>data</code> now refers to"
+     ],
+     "answer": 3,
+     "explain": "An array can't change length, so growing means replacing it. Java reclaims the old one once nothing refers to it."
     },
     {
      "type": "h",
@@ -15697,11 +17084,11 @@ window.COURSE = {
      "files": [
       [
        "Box.java",
-       "public class Box<T> {\n    private T item;\n\n    public void put(T item) {\n        this.item = item;\n    }\n\n    public T get() {\n        return item;\n    }\n\n    public boolean isEmpty() {\n        return item == null;\n    }\n}\n"
+       "// T stands for a type that is chosen later, when a Box is created.\npublic class Box<T> {\n    private T item;\n\n    public void put(T item) {\n        this.item = item;\n    }\n\n    public T get() {\n        return item;\n    }\n\n    public boolean isEmpty() {\n        return item == null;\n    }\n}\n"
       ],
       [
        "BoxTester.java",
-       "public class BoxTester {\n    public static void main(String[] args) {\n        Box<String> note = new Box<>();\n        System.out.println(note.isEmpty());\n        note.put(\"Buy milk\");\n        String text = note.get();\n        System.out.println(text.length() + \" characters: \" + text);\n\n        Box<Integer> count = new Box<>();\n        count.put(42);\n        int n = count.get();\n        System.out.println(n + 1);\n    }\n}\n"
+       "public class BoxTester {\n    public static void main(String[] args) {\n        // Here T is String: put takes a String and get returns one.\n        Box<String> note = new Box<>();\n        System.out.println(note.isEmpty());\n        note.put(\"Buy milk\");\n        String text = note.get();\n        System.out.println(text.length() + \" characters: \" + text);\n\n        // Here T is Integer, the object version of int. Java converts between int and Integer for you.\n        Box<Integer> count = new Box<>();\n        count.put(42);\n        int n = count.get();\n        System.out.println(n + 1);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -15732,7 +17119,7 @@ window.COURSE = {
      "files": [
       [
        "Box.java",
-       "public class Box<T> {\n    private T item;\n\n    public void put(T item) {\n        this.item = item;\n    }\n\n    public T get() {\n        return item;\n    }\n\n    public boolean isEmpty() {\n        return item == null;\n    }\n}\n"
+       "// T stands for a type that is chosen later, when a Box is created.\npublic class Box<T> {\n    private T item;\n\n    public void put(T item) {\n        this.item = item;\n    }\n\n    public T get() {\n        return item;\n    }\n\n    public boolean isEmpty() {\n        return item == null;\n    }\n}\n"
       ],
       [
        "WrongType.java",
@@ -15762,11 +17149,11 @@ window.COURSE = {
      "files": [
       [
        "GrowList.java",
-       "public class GrowList<T> {\n    private Object[] data;\n    private int size;\n\n    public GrowList() {\n        data = new Object[2];\n        size = 0;\n    }\n\n    public void add(T value) {\n        if (size == data.length) {\n            Object[] bigger = new Object[data.length * 2];\n            for (int i = 0; i < size; i++) {\n                bigger[i] = data[i];\n            }\n            data = bigger;\n        }\n        data[size] = value;\n        size++;\n    }\n\n    @SuppressWarnings(\"unchecked\")\n    public T get(int index) {\n        if (index < 0 || index >= size) {\n            throw new IndexOutOfBoundsException(\"Index \" + index + \", size \" + size);\n        }\n        return (T) data[index];\n    }\n\n    public int size() {\n        return size;\n    }\n}\n"
+       "public class GrowList<T> {\n    // Java can't create an array of T, so the values are kept in an Object array.\n    private Object[] data;\n    private int size;\n\n    public GrowList() {\n        data = new Object[2];\n        size = 0;\n    }\n\n    public void add(T value) {\n        if (size == data.length) {\n            Object[] bigger = new Object[data.length * 2];\n            for (int i = 0; i < size; i++) {\n                bigger[i] = data[i];\n            }\n            data = bigger;\n        }\n        data[size] = value;\n        size++;\n    }\n\n    @SuppressWarnings(\"unchecked\")\n    public T get(int index) {\n        if (index < 0 || index >= size) {\n            throw new IndexOutOfBoundsException(\"Index \" + index + \", size \" + size);\n        }\n        // Only add puts values in, and it only accepts T, so this cast is safe.\n        return (T) data[index];\n    }\n\n    public int size() {\n        return size;\n    }\n}\n"
       ],
       [
        "GrowListTester.java",
-       "public class GrowListTester {\n    public static void main(String[] args) {\n        GrowList<String> words = new GrowList<>();\n        words.add(\"stack\");\n        words.add(\"queue\");\n        words.add(\"tree\");\n        for (int i = 0; i < words.size(); i++) {\n            System.out.println(words.get(i).toUpperCase());\n        }\n\n        GrowList<Double> prices = new GrowList<>();\n        prices.add(2.5);\n        prices.add(4.0);\n        System.out.println(prices.get(0) + prices.get(1));\n    }\n}\n"
+       "public class GrowListTester {\n    public static void main(String[] args) {\n        GrowList<String> words = new GrowList<>();\n        words.add(\"stack\");\n        words.add(\"queue\");\n        words.add(\"tree\");\n        for (int i = 0; i < words.size(); i++) {\n            System.out.println(words.get(i).toUpperCase());\n        }\n\n        // The same class again, this time holding Doubles.\n        GrowList<Double> prices = new GrowList<>();\n        prices.add(2.5);\n        prices.add(4.0);\n        System.out.println(prices.get(0) + prices.get(1));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -15890,6 +17277,73 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "Generics move type mistakes from run time (an exception when you cast) to compile time (an error before the program runs), and remove casts from the code that uses the list."
+    },
+    {
+     "type": "quiz",
+     "id": "gen-t-means",
+     "question": "In <code>public class Box&lt;T&gt;</code>, what is <code>T</code>?",
+     "choices": [
+      "A class called <code>T</code> that you must write",
+      "A stand-in for a type that's chosen when a <code>Box</code> is created, such as <code>Box&lt;String&gt;</code>",
+      "Short for <code>this</code>",
+      "A variable that holds a number"
+     ],
+     "answer": 1,
+     "explain": "Inside the class, <code>T</code> is used wherever the real type will go. <code>Box&lt;String&gt;</code> reads as if every <code>T</code> were <code>String</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "gen-wrapper",
+     "question": "Which declaration compiles?",
+     "choices": [
+      "<code>Box&lt;int&gt; b = new Box&lt;&gt;();</code>",
+      "<code>Box&lt;integer&gt; b = new Box&lt;&gt;();</code>",
+      "<code>Box&lt;Integer&gt; b = new Box&lt;&gt;();</code>",
+      "<code>Box&lt;&gt; b = new Box&lt;int&gt;();</code>"
+     ],
+     "answer": 2,
+     "explain": "A type parameter has to be an object type. For numbers, use the wrapper classes: <code>Integer</code> for <code>int</code>, <code>Double</code> for <code>double</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "gen-wrong-type",
+     "question": "<code>Box&lt;String&gt; note = new Box&lt;&gt;();</code> What happens with <code>note.put(42);</code>?",
+     "choices": [
+      "The compiler rejects it: 42 is not a <code>String</code>",
+      "42 is converted to the text \"42\"",
+      "It compiles, and throws an exception at run time",
+      "The box becomes a <code>Box&lt;Integer&gt;</code>"
+     ],
+     "answer": 0,
+     "explain": "This is the point of generics: the mistake is caught before the program ever runs."
+    },
+    {
+     "type": "predict",
+     "id": "gen-holder",
+     "prompt": "One generic class, used with two types. What does this print?",
+     "files": [
+      [
+       "Holder.java",
+       "public class Holder<T> {\n    private T value;\n\n    public Holder(T value) {\n        this.value = value;\n    }\n\n    public T get() {\n        return value;\n    }\n}\n"
+      ],
+      [
+       "HolderTester.java",
+       "public class HolderTester {\n    public static void main(String[] args) {\n        Holder<String> word = new Holder<>(\"ab\");\n        Holder<Integer> number = new Holder<>(5);\n        System.out.println(word.get() + number.get());\n        System.out.println(number.get() + number.get());\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "ab5\n55",
+      "7\n10",
+      "ab5\n10",
+      "ab\n5"
+     ],
+     "answer": 2,
+     "result": {
+      "kind": "ok",
+      "command": "java HolderTester",
+      "stdout": "ab5\n10"
+     },
+     "explain": "<code>word.get()</code> is a <code>String</code>, so <code>+</code> joins: <code>ab5</code>. <code>number.get()</code> is an <code>Integer</code>, so <code>+</code> adds: 10."
     },
     {
      "type": "h",
@@ -17063,7 +18517,7 @@ window.COURSE = {
      "files": [
       [
        "StackDemo.java",
-       "public class StackDemo {\n    public static void main(String[] args) {\n        StackADT<String> plates = new ArrayStack<>();\n        plates.push(\"red\");\n        plates.push(\"green\");\n        plates.push(\"blue\");\n        System.out.println(plates);\n        System.out.println(\"peek: \" + plates.peek());\n        System.out.println(\"pop: \" + plates.pop());\n        System.out.println(plates);\n        System.out.println(\"size: \" + plates.size());\n    }\n}\n"
+       "public class StackDemo {\n    public static void main(String[] args) {\n        // push adds on top, pop removes from the top, and peek looks at the top without removing it.\n        StackADT<String> plates = new ArrayStack<>();\n        plates.push(\"red\");\n        plates.push(\"green\");\n        plates.push(\"blue\");\n        System.out.println(plates);\n        System.out.println(\"peek: \" + plates.peek());  // blue stays on the stack\n        System.out.println(\"pop: \" + plates.pop());  // blue is removed\n        System.out.println(plates);\n        System.out.println(\"size: \" + plates.size());\n    }\n}\n"
       ]
      ],
      "result": {
@@ -17149,7 +18603,7 @@ window.COURSE = {
      "files": [
       [
        "EmptyPop.java",
-       "public class EmptyPop {\n    public static void main(String[] args) {\n        StackADT<Integer> s = new ArrayStack<>();\n        s.push(5);\n        System.out.println(s.pop());\n        System.out.println(s.pop());\n    }\n}\n"
+       "public class EmptyPop {\n    public static void main(String[] args) {\n        StackADT<Integer> s = new ArrayStack<>();\n        s.push(5);\n        System.out.println(s.pop());  // removes the 5, so the stack is now empty\n        System.out.println(s.pop());  // nothing is left to pop\n    }\n}\n"
       ]
      ],
      "result": {
@@ -17172,7 +18626,7 @@ window.COURSE = {
      "files": [
       [
        "SafePop.java",
-       "public class SafePop {\n    public static void main(String[] args) {\n        StackADT<Integer> s = new ArrayStack<>();\n        s.push(5);\n        s.push(8);\n        while (!s.isEmpty()) {\n            System.out.println(s.pop());\n        }\n        System.out.println(\"empty: \" + s.isEmpty());\n    }\n}\n"
+       "public class SafePop {\n    public static void main(String[] args) {\n        StackADT<Integer> s = new ArrayStack<>();\n        s.push(5);\n        s.push(8);\n        // Checking isEmpty() first means pop is never called on an empty stack.\n        while (!s.isEmpty()) {\n            System.out.println(s.pop());\n        }\n        System.out.println(\"empty: \" + s.isEmpty());\n    }\n}\n"
       ]
      ],
      "result": {
@@ -17251,6 +18705,58 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "Last in, first out: 3 was pushed last, so it comes out first. A stack reverses the order of whatever you push."
+    },
+    {
+     "type": "quiz",
+     "id": "lifo-means",
+     "question": "What does LIFO mean for a stack?",
+     "choices": [
+      "The value that was added first is removed first",
+      "Values come out in sorted order",
+      "Any value can be removed at any time",
+      "The value that was added most recently is the first one removed"
+     ],
+     "answer": 3,
+     "explain": "Last in, first out. Everything happens at one end, the top."
+    },
+    {
+     "type": "quiz",
+     "id": "lifo-peek-pop",
+     "question": "What is the difference between <code>peek()</code> and <code>pop()</code>?",
+     "choices": [
+      "<code>peek</code> returns the bottom value; <code>pop</code> returns the top",
+      "Both return the top value, but only <code>pop</code> removes it",
+      "<code>peek</code> removes the top value without returning it",
+      "There's no difference"
+     ],
+     "answer": 1,
+     "explain": "After <code>peek</code>, the stack is unchanged. After <code>pop</code>, it's one value shorter."
+    },
+    {
+     "type": "quiz",
+     "id": "lifo-empty-pop",
+     "question": "What does this lesson's <code>ArrayStack</code> do when <code>pop()</code> is called on an empty stack?",
+     "choices": [
+      "Throws an <code>EmptyStackException</code>",
+      "Returns 0",
+      "Returns the last value that was popped",
+      "Waits until something is pushed"
+     ],
+     "answer": 0,
+     "explain": "There's nothing to return, so it throws. Checking <code>isEmpty()</code> first avoids it."
+    },
+    {
+     "type": "quiz",
+     "id": "lifo-real",
+     "question": "Which of these behaves like a stack?",
+     "choices": [
+      "People waiting at a checkout",
+      "A playlist on shuffle",
+      "A pile of plates: you add to the top and take from the top",
+      "Seats in a cinema"
+     ],
+     "answer": 2,
+     "explain": "A checkout line is first in, first out, which is a queue. A pile only gives you its top."
     },
     {
      "type": "h",
@@ -17488,7 +18994,7 @@ window.COURSE = {
      "files": [
       [
        "Steps.java",
-       "public class Steps {\n    public static void main(String[] args) {\n        StackADT<Integer> s = new ArrayStack<>();\n        s.push(6);\n        s.push(1);\n        System.out.println(s);\n        s.push(s.pop() + 10);\n        System.out.println(s);\n        s.push(s.peek() * 2);\n        System.out.println(s);\n    }\n}\n"
+       "public class Steps {\n    public static void main(String[] args) {\n        StackADT<Integer> s = new ArrayStack<>();\n        s.push(6);\n        s.push(1);\n        System.out.println(s);\n        s.push(s.pop() + 10);  // pop removes the 1, then 1 + 10 = 11 is pushed\n        System.out.println(s);\n        s.push(s.peek() * 2);  // peek reads the 11 without removing it, then 22 is pushed\n        System.out.println(s);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -17709,6 +19215,45 @@ window.COURSE = {
      "explain": "Each value you don't want has to be popped while it's on top: the 2 before the 3 goes on, and the 3 before the 4 goes on."
     },
     {
+     "type": "quiz",
+     "id": "trace-one-step",
+     "question": "A stack is <code>bottom [4, 9, 2] top</code>. After <code>s.pop();</code> and then <code>s.push(7);</code>, what is it?",
+     "choices": [
+      "<code>bottom [4, 9, 2, 7] top</code>",
+      "<code>bottom [7, 4, 9] top</code>",
+      "<code>bottom [9, 2, 7] top</code>",
+      "<code>bottom [4, 9, 7] top</code>"
+     ],
+     "answer": 3,
+     "explain": "<code>pop</code> removes the top value, 2. <code>push</code> then puts 7 where it was."
+    },
+    {
+     "type": "quiz",
+     "id": "trace-two-pops",
+     "question": "A stack is <code>bottom [3, 5, 2] top</code>. What does <code>s.push(s.pop() + s.pop());</code> leave?",
+     "choices": [
+      "<code>bottom [3, 7] top</code>",
+      "<code>bottom [3, 5, 2, 7] top</code>",
+      "<code>bottom [10] top</code>",
+      "<code>bottom [8, 2] top</code>"
+     ],
+     "answer": 0,
+     "explain": "The two pops remove 2 and then 5. Their sum, 7, is pushed onto what's left: 3."
+    },
+    {
+     "type": "quiz",
+     "id": "trace-size",
+     "question": "Starting with an empty stack: three pushes, one pop, one peek, one push. What is <code>size()</code>?",
+     "choices": [
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "answer": 1,
+     "explain": "3 \u2212 1 + 1 = 3. <code>peek</code> doesn't change the size."
+    },
+    {
      "type": "h",
      "html": "Write it yourself"
     },
@@ -17926,7 +19471,7 @@ window.COURSE = {
      "files": [
       [
        "DequeStack.java",
-       "import java.util.ArrayDeque;\nimport java.util.Deque;\n\npublic class DequeStack {\n    public static void main(String[] args) {\n        Deque<Integer> stack = new ArrayDeque<>();\n        stack.push(10);\n        stack.push(20);\n        stack.push(30);\n        System.out.println(stack);\n        System.out.println(stack.pop());\n        System.out.println(stack.peek());\n        System.out.println(stack.size() + \" \" + stack.isEmpty());\n    }\n}\n"
+       "import java.util.ArrayDeque;\nimport java.util.Deque;\n\npublic class DequeStack {\n    public static void main(String[] args) {\n        // Java's ArrayDeque, used through the Deque interface, has push, pop and peek.\n        Deque<Integer> stack = new ArrayDeque<>();\n        stack.push(10);\n        stack.push(20);\n        stack.push(30);\n        System.out.println(stack);  // an ArrayDeque prints from the top down\n        System.out.println(stack.pop());\n        System.out.println(stack.peek());\n        System.out.println(stack.size() + \" \" + stack.isEmpty());\n    }\n}\n"
       ]
      ],
      "result": {
@@ -17948,7 +19493,7 @@ window.COURSE = {
      "files": [
       [
        "EmptyDeque.java",
-       "import java.util.ArrayDeque;\nimport java.util.Deque;\n\npublic class EmptyDeque {\n    public static void main(String[] args) {\n        Deque<String> stack = new ArrayDeque<>();\n        System.out.println(stack.peek());\n        System.out.println(stack.pop());\n    }\n}\n"
+       "import java.util.ArrayDeque;\nimport java.util.Deque;\n\npublic class EmptyDeque {\n    public static void main(String[] args) {\n        Deque<String> stack = new ArrayDeque<>();\n        System.out.println(stack.peek());  // peek on an empty ArrayDeque returns null\n        System.out.println(stack.pop());  // pop on an empty ArrayDeque throws NoSuchElementException\n    }\n}\n"
       ]
      ],
      "result": {
@@ -17975,7 +19520,7 @@ window.COURSE = {
      "files": [
       [
        "Reverse.java",
-       "import java.util.ArrayDeque;\nimport java.util.Deque;\n\npublic class Reverse {\n    public static String reverse(String word) {\n        Deque<Character> stack = new ArrayDeque<>();\n        for (int i = 0; i < word.length(); i++) {\n            stack.push(word.charAt(i));\n        }\n        String result = \"\";\n        while (!stack.isEmpty()) {\n            result += stack.pop();\n        }\n        return result;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(reverse(\"stack\"));\n        System.out.println(reverse(\"level\"));\n    }\n}\n"
+       "import java.util.ArrayDeque;\nimport java.util.Deque;\n\npublic class Reverse {\n    public static String reverse(String word) {\n        Deque<Character> stack = new ArrayDeque<>();\n        // Push every character. The last one ends up on top.\n        for (int i = 0; i < word.length(); i++) {\n            stack.push(word.charAt(i));\n        }\n        String result = \"\";\n        // Popping hands them back in the opposite order.\n        while (!stack.isEmpty()) {\n            result += stack.pop();\n        }\n        return result;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(reverse(\"stack\"));\n        System.out.println(reverse(\"level\"));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -18001,7 +19546,7 @@ window.COURSE = {
      "files": [
       [
        "Brackets.java",
-       "import java.util.ArrayDeque;\nimport java.util.Deque;\n\npublic class Brackets {\n    public static boolean isBalanced(String text) {\n        Deque<Character> open = new ArrayDeque<>();\n        for (int i = 0; i < text.length(); i++) {\n            char c = text.charAt(i);\n            if (c == '(' || c == '[') {\n                open.push(c);\n            } else if (c == ')' || c == ']') {\n                if (open.isEmpty()) {\n                    return false;\n                }\n                char last = open.pop();\n                if (c == ')' && last != '(') {\n                    return false;\n                }\n                if (c == ']' && last != '[') {\n                    return false;\n                }\n            }\n        }\n        return open.isEmpty();\n    }\n\n    public static void main(String[] args) {\n        System.out.println(isBalanced(\"a[i] = (b + c) * d[(j)]\"));\n        System.out.println(isBalanced(\"(a[0)]\"));\n        System.out.println(isBalanced(\"((x)\"));\n        System.out.println(isBalanced(\"x)\"));\n    }\n}\n"
+       "import java.util.ArrayDeque;\nimport java.util.Deque;\n\npublic class Brackets {\n    public static boolean isBalanced(String text) {\n        Deque<Character> open = new ArrayDeque<>();\n        for (int i = 0; i < text.length(); i++) {\n            char c = text.charAt(i);\n            if (c == '(' || c == '[') {\n                open.push(c);\n            } else if (c == ')' || c == ']') {\n                if (open.isEmpty()) {\n                    return false;\n                }\n                // The most recently opened bracket is on top. It has to be the partner of this closing bracket.\n                char last = open.pop();\n                if (c == ')' && last != '(') {\n                    return false;\n                }\n                if (c == ']' && last != '[') {\n                    return false;\n                }\n            }\n        }\n        return open.isEmpty();\n    }\n\n    public static void main(String[] args) {\n        System.out.println(isBalanced(\"a[i] = (b + c) * d[(j)]\"));\n        System.out.println(isBalanced(\"(a[0)]\"));  // wrong order: ) arrives while [ is still on top\n        System.out.println(isBalanced(\"((x)\"));  // one ( is never closed\n        System.out.println(isBalanced(\"x)\"));  // a ) with nothing open\n    }\n}\n"
       ]
      ],
      "result": {
@@ -18035,7 +19580,7 @@ window.COURSE = {
      "files": [
       [
        "Calls.java",
-       "public class Calls {\n    public static void main(String[] args) {\n        first();\n    }\n\n    public static void first() {\n        second();\n    }\n\n    public static void second() {\n        int[] numbers = new int[2];\n        numbers[5] = 1;\n    }\n}\n"
+       "public class Calls {\n    public static void main(String[] args) {\n        first();\n    }\n\n    public static void first() {\n        second();\n    }\n\n    public static void second() {\n        int[] numbers = new int[2];\n        numbers[5] = 1;  // index 5 doesn't exist: the exception is thrown here, three calls deep\n    }\n}\n"
       ]
      ],
      "result": {
@@ -18061,7 +19606,7 @@ window.COURSE = {
      "files": [
       [
        "Brackets.java",
-       "import java.util.ArrayDeque;\nimport java.util.Deque;\n\npublic class Brackets {\n    public static boolean isBalanced(String text) {\n        Deque<Character> open = new ArrayDeque<>();\n        for (int i = 0; i < text.length(); i++) {\n            char c = text.charAt(i);\n            if (c == '(' || c == '[') {\n                [[push]];\n            } else if (c == ')' || c == ']') {\n                if ([[empty]]) {\n                    return false;\n                }\n                char last = open.pop();\n                if (c == ')' && last != '(') {\n                    return false;\n                }\n                if (c == ']' && last != '[') {\n                    return false;\n                }\n            }\n        }\n        return [[end]];\n    }\n\n    public static void main(String[] args) {\n        System.out.println(isBalanced(\"a[i] = (b + c) * d[(j)]\"));\n        System.out.println(isBalanced(\"(a[0)]\"));\n        System.out.println(isBalanced(\"((x)\"));\n        System.out.println(isBalanced(\"x)\"));\n    }\n}\n"
+       "import java.util.ArrayDeque;\nimport java.util.Deque;\n\npublic class Brackets {\n    public static boolean isBalanced(String text) {\n        Deque<Character> open = new ArrayDeque<>();\n        for (int i = 0; i < text.length(); i++) {\n            char c = text.charAt(i);\n            if (c == '(' || c == '[') {\n                [[push]];\n            } else if (c == ')' || c == ']') {\n                if ([[empty]]) {\n                    return false;\n                }\n                // The most recently opened bracket is on top. It has to be the partner of this closing bracket.\n                char last = open.pop();\n                if (c == ')' && last != '(') {\n                    return false;\n                }\n                if (c == ']' && last != '[') {\n                    return false;\n                }\n            }\n        }\n        return [[end]];\n    }\n\n    public static void main(String[] args) {\n        System.out.println(isBalanced(\"a[i] = (b + c) * d[(j)]\"));\n        System.out.println(isBalanced(\"(a[0)]\"));  // wrong order: ) arrives while [ is still on top\n        System.out.println(isBalanced(\"((x)\"));  // one ( is never closed\n        System.out.println(isBalanced(\"x)\"));  // a ) with nothing open\n    }\n}\n"
       ]
      ],
      "run": "Brackets",
@@ -18082,7 +19627,7 @@ window.COURSE = {
           "kind": "runtime",
           "command": "java Brackets",
           "stdout": "",
-          "text": "Exception in thread \"main\" java.util.NoSuchElementException\n\tat java.base/java.util.ArrayDeque.removeFirst(ArrayDeque.java:361)\n\tat java.base/java.util.ArrayDeque.pop(ArrayDeque.java:592)\n\tat Brackets.isBalanced(Brackets.java:10)\n\tat Brackets.main(Brackets.java:28)"
+          "text": "Exception in thread \"main\" java.util.NoSuchElementException\n\tat java.base/java.util.ArrayDeque.removeFirst(ArrayDeque.java:361)\n\tat java.base/java.util.ArrayDeque.pop(ArrayDeque.java:592)\n\tat Brackets.isBalanced(Brackets.java:10)\n\tat Brackets.main(Brackets.java:29)"
          }
         }
        ],
@@ -18105,7 +19650,7 @@ window.COURSE = {
           "kind": "runtime",
           "command": "java Brackets",
           "stdout": "false\nfalse\nfalse",
-          "text": "Exception in thread \"main\" java.util.NoSuchElementException\n\tat java.base/java.util.ArrayDeque.removeFirst(ArrayDeque.java:361)\n\tat java.base/java.util.ArrayDeque.pop(ArrayDeque.java:592)\n\tat Brackets.isBalanced(Brackets.java:15)\n\tat Brackets.main(Brackets.java:31)"
+          "text": "Exception in thread \"main\" java.util.NoSuchElementException\n\tat java.base/java.util.ArrayDeque.removeFirst(ArrayDeque.java:361)\n\tat java.base/java.util.ArrayDeque.pop(ArrayDeque.java:592)\n\tat Brackets.isBalanced(Brackets.java:16)\n\tat Brackets.main(Brackets.java:32)"
          }
         }
        ],
@@ -18153,6 +19698,69 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "Undo reverses the most recent change first: last in, first out. Serving customers in arrival order is first in, first out, which is a queue (unit 18)."
+    },
+    {
+     "type": "predict",
+     "id": "use-deque-order",
+     "prompt": "Java's <code>ArrayDeque</code> as a stack. What does this print?",
+     "files": [
+      [
+       "Order.java",
+       "import java.util.ArrayDeque;\nimport java.util.Deque;\n\npublic class Order {\n    public static void main(String[] args) {\n        Deque<String> stack = new ArrayDeque<>();\n        stack.push(\"a\");\n        stack.push(\"b\");\n        stack.push(\"c\");\n        String out = stack.pop() + stack.pop();\n        stack.push(\"d\");\n        out += stack.pop() + stack.pop();\n        System.out.println(out);\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "abcd",
+      "cbda",
+      "cbad",
+      "dcba"
+     ],
+     "answer": 1,
+     "result": {
+      "kind": "ok",
+      "command": "java Order",
+      "stdout": "cbda"
+     },
+     "explain": "The first two pops give c and b. Then d is pushed on top of a, so the next two pops give d and a."
+    },
+    {
+     "type": "quiz",
+     "id": "use-bracket-fail",
+     "question": "<code>isBalanced(&quot;(]&quot;)</code> returns <code>false</code>. At what point does the method find the problem?",
+     "choices": [
+      "When it pushes <code>(</code>",
+      "When the loop ends and the stack isn't empty",
+      "When <code>]</code> arrives and the bracket popped from the stack is <code>(</code>, which isn't its partner",
+      "It never does: the answer is <code>true</code>"
+     ],
+     "answer": 2,
+     "explain": "A closing bracket has to match the most recently opened one, which is the one on top of the stack."
+    },
+    {
+     "type": "quiz",
+     "id": "use-trace-top",
+     "question": "In a stack trace, which <code>at</code> line is the method that was running when the exception was thrown?",
+     "choices": [
+      "The top one: the trace lists the call stack from the most recent call down to <code>main</code>",
+      "The bottom one",
+      "The middle one",
+      "The order is random"
+     ],
+     "answer": 0,
+     "explain": "Each method call is pushed onto the call stack and popped when it returns. The trace prints that stack from the top."
+    },
+    {
+     "type": "quiz",
+     "id": "use-reverse-why",
+     "question": "Why does pushing a word's letters onto a stack and popping them all reverse the word?",
+     "choices": [
+      "Because stacks sort their contents",
+      "Because the last letter pushed is the first one popped",
+      "Because <code>pop</code> reads from the bottom",
+      "It doesn't reverse it"
+     ],
+     "answer": 1,
+     "explain": "LIFO order is reverse order: last in, first out."
     },
     {
      "type": "h",
@@ -18693,7 +20301,7 @@ window.COURSE = {
       ],
       [
        "StackTester.java",
-       "public class StackTester {\n    public static void main(String[] args) {\n        StackADT<String> s = new ArrayStack<>();\n        for (String word : new String[] {\"a\", \"b\", \"c\", \"d\", \"e\"}) {\n            s.push(word);\n        }\n        System.out.println(s + \" size \" + s.size());\n        System.out.println(s.pop() + s.pop());\n        System.out.println(s.peek() + \" \" + s);\n    }\n}\n"
+       "public class StackTester {\n    public static void main(String[] args) {\n        StackADT<String> s = new ArrayStack<>();\n        // Five pushes into an array that starts with four slots, so it has to grow once.\n        for (String word : new String[] {\"a\", \"b\", \"c\", \"d\", \"e\"}) {\n            s.push(word);\n        }\n        System.out.println(s + \" size \" + s.size());\n        System.out.println(s.pop() + s.pop());  // pops e, then d\n        System.out.println(s.peek() + \" \" + s);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -18781,7 +20389,7 @@ window.COURSE = {
       ],
       [
        "StackTester.java",
-       "public class StackTester {\n    public static void main(String[] args) {\n        StackADT<String> s = new ArrayStack<>();\n        for (String word : new String[] {\"a\", \"b\", \"c\", \"d\", \"e\"}) {\n            s.push(word);\n        }\n        System.out.println(s + \" size \" + s.size());\n        System.out.println(s.pop() + s.pop());\n        System.out.println(s.peek() + \" \" + s);\n    }\n}\n"
+       "public class StackTester {\n    public static void main(String[] args) {\n        StackADT<String> s = new ArrayStack<>();\n        // Five pushes into an array that starts with four slots, so it has to grow once.\n        for (String word : new String[] {\"a\", \"b\", \"c\", \"d\", \"e\"}) {\n            s.push(word);\n        }\n        System.out.println(s + \" size \" + s.size());\n        System.out.println(s.pop() + s.pop());  // pops e, then d\n        System.out.println(s.peek() + \" \" + s);\n    }\n}\n"
       ]
      ],
      "run": "StackTester",
@@ -18802,7 +20410,7 @@ window.COURSE = {
           "kind": "runtime",
           "command": "java StackTester",
           "stdout": "",
-          "text": "Exception in thread \"main\" java.lang.ArrayIndexOutOfBoundsException: Index 4 out of bounds for length 4\n\tat ArrayStack.push(ArrayStack.java:17)\n\tat StackTester.main(StackTester.java:5)"
+          "text": "Exception in thread \"main\" java.lang.ArrayIndexOutOfBoundsException: Index 4 out of bounds for length 4\n\tat ArrayStack.push(ArrayStack.java:17)\n\tat StackTester.main(StackTester.java:6)"
          }
         }
        ],
@@ -18826,7 +20434,7 @@ window.COURSE = {
           "kind": "runtime",
           "command": "java StackTester",
           "stdout": "",
-          "text": "Exception in thread \"main\" java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 4\n\tat ArrayStack.push(ArrayStack.java:17)\n\tat StackTester.main(StackTester.java:5)"
+          "text": "Exception in thread \"main\" java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 4\n\tat ArrayStack.push(ArrayStack.java:17)\n\tat StackTester.main(StackTester.java:6)"
          }
         }
        ],
@@ -18896,6 +20504,58 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "<code>top</code> counts the values (3, in indexes 0, 1 and 2) and is the next free slot. The top value is at <code>top - 1</code>, index 2."
+    },
+    {
+     "type": "quiz",
+     "id": "astack-bottom",
+     "question": "In this <code>ArrayStack</code>, where is the bottom of the stack?",
+     "choices": [
+      "At index 0",
+      "At index <code>top</code>",
+      "At the last slot of the array",
+      "It moves with every push"
+     ],
+     "answer": 0,
+     "explain": "The first value pushed goes in index 0 and stays there. The stack grows towards higher indexes."
+    },
+    {
+     "type": "quiz",
+     "id": "astack-push-where",
+     "question": "<code>top</code> is 2. A value is pushed. Where is it stored, and what is <code>top</code> afterwards?",
+     "choices": [
+      "Index 3; <code>top</code> is 3",
+      "Index 2; <code>top</code> is 3",
+      "Index 2; <code>top</code> is 2",
+      "Index 0; <code>top</code> is 3"
+     ],
+     "answer": 1,
+     "explain": "<code>top</code> is the next free index. The value goes there, then <code>top</code> moves up by one."
+    },
+    {
+     "type": "quiz",
+     "id": "astack-moves",
+     "question": "The array isn't full. How many of the values already in the stack does <code>push</code> have to move?",
+     "choices": [
+      "All of them",
+      "Half of them",
+      "One",
+      "None"
+     ],
+     "answer": 3,
+     "explain": "The new value goes in the free slot after the last one. Nothing else is touched, which is why the top is kept at the end."
+    },
+    {
+     "type": "quiz",
+     "id": "astack-clear",
+     "question": "Why does <code>pop</code> set <code>stack[top] = null</code> after taking the value out?",
+     "choices": [
+      "To shrink the array",
+      "Because <code>null</code> marks the bottom",
+      "So the array stops referring to the removed object; the slot is free again",
+      "It's required by <code>StackADT</code>"
+     ],
+     "answer": 2,
+     "explain": "The stack would work without it, since <code>top</code> already says where the stack ends. Clearing the slot avoids holding on to an object nobody needs, and makes the array drawings honest."
     },
     {
      "type": "h",
@@ -19049,7 +20709,7 @@ window.COURSE = {
       ],
       [
        "FrontArrayStack.java",
-       "import java.util.EmptyStackException;\n\npublic class FrontArrayStack<T> implements StackADT<T> {\n    private Object[] stack;\n    private int count;\n\n    public FrontArrayStack() {\n        stack = new Object[4];\n        count = 0;\n    }\n\n    @Override\n    public void push(T element) {\n        if (count == stack.length) {\n            expandCapacity();\n        }\n        for (int i = count; i > 0; i--) {\n            stack[i] = stack[i - 1];\n        }\n        stack[0] = element;\n        count++;\n    }\n\n    @SuppressWarnings(\"unchecked\")\n    @Override\n    public T pop() {\n        if (isEmpty()) {\n            throw new EmptyStackException();\n        }\n        T result = (T) stack[0];\n        for (int i = 0; i < count - 1; i++) {\n            stack[i] = stack[i + 1];\n        }\n        count--;\n        stack[count] = null;\n        return result;\n    }\n\n    @SuppressWarnings(\"unchecked\")\n    @Override\n    public T peek() {\n        if (isEmpty()) {\n            throw new EmptyStackException();\n        }\n        return (T) stack[0];\n    }\n\n    @Override\n    public boolean isEmpty() {\n        return count == 0;\n    }\n\n    @Override\n    public int size() {\n        return count;\n    }\n\n    private void expandCapacity() {\n        Object[] bigger = new Object[stack.length * 2];\n        for (int i = 0; i < count; i++) {\n            bigger[i] = stack[i];\n        }\n        stack = bigger;\n    }\n\n    // Every slot of the array, for drawing it: _ marks an empty slot.\n    public String arrayString() {\n        String result = \"[\";\n        for (int i = 0; i < stack.length; i++) {\n            if (i > 0) {\n                result += \", \";\n            }\n            result += (stack[i] == null) ? \"_\" : stack[i];\n        }\n        return result + \"] top=0\";\n    }\n}\n"
+       "import java.util.EmptyStackException;\n\npublic class FrontArrayStack<T> implements StackADT<T> {\n    private Object[] stack;\n    private int count;\n\n    public FrontArrayStack() {\n        stack = new Object[4];\n        count = 0;\n    }\n\n    @Override\n    public void push(T element) {\n        if (count == stack.length) {\n            expandCapacity();\n        }\n        // The top lives at index 0, so every value already here shifts one slot right to make room.\n        for (int i = count; i > 0; i--) {\n            stack[i] = stack[i - 1];\n        }\n        stack[0] = element;\n        count++;\n    }\n\n    @SuppressWarnings(\"unchecked\")\n    @Override\n    public T pop() {\n        if (isEmpty()) {\n            throw new EmptyStackException();\n        }\n        T result = (T) stack[0];\n        // Close the gap at index 0 by shifting everything one slot left.\n        for (int i = 0; i < count - 1; i++) {\n            stack[i] = stack[i + 1];\n        }\n        count--;\n        stack[count] = null;\n        return result;\n    }\n\n    @SuppressWarnings(\"unchecked\")\n    @Override\n    public T peek() {\n        if (isEmpty()) {\n            throw new EmptyStackException();\n        }\n        return (T) stack[0];  // the top is always at index 0\n    }\n\n    @Override\n    public boolean isEmpty() {\n        return count == 0;\n    }\n\n    @Override\n    public int size() {\n        return count;\n    }\n\n    private void expandCapacity() {\n        Object[] bigger = new Object[stack.length * 2];\n        for (int i = 0; i < count; i++) {\n            bigger[i] = stack[i];\n        }\n        stack = bigger;\n    }\n\n    // Every slot of the array, for drawing it: _ marks an empty slot.\n    public String arrayString() {\n        String result = \"[\";\n        for (int i = 0; i < stack.length; i++) {\n            if (i > 0) {\n                result += \", \";\n            }\n            result += (stack[i] == null) ? \"_\" : stack[i];\n        }\n        return result + \"] top=0\";\n    }\n}\n"
       ]
      ],
      "result": {
@@ -19070,7 +20730,7 @@ window.COURSE = {
      "files": [
       [
        "BothEnds.java",
-       "public class BothEnds {\n    public static void main(String[] args) {\n        ArrayStack<Integer> atEnd = new ArrayStack<>();\n        FrontArrayStack<Integer> atFront = new FrontArrayStack<>();\n        for (int value : new int[] {5, 8, 2}) {\n            atEnd.push(value);\n            atFront.push(value);\n        }\n        System.out.println(atEnd.arrayString());\n        System.out.println(atFront.arrayString());\n        System.out.println(atEnd.pop() + \" \" + atFront.pop());\n    }\n}\n"
+       "public class BothEnds {\n    public static void main(String[] args) {\n        ArrayStack<Integer> atEnd = new ArrayStack<>();\n        FrontArrayStack<Integer> atFront = new FrontArrayStack<>();\n        for (int value : new int[] {5, 8, 2}) {\n            atEnd.push(value);\n            atFront.push(value);\n        }\n        // The same three pushes, opposite layouts: the newest value is at the end in one, at the front in the other.\n        System.out.println(atEnd.arrayString());\n        System.out.println(atFront.arrayString());\n        System.out.println(atEnd.pop() + \" \" + atFront.pop());\n    }\n}\n"
       ]
      ],
      "result": {
@@ -19233,6 +20893,58 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "At the end, push and pop change one slot and <code>top</code>. At index 0 they shift every value. <code>peek</code> is fast either way, and the array still grows when full."
+    },
+    {
+     "type": "quiz",
+     "id": "atop-push-moves",
+     "question": "A <code>FrontArrayStack</code> holds 5 values. How many of them does the next <code>push</code> move?",
+     "choices": [
+      "0",
+      "1",
+      "5",
+      "4"
+     ],
+     "answer": 2,
+     "explain": "The new top has to go in index 0, so every value already there shifts one slot to the right."
+    },
+    {
+     "type": "quiz",
+     "id": "atop-pop-moves",
+     "question": "A <code>FrontArrayStack</code> holds n values. How many does <code>pop</code> move?",
+     "choices": [
+      "n \u2212 1: everything except the value being removed shifts left",
+      "None",
+      "Exactly 1",
+      "n \u00d7 n"
+     ],
+     "answer": 0,
+     "explain": "Removing index 0 leaves a gap, and the remaining values close it."
+    },
+    {
+     "type": "quiz",
+     "id": "atop-peek-same",
+     "question": "Which operation costs the same whether the top is at the front or at the end?",
+     "choices": [
+      "<code>push</code>",
+      "<code>pop</code>",
+      "Both <code>push</code> and <code>pop</code>",
+      "<code>peek</code>: either way it reads one slot"
+     ],
+     "answer": 3,
+     "explain": "<code>peek</code> reads <code>stack[0]</code> in one version and <code>stack[top - 1]</code> in the other. Neither moves anything."
+    },
+    {
+     "type": "quiz",
+     "id": "atop-total",
+     "question": "With the top at index 0, the pushes move 0, then 1, then 2 values, and so on. Roughly how does the total for n pushes grow?",
+     "choices": [
+      "Like n",
+      "Like n\u00b2, because the moves add up to n(n \u2212 1) / 2",
+      "It stays constant",
+      "Like log n"
+     ],
+     "answer": 1,
+     "explain": "10 pushes move 45 values, 100 pushes move 4,950. Ten times as many pushes means about a hundred times as many moves."
     },
     {
      "type": "h",
@@ -19744,7 +21456,7 @@ window.COURSE = {
      "files": [
       [
        "Terms.java",
-       "public class Terms {\n    public static void main(String[] args) {\n        for (long n = 10; n <= 100000; n *= 10) {\n            long total = 3 * n * n + 5 * n + 2;\n            long biggest = 3 * n * n;\n            System.out.println(\"n = \" + n + \": total \" + total + \", the 3n^2 term is \"\n                    + (100 * biggest / total) + \"% of it\");\n        }\n    }\n}\n"
+       "public class Terms {\n    public static void main(String[] args) {\n        for (long n = 10; n <= 100000; n *= 10) {\n            // Suppose an algorithm takes 3n^2 + 5n + 2 steps. How much of that is the n^2 part?\n            long total = 3 * n * n + 5 * n + 2;\n            long biggest = 3 * n * n;\n            System.out.println(\"n = \" + n + \": total \" + total + \", the 3n^2 term is \"\n                    + (100 * biggest / total) + \"% of it\");\n        }\n    }\n}\n"
       ]
      ],
      "result": {
@@ -19797,7 +21509,7 @@ window.COURSE = {
      "files": [
       [
        "Growth.java",
-       "public class Growth {\n    // How many times n can be halved before reaching 1: log base 2 of n.\n    public static int log2(int n) {\n        int count = 0;\n        while (n > 1) {\n            n = n / 2;\n            count++;\n        }\n        return count;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(\"n\\tlog n\\tn log n\\tn^2\\t2^n\");\n        for (int n = 2; n <= 32; n *= 2) {\n            long twoToN = 1;\n            for (int k = 0; k < n; k++) {\n                twoToN *= 2;\n            }\n            System.out.println(n + \"\\t\" + log2(n) + \"\\t\" + (n * log2(n)) + \"\\t\" + (n * n) + \"\\t\" + twoToN);\n        }\n    }\n}\n"
+       "public class Growth {\n    // How many times n can be halved before reaching 1: log base 2 of n.\n    public static int log2(int n) {\n        int count = 0;\n        while (n > 1) {\n            n = n / 2;\n            count++;\n        }\n        return count;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(\"n\\tlog n\\tn log n\\tn^2\\t2^n\");\n        for (int n = 2; n <= 32; n *= 2) {\n            // Work out 2^n by doubling n times.\n            long twoToN = 1;\n            for (int k = 0; k < n; k++) {\n                twoToN *= 2;\n            }\n            System.out.println(n + \"\\t\" + log2(n) + \"\\t\" + (n * log2(n)) + \"\\t\" + (n * n) + \"\\t\" + twoToN);\n        }\n    }\n}\n"
       ]
      ],
      "result": {
@@ -19956,6 +21668,71 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "Big O is about growth rate: how the cost changes as <code>n</code> grows, ignoring constants that depend on the computer."
+    },
+    {
+     "type": "quiz",
+     "id": "bigo-slowest",
+     "question": "Which of these grows the slowest as n gets large?",
+     "choices": [
+      "O(n)",
+      "O(n log n)",
+      "O(log n)",
+      "O(n\u00b2)"
+     ],
+     "answer": 2,
+     "explain": "Doubling n adds just one step to log n. For a million values, log\u2082 n is about 20."
+    },
+    {
+     "type": "quiz",
+     "id": "bigo-drop",
+     "question": "An algorithm takes 5n + 100 steps. What is its big O?",
+     "choices": [
+      "O(n)",
+      "O(5n + 100)",
+      "O(100)",
+      "O(n\u00b2)"
+     ],
+     "answer": 0,
+     "explain": "Drop the smaller term (100) and the constant (5). What's left is how the work grows: in step with n."
+    },
+    {
+     "type": "quiz",
+     "id": "bigo-constant",
+     "question": "What does O(1) mean?",
+     "choices": [
+      "The algorithm takes exactly one step",
+      "The algorithm takes one second",
+      "The algorithm only works for n = 1",
+      "The number of steps doesn't grow as n grows"
+     ],
+     "answer": 3,
+     "explain": "It might be 1 step or 50, but it's the same for ten values as for ten million."
+    },
+    {
+     "type": "quiz",
+     "id": "bigo-linear-double",
+     "question": "An O(n) method takes 3 seconds for a million values. About how long for two million?",
+     "choices": [
+      "3 seconds",
+      "6 seconds",
+      "9 seconds",
+      "12 seconds"
+     ],
+     "answer": 1,
+     "explain": "Linear means the work grows in proportion: twice the data, twice the time."
+    },
+    {
+     "type": "quiz",
+     "id": "bigo-rank-six",
+     "question": "Which list ranks the big six from best to worst?",
+     "choices": [
+      "O(1), O(n), O(log n), O(n log n), O(n\u00b2), O(2\u207f)",
+      "O(log n), O(1), O(n), O(n\u00b2), O(n log n), O(2\u207f)",
+      "O(1), O(log n), O(n), O(n log n), O(n\u00b2), O(2\u207f)",
+      "O(1), O(log n), O(n log n), O(n), O(2\u207f), O(n\u00b2)"
+     ],
+     "answer": 2,
+     "explain": "Constant, logarithmic, linear, n log n, quadratic, exponential."
     }
    ],
    "sources": [
@@ -20011,7 +21788,7 @@ window.COURSE = {
      "files": [
       [
        "Patterns.java",
-       "public class Patterns {\n    public static long fixedLoop(int n) {\n        long steps = 0;\n        for (int i = 0; i < 10; i++) {\n            steps++;\n        }\n        return steps;\n    }\n\n    public static long twoLoops(int n) {\n        long steps = 0;\n        for (int i = 0; i < n; i++) {\n            steps++;\n        }\n        for (int i = 0; i < n; i++) {\n            steps++;\n        }\n        return steps;\n    }\n\n    public static long nestedLoops(int n) {\n        long steps = 0;\n        for (int i = 0; i < n; i++) {\n            for (int j = 0; j < n; j++) {\n                steps++;\n            }\n        }\n        return steps;\n    }\n\n    public static long halving(int n) {\n        long steps = 0;\n        while (n > 1) {\n            n = n / 2;\n            steps++;\n        }\n        return steps;\n    }\n\n    public static void main(String[] args) {\n        for (int n = 1000; n <= 1000000; n *= 1000) {\n            System.out.println(\"n = \" + n);\n            System.out.println(\"  fixed loop:   \" + fixedLoop(n));\n            System.out.println(\"  two loops:    \" + twoLoops(n));\n            System.out.println(\"  halving:      \" + halving(n));\n        }\n        System.out.println(\"nested loops, n = 1000: \" + nestedLoops(1000));\n    }\n}\n"
+       "public class Patterns {\n    // This loop runs 10 times whatever n is: O(1).\n    public static long fixedLoop(int n) {\n        long steps = 0;\n        for (int i = 0; i < 10; i++) {\n            steps++;\n        }\n        return steps;\n    }\n\n    // One loop after another: n + n steps, which is O(n).\n    public static long twoLoops(int n) {\n        long steps = 0;\n        for (int i = 0; i < n; i++) {\n            steps++;\n        }\n        for (int i = 0; i < n; i++) {\n            steps++;\n        }\n        return steps;\n    }\n\n    // A loop inside a loop: n times n steps, O(n^2).\n    public static long nestedLoops(int n) {\n        long steps = 0;\n        for (int i = 0; i < n; i++) {\n            for (int j = 0; j < n; j++) {\n                steps++;\n            }\n        }\n        return steps;\n    }\n\n    // n is cut in half each time round, so the loop runs about log2(n) times: O(log n).\n    public static long halving(int n) {\n        long steps = 0;\n        while (n > 1) {\n            n = n / 2;\n            steps++;\n        }\n        return steps;\n    }\n\n    public static void main(String[] args) {\n        for (int n = 1000; n <= 1000000; n *= 1000) {\n            System.out.println(\"n = \" + n);\n            System.out.println(\"  fixed loop:   \" + fixedLoop(n));\n            System.out.println(\"  two loops:    \" + twoLoops(n));\n            System.out.println(\"  halving:      \" + halving(n));\n        }\n        System.out.println(\"nested loops, n = 1000: \" + nestedLoops(1000));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -20051,7 +21828,7 @@ window.COURSE = {
      "files": [
       [
        "Triangle.java",
-       "public class Triangle {\n    public static void main(String[] args) {\n        int n = 5;\n        int steps = 0;\n        for (int i = 0; i < n; i++) {\n            for (int j = i + 1; j < n; j++) {\n                steps++;\n            }\n        }\n        System.out.println(steps);\n    }\n}\n"
+       "public class Triangle {\n    public static void main(String[] args) {\n        int n = 5;\n        int steps = 0;\n        for (int i = 0; i < n; i++) {\n            // The inner loop gets shorter each time: 4 + 3 + 2 + 1 + 0 steps when n is 5.\n            for (int j = i + 1; j < n; j++) {\n                steps++;\n            }\n        }\n        System.out.println(steps);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -20077,7 +21854,7 @@ window.COURSE = {
      "files": [
       [
        "Hidden.java",
-       "import java.util.ArrayList;\n\npublic class Hidden {\n    public static int countShared(ArrayList<Integer> a, ArrayList<Integer> b) {\n        int shared = 0;\n        for (int value : a) {\n            if (b.contains(value)) {\n                shared++;\n            }\n        }\n        return shared;\n    }\n\n    public static void main(String[] args) {\n        ArrayList<Integer> a = new ArrayList<>();\n        ArrayList<Integer> b = new ArrayList<>();\n        for (int i = 0; i < 6; i++) {\n            a.add(i);\n            b.add(i * 2);\n        }\n        System.out.println(countShared(a, b));\n    }\n}\n"
+       "import java.util.ArrayList;\n\npublic class Hidden {\n    public static int countShared(ArrayList<Integer> a, ArrayList<Integer> b) {\n        int shared = 0;\n        for (int value : a) {\n            // contains looks like one step, but it searches b from the start: a loop hidden inside the loop.\n            if (b.contains(value)) {\n                shared++;\n            }\n        }\n        return shared;\n    }\n\n    public static void main(String[] args) {\n        ArrayList<Integer> a = new ArrayList<>();\n        ArrayList<Integer> b = new ArrayList<>();\n        for (int i = 0; i < 6; i++) {\n            a.add(i);\n            b.add(i * 2);\n        }\n        System.out.println(countShared(a, b));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -20173,6 +21950,69 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "Big O describes growth. For small n, B might even be faster, but as n grows, n\u00b2 outgrows n and B falls further and further behind."
+    },
+    {
+     "type": "quiz",
+     "id": "bigo-code-fixed",
+     "question": "What is the big O of <code>for (int i = 0; i &lt; 100; i++) { total += data[i]; }</code> where n is the length of <code>data</code>?",
+     "choices": [
+      "O(n)",
+      "O(100n)",
+      "O(n\u00b2)",
+      "O(1)"
+     ],
+     "answer": 3,
+     "explain": "The loop runs 100 times however long the array is. A fixed amount of work is O(1)."
+    },
+    {
+     "type": "quiz",
+     "id": "bigo-code-halve",
+     "question": "What is the big O of <code>for (int i = n; i &gt; 1; i = i / 2) { steps++; }</code>?",
+     "choices": [
+      "O(log n)",
+      "O(n)",
+      "O(n / 2)",
+      "O(1)"
+     ],
+     "answer": 0,
+     "explain": "Halving reaches 1 after about log\u2082 n steps. Any loop that cuts the remaining work in half each time is logarithmic."
+    },
+    {
+     "type": "quiz",
+     "id": "bigo-code-mix",
+     "question": "A method has two nested loops that each run n times, followed by one separate loop that runs n times. What is its big O?",
+     "choices": [
+      "O(n)",
+      "O(n\u00b2 + n), which is written O(n\u00b2)",
+      "O(n\u00b3)",
+      "O(2n)"
+     ],
+     "answer": 1,
+     "explain": "Nested loops multiply (n \u00d7 n); loops in sequence add (+ n). Only the biggest term is kept."
+    },
+    {
+     "type": "predict",
+     "id": "bigo-code-tri",
+     "prompt": "The inner loop depends on the outer one. What does this print?",
+     "files": [
+      [
+       "Steps.java",
+       "public class Steps {\n    public static void main(String[] args) {\n        int n = 6;\n        int steps = 0;\n        for (int i = 0; i < n; i++) {\n            for (int j = 0; j < i; j++) {\n                steps++;\n            }\n        }\n        System.out.println(steps);\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "36",
+      "6",
+      "15",
+      "21"
+     ],
+     "answer": 2,
+     "result": {
+      "kind": "ok",
+      "command": "java Steps",
+      "stdout": "15"
+     },
+     "explain": "The inner loop runs 0, 1, 2, 3, 4 and 5 times: 15 in all. That's n(n \u2212 1) / 2, about half of n\u00b2, and still O(n\u00b2)."
     },
     {
      "type": "h",
@@ -20458,6 +22298,58 @@ window.COURSE = {
      ],
      "answer": 2,
      "explain": "Printing n \u00d7 n pairs means doing n\u00b2 things, so no algorithm can do it in less. Counting evens is one pass; the others are single steps."
+    },
+    {
+     "type": "quiz",
+     "id": "bigo-write-max",
+     "question": "You need the largest value in an unsorted array of n values. What's the best growth rate you can get?",
+     "choices": [
+      "O(n): every value has to be looked at once",
+      "O(1)",
+      "O(log n)",
+      "O(n\u00b2)"
+     ],
+     "answer": 0,
+     "explain": "Any value you skipped could have been the largest. One pass with a running best is enough, so there's no need for anything slower."
+    },
+    {
+     "type": "quiz",
+     "id": "bigo-write-formula",
+     "question": "<code>loopSum(n)</code> adds 1 + 2 + \u2026 + n in a loop. <code>formulaSum(n)</code> returns <code>n * (n + 1) / 2</code>. What are their growth rates?",
+     "choices": [
+      "Both O(n)",
+      "Both O(1)",
+      "O(n\u00b2) and O(n)",
+      "O(n) and O(1)"
+     ],
+     "answer": 3,
+     "explain": "Same answer, different amounts of work. The formula does the same three operations for any n."
+    },
+    {
+     "type": "quiz",
+     "id": "bigo-write-o1-loop",
+     "question": "Can an O(1) method contain a loop?",
+     "choices": [
+      "No, never",
+      "Yes, if the number of times it runs is fixed and doesn't depend on the size of the input",
+      "Only a <code>while</code> loop",
+      "Only if the loop is empty"
+     ],
+     "answer": 1,
+     "explain": "What matters is whether the work grows with n. A loop that always runs 7 times is a constant amount of work."
+    },
+    {
+     "type": "quiz",
+     "id": "bigo-write-linear",
+     "question": "Which task is a natural O(n) method?",
+     "choices": [
+      "Returning the first value of an array",
+      "Checking every pair of values for duplicates",
+      "Counting how many values in an array are negative",
+      "Returning an array's length"
+     ],
+     "answer": 2,
+     "explain": "Counting needs one look at each value: one pass. The first value and the length are O(1); all pairs is O(n\u00b2)."
     },
     {
      "type": "h",
@@ -20946,7 +22838,7 @@ window.COURSE = {
      "files": [
       [
        "ThreeNodes.java",
-       "public class ThreeNodes {\n    public static void main(String[] args) {\n        Node first = new Node(7);\n        Node second = new Node(3);\n        Node third = new Node(9);\n        first.setNext(second);\n        second.setNext(third);\n        Node head = first;\n        System.out.println(head.getData());\n        System.out.println(head.getNext().getData());\n        System.out.println(head.getNext().getNext().getData());\n        System.out.println(Show.chain(head));\n    }\n}\n"
+       "public class ThreeNodes {\n    public static void main(String[] args) {\n        Node first = new Node(7);\n        Node second = new Node(3);\n        Node third = new Node(9);\n        // setNext makes one node point at another. After these two lines the chain is 7 -> 3 -> 9.\n        first.setNext(second);\n        second.setNext(third);\n        // head refers to the first node. Every other node is reached from it by following next.\n        Node head = first;\n        System.out.println(head.getData());\n        System.out.println(head.getNext().getData());\n        System.out.println(head.getNext().getNext().getData());  // two hops from the head: the third node\n        System.out.println(Show.chain(head));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -20983,7 +22875,7 @@ window.COURSE = {
      "files": [
       [
        "OneNode.java",
-       "public class OneNode {\n    public static void main(String[] args) {\n        Node head = new Node(42);\n        System.out.println(Show.chain(head));\n        Node empty = null;\n        System.out.println(Show.chain(empty));\n    }\n}\n"
+       "public class OneNode {\n    public static void main(String[] args) {\n        // One node whose next is null is already a complete list.\n        Node head = new Node(42);\n        System.out.println(Show.chain(head));\n        // An empty list is simply a head that is null.\n        Node empty = null;\n        System.out.println(Show.chain(empty));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -21013,7 +22905,7 @@ window.COURSE = {
      "files": [
       [
        "AddFront.java",
-       "public class AddFront {\n    public static void main(String[] args) {\n        Node head = null;\n        for (int value = 1; value <= 3; value++) {\n            Node node = new Node(value);\n            node.setNext(head);\n            head = node;\n            System.out.println(Show.chain(head));\n        }\n    }\n}\n"
+       "public class AddFront {\n    public static void main(String[] args) {\n        Node head = null;\n        for (int value = 1; value <= 3; value++) {\n            Node node = new Node(value);\n            // Point the new node at the old first node, then make it the new head. The order matters.\n            node.setNext(head);\n            head = node;\n            System.out.println(Show.chain(head));\n        }\n    }\n}\n"
       ]
      ],
      "result": {
@@ -21043,7 +22935,7 @@ window.COURSE = {
      "files": [
       [
        "Lost.java",
-       "public class Lost {\n    public static void main(String[] args) {\n        Node head = new Node(1);\n        head.setNext(new Node(2));\n        head.getNext().setNext(new Node(3));\n        Node saved = head.getNext();\n        head = null;\n        System.out.println(Show.chain(head));\n        System.out.println(Show.chain(saved));\n    }\n}\n"
+       "public class Lost {\n    public static void main(String[] args) {\n        Node head = new Node(1);\n        head.setNext(new Node(2));\n        head.getNext().setNext(new Node(3));\n        Node saved = head.getNext();\n        // With head gone, nothing refers to node 1. Nodes 2 and 3 survive only because saved still points at node 2.\n        head = null;\n        System.out.println(Show.chain(head));\n        System.out.println(Show.chain(saved));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -21148,6 +23040,58 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "Every node on its own is a linked list. Nodes can be created in any order; it's the <code>next</code> references that decide the order of the list."
+    },
+    {
+     "type": "quiz",
+     "id": "node-two-things",
+     "question": "What two things does every node in a linked list hold?",
+     "choices": [
+      "An index and a value",
+      "Its data, and a reference to the next node",
+      "A head and a tail",
+      "Two values"
+     ],
+     "answer": 1,
+     "explain": "The payload is the data being stored. The <code>next</code> reference is what links one node to the one after it."
+    },
+    {
+     "type": "quiz",
+     "id": "node-last-next",
+     "question": "What does the last node's <code>next</code> hold?",
+     "choices": [
+      "A reference back to the head",
+      "0",
+      "A reference to itself",
+      "<code>null</code>"
+     ],
+     "answer": 3,
+     "explain": "<code>null</code> marks the end of the chain. A traversal stops when it gets there."
+    },
+    {
+     "type": "quiz",
+     "id": "node-front-order",
+     "question": "To add <code>node</code> at the front, the code runs <code>node.setNext(head);</code> and then <code>head = node;</code>. What goes wrong if the two lines are swapped?",
+     "choices": [
+      "<code>head</code> already refers to the new node, so <code>node.setNext(head)</code> makes the node point at itself and the old list is lost",
+      "Nothing: the order doesn't matter",
+      "The node is added at the end instead",
+      "It doesn't compile"
+     ],
+     "answer": 0,
+     "explain": "The new node has to be pointed at the old first node while <code>head</code> still refers to it."
+    },
+    {
+     "type": "quiz",
+     "id": "node-lose-head",
+     "question": "A three-node list is reachable only through <code>head</code>. What does <code>head = null;</code> do?",
+     "choices": [
+      "Removes just the first node",
+      "Empties the data but keeps the nodes",
+      "Makes all three nodes unreachable: the list is gone",
+      "Nothing"
+     ],
+     "answer": 2,
+     "explain": "Nodes 2 and 3 can only be reached through node 1, and node 1 only through <code>head</code>. Lose the head and you lose everything after it."
     },
     {
      "type": "h",
@@ -21373,7 +23317,7 @@ window.COURSE = {
      "files": [
       [
        "Walk.java",
-       "public class Walk {\n    // Builds head -> values[0] -> values[1] -> ... by adding at the front, last value first.\n    public static Node build(int... values) {\n        Node head = null;\n        for (int i = values.length - 1; i >= 0; i--) {\n            Node node = new Node(values[i]);\n            node.setNext(head);\n            head = node;\n        }\n        return head;\n    }\n\n    public static void printAll(Node head) {\n        Node current = head;\n        while (current != null) {\n            System.out.println(current.getData());\n            current = current.getNext();\n        }\n    }\n\n    public static void main(String[] args) {\n        Node head = build(4, 8, 15);\n        printAll(head);\n    }\n}\n"
+       "public class Walk {\n    // Builds head -> values[0] -> values[1] -> ... by adding at the front, last value first.\n    public static Node build(int... values) {\n        Node head = null;\n        for (int i = values.length - 1; i >= 0; i--) {\n            Node node = new Node(values[i]);\n            node.setNext(head);\n            head = node;\n        }\n        return head;\n    }\n\n    public static void printAll(Node head) {\n        // current is a second reference that walks along the chain. head stays where it is.\n        Node current = head;\n        while (current != null) {\n            System.out.println(current.getData());\n            current = current.getNext();  // step to the next node; after the last node this is null, which ends the loop\n        }\n    }\n\n    public static void main(String[] args) {\n        Node head = build(4, 8, 15);\n        printAll(head);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -21429,7 +23373,7 @@ window.COURSE = {
      "files": [
       [
        "Measure.java",
-       "public class Measure {\n    // Builds head -> values[0] -> values[1] -> ... by adding at the front, last value first.\n    public static Node build(int... values) {\n        Node head = null;\n        for (int i = values.length - 1; i >= 0; i--) {\n            Node node = new Node(values[i]);\n            node.setNext(head);\n            head = node;\n        }\n        return head;\n    }\n\n    public static int size(Node head) {\n        int count = 0;\n        for (Node current = head; current != null; current = current.getNext()) {\n            count++;\n        }\n        return count;\n    }\n\n    public static int sum(Node head) {\n        int total = 0;\n        for (Node current = head; current != null; current = current.getNext()) {\n            total += current.getData();\n        }\n        return total;\n    }\n\n    public static boolean contains(Node head, int target) {\n        Node current = head;\n        while (current != null) {\n            if (current.getData() == target) {\n                return true;\n            }\n            current = current.getNext();\n        }\n        return false;\n    }\n\n    public static void main(String[] args) {\n        Node head = build(4, 8, 15, 16);\n        System.out.println(size(head) + \" \" + sum(head));\n        System.out.println(contains(head, 15) + \" \" + contains(head, 5));\n        System.out.println(size(null) + \" \" + sum(null));\n    }\n}\n"
+       "public class Measure {\n    // Builds head -> values[0] -> values[1] -> ... by adding at the front, last value first.\n    public static Node build(int... values) {\n        Node head = null;\n        for (int i = values.length - 1; i >= 0; i--) {\n            Node node = new Node(values[i]);\n            node.setNext(head);\n            head = node;\n        }\n        return head;\n    }\n\n    public static int size(Node head) {\n        int count = 0;\n        // The same traversal as a for loop: start at head, stop at null, step with getNext().\n        for (Node current = head; current != null; current = current.getNext()) {\n            count++;\n        }\n        return count;\n    }\n\n    public static int sum(Node head) {\n        int total = 0;\n        for (Node current = head; current != null; current = current.getNext()) {\n            total += current.getData();\n        }\n        return total;\n    }\n\n    public static boolean contains(Node head, int target) {\n        Node current = head;\n        while (current != null) {\n            if (current.getData() == target) {\n                return true;\n            }\n            current = current.getNext();\n        }\n        return false;\n    }\n\n    public static void main(String[] args) {\n        Node head = build(4, 8, 15, 16);\n        System.out.println(size(head) + \" \" + sum(head));\n        System.out.println(contains(head, 15) + \" \" + contains(head, 5));\n        System.out.println(size(null) + \" \" + sum(null));  // an empty list: the loops run zero times\n    }\n}\n"
       ]
      ],
      "result": {
@@ -21459,7 +23403,7 @@ window.COURSE = {
      "files": [
       [
        "LastNode.java",
-       "public class LastNode {\n    // Builds head -> values[0] -> values[1] -> ... by adding at the front, last value first.\n    public static Node build(int... values) {\n        Node head = null;\n        for (int i = values.length - 1; i >= 0; i--) {\n            Node node = new Node(values[i]);\n            node.setNext(head);\n            head = node;\n        }\n        return head;\n    }\n\n    public static int lastValue(Node head) {\n        Node current = head;\n        while (current.getNext() != null) {\n            current = current.getNext();\n        }\n        return current.getData();\n    }\n\n    public static void main(String[] args) {\n        System.out.println(lastValue(build(4, 8, 15)));\n        System.out.println(lastValue(build(23)));\n        System.out.println(lastValue(null));\n    }\n}\n"
+       "public class LastNode {\n    // Builds head -> values[0] -> values[1] -> ... by adding at the front, last value first.\n    public static Node build(int... values) {\n        Node head = null;\n        for (int i = values.length - 1; i >= 0; i--) {\n            Node node = new Node(values[i]);\n            node.setNext(head);\n            head = node;\n        }\n        return head;\n    }\n\n    public static int lastValue(Node head) {\n        Node current = head;\n        while (current.getNext() != null) {  // stops ON the last node, not after it\n            current = current.getNext();\n        }\n        return current.getData();\n    }\n\n    public static void main(String[] args) {\n        System.out.println(lastValue(build(4, 8, 15)));\n        System.out.println(lastValue(build(23)));\n        System.out.println(lastValue(null));  // head is null, so head.getNext() throws\n    }\n}\n"
       ]
      ],
      "result": {
@@ -21486,7 +23430,7 @@ window.COURSE = {
      "files": [
       [
        "GetAt.java",
-       "public class GetAt {\n    // Builds head -> values[0] -> values[1] -> ... by adding at the front, last value first.\n    public static Node build(int... values) {\n        Node head = null;\n        for (int i = values.length - 1; i >= 0; i--) {\n            Node node = new Node(values[i]);\n            node.setNext(head);\n            head = node;\n        }\n        return head;\n    }\n\n    public static int get(Node head, int index) {\n        Node current = head;\n        for (int i = 0; i < index; i++) {\n            current = current.getNext();\n        }\n        return current.getData();\n    }\n\n    public static void main(String[] args) {\n        Node head = build(4, 8, 15, 16, 23);\n        System.out.println(get(head, 0) + \" \" + get(head, 3));\n    }\n}\n"
+       "public class GetAt {\n    // Builds head -> values[0] -> values[1] -> ... by adding at the front, last value first.\n    public static Node build(int... values) {\n        Node head = null;\n        for (int i = values.length - 1; i >= 0; i--) {\n            Node node = new Node(values[i]);\n            node.setNext(head);\n            head = node;\n        }\n        return head;\n    }\n\n    public static int get(Node head, int index) {\n        Node current = head;\n        // There are no indexes to jump to: reaching index 3 means following next three times.\n        for (int i = 0; i < index; i++) {\n            current = current.getNext();\n        }\n        return current.getData();\n    }\n\n    public static void main(String[] args) {\n        Node head = build(4, 8, 15, 16, 23);\n        System.out.println(get(head, 0) + \" \" + get(head, 3));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -21615,6 +23559,71 @@ window.COURSE = {
      ],
      "answer": 2,
      "explain": "The loop stops when <code>current</code>'s next is <code>null</code>, which is only true of the last node."
+    },
+    {
+     "type": "quiz",
+     "id": "trav-step",
+     "question": "In a traversal, what does <code>current = current.getNext();</code> do?",
+     "choices": [
+      "Removes the current node from the list",
+      "Moves the variable <code>current</code> on to the next node; the list itself is unchanged",
+      "Changes the node's <code>next</code> link",
+      "Adds a node"
+     ],
+     "answer": 1,
+     "explain": "<code>getNext()</code> only reads a link. Changing the list would take <code>setNext</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "trav-why-current",
+     "question": "Why does the loop walk with a separate variable, <code>current</code>, instead of moving <code>head</code> along?",
+     "choices": [
+      "<code>head</code> can't be assigned to",
+      "It makes the loop faster",
+      "<code>current</code> can hold <code>null</code> and <code>head</code> can't",
+      "Moving <code>head</code> would lose the nodes behind it: afterwards the list could never be reached from the start again"
+     ],
+     "answer": 3,
+     "explain": "<code>head</code> is the only way in. A traversal should leave it pointing at the first node."
+    },
+    {
+     "type": "quiz",
+     "id": "trav-empty",
+     "question": "<code>head</code> is <code>null</code> (an empty list). What happens in <code>Node current = head; while (current != null) { ... }</code>?",
+     "choices": [
+      "The body runs zero times, and nothing goes wrong",
+      "<code>NullPointerException</code>",
+      "The loop never ends",
+      "The body runs once"
+     ],
+     "answer": 0,
+     "explain": "The condition is checked before the first lap, and it's false straight away. That's why this form of the loop is safe for empty lists."
+    },
+    {
+     "type": "quiz",
+     "id": "trav-empty-next",
+     "question": "And with <code>head</code> still <code>null</code>, what happens in <code>Node current = head; while (current.getNext() != null) { ... }</code>?",
+     "choices": [
+      "The body runs zero times",
+      "The loop never ends",
+      "<code>NullPointerException</code>: <code>getNext()</code> is called on <code>null</code>",
+      "It returns the last node"
+     ],
+     "answer": 2,
+     "explain": "This form assumes there's at least one node. Check for an empty list first when you use it."
+    },
+    {
+     "type": "quiz",
+     "id": "trav-get-hops",
+     "question": "To reach the node at index 3 of a linked list, how many times is <code>getNext()</code> followed from the head?",
+     "choices": [
+      "Once",
+      "3 times",
+      "4 times",
+      "None: nodes can be indexed directly"
+     ],
+     "answer": 1,
+     "explain": "The head is index 0, and each hop moves one index along. There's no way to jump straight to a position."
     },
     {
      "type": "h",
@@ -21849,7 +23858,7 @@ window.COURSE = {
       ],
       [
        "EditDemo.java",
-       "public class EditDemo {\n    public static void main(String[] args) {\n        Node head = ListOps.build(10, 20, 30);\n        System.out.println(Show.chain(head));\n        head = ListOps.addFirst(head, 5);\n        System.out.println(Show.chain(head));\n        head = ListOps.addLast(head, 40);\n        System.out.println(Show.chain(head));\n        ListOps.insertAfter(head.getNext(), 15);\n        System.out.println(Show.chain(head));\n        head = ListOps.removeFirst(head);\n        System.out.println(Show.chain(head));\n        ListOps.removeAfter(head);\n        System.out.println(Show.chain(head));\n        head = ListOps.removeValue(head, 30);\n        System.out.println(Show.chain(head));\n    }\n}\n"
+       "public class EditDemo {\n    public static void main(String[] args) {\n        Node head = ListOps.build(10, 20, 30);\n        System.out.println(Show.chain(head));\n        // Methods that can change the first node return the new head, so the result is stored back in head.\n        head = ListOps.addFirst(head, 5);\n        System.out.println(Show.chain(head));\n        head = ListOps.addLast(head, 40);\n        System.out.println(Show.chain(head));\n        // head.getNext() is the node holding 10, so 15 goes in after 10.\n        ListOps.insertAfter(head.getNext(), 15);\n        System.out.println(Show.chain(head));\n        head = ListOps.removeFirst(head);\n        System.out.println(Show.chain(head));\n        // Removes the node that comes after the head.\n        ListOps.removeAfter(head);\n        System.out.println(Show.chain(head));\n        head = ListOps.removeValue(head, 30);\n        System.out.println(Show.chain(head));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -22065,6 +24074,58 @@ window.COURSE = {
      ],
      "answer": 2,
      "explain": "Without a tail reference, adding at the end has to walk past every node to find the last one. The other three only touch the head."
+    },
+    {
+     "type": "quiz",
+     "id": "change-insert-order",
+     "question": "To insert <code>node</code> after <code>before</code>, which order of the two steps is safe?",
+     "choices": [
+      "<code>before.setNext(node);</code> then <code>node.setNext(before.getNext());</code>",
+      "Either order",
+      "Neither works",
+      "<code>node.setNext(before.getNext());</code> then <code>before.setNext(node);</code>"
+     ],
+     "answer": 3,
+     "explain": "Hook the new node onto the rest of the list first. If <code>before</code> is re-pointed first, the only reference to the rest of the list is overwritten."
+    },
+    {
+     "type": "quiz",
+     "id": "change-need-before",
+     "question": "To remove a node from the middle of a singly linked list, which node do you need a reference to?",
+     "choices": [
+      "The node before it, because that node's <code>next</code> link is what has to change",
+      "The node after it",
+      "Only the node itself",
+      "The last node"
+     ],
+     "answer": 0,
+     "explain": "Removing means making the previous node skip over it: <code>before.setNext(before.getNext().getNext())</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "change-addlast",
+     "question": "With only a head reference, why is adding at the end O(n)?",
+     "choices": [
+      "Because the values have to be shifted",
+      "Because a new array is created",
+      "Because the list has to be walked from the head to find the last node",
+      "It isn't; it's O(1)"
+     ],
+     "answer": 2,
+     "explain": "Attaching the node is one step, but finding where to attach it means visiting every node first."
+    },
+    {
+     "type": "quiz",
+     "id": "change-no-moves",
+     "question": "Inserting into the middle of an array shifts values along. What does inserting into the middle of a linked list move?",
+     "choices": [
+      "Every value after the insertion point",
+      "No values: only two links change",
+      "Half the values",
+      "The head"
+     ],
+     "answer": 1,
+     "explain": "That's the trade: a linked list is slow to reach a position, but quick to change once you're there."
     },
     {
      "type": "h",
@@ -22662,7 +24723,7 @@ window.COURSE = {
      "files": [
       [
        "ListDemo.java",
-       "public class ListDemo {\n    public static void main(String[] args) {\n        SimpleLinkedList<String> names = new SimpleLinkedList<>();\n        names.add(\"Ana\");\n        names.add(\"Ben\");\n        names.add(\"Cy\");\n        System.out.println(names + \" size \" + names.size());\n        names.add(1, \"Dee\");\n        System.out.println(names);\n        System.out.println(names.get(2));\n        System.out.println(names.remove(0) + \" removed: \" + names);\n    }\n}\n"
+       "public class ListDemo {\n    public static void main(String[] args) {\n        SimpleLinkedList<String> names = new SimpleLinkedList<>();\n        names.add(\"Ana\");\n        names.add(\"Ben\");\n        names.add(\"Cy\");\n        System.out.println(names + \" size \" + names.size());\n        // Insert at index 1: Ben and Cy are now at indexes 2 and 3, and no values were copied.\n        names.add(1, \"Dee\");\n        System.out.println(names);\n        System.out.println(names.get(2));\n        System.out.println(names.remove(0) + \" removed: \" + names);  // remove returns the value it took out\n    }\n}\n"
       ]
      ],
      "result": {
@@ -22696,7 +24757,7 @@ window.COURSE = {
      "files": [
       [
        "SameCalls.java",
-       "import java.util.ArrayList;\n\npublic class SameCalls {\n    public static void main(String[] args) {\n        ArrayList<String> array = new ArrayList<>();\n        SimpleLinkedList<String> linked = new SimpleLinkedList<>();\n        String[] words = {\"red\", \"green\", \"blue\"};\n        for (String w : words) {\n            array.add(w);\n            linked.add(w);\n        }\n        array.add(0, \"white\");\n        linked.add(0, \"white\");\n        array.remove(2);\n        linked.remove(2);\n        for (int i = 0; i < array.size(); i++) {\n            System.out.println(array.get(i) + \" \" + linked.get(i));\n        }\n    }\n}\n"
+       "import java.util.ArrayList;\n\npublic class SameCalls {\n    public static void main(String[] args) {\n        ArrayList<String> array = new ArrayList<>();\n        SimpleLinkedList<String> linked = new SimpleLinkedList<>();\n        String[] words = {\"red\", \"green\", \"blue\"};\n        for (String w : words) {\n            array.add(w);\n            linked.add(w);\n        }\n        // The calls are identical. Inside, the ArrayList shifts values and the linked list changes links.\n        array.add(0, \"white\");\n        linked.add(0, \"white\");\n        array.remove(2);\n        linked.remove(2);\n        for (int i = 0; i < array.size(); i++) {\n            System.out.println(array.get(i) + \" \" + linked.get(i));\n        }\n    }\n}\n"
       ]
      ],
      "result": {
@@ -22722,7 +24783,7 @@ window.COURSE = {
      "files": [
       [
        "BadIndex.java",
-       "public class BadIndex {\n    public static void main(String[] args) {\n        SimpleLinkedList<Integer> list = new SimpleLinkedList<>();\n        list.add(5);\n        System.out.println(list.get(1));\n    }\n}\n"
+       "public class BadIndex {\n    public static void main(String[] args) {\n        SimpleLinkedList<Integer> list = new SimpleLinkedList<>();\n        list.add(5);\n        System.out.println(list.get(1));  // only index 0 exists\n    }\n}\n"
       ]
      ],
      "result": {
@@ -22868,6 +24929,58 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "Updating <code>count</code> costs one step per add or remove, and saves walking the whole list every time someone asks for the size."
+    },
+    {
+     "type": "quiz",
+     "id": "ll-private-head",
+     "question": "Why does <code>SimpleLinkedList</code> keep <code>head</code> private?",
+     "choices": [
+      "So the list can't be traversed",
+      "To save memory",
+      "Because nodes can't be public",
+      "So code outside the class can't re-link or lose nodes; it has to go through the list's own methods"
+     ],
+     "answer": 3,
+     "explain": "It's encapsulation again. The class is responsible for keeping its chain and its count correct."
+    },
+    {
+     "type": "quiz",
+     "id": "ll-get-cost",
+     "question": "How do <code>get(i)</code> on an <code>ArrayList</code> and on a linked list compare?",
+     "choices": [
+      "Both are O(1)",
+      "Both are O(n)",
+      "O(1) for the <code>ArrayList</code> (jump to the index); O(n) for the linked list (walk there from the head)",
+      "O(n) for the <code>ArrayList</code>; O(1) for the linked list"
+     ],
+     "answer": 2,
+     "explain": "An array can go straight to a slot. A chain of nodes has to be followed."
+    },
+    {
+     "type": "quiz",
+     "id": "ll-add-front-cost",
+     "question": "And <code>add(0, x)</code>, inserting at the front?",
+     "choices": [
+      "O(n) for the <code>ArrayList</code> (every value shifts right); O(1) for the linked list (one new head)",
+      "O(1) for both",
+      "O(n) for both",
+      "O(1) for the <code>ArrayList</code>; O(n) for the linked list"
+     ],
+     "answer": 0,
+     "explain": "The same call, the opposite costs. Which list is better depends on which operations you do most."
+    },
+    {
+     "type": "quiz",
+     "id": "ll-generic-node",
+     "question": "What does <code>LinearNode&lt;T&gt;</code> add over the earlier <code>Node</code> class?",
+     "choices": [
+      "A second link",
+      "It can store an element of any type, chosen when the list is created",
+      "It's faster",
+      "It can't be <code>null</code>"
+     ],
+     "answer": 1,
+     "explain": "<code>Node</code> stored an <code>int</code>. A generic node lets one list class hold strings, numbers or your own objects."
     },
     {
      "type": "h",
@@ -23127,7 +25240,7 @@ window.COURSE = {
      "files": [
       [
        "LinkedDemo.java",
-       "public class LinkedDemo {\n    public static void main(String[] args) {\n        StackADT<String> s = new LinkedStack<>();\n        s.push(\"red\");\n        s.push(\"green\");\n        s.push(\"blue\");\n        System.out.println(s);\n        System.out.println(s.pop() + \" \" + s.peek() + \" \" + s.size());\n        System.out.println(s);\n    }\n}\n"
+       "public class LinkedDemo {\n    public static void main(String[] args) {\n        StackADT<String> s = new LinkedStack<>();\n        // Each push puts a new node at the head of the chain.\n        s.push(\"red\");\n        s.push(\"green\");\n        s.push(\"blue\");\n        System.out.println(s);\n        System.out.println(s.pop() + \" \" + s.peek() + \" \" + s.size());  // pop removes blue, green is the new top, and 2 are left\n        System.out.println(s);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -23158,7 +25271,7 @@ window.COURSE = {
      "files": [
       [
        "BothStacks.java",
-       "public class BothStacks {\n    public static void main(String[] args) {\n        StackADT<Integer> a = new ArrayStack<>();\n        StackADT<Integer> b = new LinkedStack<>();\n        for (int i = 1; i <= 3; i++) {\n            a.push(i * 10);\n            b.push(i * 10);\n        }\n        System.out.println(a);\n        System.out.println(b);\n        System.out.println(a.pop() + \" \" + b.pop());\n    }\n}\n"
+       "public class BothStacks {\n    public static void main(String[] args) {\n        StackADT<Integer> a = new ArrayStack<>();\n        StackADT<Integer> b = new LinkedStack<>();\n        for (int i = 1; i <= 3; i++) {\n            a.push(i * 10);\n            b.push(i * 10);\n        }\n        // The two stacks behave identically. Only the insides differ: an array in one, nodes in the other.\n        System.out.println(a);\n        System.out.println(b);\n        System.out.println(a.pop() + \" \" + b.pop());\n    }\n}\n"
       ]
      ],
      "result": {
@@ -23330,6 +25443,45 @@ window.COURSE = {
      ],
      "answer": 2,
      "explain": "A linked stack has no capacity. Every push is one <code>new</code> and two reference changes."
+    },
+    {
+     "type": "quiz",
+     "id": "lstack-push-steps",
+     "question": "What does <code>push</code> do in a <code>LinkedStack</code>?",
+     "choices": [
+      "Walks to the last node and attaches the new node there",
+      "Makes a new node, points it at the current top, and makes it the new top",
+      "Copies every value into a new chain",
+      "Stores the value in the next array slot"
+     ],
+     "answer": 1,
+     "explain": "It's adding at the head of a linked list: two link changes, whatever the size of the stack."
+    },
+    {
+     "type": "quiz",
+     "id": "lstack-pop-steps",
+     "question": "And <code>pop</code>?",
+     "choices": [
+      "Returns the top node's element and moves <code>top</code> to the next node",
+      "Removes the last node of the chain",
+      "Sets every link to <code>null</code>",
+      "Returns the bottom element"
+     ],
+     "answer": 0,
+     "explain": "Removing the head is one step: <code>top = top.getNext()</code>. The old top node is no longer referred to by anything."
+    },
+    {
+     "type": "quiz",
+     "id": "lstack-wrong-end",
+     "question": "Suppose the top were the <strong>last</strong> node, with only a reference to the head. What would <code>push</code> and <code>pop</code> cost?",
+     "choices": [
+      "O(1) each, as before",
+      "O(1) for <code>push</code>, O(n) for <code>pop</code>",
+      "O(log n) each",
+      "O(n) each, because both have to walk the whole chain first"
+     ],
+     "answer": 3,
+     "explain": "The far end of a singly linked list is the slow end. The head is where adding and removing are both one step."
     },
     {
      "type": "h",
@@ -23539,7 +25691,7 @@ window.COURSE = {
      "files": [
       [
        "IndexLoop.java",
-       "public class IndexLoop {\n    public static long moves = 0;\n\n    // get(index) on a chain of nodes: walk index steps from the head.\n    public static int get(Node head, int index) {\n        Node current = head;\n        for (int i = 0; i < index; i++) {\n            current = current.getNext();\n            moves++;\n        }\n        return current.getData();\n    }\n\n    public static void main(String[] args) {\n        int n = 1000;\n        Node head = null;\n        for (int i = n; i >= 1; i--) {\n            Node node = new Node(i);\n            node.setNext(head);\n            head = node;\n        }\n\n        long total = 0;\n        for (int i = 0; i < n; i++) {\n            total += get(head, i);\n        }\n        System.out.println(\"by index: sum \" + total + \", \" + moves + \" moves\");\n\n        moves = 0;\n        total = 0;\n        for (Node current = head; current != null; current = current.getNext()) {\n            total += current.getData();\n            moves++;\n        }\n        System.out.println(\"by walking: sum \" + total + \", \" + moves + \" moves\");\n    }\n}\n"
+       "public class IndexLoop {\n    public static long moves = 0;\n\n    // get(index) on a chain of nodes: walk index steps from the head.\n    public static int get(Node head, int index) {\n        Node current = head;\n        for (int i = 0; i < index; i++) {\n            current = current.getNext();\n            moves++;\n        }\n        return current.getData();\n    }\n\n    public static void main(String[] args) {\n        int n = 1000;\n        Node head = null;\n        for (int i = n; i >= 1; i--) {\n            Node node = new Node(i);\n            node.setNext(head);\n            head = node;\n        }\n\n        long total = 0;\n        // Every get(head, i) starts again at the head: 0 + 1 + 2 + ... + 999 hops in total.\n        for (int i = 0; i < n; i++) {\n            total += get(head, i);\n        }\n        System.out.println(\"by index: sum \" + total + \", \" + moves + \" moves\");\n\n        moves = 0;\n        total = 0;\n        // One walk along the chain visits every node once: 1,000 hops.\n        for (Node current = head; current != null; current = current.getNext()) {\n            total += current.getData();\n            moves++;\n        }\n        System.out.println(\"by walking: sum \" + total + \", \" + moves + \" moves\");\n    }\n}\n"
       ]
      ],
      "result": {
@@ -23683,6 +25835,58 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "At the front, a linked list changes one reference (O(1)); an array shifts every value (O(n))."
+    },
+    {
+     "type": "quiz",
+     "id": "cmp-index-loop",
+     "question": "A loop calls <code>list.get(i)</code> for every <code>i</code> from 0 to n \u2212 1 on a <strong>linked</strong> list. What is the big O of the whole loop?",
+     "choices": [
+      "O(n)",
+      "O(1)",
+      "O(n\u00b2)",
+      "O(log n)"
+     ],
+     "answer": 2,
+     "explain": "Each <code>get(i)</code> walks i nodes from the head, and the loop does that n times: 0 + 1 + \u2026 + (n \u2212 1) hops."
+    },
+    {
+     "type": "quiz",
+     "id": "cmp-walk",
+     "question": "What's the O(n) way to visit every element of a linked list?",
+     "choices": [
+      "Walk the chain once, moving from each node to the next",
+      "Call <code>get(i)</code> for each index",
+      "Sort it first",
+      "Copy it into a stack"
+     ],
+     "answer": 0,
+     "explain": "One traversal touches each node once. Java's for-each loop does this for you on a <code>LinkedList</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "cmp-memory",
+     "question": "How does the memory used by the two structures compare?",
+     "choices": [
+      "A linked list uses no extra memory",
+      "An array stores a <code>next</code> reference with every value",
+      "They always use exactly the same amount",
+      "A linked list pays for one extra reference per value; an array may have unused slots at the end"
+     ],
+     "answer": 3,
+     "explain": "Each node carries its link as well as its value. An array has no links, but it usually has spare capacity."
+    },
+    {
+     "type": "quiz",
+     "id": "cmp-tops",
+     "question": "Where is the top of an array stack, and of a linked stack?",
+     "choices": [
+      "Index 0; the last node",
+      "The end of the used part of the array; the head of the chain",
+      "Index 0; the head of the chain",
+      "The end of the array; the last node"
+     ],
+     "answer": 1,
+     "explain": "Each structure puts the top at its cheap end: the end of an array, the head of a linked list. Both then push and pop in O(1)."
     },
     {
      "type": "h",
@@ -24271,7 +26475,7 @@ window.COURSE = {
      "files": [
       [
        "QueueDemo.java",
-       "public class QueueDemo {\n    public static void main(String[] args) {\n        QueueADT<String> line = new LinkedQueue<>();\n        line.enqueue(\"Ana\");\n        line.enqueue(\"Ben\");\n        line.enqueue(\"Cy\");\n        System.out.println(line);\n        System.out.println(\"front: \" + line.getFront());\n        System.out.println(\"served: \" + line.dequeue());\n        System.out.println(line + \" size \" + line.size());\n    }\n}\n"
+       "public class QueueDemo {\n    public static void main(String[] args) {\n        QueueADT<String> line = new LinkedQueue<>();\n        // enqueue joins at the rear. dequeue leaves from the front.\n        line.enqueue(\"Ana\");\n        line.enqueue(\"Ben\");\n        line.enqueue(\"Cy\");\n        System.out.println(line);\n        System.out.println(\"front: \" + line.getFront());\n        System.out.println(\"served: \" + line.dequeue());  // Ana joined first, so she leaves first\n        System.out.println(line + \" size \" + line.size());\n    }\n}\n"
       ]
      ],
      "result": {
@@ -24328,7 +26532,7 @@ window.COURSE = {
      "files": [
       [
        "Versus.java",
-       "public class Versus {\n    public static void main(String[] args) {\n        StackADT<Integer> stack = new ArrayStack<>();\n        QueueADT<Integer> queue = new LinkedQueue<>();\n        for (int i = 1; i <= 4; i++) {\n            stack.push(i);\n            queue.enqueue(i);\n        }\n        String fromStack = \"\";\n        String fromQueue = \"\";\n        while (!stack.isEmpty()) {\n            fromStack += stack.pop() + \" \";\n            fromQueue += queue.dequeue() + \" \";\n        }\n        System.out.println(\"stack: \" + fromStack);\n        System.out.println(\"queue: \" + fromQueue);\n    }\n}\n"
+       "public class Versus {\n    public static void main(String[] args) {\n        StackADT<Integer> stack = new ArrayStack<>();\n        QueueADT<Integer> queue = new LinkedQueue<>();\n        for (int i = 1; i <= 4; i++) {\n            stack.push(i);\n            queue.enqueue(i);\n        }\n        String fromStack = \"\";\n        String fromQueue = \"\";\n        // The same four values went into both. The stack hands them back newest first; the queue, oldest first.\n        while (!stack.isEmpty()) {\n            fromStack += stack.pop() + \" \";\n            fromQueue += queue.dequeue() + \" \";\n        }\n        System.out.println(\"stack: \" + fromStack);\n        System.out.println(\"queue: \" + fromQueue);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -24361,7 +26565,7 @@ window.COURSE = {
      "files": [
       [
        "EmptyQueue.java",
-       "public class EmptyQueue {\n    public static void main(String[] args) {\n        QueueADT<Integer> q = new LinkedQueue<>();\n        q.enqueue(1);\n        q.dequeue();\n        q.dequeue();\n    }\n}\n"
+       "public class EmptyQueue {\n    public static void main(String[] args) {\n        QueueADT<Integer> q = new LinkedQueue<>();\n        q.enqueue(1);\n        q.dequeue();  // removes the 1, so the queue is now empty\n        q.dequeue();  // nothing is left to remove\n    }\n}\n"
       ]
      ],
      "result": {
@@ -24430,6 +26634,58 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "Arrival order means FIFO: a queue. A stack would print the most recently sent document first."
+    },
+    {
+     "type": "quiz",
+     "id": "fifo-means",
+     "question": "What does FIFO mean for a queue?",
+     "choices": [
+      "The most recently added value leaves first",
+      "Values leave in sorted order",
+      "The value that has been waiting longest leaves first",
+      "Values can leave from either end"
+     ],
+     "answer": 2,
+     "explain": "First in, first out, like a line of people."
+    },
+    {
+     "type": "quiz",
+     "id": "fifo-ends",
+     "question": "At which ends do <code>enqueue</code> and <code>dequeue</code> work?",
+     "choices": [
+      "Both at the front",
+      "<code>enqueue</code> at the rear, <code>dequeue</code> at the front",
+      "<code>enqueue</code> at the front, <code>dequeue</code> at the rear",
+      "Both at the rear"
+     ],
+     "answer": 1,
+     "explain": "A queue has two working ends. A stack has only one, which is why the two behave so differently."
+    },
+    {
+     "type": "quiz",
+     "id": "fifo-getfront",
+     "question": "What's the difference between <code>getFront()</code> and <code>dequeue()</code>?",
+     "choices": [
+      "Both return the front value, but only <code>dequeue</code> removes it",
+      "<code>getFront</code> returns the rear value",
+      "<code>getFront</code> removes the front value without returning it",
+      "There's no difference"
+     ],
+     "answer": 0,
+     "explain": "<code>getFront</code> is to a queue what <code>peek</code> is to a stack."
+    },
+    {
+     "type": "quiz",
+     "id": "fifo-vs-stack",
+     "question": "1, 2 and 3 are pushed onto a stack and enqueued into a queue, in that order. What comes out first from each?",
+     "choices": [
+      "1 from both",
+      "3 from both",
+      "1 from the stack, 3 from the queue",
+      "3 from the stack, 1 from the queue"
+     ],
+     "answer": 3,
+     "explain": "The stack gives back the newest value; the queue, the oldest."
     },
     {
      "type": "h",
@@ -24624,7 +26880,7 @@ window.COURSE = {
      "files": [
       [
        "Rotate.java",
-       "public class Rotate {\n    public static void main(String[] args) {\n        QueueADT<String> q = new LinkedQueue<>();\n        q.enqueue(\"A\");\n        q.enqueue(\"B\");\n        q.enqueue(\"C\");\n        q.enqueue(q.dequeue());\n        System.out.println(q);\n        q.enqueue(q.dequeue());\n        System.out.println(q);\n    }\n}\n"
+       "public class Rotate {\n    public static void main(String[] args) {\n        QueueADT<String> q = new LinkedQueue<>();\n        q.enqueue(\"A\");\n        q.enqueue(\"B\");\n        q.enqueue(\"C\");\n        q.enqueue(q.dequeue());  // A leaves the front and rejoins at the rear\n        System.out.println(q);\n        q.enqueue(q.dequeue());  // then B does the same\n        System.out.println(q);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -24826,6 +27082,45 @@ window.COURSE = {
      "explain": "<code>q.enqueue(q.dequeue())</code> rotates 1 to the rear (2, 3, 1); <code>dequeue()</code> removes 2 (3, 1); then 4 joins at the rear."
     },
     {
+     "type": "quiz",
+     "id": "qtrace-rotate",
+     "question": "A queue is <code>front [A, B, C] rear</code>. What is it after <code>q.enqueue(q.dequeue());</code>?",
+     "choices": [
+      "<code>front [A, B, C, A] rear</code>",
+      "<code>front [C, A, B] rear</code>",
+      "<code>front [B, C, A] rear</code>",
+      "<code>front [A, B, C] rear</code>"
+     ],
+     "answer": 2,
+     "explain": "<code>dequeue</code> takes A from the front, and <code>enqueue</code> puts it back at the rear."
+    },
+    {
+     "type": "quiz",
+     "id": "qtrace-two",
+     "question": "A queue is <code>front [5, 8, 2] rear</code>. What does <code>q.dequeue() + q.dequeue()</code> evaluate to, and what's left?",
+     "choices": [
+      "13, leaving <code>front [2] rear</code>",
+      "10, leaving <code>front [5] rear</code>",
+      "7, leaving <code>front [8] rear</code>",
+      "13, leaving <code>front [5, 8, 2] rear</code>"
+     ],
+     "answer": 0,
+     "explain": "The two dequeues remove 5 and then 8 from the front."
+    },
+    {
+     "type": "quiz",
+     "id": "qtrace-size",
+     "question": "Starting with an empty queue: three enqueues, one dequeue, one <code>getFront</code>, two enqueues. What is <code>size()</code>?",
+     "choices": [
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "answer": 1,
+     "explain": "3 \u2212 1 + 2 = 4. <code>getFront</code> only looks."
+    },
+    {
      "type": "h",
      "html": "Write it yourself"
     },
@@ -25016,7 +27311,7 @@ window.COURSE = {
      "files": [
       [
        "JavaQueue.java",
-       "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class JavaQueue {\n    public static void main(String[] args) {\n        Queue<String> q = new ArrayDeque<>();\n        q.add(\"first\");\n        q.add(\"second\");\n        q.offer(\"third\");\n        System.out.println(q);\n        System.out.println(q.peek());\n        System.out.println(q.remove());\n        System.out.println(q.poll());\n        System.out.println(q + \" \" + q.size());\n    }\n}\n"
+       "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class JavaQueue {\n    public static void main(String[] args) {\n        // Java's Queue: add (or offer) joins at the rear, remove (or poll) takes from the front, peek looks at the front.\n        Queue<String> q = new ArrayDeque<>();\n        q.add(\"first\");\n        q.add(\"second\");\n        q.offer(\"third\");\n        System.out.println(q);\n        System.out.println(q.peek());\n        System.out.println(q.remove());\n        System.out.println(q.poll());\n        System.out.println(q + \" \" + q.size());\n    }\n}\n"
       ]
      ],
      "result": {
@@ -25034,7 +27329,7 @@ window.COURSE = {
      "files": [
       [
        "EmptyJavaQueue.java",
-       "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class EmptyJavaQueue {\n    public static void main(String[] args) {\n        Queue<Integer> q = new ArrayDeque<>();\n        System.out.println(q.peek());\n        System.out.println(q.poll());\n        System.out.println(q.remove());\n    }\n}\n"
+       "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class EmptyJavaQueue {\n    public static void main(String[] args) {\n        Queue<Integer> q = new ArrayDeque<>();\n        System.out.println(q.peek());  // null: there is nothing at the front\n        System.out.println(q.poll());  // null again: poll doesn't throw\n        System.out.println(q.remove());  // remove throws NoSuchElementException\n    }\n}\n"
       ]
      ],
      "result": {
@@ -25061,7 +27356,7 @@ window.COURSE = {
      "files": [
       [
        "PrintQueue.java",
-       "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class PrintQueue {\n    public static void main(String[] args) {\n        Queue<String> jobs = new ArrayDeque<>();\n        int[] pages = {3, 1, 4};\n        String[] names = {\"essay.pdf\", \"ticket.pdf\", \"notes.pdf\"};\n        for (int i = 0; i < names.length; i++) {\n            jobs.add(names[i] + \":\" + pages[i]);\n        }\n        int minute = 0;\n        while (!jobs.isEmpty()) {\n            String job = jobs.remove();\n            String[] parts = job.split(\":\");\n            minute += Integer.parseInt(parts[1]);\n            System.out.println(parts[0] + \" done at minute \" + minute);\n        }\n    }\n}\n"
+       "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class PrintQueue {\n    public static void main(String[] args) {\n        Queue<String> jobs = new ArrayDeque<>();\n        int[] pages = {3, 1, 4};\n        String[] names = {\"essay.pdf\", \"ticket.pdf\", \"notes.pdf\"};\n        for (int i = 0; i < names.length; i++) {\n            jobs.add(names[i] + \":\" + pages[i]);\n        }\n        int minute = 0;\n        // Serve the jobs in the order they arrived, until none are left.\n        while (!jobs.isEmpty()) {\n            String job = jobs.remove();\n            String[] parts = job.split(\":\");\n            minute += Integer.parseInt(parts[1]);\n            System.out.println(parts[0] + \" done at minute \" + minute);\n        }\n    }\n}\n"
       ]
      ],
      "result": {
@@ -25087,7 +27382,7 @@ window.COURSE = {
      "files": [
       [
        "HotPotato.java",
-       "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class HotPotato {\n    public static String play(String[] names, int passes) {\n        Queue<String> circle = new ArrayDeque<>();\n        for (String name : names) {\n            circle.add(name);\n        }\n        while (circle.size() > 1) {\n            for (int i = 0; i < passes; i++) {\n                circle.add(circle.remove());\n            }\n            System.out.println(circle.remove() + \" is out\");\n        }\n        return circle.remove();\n    }\n\n    public static void main(String[] args) {\n        String[] names = {\"Ana\", \"Ben\", \"Cy\", \"Dee\", \"Eli\"};\n        System.out.println(\"Winner: \" + play(names, 2));\n    }\n}\n"
+       "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class HotPotato {\n    public static String play(String[] names, int passes) {\n        Queue<String> circle = new ArrayDeque<>();\n        for (String name : names) {\n            circle.add(name);\n        }\n        // Each round: pass the potato a few times, then whoever is at the front is out.\n        while (circle.size() > 1) {\n            for (int i = 0; i < passes; i++) {\n                circle.add(circle.remove());\n            }\n            System.out.println(circle.remove() + \" is out\");\n        }\n        return circle.remove();\n    }\n\n    public static void main(String[] args) {\n        String[] names = {\"Ana\", \"Ben\", \"Cy\", \"Dee\", \"Eli\"};\n        System.out.println(\"Winner: \" + play(names, 2));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -25116,7 +27411,7 @@ window.COURSE = {
      "files": [
       [
        "HotPotato.java",
-       "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class HotPotato {\n    public static String play(String[] names, int passes) {\n        Queue<String> circle = new ArrayDeque<>();\n        for (String name : names) {\n            circle.add(name);\n        }\n        while (circle.size() > 1) {\n            for (int i = 0; i < passes; i++) {\n                [[pass]];\n            }\n            System.out.println([[out]] + \" is out\");\n        }\n        return circle.remove();\n    }\n\n    public static void main(String[] args) {\n        String[] names = {\"Ana\", \"Ben\", \"Cy\", \"Dee\", \"Eli\"};\n        System.out.println(\"Winner: \" + play(names, 2));\n    }\n}\n"
+       "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class HotPotato {\n    public static String play(String[] names, int passes) {\n        Queue<String> circle = new ArrayDeque<>();\n        for (String name : names) {\n            circle.add(name);\n        }\n        // Each round: pass the potato a few times, then whoever is at the front is out.\n        while (circle.size() > 1) {\n            for (int i = 0; i < passes; i++) {\n                [[pass]];\n            }\n            System.out.println([[out]] + \" is out\");\n        }\n        return circle.remove();\n    }\n\n    public static void main(String[] args) {\n        String[] names = {\"Ana\", \"Ben\", \"Cy\", \"Dee\", \"Eli\"};\n        System.out.println(\"Winner: \" + play(names, 2));\n    }\n}\n"
       ]
      ],
      "run": "HotPotato",
@@ -25165,6 +27460,69 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "<code>poll</code> and <code>peek</code> return <code>null</code> for an empty queue; <code>remove</code> and <code>element</code> throw <code>NoSuchElementException</code>."
+    },
+    {
+     "type": "predict",
+     "id": "use-queue-order",
+     "prompt": "Java's <code>ArrayDeque</code> as a queue. What does this print?",
+     "files": [
+      [
+       "Line.java",
+       "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class Line {\n    public static void main(String[] args) {\n        Queue<String> q = new ArrayDeque<>();\n        q.add(\"a\");\n        q.add(\"b\");\n        q.add(\"c\");\n        q.remove();\n        q.add(\"d\");\n        System.out.println(q);\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "[a, b, d]",
+      "[d, b, c]",
+      "[a, b, c, d]",
+      "[b, c, d]"
+     ],
+     "answer": 3,
+     "result": {
+      "kind": "ok",
+      "command": "java Line",
+      "stdout": "[b, c, d]"
+     },
+     "explain": "<code>remove</code> takes <code>a</code> from the front, and <code>d</code> joins at the rear."
+    },
+    {
+     "type": "quiz",
+     "id": "use-remove-empty",
+     "question": "On an empty <code>Queue</code>, how do <code>remove()</code> and <code>poll()</code> differ?",
+     "choices": [
+      "<code>remove()</code> throws <code>NoSuchElementException</code>; <code>poll()</code> returns <code>null</code>",
+      "Both return <code>null</code>",
+      "Both throw an exception",
+      "<code>poll()</code> throws; <code>remove()</code> returns <code>null</code>"
+     ],
+     "answer": 0,
+     "explain": "Java's <code>Queue</code> has two families of methods: <code>add</code>, <code>remove</code> and <code>element</code> throw when they can't do their job; <code>offer</code>, <code>poll</code> and <code>peek</code> return a special value instead."
+    },
+    {
+     "type": "quiz",
+     "id": "use-rotate-line",
+     "question": "In the hot potato game, what does <code>circle.add(circle.remove());</code> do?",
+     "choices": [
+      "Removes a player from the game",
+      "Adds a new player",
+      "Moves the player at the front to the rear: the potato has been passed on",
+      "Reverses the circle"
+     ],
+     "answer": 2,
+     "explain": "Taking from the front and rejoining at the rear rotates the queue by one place."
+    },
+    {
+     "type": "quiz",
+     "id": "use-arrival",
+     "question": "A program has to handle requests in the order they arrived. Which structure fits?",
+     "choices": [
+      "A stack",
+      "A queue",
+      "An unsorted array, searched each time",
+      "A binary tree"
+     ],
+     "answer": 1,
+     "explain": "Arrival order is first in, first out."
     },
     {
      "type": "h",
@@ -25601,7 +27959,7 @@ window.COURSE = {
      "files": [
       [
        "ShiftDemo.java",
-       "public class ShiftDemo {\n    public static void main(String[] args) {\n        ArrayQueue<String> q = new ArrayQueue<>();\n        q.enqueue(\"a\");\n        q.enqueue(\"b\");\n        q.enqueue(\"c\");\n        System.out.println(q.arrayString());\n        q.dequeue();\n        System.out.println(q.arrayString());\n    }\n}\n"
+       "public class ShiftDemo {\n    public static void main(String[] args) {\n        ArrayQueue<String> q = new ArrayQueue<>();\n        q.enqueue(\"a\");\n        q.enqueue(\"b\");\n        q.enqueue(\"c\");\n        System.out.println(q.arrayString());\n        q.dequeue();\n        System.out.println(q.arrayString());  // a leaves, and b and c shift left to fill the gap\n    }\n}\n"
       ]
      ],
      "result": {
@@ -25643,7 +28001,7 @@ window.COURSE = {
      "files": [
       [
        "Wrap.java",
-       "public class Wrap {\n    public static void main(String[] args) {\n        int length = 4;\n        int rear = 0;\n        for (int i = 0; i < 6; i++) {\n            System.out.print(rear + \" \");\n            rear = (rear + 1) % length;\n        }\n        System.out.println();\n    }\n}\n"
+       "public class Wrap {\n    public static void main(String[] args) {\n        int length = 4;\n        int rear = 0;\n        for (int i = 0; i < 6; i++) {\n            System.out.print(rear + \" \");\n            // % wraps the index around: after 3 comes 0 again.\n            rear = (rear + 1) % length;\n        }\n        System.out.println();\n    }\n}\n"
       ]
      ],
      "result": {
@@ -25690,7 +28048,7 @@ window.COURSE = {
      "files": [
       [
        "CircleDemo.java",
-       "public class CircleDemo {\n    public static void main(String[] args) {\n        CircularArrayQueue<String> q = new CircularArrayQueue<>();\n        q.enqueue(\"a\");\n        q.enqueue(\"b\");\n        q.enqueue(\"c\");\n        System.out.println(q.arrayString());\n        q.dequeue();\n        q.dequeue();\n        System.out.println(q.arrayString());\n        q.enqueue(\"d\");\n        q.enqueue(\"e\");\n        System.out.println(q.arrayString());\n        System.out.println(q);\n    }\n}\n"
+       "public class CircleDemo {\n    public static void main(String[] args) {\n        CircularArrayQueue<String> q = new CircularArrayQueue<>();\n        q.enqueue(\"a\");\n        q.enqueue(\"b\");\n        q.enqueue(\"c\");\n        // The front moves forward instead of the values moving back, so slots 0 and 1 become free.\n        System.out.println(q.arrayString());\n        q.dequeue();\n        q.dequeue();\n        System.out.println(q.arrayString());\n        // d takes the last slot, and e wraps around to index 0.\n        q.enqueue(\"d\");\n        q.enqueue(\"e\");\n        System.out.println(q.arrayString());\n        System.out.println(q);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -25727,7 +28085,7 @@ window.COURSE = {
      "files": [
       [
        "GrowDemo.java",
-       "public class GrowDemo {\n    public static void main(String[] args) {\n        CircularArrayQueue<String> q = new CircularArrayQueue<>();\n        for (String s : new String[] {\"a\", \"b\", \"c\", \"d\"}) {\n            q.enqueue(s);\n        }\n        q.dequeue();\n        q.dequeue();\n        q.enqueue(\"e\");\n        q.enqueue(\"f\");\n        System.out.println(q.arrayString());\n        q.enqueue(\"g\");\n        System.out.println(q.arrayString());\n    }\n}\n"
+       "public class GrowDemo {\n    public static void main(String[] args) {\n        CircularArrayQueue<String> q = new CircularArrayQueue<>();\n        for (String s : new String[] {\"a\", \"b\", \"c\", \"d\"}) {\n            q.enqueue(s);\n        }\n        q.dequeue();\n        q.dequeue();\n        q.enqueue(\"e\");\n        q.enqueue(\"f\");\n        System.out.println(q.arrayString());\n        // The array is full, so it grows. The values are copied across in queue order, front first.\n        q.enqueue(\"g\");\n        System.out.println(q.arrayString());\n    }\n}\n"
       ]
      ],
      "result": {
@@ -25905,6 +28263,58 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "The shifting queue moves every value on each dequeue. The circular queue just moves <code>front</code>; <code>%</code> is a single arithmetic step."
+    },
+    {
+     "type": "quiz",
+     "id": "aq-shift-cost",
+     "question": "In the shifting <code>ArrayQueue</code>, the front is always index 0. What does <code>dequeue</code> cost with n values in the queue?",
+     "choices": [
+      "O(1)",
+      "O(log n)",
+      "O(n\u00b2)",
+      "O(n): every remaining value moves one slot left"
+     ],
+     "answer": 3,
+     "explain": "That shift is the price of keeping the front fixed. The circular version avoids it by letting the front move."
+    },
+    {
+     "type": "quiz",
+     "id": "aq-wrap",
+     "question": "The array has 4 slots and <code>rear</code> is 3. What is <code>(rear + 1) % 4</code>?",
+     "choices": [
+      "4",
+      "3",
+      "0",
+      "1"
+     ],
+     "answer": 2,
+     "explain": "4 % 4 is 0: the index wraps around to the start of the array."
+    },
+    {
+     "type": "quiz",
+     "id": "aq-circ-dequeue",
+     "question": "What does <code>dequeue</code> do in the circular queue?",
+     "choices": [
+      "Shifts every value one slot left",
+      "Takes the value at <code>front</code>, clears that slot, and moves <code>front</code> on by one (wrapping with <code>%</code>)",
+      "Removes the value at <code>rear</code>",
+      "Creates a smaller array"
+     ],
+     "answer": 1,
+     "explain": "No values move, so it's O(1). The freed slot is reused later, when <code>rear</code> wraps around to it."
+    },
+    {
+     "type": "quiz",
+     "id": "aq-count",
+     "question": "In a circular queue, <code>front</code> and <code>rear</code> can be equal both when the queue is empty and when it's completely full. How does the class tell the two apart?",
+     "choices": [
+      "With its <code>count</code> field",
+      "It can't",
+      "By checking whether slot 0 is <code>null</code>",
+      "By comparing <code>front</code> with the array's length"
+     ],
+     "answer": 0,
+     "explain": "<code>count</code> says how many values are stored: 0 means empty, and a count equal to the array's length means full."
     },
     {
      "type": "h",
@@ -26143,7 +28553,7 @@ window.COURSE = {
      "files": [
       [
        "LinkedQueueDemo.java",
-       "public class LinkedQueueDemo {\n    public static void main(String[] args) {\n        LinkedQueue<String> q = new LinkedQueue<>();\n        q.enqueue(\"a\");\n        q.enqueue(\"b\");\n        q.enqueue(\"c\");\n        System.out.println(q.chainString());\n        System.out.println(q.dequeue() + \" \" + q.chainString());\n        q.enqueue(\"d\");\n        System.out.println(q.chainString());\n        System.out.println(q);\n    }\n}\n"
+       "public class LinkedQueueDemo {\n    public static void main(String[] args) {\n        LinkedQueue<String> q = new LinkedQueue<>();\n        q.enqueue(\"a\");\n        q.enqueue(\"b\");\n        q.enqueue(\"c\");\n        System.out.println(q.chainString());\n        // dequeue removes the head of the chain, which is the front of the queue.\n        System.out.println(q.dequeue() + \" \" + q.chainString());\n        // enqueue links the new node on after the rear node.\n        q.enqueue(\"d\");\n        System.out.println(q.chainString());\n        System.out.println(q);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -26189,7 +28599,7 @@ window.COURSE = {
      "files": [
       [
        "Emptying.java",
-       "public class Emptying {\n    public static void main(String[] args) {\n        LinkedQueue<Integer> q = new LinkedQueue<>();\n        q.enqueue(1);\n        q.dequeue();\n        q.enqueue(2);\n        q.enqueue(3);\n        System.out.println(q.chainString() + \" size \" + q.size());\n    }\n}\n"
+       "public class Emptying {\n    public static void main(String[] args) {\n        LinkedQueue<Integer> q = new LinkedQueue<>();\n        q.enqueue(1);\n        // The only node leaves, so front and rear both go back to null, ready for the next enqueue.\n        q.dequeue();\n        q.enqueue(2);\n        q.enqueue(3);\n        System.out.println(q.chainString() + \" size \" + q.size());\n    }\n}\n"
       ]
      ],
      "result": {
@@ -26399,6 +28809,58 @@ window.COURSE = {
       "stdout": "x head -> y -> z -> null\nhead -> w -> null w"
      },
      "explain": "Enqueue: an empty queue sets <code>front</code>, otherwise link after <code>rear</code>; then move <code>rear</code>. Dequeue: move <code>front</code> along."
+    },
+    {
+     "type": "quiz",
+     "id": "lq-first",
+     "question": "A <code>LinkedQueue</code> is empty and a value is enqueued. What has to happen?",
+     "choices": [
+      "Only <code>rear</code> is set",
+      "Only <code>front</code> is set",
+      "Both <code>front</code> and <code>rear</code> are set to the new node: it's the first and the last",
+      "The node is linked after <code>null</code>"
+     ],
+     "answer": 2,
+     "explain": "With one node in the queue, the front and the rear are the same node."
+    },
+    {
+     "type": "quiz",
+     "id": "lq-last",
+     "question": "A <code>LinkedQueue</code> holds one value and it's dequeued. <code>front</code> becomes <code>null</code>. What else must happen?",
+     "choices": [
+      "Nothing",
+      "<code>rear</code> must be set to <code>null</code> too, or it would still refer to the removed node",
+      "<code>count</code> must be set to 1",
+      "A new empty node must be created"
+     ],
+     "answer": 1,
+     "explain": "An empty queue has no front and no rear. Forgetting this leaves <code>rear</code> pointing at a node that's no longer in the queue."
+    },
+    {
+     "type": "quiz",
+     "id": "lq-which-end",
+     "question": "Why is the front of the queue the head of the chain, and not the other way round?",
+     "choices": [
+      "Because removing the head is one step, while removing the last node of a singly linked list means walking to the node before it",
+      "Because the head holds the largest value",
+      "It makes no difference",
+      "Because <code>enqueue</code> can't work at the end of a chain"
+     ],
+     "answer": 0,
+     "explain": "Adding at the last node is easy with a <code>rear</code> reference. Removing there isn't. So removals happen at the head."
+    },
+    {
+     "type": "quiz",
+     "id": "lq-cost",
+     "question": "What do <code>enqueue</code> and <code>dequeue</code> cost in a <code>LinkedQueue</code> with <code>front</code> and <code>rear</code> references?",
+     "choices": [
+      "O(n) and O(1)",
+      "O(1) and O(n)",
+      "O(n) and O(n)",
+      "O(1) and O(1)"
+     ],
+     "answer": 3,
+     "explain": "Each changes a couple of links at one end, however long the queue is."
     },
     {
      "type": "h",

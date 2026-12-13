@@ -20,8 +20,10 @@ PERSON = """public class Person {
 """
 
 EMPLOYEE = """public class Employee extends Person {
+    // The one field Employee adds. name and age belong to the Person part of the object.
     private double salary;
 
+    // Person's constructor sets name and age (through super). Employee sets only its own field.
     public Employee(String name, int age, double salary) {
         super(name, age);
         this.salary = salary;
@@ -36,6 +38,7 @@ EMPLOYEE = """public class Employee extends Person {
 TESTER = """public class EmployeeTester {
     public static void main(String[] args) {
         Employee jo = new Employee("Jo", 34, 52000.0);
+        // getName() and getAge() are inherited from Person.
         System.out.println(jo.getName() + ", " + jo.getAge());
         System.out.println("Salary: " + jo.getSalary());
     }
@@ -176,6 +179,21 @@ LESSON = {
                      "It calls the subclass's other constructor"],
          "answer": 1,
          "explain": "`super(...)` comes first. Leave it out and Java inserts a call to the superclass's no-parameter constructor, which is a compile error if that constructor doesn't exist. Calling another constructor of the same class is `this(...)`."},
+        {"type": "quiz", "id": "super-does",
+         "question": "In `Employee`'s constructor, what does `super(name, age);` do?",
+         "choices": ["Creates a second `Person` object", "Calls `Person`'s constructor, which stores the name and age in its private fields", "Copies `Employee`'s fields into `Person`", "Prints the name and age"],
+         "answer": 1,
+         "explain": "`Employee` can't set `Person`'s private fields itself, so it hands the values to the constructor that can."},
+        {"type": "quiz", "id": "super-implicit",
+         "question": "A subclass constructor doesn't mention `super` at all. What does Java do?",
+         "choices": ["Skips the superclass's constructor", "Refuses to compile, always", "Calls the superclass constructor with the same parameters", "Inserts a call to `super()` with no arguments as the first statement"],
+         "answer": 3,
+         "explain": "That automatic call only works if the superclass has a constructor with no parameters. If it doesn't, you get a compile error that mentions the superclass's constructor."},
+        {"type": "quiz", "id": "super-own-fields",
+         "question": "`Manager extends Employee` and adds a `teamSize` field. Which fields should `Manager`'s constructor assign directly?",
+         "choices": ["Only `teamSize`; the rest go to `super(...)`", "All of them", "None of them", "Only `name` and `age`"],
+         "answer": 0,
+         "explain": "Each class sets up its own fields. Everything that belongs to a superclass is passed up the chain with `super(...)`."},
     ],
     "sources": [SUPER_TUT, JLS_CTOR_BODY, JLS_DEFAULT_CTOR, CONSTRUCTORS_TUT, ACCESS_TUT, HEL_9_1],
 }

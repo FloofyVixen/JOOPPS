@@ -1,6 +1,6 @@
 from sources import JAVAC_MAN, EXCEPTIONS_TUT, AIOOBE, HEL_3_1, VSCODE_JAVA
 
-SEMICOLON = """public class Weather {
+SEMICOLON = """public class Weather {  // line 3 below is missing its semicolon
     public static void main(String[] args) {
         int high = 72
         System.out.println("High: " + high);
@@ -10,7 +10,7 @@ SEMICOLON = """public class Weather {
 
 SYMBOL = """public class Totals {
     public static void main(String[] args) {
-        int itemCount = 3;
+        int itemCount = 3;  // declared with a capital C
         System.out.println("Items: " + itemcount);
     }
 }
@@ -19,7 +19,7 @@ SYMBOL = """public class Totals {
 CASCADE = """public class Cascade {
     public static void main(String[] args) {
         System.out.println("Start");
-        if (true) {
+        if (true) {  // this brace is never closed
             System.out.println("Inside");
 
     }
@@ -30,7 +30,7 @@ INDEX = """public class Scores {
     public static void main(String[] args) {
         int[] scores = {90, 85, 77};
         System.out.println("First: " + scores[0]);
-        System.out.println("Fourth: " + scores[3]);
+        System.out.println("Fourth: " + scores[3]);  // an array of 3 values has indexes 0, 1 and 2: there is no index 3
         System.out.println("Done");
     }
 }
@@ -125,6 +125,26 @@ LESSON = {
          "choices": ["A compile error, because `javac` found a problem", "A runtime error, because the program had already started running", "No error; this is normal output", "A VS Code error that `javac` wouldn't report"],
          "answer": 1,
          "explain": "Anything that prints output first must have compiled successfully. An exception is a runtime error: valid code that hit an impossible situation while running."},
+        {"type": "quiz", "id": "errors-line-number",
+         "question": "A message starts `Totals.java:4: error: cannot find symbol`. What does the 4 tell you?",
+         "choices": ["There are 4 errors", "The error is in the fourth file", "The line of `Totals.java` where the compiler noticed the problem", "The program ran for 4 seconds"],
+         "answer": 2,
+         "explain": "The message begins with the file name, then the line number. Start reading your code there."},
+        {"type": "quiz", "id": "errors-symbol-cause",
+         "question": "What most often causes `cannot find symbol`?",
+         "choices": ["A missing semicolon", "A name that's misspelled, or capitalised differently from where it was declared", "Dividing by zero", "A file that's too long"],
+         "answer": 1,
+         "explain": "The compiler met a name it has no declaration for. `itemcount` and `itemCount` are different names to Java."},
+        {"type": "quiz", "id": "errors-first",
+         "question": "`javac` reports five errors. What's the best next step?",
+         "choices": ["Fix the last one first", "Fix the first one, then compile again", "Rewrite the whole file", "Run the program anyway"],
+         "answer": 1,
+         "explain": "One mistake often confuses the compiler about the lines after it, so later errors can disappear once the first is fixed."},
+        {"type": "quiz", "id": "errors-at-line",
+         "question": "A stack trace contains `at Scores.main(Scores.java:5)`. What does that line say?",
+         "choices": ["The exception was thrown in `main`, at line 5 of `Scores.java`", "The program has 5 methods", "`Scores.java` failed to compile", "Line 5 is the last line of the file"],
+         "answer": 0,
+         "explain": "Each `at` line names a method, and the file and line number where the program was when the exception happened."},
     ],
     "sources": [JAVAC_MAN, EXCEPTIONS_TUT, AIOOBE, HEL_3_1, VSCODE_JAVA],
 }

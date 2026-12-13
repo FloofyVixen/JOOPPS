@@ -17,6 +17,7 @@ public class FrontArrayStack<T> implements StackADT<T> {
         if (count == stack.length) {
             expandCapacity();
         }
+        // The top lives at index 0, so every value already here shifts one slot right to make room.
         for (int i = count; i > 0; i--) {
             stack[i] = stack[i - 1];
         }
@@ -31,6 +32,7 @@ public class FrontArrayStack<T> implements StackADT<T> {
             throw new EmptyStackException();
         }
         T result = (T) stack[0];
+        // Close the gap at index 0 by shifting everything one slot left.
         for (int i = 0; i < count - 1; i++) {
             stack[i] = stack[i + 1];
         }
@@ -45,7 +47,7 @@ public class FrontArrayStack<T> implements StackADT<T> {
         if (isEmpty()) {
             throw new EmptyStackException();
         }
-        return (T) stack[0];
+        return (T) stack[0];  // the top is always at index 0
     }
 
     @Override
@@ -87,6 +89,7 @@ BOTH = main_class("BothEnds", lines(
     '    atEnd.push(value);',
     '    atFront.push(value);',
     '}',
+    '// The same three pushes, opposite layouts: the newest value is at the end in one, at the front in the other.',
     'System.out.println(atEnd.arrayString());',
     'System.out.println(atFront.arrayString());',
     'System.out.println(atEnd.pop() + " " + atFront.pop());',
@@ -185,6 +188,26 @@ LESSON = {
          "choices": ["Because index 0 can't hold a value", "So push and pop don't have to shift the other values", "So the array never has to grow", "Because `peek` would be slower at index 0"],
          "answer": 1,
          "explain": "At the end, push and pop change one slot and `top`. At index 0 they shift every value. `peek` is fast either way, and the array still grows when full."},
+        {"type": "quiz", "id": "atop-push-moves",
+         "question": "A `FrontArrayStack` holds 5 values. How many of them does the next `push` move?",
+         "choices": ["0", "1", "5", "4"],
+         "answer": 2,
+         "explain": "The new top has to go in index 0, so every value already there shifts one slot to the right."},
+        {"type": "quiz", "id": "atop-pop-moves",
+         "question": "A `FrontArrayStack` holds n values. How many does `pop` move?",
+         "choices": ["n − 1: everything except the value being removed shifts left", "None", "Exactly 1", "n × n"],
+         "answer": 0,
+         "explain": "Removing index 0 leaves a gap, and the remaining values close it."},
+        {"type": "quiz", "id": "atop-peek-same",
+         "question": "Which operation costs the same whether the top is at the front or at the end?",
+         "choices": ["`push`", "`pop`", "Both `push` and `pop`", "`peek`: either way it reads one slot"],
+         "answer": 3,
+         "explain": "`peek` reads `stack[0]` in one version and `stack[top - 1]` in the other. Neither moves anything."},
+        {"type": "quiz", "id": "atop-total",
+         "question": "With the top at index 0, the pushes move 0, then 1, then 2 values, and so on. Roughly how does the total for n pushes grow?",
+         "choices": ["Like n", "Like n², because the moves add up to n(n − 1) / 2", "It stays constant", "Like log n"],
+         "answer": 1,
+         "explain": "10 pushes move 45 values, 100 pushes move 4,950. Ten times as many pushes means about a hundred times as many moves."},
     ],
     "sources": [ALGS4_13, ALGS4_14, OPENDSA_STACK],
 }

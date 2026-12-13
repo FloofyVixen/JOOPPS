@@ -20,11 +20,13 @@ ALARM = """public interface Alarm {
     void setAlarm(int hour);
 }
 """
-SPEAKER = """public class SmartSpeaker extends Device implements MusicPlayer, Alarm {
+SPEAKER = """// One superclass after extends, then any number of interfaces after implements.
+public class SmartSpeaker extends Device implements MusicPlayer, Alarm {
     public SmartSpeaker(String name) {
         super(name);
     }
 
+    // Every method of every interface has to be written here, and has to be public.
     @Override
     public void playMusic(String song) {
         System.out.println(getName() + " plays " + song + ".");
@@ -144,6 +146,21 @@ LESSON = {
          "choices": ["The method bodies, ready to use", "Fields to store data in", "A list of methods it must write itself", "A constructor"],
          "answer": 2,
          "explain": "With `extends` you inherit working code. With `implements` you take on a list of method headers and provide every body yourself."},
+        {"type": "quiz", "id": "imult-how-many",
+         "question": "How many classes can a Java class extend, and how many interfaces can it implement?",
+         "choices": ["One class; one interface", "Any number of each", "One class; any number of interfaces", "Any number of classes; one interface"],
+         "answer": 2,
+         "explain": "A class has exactly one superclass, but it can make as many promises as it likes."},
+        {"type": "quiz", "id": "imult-order",
+         "question": "A class has a superclass and two interfaces. In what order do they appear in the header?",
+         "choices": ["`extends` first, then `implements` with the interfaces separated by commas", "`implements` first, then `extends`", "Any order", "Each on its own line with its own `class` keyword"],
+         "answer": 0,
+         "explain": "`public class SmartSpeaker extends Device implements MusicPlayer, Alarm`."},
+        {"type": "quiz", "id": "imult-difference",
+         "question": "What is the difference between `extends` and `implements`?",
+         "choices": ["There is none", "`extends` is for interfaces and `implements` is for classes", "`implements` copies code into the class; `extends` doesn't", "`extends` inherits a superclass's working methods; `implements` promises to write the methods an interface lists"],
+         "answer": 3,
+         "explain": "Inheriting gives you code. Implementing gives you an obligation, and in return your objects can be used wherever that interface type is expected."},
     ],
     "sources": [IFACE_IMPL_TUT, SUBCLASSES_TUT, JLS_IFACES, HEL_9_2],
 }

@@ -5,11 +5,12 @@ HIDE = ["StackADT.java", "LinearNode.java", "LinkedStack.java"]
 
 DEMO = main_class("LinkedDemo", lines(
     'StackADT<String> s = new LinkedStack<>();',
+    '// Each push puts a new node at the head of the chain.',
     's.push("red");',
     's.push("green");',
     's.push("blue");',
     'System.out.println(s);',
-    'System.out.println(s.pop() + " " + s.peek() + " " + s.size());',
+    'System.out.println(s.pop() + " " + s.peek() + " " + s.size());  // pop removes blue, green is the new top, and 2 are left',
     'System.out.println(s);',
 ))
 BOTH = main_class("BothStacks", lines(
@@ -19,6 +20,7 @@ BOTH = main_class("BothStacks", lines(
     '    a.push(i * 10);',
     '    b.push(i * 10);',
     '}',
+    '// The two stacks behave identically. Only the insides differ: an array in one, nodes in the other.',
     'System.out.println(a);',
     'System.out.println(b);',
     'System.out.println(a.pop() + " " + b.pop());',
@@ -120,6 +122,21 @@ LESSON = {
          "choices": ["It throws an exception because it's full", "It copies all the nodes into a bigger array", "It creates one new node and links it in, the same as any other push", "It walks to the end of the list first"],
          "answer": 2,
          "explain": "A linked stack has no capacity. Every push is one `new` and two reference changes."},
+        {"type": "quiz", "id": "lstack-push-steps",
+         "question": "What does `push` do in a `LinkedStack`?",
+         "choices": ["Walks to the last node and attaches the new node there", "Makes a new node, points it at the current top, and makes it the new top", "Copies every value into a new chain", "Stores the value in the next array slot"],
+         "answer": 1,
+         "explain": "It's adding at the head of a linked list: two link changes, whatever the size of the stack."},
+        {"type": "quiz", "id": "lstack-pop-steps",
+         "question": "And `pop`?",
+         "choices": ["Returns the top node's element and moves `top` to the next node", "Removes the last node of the chain", "Sets every link to `null`", "Returns the bottom element"],
+         "answer": 0,
+         "explain": "Removing the head is one step: `top = top.getNext()`. The old top node is no longer referred to by anything."},
+        {"type": "quiz", "id": "lstack-wrong-end",
+         "question": "Suppose the top were the **last** node, with only a reference to the head. What would `push` and `pop` cost?",
+         "choices": ["O(1) each, as before", "O(1) for `push`, O(n) for `pop`", "O(log n) each", "O(n) each, because both have to walk the whole chain first"],
+         "answer": 3,
+         "explain": "The far end of a singly linked list is the slow end. The head is where adding and removing are both one step."},
     ],
     "sources": [ALGS4_13, OPENDSA_STACK, EMPTYSTACK_API],
 }

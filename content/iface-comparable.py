@@ -1,6 +1,7 @@
 from sources import COMPARABLE_API, ARRAYS_API, IFACE_IMPL_TUT, GENERICS_TUT
 
-SONG = """public class Song implements Comparable<Song> {
+SONG = """// Comparable<Song>: a Song can be compared with another Song.
+public class Song implements Comparable<Song> {
     private String title;
     private int seconds;
 
@@ -11,6 +12,7 @@ SONG = """public class Song implements Comparable<Song> {
 
     @Override
     public int compareTo(Song other) {
+        // Negative if this song is shorter than the other, zero if equal, positive if longer.
         return Integer.compare(seconds, other.seconds);
     }
 
@@ -29,7 +31,7 @@ public class SortSongs {
             new Song("Low Tide", 187),
             new Song("Blue Hour", 214)
         };
-        Arrays.sort(songs);
+        Arrays.sort(songs);  // sort calls compareTo to decide which song goes first
         for (Song s : songs) {
             System.out.println(s);
         }
@@ -40,10 +42,10 @@ COMPARE = """public class CompareDemo {
     public static void main(String[] args) {
         Song a = new Song("Low Tide", 187);
         Song b = new Song("Blue Hour", 214);
-        System.out.println(a.compareTo(b) < 0);
-        System.out.println(b.compareTo(a) > 0);
-        System.out.println(a.compareTo(a) == 0);
-        System.out.println("apple".compareTo("banana") < 0);
+        System.out.println(a.compareTo(b) < 0);  // negative: a is shorter, so a comes first
+        System.out.println(b.compareTo(a) > 0);  // positive: b comes after a
+        System.out.println(a.compareTo(a) == 0);  // zero: the same length
+        System.out.println("apple".compareTo("banana") < 0);  // String has compareTo too: alphabetical order
     }
 }
 """
@@ -75,6 +77,7 @@ LESSON = {
         {"type": "p", "text": "If the class doesn't implement `Comparable`, the code still compiles, because `Arrays.sort` accepts any array of objects. But at run time Java has no way to order them, and it throws an exception:"},
         {"type": "code", "files": {"Song.java": SONG.replace(" implements Comparable<Song>", "").replace("""    @Override
     public int compareTo(Song other) {
+        // Negative if this song is shorter than the other, zero if equal, positive if longer.
         return Integer.compare(seconds, other.seconds);
     }
 
@@ -131,6 +134,54 @@ public class Leaderboard {
          "choices": ["`x` comes 3 places before `y`", "`x` comes before `y`", "`x` and `y` are equal", "`x` comes after `y`"],
          "answer": 1,
          "explain": "Only the sign matters: negative means `x` comes first. The number 3 itself carries no meaning."},
+        {"type": "quiz", "id": "comp-sort-needs",
+         "question": "What does `Arrays.sort(songs)` need from the `Song` class?",
+         "choices": ["A `sort` method", "Public fields", "A `toString` method", "`Song` must implement `Comparable<Song>`, so `sort` can call `compareTo`"],
+         "answer": 3,
+         "explain": "`sort` doesn't know what makes one song come before another. It asks the objects, through `compareTo`."},
+        {"type": "quiz", "id": "comp-zero",
+         "question": "`a.compareTo(b)` returns 0. What does that mean?",
+         "choices": ["`a` and `b` are the same object", "`a` and `b` are equal as far as the ordering is concerned", "`a` comes first", "The comparison failed"],
+         "answer": 1,
+         "explain": "Zero means neither comes before the other. Two different songs of the same length compare as 0 here."},
+        {"type": "predict", "id": "comp-boxes",
+         "prompt": "`Box` orders itself by size. What does this print?",
+         "files": {"Box.java": """public class Box implements Comparable<Box> {
+    private int size;
+
+    public Box(int size) {
+        this.size = size;
+    }
+
+    @Override
+    public int compareTo(Box other) {
+        return Integer.compare(size, other.size);
+    }
+
+    @Override
+    public String toString() {
+        return "" + size;
+    }
+}
+""", "SortBoxes.java": """import java.util.Arrays;
+
+public class SortBoxes {
+    public static void main(String[] args) {
+        Box[] boxes = {new Box(5), new Box(2), new Box(9)};
+        Arrays.sort(boxes);
+        System.out.println(Arrays.toString(boxes));
+    }
+}
+"""},
+         "run": "SortBoxes",
+         "choices": ["[5, 2, 9]", "[9, 5, 2]", "[2, 5, 9]", "[2, 9, 5]"],
+         "answer": 2,
+         "explain": "`compareTo` is negative when this box is smaller, so smaller boxes come first."},
+        {"type": "quiz", "id": "comp-reverse",
+         "question": "`compareTo` returns `Integer.compare(seconds, other.seconds)`, which sorts shortest first. How do you sort longest first?",
+         "choices": ["Return `Integer.compare(other.seconds, seconds)`", "Call `Arrays.sort` twice", "Remove `@Override`", "Return 0"],
+         "answer": 0,
+         "explain": "Swapping the two values flips the sign of every comparison, which reverses the order."},
     ],
     "sources": [COMPARABLE_API, ARRAYS_API, IFACE_IMPL_TUT, GENERICS_TUT],
 }

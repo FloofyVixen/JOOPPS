@@ -36,6 +36,7 @@ STEPS = """public class StepCount {
 TERMS = """public class Terms {
     public static void main(String[] args) {
         for (long n = 10; n <= 100000; n *= 10) {
+            // Suppose an algorithm takes 3n^2 + 5n + 2 steps. How much of that is the n^2 part?
             long total = 3 * n * n + 5 * n + 2;
             long biggest = 3 * n * n;
             System.out.println("n = " + n + ": total " + total + ", the 3n^2 term is "
@@ -58,6 +59,7 @@ TABLE = """public class Growth {
     public static void main(String[] args) {
         System.out.println("n\\tlog n\\tn log n\\tn^2\\t2^n");
         for (int n = 2; n <= 32; n *= 2) {
+            // Work out 2^n by doubling n times.
             long twoToN = 1;
             for (int k = 0; k < n; k++) {
                 twoToN *= 2;
@@ -144,6 +146,31 @@ LESSON = {
          "choices": ["Exactly how many seconds it takes", "How its work grows as the input gets larger", "How much memory the computer has", "The number of lines of code"],
          "answer": 1,
          "explain": "Big O is about growth rate: how the cost changes as `n` grows, ignoring constants that depend on the computer."},
+        {"type": "quiz", "id": "bigo-slowest",
+         "question": "Which of these grows the slowest as n gets large?",
+         "choices": ["O(n)", "O(n log n)", "O(log n)", "O(n²)"],
+         "answer": 2,
+         "explain": "Doubling n adds just one step to log n. For a million values, log₂ n is about 20."},
+        {"type": "quiz", "id": "bigo-drop",
+         "question": "An algorithm takes 5n + 100 steps. What is its big O?",
+         "choices": ["O(n)", "O(5n + 100)", "O(100)", "O(n²)"],
+         "answer": 0,
+         "explain": "Drop the smaller term (100) and the constant (5). What's left is how the work grows: in step with n."},
+        {"type": "quiz", "id": "bigo-constant",
+         "question": "What does O(1) mean?",
+         "choices": ["The algorithm takes exactly one step", "The algorithm takes one second", "The algorithm only works for n = 1", "The number of steps doesn't grow as n grows"],
+         "answer": 3,
+         "explain": "It might be 1 step or 50, but it's the same for ten values as for ten million."},
+        {"type": "quiz", "id": "bigo-linear-double",
+         "question": "An O(n) method takes 3 seconds for a million values. About how long for two million?",
+         "choices": ["3 seconds", "6 seconds", "9 seconds", "12 seconds"],
+         "answer": 1,
+         "explain": "Linear means the work grows in proportion: twice the data, twice the time."},
+        {"type": "quiz", "id": "bigo-rank-six",
+         "question": "Which list ranks the big six from best to worst?",
+         "choices": ["O(1), O(n), O(log n), O(n log n), O(n²), O(2ⁿ)", "O(log n), O(1), O(n), O(n²), O(n log n), O(2ⁿ)", "O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ)", "O(1), O(log n), O(n log n), O(n), O(2ⁿ), O(n²)"],
+         "answer": 2,
+         "explain": "Constant, logarithmic, linear, n log n, quadratic, exponential."},
     ],
     "sources": [ALGS4_14, OPENDSA_ANAL],
 }

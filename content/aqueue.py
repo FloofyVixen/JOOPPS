@@ -10,12 +10,15 @@ def prog(name, cls, *stmts, t="String"):
 
 
 SHIFT = prog("ShiftDemo", "ArrayQueue", 'q.enqueue("a");', 'q.enqueue("b");', 'q.enqueue("c");',
-             'System.out.println(q.arrayString());', 'q.dequeue();', 'System.out.println(q.arrayString());')
+             'System.out.println(q.arrayString());', 'q.dequeue();', 'System.out.println(q.arrayString());  // a leaves, and b and c shift left to fill the gap')
 CIRC = prog("CircleDemo", "CircularArrayQueue", 'q.enqueue("a");', 'q.enqueue("b");', 'q.enqueue("c");',
+            '// The front moves forward instead of the values moving back, so slots 0 and 1 become free.',
             'System.out.println(q.arrayString());', 'q.dequeue();', 'q.dequeue();', 'System.out.println(q.arrayString());',
+            '// d takes the last slot, and e wraps around to index 0.',
             'q.enqueue("d");', 'q.enqueue("e");', 'System.out.println(q.arrayString());', 'System.out.println(q);')
 GROW = prog("GrowDemo", "CircularArrayQueue", 'for (String s : new String[] {"a", "b", "c", "d"}) {', '    q.enqueue(s);', '}',
             'q.dequeue();', 'q.dequeue();', 'q.enqueue("e");', 'q.enqueue("f");', 'System.out.println(q.arrayString());',
+            '// The array is full, so it grows. The values are copied across in queue order, front first.',
             'q.enqueue("g");', 'System.out.println(q.arrayString());')
 T1 = prog("CircleTrace", "CircularArrayQueue", 'q.enqueue("p");', 'q.enqueue("q");', 'q.enqueue("r");', 'q.dequeue();',
           'q.enqueue("s");', 'q.enqueue("t");', 'q.dequeue();', 'System.out.println(q.arrayString());')
@@ -26,6 +29,7 @@ MOD = main_class("Wrap", lines(
     'int rear = 0;',
     'for (int i = 0; i < 6; i++) {',
     '    System.out.print(rear + " ");',
+    '    // % wraps the index around: after 3 comes 0 again.',
     '    rear = (rear + 1) % length;',
     '}',
     'System.out.println();',
@@ -130,6 +134,26 @@ LESSON = {
          "choices": ["Both have O(1) dequeue", "The shifting queue has O(n) dequeue; the circular queue has O(1) dequeue", "The circular queue has O(n) enqueue because of the `%`", "The shifting queue never needs to grow"],
          "answer": 1,
          "explain": "The shifting queue moves every value on each dequeue. The circular queue just moves `front`; `%` is a single arithmetic step."},
+        {"type": "quiz", "id": "aq-shift-cost",
+         "question": "In the shifting `ArrayQueue`, the front is always index 0. What does `dequeue` cost with n values in the queue?",
+         "choices": ["O(1)", "O(log n)", "O(n²)", "O(n): every remaining value moves one slot left"],
+         "answer": 3,
+         "explain": "That shift is the price of keeping the front fixed. The circular version avoids it by letting the front move."},
+        {"type": "quiz", "id": "aq-wrap",
+         "question": "The array has 4 slots and `rear` is 3. What is `(rear + 1) % 4`?",
+         "choices": ["4", "3", "0", "1"],
+         "answer": 2,
+         "explain": "4 % 4 is 0: the index wraps around to the start of the array."},
+        {"type": "quiz", "id": "aq-circ-dequeue",
+         "question": "What does `dequeue` do in the circular queue?",
+         "choices": ["Shifts every value one slot left", "Takes the value at `front`, clears that slot, and moves `front` on by one (wrapping with `%`)", "Removes the value at `rear`", "Creates a smaller array"],
+         "answer": 1,
+         "explain": "No values move, so it's O(1). The freed slot is reused later, when `rear` wraps around to it."},
+        {"type": "quiz", "id": "aq-count",
+         "question": "In a circular queue, `front` and `rear` can be equal both when the queue is empty and when it's completely full. How does the class tell the two apart?",
+         "choices": ["With its `count` field", "It can't", "By checking whether slot 0 is `null`", "By comparing `front` with the array's length"],
+         "answer": 0,
+         "explain": "`count` says how many values are stored: 0 means empty, and a count equal to the array's length means full."},
     ],
     "sources": [ALGS4_13, OPENDSA_QUEUE, NOSUCH_API, JLS_REM],
 }

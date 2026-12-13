@@ -1,18 +1,22 @@
 from sources import METHODS_TUT, RETURN_TUT, ARGS_TUT, HEL_2_4
 
 METHODS = """public class Methods {
+    // void: this method does a job and gives nothing back. name is its parameter.
     public static void greet(String name) {
         System.out.println("Hi, " + name + "!");
     }
 
+    // int: this method hands an int back to whoever called it.
     public static int square(int n) {
         return n * n;
     }
 
     public static void main(String[] args) {
+        // A call runs the method. The value in the brackets is copied into the parameter.
         greet("Sam");
         greet("Ana");
 
+        // A returned value can be stored in a variable, or used straight away.
         int result = square(6);
         System.out.println("6 squared is " + result);
         System.out.println("3 squared is " + square(3));
@@ -101,6 +105,38 @@ LESSON = {
          "choices": ["`greet(\"Lee\");`", "`String s = greet(\"Lee\");`", "`greet(\"Lee\" + \"!\");`", "`greet(\"\");`"],
          "answer": 1,
          "explain": "`greet` is `void`, so it returns nothing that could be stored in `s`. The other calls pass a `String`, which is what the parameter expects."},
+        {"type": "quiz", "id": "methods-header",
+         "question": "In the header `public static int square(int n)`, what does the first `int` say?",
+         "choices": ["The method takes an `int`", "The method's name", "The method returns an `int`", "The method can be called only once"],
+         "answer": 2,
+         "explain": "The type just before the name is the return type. The `int n` in the brackets is the parameter."},
+        {"type": "quiz", "id": "methods-argument",
+         "question": "In the call `greet(\"Sam\")` to `public static void greet(String name)`, what is `\"Sam\"`?",
+         "choices": ["The argument: the value copied into the parameter `name`", "The return value", "The method's name", "The return type"],
+         "answer": 0,
+         "explain": "The parameter is the variable in the header. The argument is the value a particular call supplies for it."},
+        {"type": "predict", "id": "methods-twice",
+         "prompt": "What does this print?",
+         "files": {"Twice.java": """public class Twice {
+    public static int twice(int n) {
+        return n * 2;
+    }
+
+    public static void main(String[] args) {
+        int a = twice(5);
+        System.out.println(a + twice(1));
+    }
+}
+"""},
+         "run": "Twice",
+         "choices": ["102", "10", "7", "12"],
+         "answer": 3,
+         "explain": "`twice(5)` returns 10 and `twice(1)` returns 2. Both are `int`s, so `+` adds them: 12."},
+        {"type": "quiz", "id": "methods-return",
+         "question": "What does a `return` statement do?",
+         "choices": ["Prints a value on the screen", "Ends the method and hands a value back to the caller", "Starts the method again from the top", "Declares a new variable"],
+         "answer": 1,
+         "explain": "Returning isn't printing: the value goes back to the line that called the method, which can store it, print it or use it in a calculation."},
     ],
     "sources": [METHODS_TUT, RETURN_TUT, ARGS_TUT, HEL_2_4],
 }

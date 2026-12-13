@@ -5,6 +5,7 @@ import java.util.Queue;
 
 public class JavaQueue {
     public static void main(String[] args) {
+        // Java's Queue: add (or offer) joins at the rear, remove (or poll) takes from the front, peek looks at the front.
         Queue<String> q = new ArrayDeque<>();
         q.add("first");
         q.add("second");
@@ -23,9 +24,9 @@ import java.util.Queue;
 public class EmptyJavaQueue {
     public static void main(String[] args) {
         Queue<Integer> q = new ArrayDeque<>();
-        System.out.println(q.peek());
-        System.out.println(q.poll());
-        System.out.println(q.remove());
+        System.out.println(q.peek());  // null: there is nothing at the front
+        System.out.println(q.poll());  // null again: poll doesn't throw
+        System.out.println(q.remove());  // remove throws NoSuchElementException
     }
 }
 """
@@ -38,6 +39,7 @@ public class HotPotato {
         for (String name : names) {
             circle.add(name);
         }
+        // Each round: pass the potato a few times, then whoever is at the front is out.
         while (circle.size() > 1) {
             for (int i = 0; i < passes; i++) {
                 circle.add(circle.remove());
@@ -65,6 +67,7 @@ public class PrintQueue {
             jobs.add(names[i] + ":" + pages[i]);
         }
         int minute = 0;
+        // Serve the jobs in the order they arrived, until none are left.
         while (!jobs.isEmpty()) {
             String job = jobs.remove();
             String[] parts = job.split(":");
@@ -130,6 +133,42 @@ LESSON = {
          "choices": ["Throws a `NoSuchElementException`", "Returns `null`", "Returns an empty string", "Waits until something is added"],
          "answer": 1,
          "explain": "`poll` and `peek` return `null` for an empty queue; `remove` and `element` throw `NoSuchElementException`."},
+        {"type": "predict", "id": "use-queue-order",
+         "prompt": "Java's `ArrayDeque` as a queue. What does this print?",
+         "files": {"Line.java": """import java.util.ArrayDeque;
+import java.util.Queue;
+
+public class Line {
+    public static void main(String[] args) {
+        Queue<String> q = new ArrayDeque<>();
+        q.add("a");
+        q.add("b");
+        q.add("c");
+        q.remove();
+        q.add("d");
+        System.out.println(q);
+    }
+}
+"""},
+         "run": "Line",
+         "choices": ["[a, b, d]", "[d, b, c]", "[a, b, c, d]", "[b, c, d]"],
+         "answer": 3,
+         "explain": "`remove` takes `a` from the front, and `d` joins at the rear."},
+        {"type": "quiz", "id": "use-remove-empty",
+         "question": "On an empty `Queue`, how do `remove()` and `poll()` differ?",
+         "choices": ["`remove()` throws `NoSuchElementException`; `poll()` returns `null`", "Both return `null`", "Both throw an exception", "`poll()` throws; `remove()` returns `null`"],
+         "answer": 0,
+         "explain": "Java's `Queue` has two families of methods: `add`, `remove` and `element` throw when they can't do their job; `offer`, `poll` and `peek` return a special value instead."},
+        {"type": "quiz", "id": "use-rotate-line",
+         "question": "In the hot potato game, what does `circle.add(circle.remove());` do?",
+         "choices": ["Removes a player from the game", "Adds a new player", "Moves the player at the front to the rear: the potato has been passed on", "Reverses the circle"],
+         "answer": 2,
+         "explain": "Taking from the front and rejoining at the rear rotates the queue by one place."},
+        {"type": "quiz", "id": "use-arrival",
+         "question": "A program has to handle requests in the order they arrived. Which structure fits?",
+         "choices": ["A stack", "A queue", "An unsorted array, searched each time", "A binary tree"],
+         "answer": 1,
+         "explain": "Arrival order is first in, first out."},
     ],
     "sources": [QUEUE_TUT, ARRAYDEQUE_API, LINKEDLIST_API, ALGS4_13],
 }

@@ -9,10 +9,11 @@ DEMO = main_class("ListDemo", lines(
     'names.add("Ben");',
     'names.add("Cy");',
     'System.out.println(names + " size " + names.size());',
+    '// Insert at index 1: Ben and Cy are now at indexes 2 and 3, and no values were copied.',
     'names.add(1, "Dee");',
     'System.out.println(names);',
     'System.out.println(names.get(2));',
-    'System.out.println(names.remove(0) + " removed: " + names);',
+    'System.out.println(names.remove(0) + " removed: " + names);  // remove returns the value it took out',
 ))
 SAME = """import java.util.ArrayList;
 
@@ -25,6 +26,7 @@ public class SameCalls {
             array.add(w);
             linked.add(w);
         }
+        // The calls are identical. Inside, the ArrayList shifts values and the linked list changes links.
         array.add(0, "white");
         linked.add(0, "white");
         array.remove(2);
@@ -38,7 +40,7 @@ public class SameCalls {
 BAD = main_class("BadIndex", lines(
     'SimpleLinkedList<Integer> list = new SimpleLinkedList<>();',
     'list.add(5);',
-    'System.out.println(list.get(1));',
+    'System.out.println(list.get(1));  // only index 0 exists',
 ))
 T1 = main_class("ListTrace", lines(
     'SimpleLinkedList<Integer> list = new SimpleLinkedList<>();',
@@ -135,6 +137,26 @@ LESSON = {
          "choices": ["Because linked lists can't grow", "Because the class keeps a `count` field, updated by every add and remove", "Because Java caches method results", "Because `head` stores the size"],
          "answer": 1,
          "explain": "Updating `count` costs one step per add or remove, and saves walking the whole list every time someone asks for the size."},
+        {"type": "quiz", "id": "ll-private-head",
+         "question": "Why does `SimpleLinkedList` keep `head` private?",
+         "choices": ["So the list can't be traversed", "To save memory", "Because nodes can't be public", "So code outside the class can't re-link or lose nodes; it has to go through the list's own methods"],
+         "answer": 3,
+         "explain": "It's encapsulation again. The class is responsible for keeping its chain and its count correct."},
+        {"type": "quiz", "id": "ll-get-cost",
+         "question": "How do `get(i)` on an `ArrayList` and on a linked list compare?",
+         "choices": ["Both are O(1)", "Both are O(n)", "O(1) for the `ArrayList` (jump to the index); O(n) for the linked list (walk there from the head)", "O(n) for the `ArrayList`; O(1) for the linked list"],
+         "answer": 2,
+         "explain": "An array can go straight to a slot. A chain of nodes has to be followed."},
+        {"type": "quiz", "id": "ll-add-front-cost",
+         "question": "And `add(0, x)`, inserting at the front?",
+         "choices": ["O(n) for the `ArrayList` (every value shifts right); O(1) for the linked list (one new head)", "O(1) for both", "O(n) for both", "O(1) for the `ArrayList`; O(n) for the linked list"],
+         "answer": 0,
+         "explain": "The same call, the opposite costs. Which list is better depends on which operations you do most."},
+        {"type": "quiz", "id": "ll-generic-node",
+         "question": "What does `LinearNode<T>` add over the earlier `Node` class?",
+         "choices": ["A second link", "It can store an element of any type, chosen when the list is created", "It's faster", "It can't be `null`"],
+         "answer": 1,
+         "explain": "`Node` stored an `int`. A generic node lets one list class hold strings, numbers or your own objects."},
     ],
     "sources": [ALGS4_13, ARRAYLIST_API, LIST_API, GENERICS_TUT],
 }

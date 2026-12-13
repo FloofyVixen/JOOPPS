@@ -21,10 +21,11 @@ def cls(name, methods, body):
 
 
 WALK = cls("Walk", """    public static void printAll(Node head) {
+        // current is a second reference that walks along the chain. head stays where it is.
         Node current = head;
         while (current != null) {
             System.out.println(current.getData());
-            current = current.getNext();
+            current = current.getNext();  // step to the next node; after the last node this is null, which ends the loop
         }
     }
 
@@ -33,6 +34,7 @@ WALK = cls("Walk", """    public static void printAll(Node head) {
 """)
 SIZE_SUM = cls("Measure", """    public static int size(Node head) {
         int count = 0;
+        // The same traversal as a for loop: start at head, stop at null, step with getNext().
         for (Node current = head; current != null; current = current.getNext()) {
             count++;
         }
@@ -61,11 +63,11 @@ SIZE_SUM = cls("Measure", """    public static int size(Node head) {
 """, """        Node head = build(4, 8, 15, 16);
         System.out.println(size(head) + " " + sum(head));
         System.out.println(contains(head, 15) + " " + contains(head, 5));
-        System.out.println(size(null) + " " + sum(null));
+        System.out.println(size(null) + " " + sum(null));  // an empty list: the loops run zero times
 """)
 LAST = cls("LastNode", """    public static int lastValue(Node head) {
         Node current = head;
-        while (current.getNext() != null) {
+        while (current.getNext() != null) {  // stops ON the last node, not after it
             current = current.getNext();
         }
         return current.getData();
@@ -73,10 +75,11 @@ LAST = cls("LastNode", """    public static int lastValue(Node head) {
 
 """, """        System.out.println(lastValue(build(4, 8, 15)));
         System.out.println(lastValue(build(23)));
-        System.out.println(lastValue(null));
+        System.out.println(lastValue(null));  // head is null, so head.getNext() throws
 """)
 GET = cls("GetAt", """    public static int get(Node head, int index) {
         Node current = head;
+        // There are no indexes to jump to: reaching index 3 means following next three times.
         for (int i = 0; i < index; i++) {
             current = current.getNext();
         }
@@ -195,6 +198,31 @@ LESSON = {
          "choices": ["`null`", "The head", "The last node", "The second-to-last node"],
          "answer": 2,
          "explain": "The loop stops when `current`'s next is `null`, which is only true of the last node."},
+        {"type": "quiz", "id": "trav-step",
+         "question": "In a traversal, what does `current = current.getNext();` do?",
+         "choices": ["Removes the current node from the list", "Moves the variable `current` on to the next node; the list itself is unchanged", "Changes the node's `next` link", "Adds a node"],
+         "answer": 1,
+         "explain": "`getNext()` only reads a link. Changing the list would take `setNext`."},
+        {"type": "quiz", "id": "trav-why-current",
+         "question": "Why does the loop walk with a separate variable, `current`, instead of moving `head` along?",
+         "choices": ["`head` can't be assigned to", "It makes the loop faster", "`current` can hold `null` and `head` can't", "Moving `head` would lose the nodes behind it: afterwards the list could never be reached from the start again"],
+         "answer": 3,
+         "explain": "`head` is the only way in. A traversal should leave it pointing at the first node."},
+        {"type": "quiz", "id": "trav-empty",
+         "question": "`head` is `null` (an empty list). What happens in `Node current = head; while (current != null) { ... }`?",
+         "choices": ["The body runs zero times, and nothing goes wrong", "`NullPointerException`", "The loop never ends", "The body runs once"],
+         "answer": 0,
+         "explain": "The condition is checked before the first lap, and it's false straight away. That's why this form of the loop is safe for empty lists."},
+        {"type": "quiz", "id": "trav-empty-next",
+         "question": "And with `head` still `null`, what happens in `Node current = head; while (current.getNext() != null) { ... }`?",
+         "choices": ["The body runs zero times", "The loop never ends", "`NullPointerException`: `getNext()` is called on `null`", "It returns the last node"],
+         "answer": 2,
+         "explain": "This form assumes there's at least one node. Check for an empty list first when you use it."},
+        {"type": "quiz", "id": "trav-get-hops",
+         "question": "To reach the node at index 3 of a linked list, how many times is `getNext()` followed from the head?",
+         "choices": ["Once", "3 times", "4 times", "None: nodes can be indexed directly"],
+         "answer": 1,
+         "explain": "The head is index 0, and each hop moves one index along. There's no way to jump straight to a position."},
     ],
     "sources": [ALGS4_13, NPE, WHILE_TUT, FOR_TUT],
 }

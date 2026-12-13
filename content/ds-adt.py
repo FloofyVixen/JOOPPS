@@ -1,6 +1,7 @@
 from sources import MIT_ADT, ALGS4_13, ARRAYLIST_API, IFACE_TUT, HEL_12_2
 
-BAG = """public interface IntBag {
+BAG = """// The abstract data type: what a bag can do. Nothing here says how the values are stored.
+public interface IntBag {
     void add(int value);
 
     int size();
@@ -9,8 +10,8 @@ BAG = """public interface IntBag {
 }
 """
 ARRAYBAG = """public class ArrayIntBag implements IntBag {
-    private int[] items;
-    private int count;
+    private int[] items;  // the data structure: the values are kept in an array
+    private int count;  // how many slots are in use
 
     public ArrayIntBag(int capacity) {
         items = new int[capacity];
@@ -19,7 +20,7 @@ ARRAYBAG = """public class ArrayIntBag implements IntBag {
 
     @Override
     public void add(int value) {
-        items[count] = value;
+        items[count] = value;  // the next free slot is at index count
         count++;
     }
 
@@ -41,6 +42,7 @@ ARRAYBAG = """public class ArrayIntBag implements IntBag {
 """
 BAGT = """public class BagTester {
     public static void main(String[] args) {
+        // The variable's type is the ADT (IntBag). The object is one particular data structure (ArrayIntBag).
         IntBag bag = new ArrayIntBag(5);
         bag.add(7);
         bag.add(3);
@@ -56,7 +58,7 @@ OVERFLOW = """public class Overflow {
         IntBag bag = new ArrayIntBag(2);
         bag.add(1);
         bag.add(2);
-        bag.add(3);
+        bag.add(3);  // the array inside has only 2 slots
     }
 }
 """
@@ -64,12 +66,14 @@ LIST = """import java.util.ArrayList;
 
 public class ListDemo {
     public static void main(String[] args) {
+        // An ArrayList grows as needed, so there's no capacity to choose.
         ArrayList<String> names = new ArrayList<>();
         names.add("Ana");
         names.add("Sam");
         names.add("Lee");
         System.out.println(names.size() + " names, first is " + names.get(0));
 
+        // Removing closes the gap: Lee moves up to index 1.
         names.remove("Sam");
         for (String n : names) {
             System.out.println(n);
@@ -142,6 +146,40 @@ LESSON = {
          "choices": ["An array of 10 `int`s", "\"A list: add items, get by position, remove\"", "The `int[] items` field in `ArrayIntBag`", "A block of memory"],
          "answer": 1,
          "explain": "An ADT is described only by its operations. The array is one concrete way to store the data, a data structure that can implement the ADT."},
+        {"type": "quiz", "id": "adt-vs-ds",
+         "question": "What is the difference between an abstract data type and a data structure?",
+         "choices": ["An ADT says what operations exist; a data structure is a particular way of storing the data to carry them out", "An ADT is faster", "A data structure is written as an interface", "They're two names for the same thing"],
+         "answer": 0,
+         "explain": "`IntBag` (add, size, contains) is the what. `ArrayIntBag`, with its array and its count, is one how."},
+        {"type": "quiz", "id": "adt-declare",
+         "question": "Why write `IntBag bag = new ArrayIntBag(5);` with the interface as the variable's type?",
+         "choices": ["It's required: class names can't be variable types", "It makes the bag bigger", "The rest of the code then depends only on the bag's operations, so a different implementation could be swapped in by changing one line", "It makes the code run faster"],
+         "answer": 2,
+         "explain": "Code written against the ADT doesn't care how the values are stored."},
+        {"type": "quiz", "id": "adt-overflow",
+         "question": "`new ArrayIntBag(2)` is created and `add` is called three times. What happens on the third call?",
+         "choices": ["The array grows automatically", "`ArrayIndexOutOfBoundsException`: there is no slot at index 2", "The first value is overwritten", "The value is silently ignored"],
+         "answer": 1,
+         "explain": "This simple version never checks whether the array is full. The next lessons fix that by growing the array."},
+        {"type": "predict", "id": "adt-arraylist",
+         "prompt": "What does this print?",
+         "files": {"Pets.java": """import java.util.ArrayList;
+
+public class Pets {
+    public static void main(String[] args) {
+        ArrayList<String> pets = new ArrayList<>();
+        pets.add("cat");
+        pets.add("dog");
+        pets.add("eel");
+        pets.remove("cat");
+        System.out.println(pets.size() + " " + pets.get(0));
+    }
+}
+"""},
+         "run": "Pets",
+         "choices": ["3 cat", "2 cat", "3 dog", "2 dog"],
+         "answer": 3,
+         "explain": "Removing `cat` leaves two elements and moves the others up, so `dog` is now at index 0."},
     ],
     "sources": [MIT_ADT, ALGS4_13, IFACE_TUT, ARRAYLIST_API, HEL_12_2],
 }

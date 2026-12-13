@@ -2,15 +2,18 @@ from sources import VARIABLES, DATATYPES, ARITH, JLS_DIV, HEL_1_4, HEL_1_5
 
 VARS = """public class Variables {
     public static void main(String[] args) {
+        // Declare each variable once: a type, a name and a starting value.
         int age = 19;
         double gpa = 3.4;
         boolean enrolled = true;
         String name = "Riley";
 
+        // + joins text and values into one piece of text.
         System.out.println(name + " is " + age + " years old.");
         System.out.println("GPA: " + gpa);
         System.out.println("Enrolled: " + enrolled);
 
+        // No type this time: age already exists, so this just changes its value.
         age = age + 1;
         System.out.println("Next year " + name + " will be " + age + ".");
     }
@@ -112,6 +115,35 @@ LESSON = {
          "choices": ["`int count = 6;`", "`count = 6;`", "`count == 6;`", "`int count + 1;`"],
          "answer": 1,
          "explain": "After a variable is declared, assign to it with just its name and `=`. Writing `int` again would try to make a second variable with the same name, which is an error. `==` compares values; it doesn't assign."},
+        {"type": "quiz", "id": "vars-pick-type",
+         "question": "Which type fits a price such as 3.75?",
+         "choices": ["`int`", "`double`", "`boolean`", "`String`"],
+         "answer": 1,
+         "explain": "`double` holds numbers with a decimal point. `int` holds whole numbers only."},
+        {"type": "quiz", "id": "vars-remainder",
+         "question": "What are `17 / 5` and `17 % 5`, when both numbers are `int`s?",
+         "choices": ["3.4 and 2", "3 and 2", "3 and 0.4", "4 and 2"],
+         "answer": 1,
+         "explain": "Dividing two `int`s drops the fraction: 17 / 5 is 3. `%` gives what's left over: 17 − 15 = 2."},
+        {"type": "quiz", "id": "vars-bool",
+         "question": "Which line correctly declares a `boolean`?",
+         "choices": ["`boolean open = \"true\";`", "`bool open = true;`", "`boolean open = 1;`", "`boolean open = true;`"],
+         "answer": 3,
+         "explain": "A `boolean` holds `true` or `false`, written without quotes. `\"true\"` in quotes is a `String`, and Java doesn't use 1 and 0 for booleans."},
+        {"type": "predict", "id": "vars-join",
+         "prompt": "What does this print?",
+         "files": {"Join.java": """public class Join {
+    public static void main(String[] args) {
+        int apples = 4;
+        apples = apples + 3;
+        System.out.println("Apples: " + apples);
+    }
+}
+"""},
+         "run": "Join",
+         "choices": ["Apples: 4", "Apples: apples", "Apples: 7", "Apples: 43"],
+         "answer": 2,
+         "explain": "`apples` is changed to 7 before the print. `+` then joins the text and the value."},
     ],
     "sources": [VARIABLES, DATATYPES, ARITH, JLS_DIV, HEL_1_4, HEL_1_5],
 }

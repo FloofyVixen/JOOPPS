@@ -44,12 +44,14 @@ CAT = """public class Cat extends Animal {
 """
 SHELTER = """public class Shelter {
     public static void main(String[] args) {
+        // An Animal slot can hold any kind of Animal: a Dog, a Cat or a plain Animal.
         Animal[] animals = new Animal[3];
         animals[0] = new Dog("Rex");
         animals[1] = new Cat("Tom");
         animals[2] = new Animal("Hoppy");
 
         for (Animal a : animals) {
+            // One call, three behaviours: Java runs the speak() of the object that is really in the slot.
             a.speak();
         }
     }
@@ -59,7 +61,9 @@ CAST = """public class Walk {
     public static void main(String[] args) {
         Animal[] animals = {new Dog("Rex"), new Cat("Tom"), new Dog("Fido")};
         for (Animal a : animals) {
+            // instanceof asks whether this object really is a Dog.
             if (a instanceof Dog) {
+                // The cast gives a Dog-typed variable for the same object, so fetch() can be called on it.
                 Dog d = (Dog) a;
                 d.fetch();
             }
@@ -92,6 +96,7 @@ SWEATER = """public class CatInSweater extends Cat {
 
     @Override
     public String toString() {
+        // Each class adds its own part to whatever its parent's toString returns.
         return super.toString() + " in a " + color + " sweater";
     }
 }
@@ -113,11 +118,13 @@ PROGRAMMER = """public class ProgrammerCat extends CatInSweater {
 CHAIN_T = """public class CatTester {
     public static void main(String[] args) {
         ProgrammerCat byte1 = new ProgrammerCat("Byte", "green", "Java");
+        // No new objects here: these variables have different types but all refer to the same ProgrammerCat.
         CatInSweater asSweater = byte1;
         Cat asCat = byte1;
         Object asObject = byte1;
 
         System.out.println(byte1);
+        // Whatever the variable's type, the object's own toString is the one that runs.
         System.out.println(asCat);
         System.out.println(asObject);
         System.out.println(asObject instanceof Cat);
@@ -240,6 +247,36 @@ LESSON = {
          "choices": ["Abstraction", "Encapsulation", "Inheritance", "Polymorphism"],
          "answer": 1,
          "explain": "Encapsulation: private data, managed by the object's own methods. Abstraction is about leaving out details (like how each car starts), inheritance about extending a class, and polymorphism about using subclasses where a superclass is expected."},
+        {"type": "quiz", "id": "poly-which-runs",
+         "question": "`Animal a = new Dog(\"Rex\");` Both classes have `speak()`. Which version does `a.speak();` run?",
+         "choices": ["`Animal`'s, because the variable is an `Animal`", "`Dog`'s, because the object is a `Dog`", "Both, `Animal`'s first", "Neither: it doesn't compile"],
+         "answer": 1,
+         "explain": "For an overridden method, the object's real class decides which version runs, not the variable's type."},
+        {"type": "quiz", "id": "poly-compile-type",
+         "question": "`Animal a = new Dog(\"Rex\");` Only `Dog` has `fetch()`. What happens with `a.fetch();`?",
+         "choices": ["It runs `Dog`'s `fetch()`", "It throws an exception at run time", "It doesn't compile: the compiler only allows methods that the variable's type, `Animal`, has", "It does nothing"],
+         "answer": 2,
+         "explain": "The variable's type decides what you may call. To call `fetch()`, check with `instanceof` and cast to `Dog` first."},
+        {"type": "quiz", "id": "poly-assign",
+         "question": "`Dog extends Animal`. Which line does **not** compile?",
+         "choices": ["`Animal a = new Dog(\"Rex\");`", "`Object o = new Dog(\"Rex\");`", "`Dog d = new Animal(\"Generic\");`", "`Animal a = new Animal(\"Generic\");`"],
+         "answer": 2,
+         "explain": "Every `Dog` is an `Animal`, but not every `Animal` is a `Dog`, so an `Animal` can't be stored in a `Dog` variable."},
+        {"type": "quiz", "id": "poly-instanceof",
+         "question": "What does `a instanceof Dog` evaluate to?",
+         "choices": ["`true` if the object `a` refers to is a `Dog` (or a subclass of `Dog`)", "The name of the object's class", "A new `Dog` object", "`true` only if the variable was declared as `Dog`"],
+         "answer": 0,
+         "explain": "It's a yes-or-no question about the object, whatever the variable's type. It's the safe check to make before a cast."},
+        {"type": "quiz", "id": "poly-pillar-abstraction",
+         "question": "\"A car could be many things, but we represent it without knowing everything.\" Which core idea of OOP is that?",
+         "choices": ["Inheritance", "Encapsulation", "Polymorphism", "Abstraction"],
+         "answer": 3,
+         "explain": "Abstraction means modelling only what matters for the program and leaving the rest out."},
+        {"type": "quiz", "id": "poly-pillar-poly",
+         "question": "A cat and a dog are both animals, and each can be used wherever an `Animal` is expected, behaving in its own way. Which core idea is that?",
+         "choices": ["Polymorphism", "Encapsulation", "Abstraction", "Overloading"],
+         "answer": 0,
+         "explain": "One type, many forms. Inheritance is what makes them animals; polymorphism is being able to treat them all as `Animal` while each keeps its own behaviour."},
     ],
     "sources": [POLY_TUT, SUBCLASSES_TUT, OBJECT_TUT, OBJECT_API, JLS_INSTANCEOF, HEL_9_3],
 }

@@ -5,7 +5,9 @@ SONG = """public class Song {
     public String artist;
     public int seconds;
 
+    // The constructor: same name as the class, no return type. It runs once for every new Song.
     public Song(String title, String artist, int seconds) {
+        // this.title is the object's field; plain title is the parameter. Copy one into the other.
         this.title = title;
         this.artist = artist;
         this.seconds = seconds;
@@ -19,6 +21,7 @@ SONG = """public class Song {
 
 TESTER = """public class SongTester {
     public static void main(String[] args) {
+        // One line now creates the object and fills in all three fields.
         Song first = new Song("Blue Hour", "The Lanterns", 214);
         Song second = new Song("Low Tide", "Mira Holt", 187);
 
@@ -33,12 +36,14 @@ SONG2 = """public class Song {
     public String artist;
     public int seconds;
 
+    // Default constructor: no parameters, so it fills in standard values.
     public Song() {
         title = "Untitled";
         artist = "Unknown artist";
         seconds = 0;
     }
 
+    // Parameterized constructor: the caller supplies the values.
     public Song(String title, String artist, int seconds) {
         this.title = title;
         this.artist = artist;
@@ -53,6 +58,7 @@ SONG2 = """public class Song {
 
 TESTER2 = """public class SongTester {
     public static void main(String[] args) {
+        // Java picks the constructor whose parameters match the arguments you give.
         Song draft = new Song();
         Song finished = new Song("Blue Hour", "The Lanterns", 214);
 
@@ -179,6 +185,49 @@ LESSON = {
          "choices": ["`public void Lamp() {`", "`public Lamp() {`", "`public lamp() {`", "`public Lamp Lamp() {`"],
          "answer": 1,
          "explain": "A constructor has the class's exact name and no return type. The other choices are methods (or invalid code), so `new Lamp()` would not run them."},
+        {"type": "quiz", "id": "ctor-when",
+         "question": "When does a constructor run?",
+         "choices": ["Once, when the program starts", "Every time `new` creates an object of the class", "Whenever a field is read", "Only when you call it by name, like a method"],
+         "answer": 1,
+         "explain": "`new Song(...)` makes the object and immediately runs the matching constructor to set it up."},
+        {"type": "quiz", "id": "ctor-this-means",
+         "question": "Inside a constructor with a parameter named `title`, what does `this.title = title;` do?",
+         "choices": ["Copies the field into the parameter", "Compares the two values", "Copies the parameter's value into the object's field", "Creates a second field"],
+         "answer": 2,
+         "explain": "`this.title` is the field of the object being built. Plain `title` is the nearest variable with that name, the parameter."},
+        {"type": "quiz", "id": "ctor-which",
+         "question": "`Lamp` has exactly one constructor: `public Lamp(int watts)`. Which line compiles?",
+         "choices": ["`Lamp a = new Lamp();`", "`Lamp a = new Lamp(\"60\");`", "`Lamp a = Lamp(60);`", "`Lamp a = new Lamp(60);`"],
+         "answer": 3,
+         "explain": "The arguments must match a constructor's parameters: one `int`. With no no-argument constructor written, `new Lamp()` has nothing to call."},
+        {"type": "predict", "id": "ctor-two",
+         "prompt": "`Mug` has two constructors. What does this print?",
+         "files": {"Mug.java": """public class Mug {
+    public String colour;
+    public int ml;
+
+    public Mug() {
+        colour = "white";
+        ml = 300;
+    }
+
+    public Mug(String colour, int ml) {
+        this.colour = colour;
+        this.ml = ml;
+    }
+}
+""", "MugTester.java": """public class MugTester {
+    public static void main(String[] args) {
+        Mug a = new Mug();
+        Mug b = new Mug("green", 450);
+        System.out.println(a.colour + " " + b.ml);
+    }
+}
+"""},
+         "run": "MugTester",
+         "choices": ["green 450", "null 450", "white 450", "white 300"],
+         "answer": 2,
+         "explain": "`new Mug()` runs the default constructor, so `a` is white. `new Mug(\"green\", 450)` runs the other one."},
     ],
     "sources": [CONSTRUCTORS_TUT, THIS_TUT, JLS_DEFAULT_CTOR, HEL_4_1, HEL_5_2],
 }

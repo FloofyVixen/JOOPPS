@@ -11,6 +11,7 @@ ANIMAL = """public class Animal {
         return name;
     }
 
+    // Every Animal can speak. A subclass may replace this version with its own.
     public void speak() {
         System.out.println(name + " makes a sound.");
     }
@@ -29,7 +30,8 @@ DOG = """public class Dog extends Animal {
 }
 """
 
-COW = """public class Cow extends Animal {
+COW = """// Cow writes no speak() of its own, so it uses the one it inherits from Animal.
+public class Cow extends Animal {
     public Cow(String name) {
         super(name);
     }
@@ -73,8 +75,10 @@ SALE = """public class SaleProduct extends Product {
         this.percentOff = percentOff;
     }
 
+    // Reuse Product's description and add to it, instead of writing it all out again.
     @Override
     public String toString() {
+        // super.toString() runs Product's version. This method adds the discount to the end.
         return super.toString() + " (" + percentOff + "% off)";
     }
 }
@@ -83,6 +87,7 @@ SALE = """public class SaleProduct extends Product {
 SALE_T = """public class StoreTester {
     public static void main(String[] args) {
         System.out.println(new Product("Lamp", 30.0));
+        // Printing calls toString: Product's version for the Lamp, SaleProduct's for the Rug.
         System.out.println(new SaleProduct("Rug", 80.0, 25));
     }
 }
@@ -200,6 +205,54 @@ LESSON = {
          "choices": ["`public void speak(String sound)`", "`public void speak()`", "`public void Speak()`", "`public void speakLoudly()`"],
          "answer": 1,
          "explain": "Only the exact same name and parameter list overrides. `speak(String)` overloads it (a different method), and `Speak` is a different name, because Java is case-sensitive."},
+        {"type": "quiz", "id": "override-annotation",
+         "question": "A method is marked `@Override`, but its name is misspelled, so it doesn't match any inherited method. What happens?",
+         "choices": ["It compiles, and the inherited method is replaced anyway", "The compiler reports an error, because the method doesn't override anything", "The program stops with an exception when the method is called", "`@Override` is ignored"],
+         "answer": 1,
+         "explain": "That check is the whole point of `@Override`. Without the annotation, the misspelled method would compile as a separate, new method."},
+        {"type": "quiz", "id": "override-inherited",
+         "question": "`Cow extends Animal` and has no `speak()` of its own. What does `new Cow(\"Bessie\").speak();` do?",
+         "choices": ["Runs `Animal`'s `speak()`", "Fails to compile", "Does nothing", "Runs `Dog`'s `speak()`"],
+         "answer": 0,
+         "explain": "A subclass that doesn't override a method simply inherits the superclass's version."},
+        {"type": "quiz", "id": "override-super-dot",
+         "question": "Inside `SaleProduct`'s `toString`, what does `super.toString()` call?",
+         "choices": ["`SaleProduct`'s own `toString`, again", "`Object`'s `toString`, always", "The `toString` of `Product`, its superclass", "Nothing; `super` only works in constructors"],
+         "answer": 2,
+         "explain": "`super.` reaches the parent's version of an overridden method, so the subclass can add to it instead of rewriting it."},
+        {"type": "predict", "id": "override-extend",
+         "prompt": "`LoudBell` overrides `ring` and uses the parent's version. What does this print?",
+         "files": {"Bell.java": """public class Bell {
+    public String ring() {
+        return "ding";
+    }
+}
+""", "LoudBell.java": """public class LoudBell extends Bell {
+    @Override
+    public String ring() {
+        return super.ring() + " DONG";
+    }
+}
+""", "BellTester.java": """public class BellTester {
+    public static void main(String[] args) {
+        System.out.println(new Bell().ring());
+        System.out.println(new LoudBell().ring());
+    }
+}
+"""},
+         "run": "BellTester",
+         "choices": ["""ding
+DONG""", """ding DONG
+ding DONG""", """ding
+ding""", """ding
+ding DONG"""],
+         "answer": 3,
+         "explain": "A plain `Bell` uses its own `ring`. A `LoudBell` runs the overriding version, which starts with what `super.ring()` returns."},
+        {"type": "quiz", "id": "override-overload-def",
+         "question": "Which of these is **overloading**?",
+         "choices": ["A subclass writing a method with the same name and parameters as one it inherits", "One class having `area(int side)` and `area(int width, int height)`", "Calling `super.speak()`", "Marking a method `@Override`"],
+         "answer": 1,
+         "explain": "Overloading is several methods with the same name and different parameter lists. Overriding is a subclass replacing an inherited method that has the same name and parameters."},
     ],
     "sources": [OVERRIDE_METHODS_TUT, OVERRIDE_TUT, SUPER_TUT, JLS_OVERRIDE, HEL_9_1],
 }

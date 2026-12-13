@@ -4,15 +4,17 @@ IF_DEMO = """public class Grade {
     public static void main(String[] args) {
         int score = 84;
 
+        // Checked from the top. The first condition that is true runs its block; the rest are skipped.
         if (score >= 90) {
             System.out.println("A");
         } else if (score >= 80) {
             System.out.println("B");
-        } else {
+        } else {  // runs only when none of the conditions above was true
             System.out.println("Below B");
         }
 
         boolean onTime = true;
+        // && means both sides must be true.
         if (score >= 70 && onTime) {
             System.out.println("Passed and on time");
         }
@@ -22,6 +24,7 @@ IF_DEMO = """public class Grade {
 
 FOR_DEMO = """public class CountUp {
     public static void main(String[] args) {
+        // Start i at 1; repeat while i <= 5; add 1 to i after every lap.
         for (int i = 1; i <= 5; i++) {
             System.out.println("Lap " + i);
         }
@@ -32,9 +35,10 @@ FOR_DEMO = """public class CountUp {
 WHILE_DEMO = """public class Countdown {
     public static void main(String[] args) {
         int seconds = 3;
+        // The condition is checked before every lap. The loop ends when it is false.
         while (seconds > 0) {
             System.out.println(seconds + "...");
-            seconds = seconds - 1;
+            seconds = seconds - 1;  // without this change, the condition would stay true forever
         }
         System.out.println("Go!");
     }
@@ -129,6 +133,43 @@ LESSON = {
          "choices": ["`hour > 8 && hour < 17`", "`hour < 8 || hour > 18`", "`hour == 17`", "`hour != 20`"],
          "answer": 1,
          "explain": "20 isn't less than 8, but it is greater than 18. With `||`, one true side is enough. The first choice needs both sides to be true, and 20 isn't less than 17."},
+        {"type": "quiz", "id": "loops-count",
+         "question": "How many times does the body of `for (int i = 0; i < 4; i++)` run?",
+         "choices": ["3", "5", "4", "It never stops"],
+         "answer": 2,
+         "explain": "`i` takes the values 0, 1, 2 and 3. When it reaches 4, `i < 4` is false and the loop ends."},
+        {"type": "predict", "id": "loops-first-true",
+         "prompt": "Both conditions are true for 95. What does this print?",
+         "files": {"Chain.java": """public class Chain {
+    public static void main(String[] args) {
+        int score = 95;
+        if (score >= 90) {
+            System.out.println("A");
+        } else if (score >= 80) {
+            System.out.println("B");
+        } else {
+            System.out.println("C");
+        }
+    }
+}
+"""},
+         "run": "Chain",
+         "choices": ["""A
+B""", "A", "B", """A
+B
+C"""],
+         "answer": 1,
+         "explain": "In an `if` / `else if` chain only the first true branch runs. Java never gets as far as checking `score >= 80`."},
+        {"type": "quiz", "id": "loops-equals",
+         "question": "Which condition checks whether `count` is equal to 10?",
+         "choices": ["`count == 10`", "`count = 10`", "`count === 10`", "`count equals 10`"],
+         "answer": 0,
+         "explain": "`==` compares. A single `=` assigns a value, which is why `if (count = 10)` doesn't compile."},
+        {"type": "quiz", "id": "loops-while-stop",
+         "question": "A `while` loop's condition becomes false halfway through the body. When does the loop stop?",
+         "choices": ["Immediately, in the middle of the body", "It doesn't; `while` loops run a fixed number of times", "After one extra full lap", "After the body finishes, when the condition is checked again"],
+         "answer": 3,
+         "explain": "The condition is only checked at the top, before each lap. The current lap finishes first."},
     ],
     "sources": [IF_TUT, EQUALITY, FOR_TUT, WHILE_TUT, HEL_1_6, HEL_2_2],
 }

@@ -1,16 +1,19 @@
 from sources import ACCESS_TUT, NAMING, HEL_4_1, DEV_CLASSES
 
 THERMO = """public class Thermostat {
+    // private: only code inside this class can use the field by name.
     private int temperature;
 
     public Thermostat() {
         temperature = 68;
     }
 
+    // Getter: lets other classes read the value.
     public int getTemperature() {
         return temperature;
     }
 
+    // Setter: the only way to change the value, so it can refuse values that make no sense.
     public void setTemperature(int temperature) {
         if (temperature >= 50 && temperature <= 90) {
             this.temperature = temperature;
@@ -29,6 +32,7 @@ TESTER = """public class ThermostatTester {
         hall.setTemperature(72);
         System.out.println("Now " + hall.getTemperature());
 
+        // Out of range: the setter prints a message and leaves the field alone.
         hall.setTemperature(450);
         System.out.println("Still " + hall.getTemperature());
     }
@@ -37,7 +41,7 @@ TESTER = """public class ThermostatTester {
 
 BAD_TESTER = """public class ThermostatTester {
     public static void main(String[] args) {
-        Thermostat hall = new Thermostat();
+        Thermostat hall = new Thermostat();  // the next line tries to use the private field from outside its class
         hall.temperature = 450;
     }
 }
@@ -122,6 +126,44 @@ LESSON = {
          "choices": ["Anywhere in the program", "Only inside `Counter`'s own methods and constructors", "Only in `main`", "Only in classes whose names start with `Counter`"],
          "answer": 1,
          "explain": "`private` limits a member to the class that declares it. Other classes have to go through the methods `Counter` chooses to make `public`."},
+        {"type": "quiz", "id": "encap-getter-name",
+         "question": "A class has `private double balance;`. By convention, what is its getter?",
+         "choices": ["`public void getBalance()`", "`public double balance()`", "`public double getBalance()`", "`private double getBalance()`"],
+         "answer": 2,
+         "explain": "`get` plus the field name with a capital letter, returning the field's type. It's `public` so other classes can call it."},
+        {"type": "quiz", "id": "encap-why-setter",
+         "question": "What can a setter do that a public field can't?",
+         "choices": ["Check the new value and refuse it if it makes no sense", "Store more than one value", "Make the program compile faster", "Nothing; they are the same"],
+         "answer": 0,
+         "explain": "With a public field, any code can store any value. A setter is the one doorway in, so the rule only has to be written once."},
+        {"type": "predict", "id": "encap-refuse",
+         "prompt": "The setter ignores negative amounts. What does this print?",
+         "files": {"Jar.java": """public class Jar {
+    private int coins;
+
+    public int getCoins() {
+        return coins;
+    }
+
+    public void setCoins(int coins) {
+        if (coins >= 0) {
+            this.coins = coins;
+        }
+    }
+}
+""", "JarTester.java": """public class JarTester {
+    public static void main(String[] args) {
+        Jar jar = new Jar();
+        jar.setCoins(12);
+        jar.setCoins(-5);
+        System.out.println(jar.getCoins());
+    }
+}
+"""},
+         "run": "JarTester",
+         "choices": ["-5", "0", "7", "12"],
+         "answer": 3,
+         "explain": "The second call fails the `coins >= 0` check, so the field keeps the 12 it was given first."},
     ],
     "sources": [ACCESS_TUT, NAMING, HEL_4_1, DEV_CLASSES],
 }

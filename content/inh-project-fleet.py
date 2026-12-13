@@ -89,6 +89,7 @@ FLEET = """public class Fleet {
         vehicles = new Vehicle[size];
     }
 
+    // Stores the vehicle in the first empty slot. false means the fleet is full.
     public boolean add(Vehicle v) {
         for (int i = 0; i < vehicles.length; i++) {
             if (vehicles[i] == null) {
@@ -99,6 +100,7 @@ FLEET = """public class Fleet {
         return false;
     }
 
+    // Asks every vehicle for its own price. Fleet never needs to know which kind each one is.
     public void quote(int km) {
         for (Vehicle v : vehicles) {
             if (v != null) {
@@ -134,8 +136,10 @@ FLEET_BLANKS = """public class Fleet {
 """
 CHEAPEST = """
     public Vehicle cheapestFor(int km) {
+        // best is the cheapest vehicle seen so far. It starts as null: none seen yet.
         Vehicle best = null;
         for (Vehicle v : vehicles) {
+            // The first real vehicle becomes best. After that, a vehicle has to be cheaper to replace it.
             if (v != null && (best == null || v.costFor(km) < best.costFor(km))) {
                 best = v;
             }
@@ -264,6 +268,26 @@ LESSON = {
                      "2 km: B1\n30 km: D1\nEmpty fleet: B1"],
          "answer": 1,
          "explain": "For 2 km: bike $3.00, van $13.00, drone $8.50. For 30 km: bike $17.00, van $55.00, drone $15.50. The drone's low per-km rate wins on long trips. An empty fleet has no vehicles, so `best` stays `null`."},
+        {"type": "quiz", "id": "fleet-why-abstract",
+         "question": "Why is `Vehicle` abstract, with `costFor` as an abstract method?",
+         "choices": ["To make the program shorter", "Because every vehicle has a cost, but there's no single formula: each kind of vehicle supplies its own", "Because `Vehicle` has no fields", "Because arrays can only hold abstract classes"],
+         "answer": 1,
+         "explain": "The abstract method guarantees that every vehicle can be asked for a price, and leaves the calculation to `Bike`, `Van` and `Drone`."},
+        {"type": "quiz", "id": "fleet-which-cost",
+         "question": "In `quote`, the loop calls `v.costFor(km)` on a `Vehicle` variable. Which `costFor` runs?",
+         "choices": ["`Vehicle`'s", "The first subclass's, for every vehicle", "The one written in the class of the object `v` refers to", "None: abstract methods can't be called"],
+         "answer": 2,
+         "explain": "That's polymorphism: one line of code, and each object answers in its own way."},
+        {"type": "quiz", "id": "fleet-best-null",
+         "question": "In `cheapestFor`, why does the condition include `best == null ||` before comparing costs?",
+         "choices": ["So the first vehicle found becomes `best` without calling `costFor` on a `null`", "To skip empty slots", "To stop the loop early", "It has no effect"],
+         "answer": 0,
+         "explain": "`best` starts as `null`. With `||`, if the left side is true the right side isn't evaluated, so `best.costFor(km)` only runs once `best` refers to a vehicle."},
+        {"type": "quiz", "id": "fleet-new-kind",
+         "question": "A new class `Truck extends Vehicle` is added. What has to change in `Fleet`?",
+         "choices": ["A new array for trucks", "A new `if` in `quote` and in `cheapestFor`", "Every method has to be rewritten", "Nothing: `Fleet` only ever uses the `Vehicle` type"],
+         "answer": 3,
+         "explain": "Because `Fleet` relies on the abstract method and not on the kinds of vehicle, new kinds fit in without touching it."},
     ],
     "sources": [ABSTRACT_TUT, SUPER_TUT, POLY_TUT, SUBCLASSES_TUT, HEL_9_3],
 }

@@ -5,12 +5,13 @@ HIDE = ["QueueADT.java", "LinearNode.java", "LinkedQueue.java"]
 
 DEMO = main_class("QueueDemo", lines(
     'QueueADT<String> line = new LinkedQueue<>();',
+    '// enqueue joins at the rear. dequeue leaves from the front.',
     'line.enqueue("Ana");',
     'line.enqueue("Ben");',
     'line.enqueue("Cy");',
     'System.out.println(line);',
     'System.out.println("front: " + line.getFront());',
-    'System.out.println("served: " + line.dequeue());',
+    'System.out.println("served: " + line.dequeue());  // Ana joined first, so she leaves first',
     'System.out.println(line + " size " + line.size());',
 ))
 AFTER = main_class("AfterOps", lines(
@@ -32,6 +33,7 @@ VERSUS = main_class("Versus", lines(
     '}',
     'String fromStack = "";',
     'String fromQueue = "";',
+    '// The same four values went into both. The stack hands them back newest first; the queue, oldest first.',
     'while (!stack.isEmpty()) {',
     '    fromStack += stack.pop() + " ";',
     '    fromQueue += queue.dequeue() + " ";',
@@ -42,8 +44,8 @@ VERSUS = main_class("Versus", lines(
 EMPTY = main_class("EmptyQueue", lines(
     'QueueADT<Integer> q = new LinkedQueue<>();',
     'q.enqueue(1);',
-    'q.dequeue();',
-    'q.dequeue();',
+    'q.dequeue();  // removes the 1, so the queue is now empty',
+    'q.dequeue();  // nothing is left to remove',
 ))
 T1 = main_class("QTrace", lines(
     'QueueADT<Integer> q = new LinkedQueue<>();',
@@ -121,6 +123,26 @@ LESSON = {
          "choices": ["A stack", "A queue", "An array sorted by size", "Either; they behave the same"],
          "answer": 1,
          "explain": "Arrival order means FIFO: a queue. A stack would print the most recently sent document first."},
+        {"type": "quiz", "id": "fifo-means",
+         "question": "What does FIFO mean for a queue?",
+         "choices": ["The most recently added value leaves first", "Values leave in sorted order", "The value that has been waiting longest leaves first", "Values can leave from either end"],
+         "answer": 2,
+         "explain": "First in, first out, like a line of people."},
+        {"type": "quiz", "id": "fifo-ends",
+         "question": "At which ends do `enqueue` and `dequeue` work?",
+         "choices": ["Both at the front", "`enqueue` at the rear, `dequeue` at the front", "`enqueue` at the front, `dequeue` at the rear", "Both at the rear"],
+         "answer": 1,
+         "explain": "A queue has two working ends. A stack has only one, which is why the two behave so differently."},
+        {"type": "quiz", "id": "fifo-getfront",
+         "question": "What's the difference between `getFront()` and `dequeue()`?",
+         "choices": ["Both return the front value, but only `dequeue` removes it", "`getFront` returns the rear value", "`getFront` removes the front value without returning it", "There's no difference"],
+         "answer": 0,
+         "explain": "`getFront` is to a queue what `peek` is to a stack."},
+        {"type": "quiz", "id": "fifo-vs-stack",
+         "question": "1, 2 and 3 are pushed onto a stack and enqueued into a queue, in that order. What comes out first from each?",
+         "choices": ["1 from both", "3 from both", "1 from the stack, 3 from the queue", "3 from the stack, 1 from the queue"],
+         "answer": 3,
+         "explain": "The stack gives back the newest value; the queue, the oldest."},
     ],
     "sources": [ALGS4_13, OPENDSA_QUEUE, NOSUCH_API, IFACE_TUT],
 }

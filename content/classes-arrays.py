@@ -28,11 +28,13 @@ SONG = """public class Song {
 
 INT_ARRAY = """public class Laps {
     public static void main(String[] args) {
+        // An array of 3 ints. Its slots are numbered 0, 1 and 2, and each one starts at 0.
         int[] laps = new int[3];
         laps[0] = 62;
         laps[1] = 58;
 
         System.out.println("Number of laps: " + laps.length);
+        // length is the number of slots, so i takes the values 0, 1 and 2.
         for (int i = 0; i < laps.length; i++) {
             System.out.println("Lap " + i + ": " + laps[i]);
         }
@@ -42,9 +44,10 @@ INT_ARRAY = """public class Laps {
 
 ARRAY_DEMO = """public class ArrayDemo {
     public static void main(String[] args) {
+        // This makes 3 slots that can refer to Songs. It makes no Song objects: every slot starts as null.
         Song[] songs = new Song[3];
         songs[0] = new Song("Blue Hour", "The Lanterns", 214);
-        songs[2] = new Song("Low Tide", "Mira Holt", 187);
+        songs[2] = new Song("Low Tide", "Mira Holt", 187);  // slot 1 is skipped, so it stays null
 
         for (int i = 0; i < songs.length; i++) {
             System.out.println(i + ": " + songs[i]);
@@ -54,10 +57,10 @@ ARRAY_DEMO = """public class ArrayDemo {
 """
 
 PLAYLIST = """public class Playlist {
-    private Song[] songs;
+    private Song[] songs;  // the playlist's one field: an array of Songs
 
     public Playlist(int size) {
-        songs = new Song[size];
+        songs = new Song[size];  // every slot starts as null
     }
 
     public void set(int slot, Song song) {
@@ -77,8 +80,8 @@ PLAYLIST = """public class Playlist {
     @Override
     public String toString() {
         String result = "";
-        for (Song song : songs) {
-            if (song != null) {
+        for (Song song : songs) {  // for-each: song is each slot's value in turn
+            if (song != null) {  // skip the empty slots
                 result = result + song + "\\n";
             }
         }
@@ -92,7 +95,7 @@ PL_TESTER = """public class PlaylistTester {
         Playlist roadTrip = new Playlist(4);
         roadTrip.set(0, new Song("Blue Hour", "The Lanterns", 214));
         roadTrip.set(1, new Song("Low Tide", "Mira Holt", 187));
-        roadTrip.set(3, new Song("Northbound", "Kesh", 240));
+        roadTrip.set(3, new Song("Northbound", "Kesh", 240));  // slot 2 is never filled
 
         System.out.println(roadTrip);
     }
@@ -207,6 +210,43 @@ LESSON = {
          "choices": ["5", "1", "0", "It depends on the Song constructor"],
          "answer": 2,
          "explain": "`new Song[5]` creates an array with 5 empty slots, each holding `null`. No `Song` constructor runs until you write `new Song(...)` for a slot."},
+        {"type": "quiz", "id": "arrays-indexes",
+         "question": "`int[] laps = new int[3];` Which indexes can you use?",
+         "choices": ["1, 2 and 3", "0, 1, 2 and 3", "0, 1 and 2", "Any index: arrays grow as needed"],
+         "answer": 2,
+         "explain": "Indexes start at 0, so an array of length 3 ends at index 2. Index 3 throws `ArrayIndexOutOfBoundsException`."},
+        {"type": "quiz", "id": "arrays-null-slot",
+         "question": "Right after `Song[] songs = new Song[3];`, what does `songs[1]` hold?",
+         "choices": ["`null`", "An empty `Song`", "0", "A copy of `songs[0]`"],
+         "answer": 0,
+         "explain": "`new Song[3]` makes the slots, not the songs. Each slot is `null` until you store an object in it."},
+        {"type": "quiz", "id": "arrays-npe-kind",
+         "question": "A loop calls `songs[i].getTitle()` and slot 2 is `null`. What happens?",
+         "choices": ["The program doesn't compile", "`getTitle()` returns an empty string", "The loop skips slot 2 automatically", "It compiles, then throws `NullPointerException` when it reaches slot 2"],
+         "answer": 3,
+         "explain": "The compiler can't know which slots are empty. At run time, calling a method on `null` throws the exception, which is why the loops check `!= null` first."},
+        {"type": "predict", "id": "arrays-count",
+         "prompt": "Two of the four slots are filled. What does this print?",
+         "files": {"Names.java": """public class Names {
+    public static void main(String[] args) {
+        String[] names = new String[4];
+        names[0] = "Ana";
+        names[2] = "Cy";
+
+        int count = 0;
+        for (String name : names) {
+            if (name != null) {
+                count++;
+            }
+        }
+        System.out.println(count + " of " + names.length);
+    }
+}
+"""},
+         "run": "Names",
+         "choices": ["4 of 4", "2 of 2", "2 of 4", "0 of 4"],
+         "answer": 2,
+         "explain": "`length` is the number of slots, 4, however many are filled. The loop counts only the slots that aren't `null`."},
     ],
     "sources": [ARRAYS_TUT, FOR_TUT, JLS_ARRAY_CREATE, NPE, JEP358, STRING_EQUALS, HEL_3_3, HEL_4_2],
 }

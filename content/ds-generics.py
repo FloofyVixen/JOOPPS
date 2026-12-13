@@ -1,6 +1,7 @@
 from sources import GENERICS_TUT, GENERICS_WHY, ARRAYLIST_API, HEL_12_1
 
-BOX = """public class Box<T> {
+BOX = """// T stands for a type that is chosen later, when a Box is created.
+public class Box<T> {
     private T item;
 
     public void put(T item) {
@@ -18,12 +19,14 @@ BOX = """public class Box<T> {
 """
 BOXT = """public class BoxTester {
     public static void main(String[] args) {
+        // Here T is String: put takes a String and get returns one.
         Box<String> note = new Box<>();
         System.out.println(note.isEmpty());
         note.put("Buy milk");
         String text = note.get();
         System.out.println(text.length() + " characters: " + text);
 
+        // Here T is Integer, the object version of int. Java converts between int and Integer for you.
         Box<Integer> count = new Box<>();
         count.put(42);
         int n = count.get();
@@ -32,6 +35,7 @@ BOXT = """public class BoxTester {
 }
 """
 GLIST = """public class GrowList<T> {
+    // Java can't create an array of T, so the values are kept in an Object array.
     private Object[] data;
     private int size;
 
@@ -57,6 +61,7 @@ GLIST = """public class GrowList<T> {
         if (index < 0 || index >= size) {
             throw new IndexOutOfBoundsException("Index " + index + ", size " + size);
         }
+        // Only add puts values in, and it only accepts T, so this cast is safe.
         return (T) data[index];
     }
 
@@ -75,6 +80,7 @@ GLT = """public class GrowListTester {
             System.out.println(words.get(i).toUpperCase());
         }
 
+        // The same class again, this time holding Doubles.
         GrowList<Double> prices = new GrowList<>();
         prices.add(2.5);
         prices.add(4.0);
@@ -163,6 +169,51 @@ LESSON = {
          "choices": ["It runs faster", "The compiler rejects non-`String` items, and `get` returns a `String` with no cast", "It can hold primitives directly", "It never needs to grow"],
          "answer": 1,
          "explain": "Generics move type mistakes from run time (an exception when you cast) to compile time (an error before the program runs), and remove casts from the code that uses the list."},
+        {"type": "quiz", "id": "gen-t-means",
+         "question": "In `public class Box<T>`, what is `T`?",
+         "choices": ["A class called `T` that you must write", "A stand-in for a type that's chosen when a `Box` is created, such as `Box<String>`", "Short for `this`", "A variable that holds a number"],
+         "answer": 1,
+         "explain": "Inside the class, `T` is used wherever the real type will go. `Box<String>` reads as if every `T` were `String`."},
+        {"type": "quiz", "id": "gen-wrapper",
+         "question": "Which declaration compiles?",
+         "choices": ["`Box<int> b = new Box<>();`", "`Box<integer> b = new Box<>();`", "`Box<Integer> b = new Box<>();`", "`Box<> b = new Box<int>();`"],
+         "answer": 2,
+         "explain": "A type parameter has to be an object type. For numbers, use the wrapper classes: `Integer` for `int`, `Double` for `double`."},
+        {"type": "quiz", "id": "gen-wrong-type",
+         "question": "`Box<String> note = new Box<>();` What happens with `note.put(42);`?",
+         "choices": ["The compiler rejects it: 42 is not a `String`", "42 is converted to the text \"42\"", "It compiles, and throws an exception at run time", "The box becomes a `Box<Integer>`"],
+         "answer": 0,
+         "explain": "This is the point of generics: the mistake is caught before the program ever runs."},
+        {"type": "predict", "id": "gen-holder",
+         "prompt": "One generic class, used with two types. What does this print?",
+         "files": {"Holder.java": """public class Holder<T> {
+    private T value;
+
+    public Holder(T value) {
+        this.value = value;
+    }
+
+    public T get() {
+        return value;
+    }
+}
+""", "HolderTester.java": """public class HolderTester {
+    public static void main(String[] args) {
+        Holder<String> word = new Holder<>("ab");
+        Holder<Integer> number = new Holder<>(5);
+        System.out.println(word.get() + number.get());
+        System.out.println(number.get() + number.get());
+    }
+}
+"""},
+         "run": "HolderTester",
+         "choices": ["""ab5
+55""", """7
+10""", """ab5
+10""", """ab
+5"""],
+         "answer": 2,
+         "explain": "`word.get()` is a `String`, so `+` joins: `ab5`. `number.get()` is an `Integer`, so `+` adds: 10."},
     ],
     "sources": [GENERICS_TUT, GENERICS_WHY, ARRAYLIST_API, HEL_12_1],
 }

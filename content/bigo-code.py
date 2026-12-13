@@ -1,6 +1,7 @@
 from sources import ALGS4_14, OPENDSA_ANAL, ARRAYLIST_API
 
 PATTERNS = """public class Patterns {
+    // This loop runs 10 times whatever n is: O(1).
     public static long fixedLoop(int n) {
         long steps = 0;
         for (int i = 0; i < 10; i++) {
@@ -9,6 +10,7 @@ PATTERNS = """public class Patterns {
         return steps;
     }
 
+    // One loop after another: n + n steps, which is O(n).
     public static long twoLoops(int n) {
         long steps = 0;
         for (int i = 0; i < n; i++) {
@@ -20,6 +22,7 @@ PATTERNS = """public class Patterns {
         return steps;
     }
 
+    // A loop inside a loop: n times n steps, O(n^2).
     public static long nestedLoops(int n) {
         long steps = 0;
         for (int i = 0; i < n; i++) {
@@ -30,6 +33,7 @@ PATTERNS = """public class Patterns {
         return steps;
     }
 
+    // n is cut in half each time round, so the loop runs about log2(n) times: O(log n).
     public static long halving(int n) {
         long steps = 0;
         while (n > 1) {
@@ -56,6 +60,7 @@ public class Hidden {
     public static int countShared(ArrayList<Integer> a, ArrayList<Integer> b) {
         int shared = 0;
         for (int value : a) {
+            // contains looks like one step, but it searches b from the start: a loop hidden inside the loop.
             if (b.contains(value)) {
                 shared++;
             }
@@ -79,6 +84,7 @@ TRI = """public class Triangle {
         int n = 5;
         int steps = 0;
         for (int i = 0; i < n; i++) {
+            // The inner loop gets shorter each time: 4 + 3 + 2 + 1 + 0 steps when n is 5.
             for (int j = i + 1; j < n; j++) {
                 steps++;
             }
@@ -160,6 +166,40 @@ LESSON = {
          "choices": ["A is always faster, at every size", "B will eventually take much longer than A as n grows", "They take the same time, since both have loops", "B is faster, because n² is a smaller number"],
          "answer": 1,
          "explain": "Big O describes growth. For small n, B might even be faster, but as n grows, n² outgrows n and B falls further and further behind."},
+        {"type": "quiz", "id": "bigo-code-fixed",
+         "question": "What is the big O of `for (int i = 0; i < 100; i++) { total += data[i]; }` where n is the length of `data`?",
+         "choices": ["O(n)", "O(100n)", "O(n²)", "O(1)"],
+         "answer": 3,
+         "explain": "The loop runs 100 times however long the array is. A fixed amount of work is O(1)."},
+        {"type": "quiz", "id": "bigo-code-halve",
+         "question": "What is the big O of `for (int i = n; i > 1; i = i / 2) { steps++; }`?",
+         "choices": ["O(log n)", "O(n)", "O(n / 2)", "O(1)"],
+         "answer": 0,
+         "explain": "Halving reaches 1 after about log₂ n steps. Any loop that cuts the remaining work in half each time is logarithmic."},
+        {"type": "quiz", "id": "bigo-code-mix",
+         "question": "A method has two nested loops that each run n times, followed by one separate loop that runs n times. What is its big O?",
+         "choices": ["O(n)", "O(n² + n), which is written O(n²)", "O(n³)", "O(2n)"],
+         "answer": 1,
+         "explain": "Nested loops multiply (n × n); loops in sequence add (+ n). Only the biggest term is kept."},
+        {"type": "predict", "id": "bigo-code-tri",
+         "prompt": "The inner loop depends on the outer one. What does this print?",
+         "files": {"Steps.java": """public class Steps {
+    public static void main(String[] args) {
+        int n = 6;
+        int steps = 0;
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < i; j++) {
+                steps++;
+            }
+        }
+        System.out.println(steps);
+    }
+}
+"""},
+         "run": "Steps",
+         "choices": ["36", "6", "15", "21"],
+         "answer": 2,
+         "explain": "The inner loop runs 0, 1, 2, 3, 4 and 5 times: 15 in all. That's n(n − 1) / 2, about half of n², and still O(n²)."},
     ],
     "sources": [ALGS4_14, OPENDSA_ANAL, ARRAYLIST_API],
 }

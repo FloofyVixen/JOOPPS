@@ -1,6 +1,7 @@
 from sources import ABSTRACT_TUT, JLS_ABSTRACT, OVERRIDE_TUT, HEL_9_1
 
-SHAPE = """public abstract class Shape {
+SHAPE = """// abstract: Shape is a starting point for real shapes. You can't create a plain Shape object.
+public abstract class Shape {
     private String name;
 
     public Shape(String name) {
@@ -11,8 +12,10 @@ SHAPE = """public abstract class Shape {
         return name;
     }
 
+    // No body: every kind of shape works out its area differently, so each subclass must write this method.
     public abstract double area();
 
+    // An ordinary method. It can call area() because every real shape is guaranteed to have one.
     public void describe() {
         System.out.println(name + " with area " + area());
     }
@@ -29,6 +32,7 @@ RECT = """public class Rectangle extends Shape {
         this.height = height;
     }
 
+    // Rectangle supplies the method that Shape left unwritten.
     @Override
     public double area() {
         return width * height;
@@ -57,6 +61,7 @@ TESTER = """public class ShapeTester {
     public static void main(String[] args) {
         Rectangle r = new Rectangle(3, 4);
         Triangle t = new Triangle(6, 5);
+        // describe() is written once, in Shape, and uses each object's own area().
         r.describe();
         t.describe();
     }
@@ -181,6 +186,26 @@ LESSON = {
                      "Java writes the third method automatically"],
          "answer": 1,
          "explain": "A concrete (non-abstract) class must implement every abstract method it inherits. A subclass that's also `abstract` can leave some for its own subclasses."},
+        {"type": "quiz", "id": "abstract-method-def",
+         "question": "What is an abstract method?",
+         "choices": ["A method that is private", "A method header with no body, which subclasses have to implement", "A method that can't be overridden", "A method that returns nothing"],
+         "answer": 1,
+         "explain": "`public abstract double area();` ends with a semicolon where the body would be. It says every subclass will have this method, without saying how it works."},
+        {"type": "quiz", "id": "abstract-variable",
+         "question": "`Shape` is abstract and `Rectangle extends Shape`. Does `Shape s = new Rectangle(3, 4);` compile?",
+         "choices": ["No: `Shape` can't be used as a type", "No: abstract classes can't have subclasses", "Yes: only `new Shape(...)` is forbidden. A `Shape` variable can refer to any concrete shape", "Only inside the `Shape` class"],
+         "answer": 2,
+         "explain": "You can't create a plain `Shape`, but the type is exactly what you want for variables, parameters and arrays that hold all kinds of shape."},
+        {"type": "quiz", "id": "abstract-call",
+         "question": "`Shape`'s `describe()` calls `area()`, which `Shape` never writes a body for. Why is that safe?",
+         "choices": ["Every object that exists belongs to a concrete subclass, which must have implemented `area()`", "Java supplies a default `area()` that returns 0", "It isn't safe: it throws an exception", "`describe()` is never actually called"],
+         "answer": 0,
+         "explain": "No plain `Shape` can ever be created, so whenever `describe()` runs, the object is a `Rectangle`, a `Triangle` or another class with a real `area()`."},
+        {"type": "quiz", "id": "abstract-vs-interface",
+         "question": "In this course's terms, how does an abstract class differ from an interface?",
+         "choices": ["There's no difference", "An interface can have fields and constructors; an abstract class can't", "A class can extend several abstract classes but implement only one interface", "An abstract class can have fields, a constructor and finished methods alongside its abstract ones; an interface is only a list of method headers"],
+         "answer": 3,
+         "explain": "An abstract class is a partly written class. An interface is a pure promise. A concrete class has every method written and is the only kind you can create with `new`."},
     ],
     "sources": [ABSTRACT_TUT, JLS_ABSTRACT, OVERRIDE_TUT, HEL_9_1],
 }

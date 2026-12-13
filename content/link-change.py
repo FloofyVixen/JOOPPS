@@ -76,14 +76,17 @@ DEMO = """public class EditDemo {
     public static void main(String[] args) {
         Node head = ListOps.build(10, 20, 30);
         System.out.println(Show.chain(head));
+        // Methods that can change the first node return the new head, so the result is stored back in head.
         head = ListOps.addFirst(head, 5);
         System.out.println(Show.chain(head));
         head = ListOps.addLast(head, 40);
         System.out.println(Show.chain(head));
+        // head.getNext() is the node holding 10, so 15 goes in after 10.
         ListOps.insertAfter(head.getNext(), 15);
         System.out.println(Show.chain(head));
         head = ListOps.removeFirst(head);
         System.out.println(Show.chain(head));
+        // Removes the node that comes after the head.
         ListOps.removeAfter(head);
         System.out.println(Show.chain(head));
         head = ListOps.removeValue(head, 30);
@@ -208,6 +211,26 @@ LESSON = {
          "choices": ["Adding a value at the front", "Removing the first node", "Adding a value at the end", "Reading the first value"],
          "answer": 2,
          "explain": "Without a tail reference, adding at the end has to walk past every node to find the last one. The other three only touch the head."},
+        {"type": "quiz", "id": "change-insert-order",
+         "question": "To insert `node` after `before`, which order of the two steps is safe?",
+         "choices": ["`before.setNext(node);` then `node.setNext(before.getNext());`", "Either order", "Neither works", "`node.setNext(before.getNext());` then `before.setNext(node);`"],
+         "answer": 3,
+         "explain": "Hook the new node onto the rest of the list first. If `before` is re-pointed first, the only reference to the rest of the list is overwritten."},
+        {"type": "quiz", "id": "change-need-before",
+         "question": "To remove a node from the middle of a singly linked list, which node do you need a reference to?",
+         "choices": ["The node before it, because that node's `next` link is what has to change", "The node after it", "Only the node itself", "The last node"],
+         "answer": 0,
+         "explain": "Removing means making the previous node skip over it: `before.setNext(before.getNext().getNext())`."},
+        {"type": "quiz", "id": "change-addlast",
+         "question": "With only a head reference, why is adding at the end O(n)?",
+         "choices": ["Because the values have to be shifted", "Because a new array is created", "Because the list has to be walked from the head to find the last node", "It isn't; it's O(1)"],
+         "answer": 2,
+         "explain": "Attaching the node is one step, but finding where to attach it means visiting every node first."},
+        {"type": "quiz", "id": "change-no-moves",
+         "question": "Inserting into the middle of an array shifts values along. What does inserting into the middle of a linked list move?",
+         "choices": ["Every value after the insertion point", "No values: only two links change", "Half the values", "The head"],
+         "answer": 1,
+         "explain": "That's the trade: a linked list is slow to reach a position, but quick to change once you're there."},
     ],
     "sources": [ALGS4_13, OPENDSA_STACK],
 }

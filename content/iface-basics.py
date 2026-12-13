@@ -1,6 +1,7 @@
 from sources import IFACE_TUT, IFACE_DEF_TUT, IFACE_IMPL_TUT, DEFAULT_METHODS_TUT, JLS_IFACES, HEL_9_2
 
 PLAYABLE = """public interface Playable {
+    // No body: an interface says what a Playable can do, not how it does it.
     void play();
 }
 """
@@ -11,13 +12,15 @@ SONG = """public class Song implements Playable {
         this.title = title;
     }
 
+    // Song keeps the promise by writing the play() that Playable asks for.
     @Override
     public void play() {
         System.out.println("Playing song: " + title);
     }
 }
 """
-PODCAST = """public class Podcast implements Playable {
+PODCAST = """// A completely different class makes the same promise, in its own way.
+public class Podcast implements Playable {
     private String show;
     private int episode;
 
@@ -164,6 +167,26 @@ LESSON = {
                      "Only inside the `Playable` interface"],
          "answer": 1,
          "explain": "You can't write `new Playable()`, but you can use `Playable` as a variable type for any object that implements it. The \"Using an interface as a type\" lesson builds on this."},
+        {"type": "quiz", "id": "iface-keyword",
+         "question": "Which keyword does a class use to promise it has an interface's methods?",
+         "choices": ["`extends`", "`interface`", "`implements`", "`promises`"],
+         "answer": 2,
+         "explain": "`public class Song implements Playable`. `interface` declares the interface itself, and `extends` is for a superclass."},
+        {"type": "quiz", "id": "iface-forgot",
+         "question": "A class says `implements Playable` but doesn't write `play()`. What happens?",
+         "choices": ["The compiler reports an error: the class doesn't provide a method it promised", "It compiles, and `play()` does nothing", "It compiles, but throws an exception when `play()` is called", "Java writes `play()` automatically"],
+         "answer": 0,
+         "explain": "The compiler checks every promise. That's what makes it safe to call `play()` on anything `Playable`."},
+        {"type": "quiz", "id": "iface-public",
+         "question": "Why does a method that implements an interface method have to be `public`?",
+         "choices": ["It doesn't; any access works", "Because interfaces can only be used inside one file", "Because `@Override` requires it for every method", "Because interface methods are public, and an implementing method can't be less accessible than the one it implements"],
+         "answer": 3,
+         "explain": "Leaving `public` off gives the method weaker access than the interface promised, and the compiler rejects it."},
+        {"type": "quiz", "id": "iface-instantiate",
+         "question": "Why doesn't `new Playable()` compile?",
+         "choices": ["`Playable` has no fields", "An interface has no method bodies, so there's nothing for such an object to run; you create objects of classes that implement it", "The name is too long", "It does compile"],
+         "answer": 1,
+         "explain": "An interface is a list of promises, not a thing that can be built. `new Song(...)` gives you an object that is `Playable`."},
     ],
     "sources": [IFACE_TUT, IFACE_DEF_TUT, IFACE_IMPL_TUT, DEFAULT_METHODS_TUT, JLS_IFACES, HEL_9_2],
 }

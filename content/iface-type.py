@@ -1,6 +1,7 @@
 from sources import IFACE_TYPE_TUT, OBJECT_TUT, POLY_TUT, JLS_INSTANCEOF, HEL_9_2
 
 CHARGE = """public interface Chargeable {
+    // Anything Chargeable must have these two methods.
     void charge(int minutes);
 
     int batteryPercent();
@@ -15,6 +16,7 @@ PHONE = """public class Phone implements Chargeable {
 
     @Override
     public void charge(int minutes) {
+        // Math.min stops the battery going past 100.
         battery = Math.min(100, battery + minutes);
     }
 
@@ -37,6 +39,7 @@ CAR = """public class ElectricCar implements Chargeable {
 
     @Override
     public void charge(int minutes) {
+        // A car charges more slowly than a phone.
         battery = Math.min(100, battery + minutes / 3);
     }
 
@@ -47,6 +50,7 @@ CAR = """public class ElectricCar implements Chargeable {
 }
 """
 STATION = """public class ChargingStation {
+    // The parameter's type is the interface, so this works on any mix of Chargeable things.
     public static void chargeAll(Chargeable[] items, int minutes) {
         for (Chargeable c : items) {
             c.charge(minutes);
@@ -54,6 +58,7 @@ STATION = """public class ChargingStation {
     }
 
     public static void main(String[] args) {
+        // Phones and cars are unrelated classes, but both are Chargeable, so they fit in one array.
         Chargeable[] plugged = {new Phone(40), new ElectricCar(10), new Phone(95)};
         chargeAll(plugged, 30);
         for (Chargeable c : plugged) {
@@ -169,6 +174,21 @@ LESSON = {
          "choices": ["`o.charge(10);`", "`o.call(\"Ana\");`", "`o.toString();`", "`o.batteryPercent();`"],
          "answer": 2,
          "explain": "Through an `Object` variable you can only call `Object`'s methods, and `toString()` is one of them. (At run time, `Phone`'s own `toString` would run if it had one.)"},
+        {"type": "quiz", "id": "itype-which-call",
+         "question": "`Chargeable c = new Phone(50);` and only `Phone` has `call(String)`. Which line compiles?",
+         "choices": ["`c.call(\"Sam\");`", "`c.charge(10);`", "`c.battery = 60;`", "`c.new Phone(60);`"],
+         "answer": 1,
+         "explain": "Through a `Chargeable` variable you can call only what `Chargeable` lists: `charge` and `batteryPercent`."},
+        {"type": "quiz", "id": "itype-array",
+         "question": "`Phone` and `ElectricCar` have no superclass in common except `Object`. Why can both go in a `Chargeable[]`?",
+         "choices": ["Arrays accept any object", "Because both have a `battery` field", "Because both classes implement `Chargeable`", "They can't"],
+         "answer": 2,
+         "explain": "An interface type accepts objects of any class that implements it, however unrelated the classes are otherwise."},
+        {"type": "quiz", "id": "itype-param-accepts",
+         "question": "A method is declared `static void top(Chargeable item)`. What can you pass to it?",
+         "choices": ["An object of any class that implements `Chargeable`", "Only `Phone` objects", "Only `Chargeable` objects made with `new Chargeable()`", "Any object at all"],
+         "answer": 0,
+         "explain": "Writing the parameter as the interface type lets one method serve phones, cars, and classes that haven't been written yet."},
     ],
     "sources": [IFACE_TYPE_TUT, POLY_TUT, OBJECT_TUT, JLS_INSTANCEOF, HEL_9_2],
 }

@@ -1,7 +1,10 @@
 from sources import HELLO_TUT, DEV_FIRST, JAVAC_MAN, JAVA_MAN, HEL_1_1, HEL_1_2
 
-HELLO = """public class Hello {
+HELLO = """// The class holds the whole program. Its name matches the file name: Hello.java.
+public class Hello {
+    // Java starts running here, in main.
     public static void main(String[] args) {
+        // Statements run in order, top to bottom. Each one ends with a semicolon.
         System.out.println("Hello, Java!");
         System.out.println("This is my first program.");
     }
@@ -10,8 +13,10 @@ HELLO = """public class Hello {
 
 PRINT_VS_PRINTLN = """public class PrintDemo {
     public static void main(String[] args) {
+        // print leaves the cursor where it is, so the next output continues on the same line.
         System.out.print("Same ");
         System.out.print("line. ");
+        // println prints its text and then moves to a new line.
         System.out.println("Now end the line.");
         System.out.println("This starts a new line.");
     }
@@ -32,6 +37,7 @@ LESSON = {
         {"type": "p", "text": "Here is a complete Java program. Read it once, then we'll go through it line by line. Everything Java runs lives inside a **class**, and every program starts at a method called `main`."},
         {"type": "code", "files": {"Hello.java": HELLO}, "run": "Hello",
          "caption": "The file must be named `Hello.java`, because the class is named `Hello`."},
+        {"type": "note", "label": "Lines that start with //", "text": "The grey lines beginning with `//` are **comments**: notes for the person reading the code. Java ignores everything from `//` to the end of the line, so comments never change what a program does. The examples on this site use them to say what the code is doing and why it's there. You don't have to type them when you write your own."},
         {"type": "list", "items": [
             "`public class Hello` starts a class named `Hello`. The curly braces `{ }` mark where it begins and ends.",
             "`public static void main(String[] args)` is where the program starts. Java looks for exactly this line. For now, copy it as it is; you'll learn what each word means over the next few lessons.",
@@ -90,6 +96,42 @@ LESSON = {
                      "`System.out.println(Hi);`"],
          "answer": 1,
          "explain": "Statements end with a semicolon, `System` starts with a capital S, and text must be inside double quotes. Without quotes, Java reads `Hi` as the name of a variable."},
+        {"type": "quiz", "id": "first-filename",
+         "question": "A file's code begins `public class Greeting {`. What must the file be called?",
+         "choices": ["`greeting.java`", "`Greeting.class`", "`Greeting.java`", "Any name ending in `.java`"],
+         "answer": 2,
+         "explain": "A public class goes in a file with exactly the same name, including capital letters, plus `.java`. The `.class` file is what `javac` produces."},
+        {"type": "quiz", "id": "first-start",
+         "question": "When you run a Java program, where does it start?",
+         "choices": ["At the first statement inside `main`", "At the first line of the file", "At the last method in the class", "At whichever `println` comes first"],
+         "answer": 0,
+         "explain": "Java looks for `public static void main(String[] args)` and runs its statements from the top down."},
+        {"type": "quiz", "id": "first-run",
+         "question": "`javac Hello.java` finished without printing anything. Which command runs the program?",
+         "choices": ["`java Hello.java.class`", "`run Hello`", "`javac Hello`", "`java Hello`"],
+         "answer": 3,
+         "explain": "No output from `javac` means it worked and wrote `Hello.class`. `java Hello` runs it: the class name, with no extension."},
+        {"type": "predict", "id": "first-print-mix",
+         "prompt": "Watch which calls are `print` and which are `println`. What does this print?",
+         "files": {"Mix.java": """public class Mix {
+    public static void main(String[] args) {
+        System.out.print("A");
+        System.out.println("B");
+        System.out.print("C");
+        System.out.println("D");
+    }
+}
+"""},
+         "run": "Mix",
+         "choices": ["""AB
+CD""", """A
+B
+C
+D""", "ABCD", """A
+BC
+D"""],
+         "answer": 0,
+         "explain": "`print` stays on the line, so B follows A. `println` then ends the line, and C and D share the next one."},
     ],
     "sources": [HELLO_TUT, DEV_FIRST, JAVAC_MAN, JAVA_MAN, HEL_1_1, HEL_1_2],
 }

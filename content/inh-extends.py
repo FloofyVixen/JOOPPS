@@ -1,6 +1,7 @@
 from sources import SUBCLASSES_TUT, SUPER_TUT, JLS_SUPERCLASS, ACCESS_TUT, HEL_9_1
 
-ANIMAL = """public class Animal {
+ANIMAL = """// The superclass: what every animal has in common is written once, here.
+public class Animal {
     private String name;
 
     public Animal(String name) {
@@ -17,11 +18,14 @@ ANIMAL = """public class Animal {
 }
 """
 
-DOG = """public class Dog extends Animal {
+DOG = """// extends: a Dog is an Animal. It gets getName() and eat() without repeating them.
+public class Dog extends Animal {
     public Dog(String name) {
+        // Pass the name up to Animal's constructor, which stores it.
         super(name);
     }
 
+    // Only dogs fetch, so this method is written here and not in Animal.
     public void fetch() {
         System.out.println(getName() + " fetches the ball.");
     }
@@ -31,9 +35,11 @@ DOG = """public class Dog extends Animal {
 TESTER = """public class AnimalTester {
     public static void main(String[] args) {
         Dog rex = new Dog("Rex");
+        // eat() isn't written in Dog. It is inherited from Animal.
         rex.eat();
         rex.fetch();
 
+        // A plain Animal can eat, but it has no fetch method.
         Animal generic = new Animal("Generic");
         generic.eat();
     }
@@ -41,6 +47,7 @@ TESTER = """public class AnimalTester {
 """
 
 DUP_DOG = """public class Dog {
+    // The field, the constructor and eat() are exactly the same in Dog and in Cat.
     private String name;
 
     public Dog(String name) {
@@ -68,6 +75,7 @@ DUP_CAT = """public class Cat {
         System.out.println(name + " is eating.");
     }
 
+    // Only this method is different from Dog.
     public void climb() {
         System.out.println(name + " climbs the shelf.");
     }
@@ -192,6 +200,21 @@ LESSON = {
          "choices": ["`Wheel extends Car`", "`Square extends Shape`", "`Garage extends Car`", "`Playlist extends Song`"],
          "answer": 1,
          "explain": "A square is a shape. A wheel is part of a car, a garage holds cars and a playlist holds songs. Those are \"has-a\" relationships, which are better modeled with fields, like the manager classes in the OOP units."},
+        {"type": "quiz", "id": "ext-inherits",
+         "question": "`Dog extends Animal`, and `Animal` has public methods `getName()` and `eat()`. Which calls work on a `Dog` object?",
+         "choices": ["Only `fetch()`", "`getName()`, `eat()` and `fetch()`", "Only `getName()` and `eat()`", "None, until `Dog` rewrites them"],
+         "answer": 1,
+         "explain": "A subclass has everything public from its superclass, plus whatever it adds."},
+        {"type": "quiz", "id": "ext-private-why",
+         "question": "`Animal` has `private String name;`. Inside `Dog`, how can a method read the dog's name?",
+         "choices": ["With `name`, because `Dog` inherits it", "With `Animal.name`", "With `getName()`", "It can't be read at all"],
+         "answer": 2,
+         "explain": "The field is part of every `Dog` object, but `private` means only code written inside `Animal` can use it by name. `Dog` goes through the public getter."},
+        {"type": "quiz", "id": "ext-why",
+         "question": "What is the main reason to move shared code into a superclass?",
+         "choices": ["Programs run faster", "The shared code is written once, so there's one place to fix or change it", "Subclasses no longer need constructors", "It makes all fields public"],
+         "answer": 1,
+         "explain": "With `eat()` copied into `Dog` and `Cat`, every change has to be made twice. In `Animal`, it's made once and both inherit it."},
     ],
     "sources": [SUBCLASSES_TUT, JLS_SUPERCLASS, SUPER_TUT, ACCESS_TUT, HEL_9_1],
 }

@@ -22,11 +22,12 @@ public class ArrayTools {
     public static void main(String[] args) {
         int[] a = {4, 8, 15};
         int[] b = {4, 8, 15};
-        System.out.println(a);
+        System.out.println(a);  // prints the array's type and a hash code, not its contents
         System.out.println(Arrays.toString(a));
-        System.out.println(a == b);
-        System.out.println(Arrays.equals(a, b));
+        System.out.println(a == b);  // false: == asks whether a and b are the same array object
+        System.out.println(Arrays.equals(a, b));  // true: same length and the same values
 
+        // copyOf makes a new array of length 5 and copies the values in. The extra slots are 0.
         int[] bigger = Arrays.copyOf(a, 5);
         System.out.println(Arrays.toString(bigger));
     }
@@ -40,10 +41,11 @@ public class Shift {
         int size = 4;
 
         int index = 1;
+        // Starting at the right-hand end, move each value one slot to the right. That opens a gap at index.
         for (int i = size; i > index; i--) {
             data[i] = data[i - 1];
         }
-        data[index] = 15;
+        data[index] = 15;  // the gap is free, so the new value goes in
         size++;
 
         System.out.println(Arrays.toString(data) + " size " + size);
@@ -115,6 +117,26 @@ public class RemoveAt {
          "choices": ["Inserting a value at index 0", "Reading the value at index 999,999", "Removing the value at index 0", "Making the array one slot bigger"],
          "answer": 1,
          "explain": "Indexing jumps straight to the slot. Inserting or removing at the front shifts nearly every value, and an array can't grow: you'd have to create a new one and copy everything."},
+        {"type": "quiz", "id": "mem-equals",
+         "question": "`a` and `b` are two separate arrays holding the same values. What do `a == b` and `Arrays.equals(a, b)` give?",
+         "choices": ["`true` and `true`", "`false` and `false`", "`false` and `true`", "`true` and `false`"],
+         "answer": 2,
+         "explain": "`==` on arrays asks whether both variables refer to the same array object. `Arrays.equals` compares the contents."},
+        {"type": "quiz", "id": "mem-shift-count",
+         "question": "An array holds n values in its first n slots. Inserting a new value at index 0 means moving how many values?",
+         "choices": ["None", "All n of them", "One", "Half of them"],
+         "answer": 1,
+         "explain": "Every existing value has to move one slot to the right to free index 0. Inserting at the end moves none."},
+        {"type": "quiz", "id": "mem-shift-direction",
+         "question": "When shifting values to the right to open a gap, why does the loop start from the right-hand end?",
+         "choices": ["It's faster", "Arrays can only be read backwards", "It doesn't matter which end it starts from", "Starting from the left would overwrite each value before it had been moved"],
+         "answer": 3,
+         "explain": "Copying `data[1]` into `data[2]` first would destroy the old `data[2]`. Going from the right, each value moves into a slot whose old contents have already been copied on."},
+        {"type": "quiz", "id": "mem-copyof",
+         "question": "`int[] a = {4, 8, 15};` What is `Arrays.copyOf(a, 5)`?",
+         "choices": ["A new array `[4, 8, 15, 0, 0]`; `a` itself is unchanged", "The same array `a`, made longer", "An error, because 5 is more than 3", "`[4, 8, 15, 4, 8]`"],
+         "answer": 0,
+         "explain": "An array's length can never change. `copyOf` makes a new array of the length you ask for, copies what fits, and leaves the rest at 0."},
     ],
     "sources": [ARRAYS_TUT, ARRAYS_API, JLS_ARRAY_CREATE, ALGS4_13],
 }

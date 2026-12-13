@@ -24,6 +24,7 @@ INDEXED = """public class IndexLoop {
         }
 
         long total = 0;
+        // Every get(head, i) starts again at the head: 0 + 1 + 2 + ... + 999 hops in total.
         for (int i = 0; i < n; i++) {
             total += get(head, i);
         }
@@ -31,6 +32,7 @@ INDEXED = """public class IndexLoop {
 
         moves = 0;
         total = 0;
+        // One walk along the chain visits every node once: 1,000 hops.
         for (Node current = head; current != null; current = current.getNext()) {
             total += current.getData();
             moves++;
@@ -111,6 +113,26 @@ LESSON = {
          "choices": ["An array-based list", "A linked list", "An array-based list with its top at index 0", "It makes no difference"],
          "answer": 1,
          "explain": "At the front, a linked list changes one reference (O(1)); an array shifts every value (O(n))."},
+        {"type": "quiz", "id": "cmp-index-loop",
+         "question": "A loop calls `list.get(i)` for every `i` from 0 to n − 1 on a **linked** list. What is the big O of the whole loop?",
+         "choices": ["O(n)", "O(1)", "O(n²)", "O(log n)"],
+         "answer": 2,
+         "explain": "Each `get(i)` walks i nodes from the head, and the loop does that n times: 0 + 1 + … + (n − 1) hops."},
+        {"type": "quiz", "id": "cmp-walk",
+         "question": "What's the O(n) way to visit every element of a linked list?",
+         "choices": ["Walk the chain once, moving from each node to the next", "Call `get(i)` for each index", "Sort it first", "Copy it into a stack"],
+         "answer": 0,
+         "explain": "One traversal touches each node once. Java's for-each loop does this for you on a `LinkedList`."},
+        {"type": "quiz", "id": "cmp-memory",
+         "question": "How does the memory used by the two structures compare?",
+         "choices": ["A linked list uses no extra memory", "An array stores a `next` reference with every value", "They always use exactly the same amount", "A linked list pays for one extra reference per value; an array may have unused slots at the end"],
+         "answer": 3,
+         "explain": "Each node carries its link as well as its value. An array has no links, but it usually has spare capacity."},
+        {"type": "quiz", "id": "cmp-tops",
+         "question": "Where is the top of an array stack, and of a linked stack?",
+         "choices": ["Index 0; the last node", "The end of the used part of the array; the head of the chain", "Index 0; the head of the chain", "The end of the array; the last node"],
+         "answer": 1,
+         "explain": "Each structure puts the top at its cheap end: the end of an array, the head of a linked list. Both then push and pop in O(1)."},
     ],
     "sources": [ALGS4_13, ALGS4_14, ARRAYLIST_API, LINKEDLIST_API],
 }

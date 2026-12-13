@@ -1,6 +1,7 @@
 from sources import ALGS4_13, ARRAYS_API, ARRAYLIST_API, EXCEPTIONS_TUT
 
 INTLIST = """public class IntList {
+    // data.length is the capacity (slots available). size is how many of them hold real values.
     private int[] data;
     private int size;
 
@@ -10,6 +11,7 @@ INTLIST = """public class IntList {
     }
 
     public void add(int value) {
+        // Full? Make room first, then add as usual.
         if (size == data.length) {
             grow();
         }
@@ -17,6 +19,7 @@ INTLIST = """public class IntList {
         size++;
     }
 
+    // Makes an array twice as big, copies the values across, and switches to it.
     private void grow() {
         int[] bigger = new int[data.length * 2];
         for (int i = 0; i < size; i++) {
@@ -26,6 +29,7 @@ INTLIST = """public class IntList {
     }
 
     public int get(int index) {
+        // index >= size) { || Slots from size onwards exist in the array but hold no real values, so they are refused too.
         if (index < 0 || index >= size) {
             throw new IndexOutOfBoundsException("Index " + index + ", size " + size);
         }
@@ -45,6 +49,7 @@ TESTER = """public class ListTester {
     public static void main(String[] args) {
         IntList list = new IntList();
         for (int i = 1; i <= 5; i++) {
+            // Watch the capacity: it doubles each time the array is full (2, then 4, then 8).
             list.add(i * 10);
             System.out.println("size " + list.size() + ", capacity " + list.capacity());
         }
@@ -71,7 +76,7 @@ BAD = """public class BadIndex {
         IntList list = new IntList();
         list.add(7);
         System.out.println(list.get(0));
-        System.out.println(list.get(1));
+        System.out.println(list.get(1));  // only index 0 is in use
     }
 }
 """
@@ -131,6 +136,26 @@ LESSON = {
          "choices": ["9", "10", "16", "18"],
          "answer": 2,
          "explain": "It grows 2 → 4 (3rd add) → 8 (5th add) → 16 (9th add). Size is 9; capacity is 16."},
+        {"type": "quiz", "id": "resize-size-cap",
+         "question": "An `IntList` has `size` 3 and `data.length` 4. What do those two numbers mean?",
+         "choices": ["It holds 3 values and has room for 4 before it must grow", "It holds 4 values and 3 of them are zero", "It has grown 3 times", "It holds 7 values"],
+         "answer": 0,
+         "explain": "Size counts the values stored. Capacity is the length of the array behind them."},
+        {"type": "quiz", "id": "resize-why-double",
+         "question": "Why does `grow` double the array instead of adding one slot?",
+         "choices": ["Doubling uses less memory", "Arrays can only have even lengths", "Every grow copies all the values, so growing rarely (by doubling) means far less copying than growing on every add", "It makes `get` faster"],
+         "answer": 2,
+         "explain": "Adding one slot at a time would copy the whole list on every single `add`. With doubling, most adds copy nothing."},
+        {"type": "quiz", "id": "resize-get-check",
+         "question": "`size` is 3 and the array's length is 4. Why does `get(3)` throw an exception, when the array does have an index 3?",
+         "choices": ["Because index 3 is odd", "Because that slot isn't in use: only indexes 0 to `size − 1` hold real values", "Because the array is full", "It doesn't throw; it returns 0"],
+         "answer": 1,
+         "explain": "The spare capacity is an implementation detail. Returning the 0 that happens to be there would look like a real value."},
+        {"type": "quiz", "id": "resize-old-array",
+         "question": "After `grow` runs `data = bigger;`, what has happened to the old, smaller array?",
+         "choices": ["It's still used for the first half of the values", "It was made longer", "Both arrays are kept and searched in turn", "Nothing refers to it any more; its values were copied into the new array, which `data` now refers to"],
+         "answer": 3,
+         "explain": "An array can't change length, so growing means replacing it. Java reclaims the old one once nothing refers to it."},
     ],
     "sources": [ALGS4_13, ARRAYS_API, ARRAYLIST_API, EXCEPTIONS_TUT],
 }

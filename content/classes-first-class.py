@@ -1,10 +1,12 @@
 from sources import CLASSES_TUT, OBJECTS_TUT, FIELDS_TUT, DEV_CLASSES, HEL_4_1, JLS_DEFAULTS
 
 SONG = """public class Song {
+    // Fields: every Song object gets its own title, artist and seconds.
     public String title;
     public String artist;
     public int seconds;
 
+    // A method: something every Song can do. It uses the fields of the Song it was called on.
     public void play() {
         System.out.println("Now playing: " + title + " by " + artist);
     }
@@ -13,16 +15,20 @@ SONG = """public class Song {
 
 TESTER = """public class SongTester {
     public static void main(String[] args) {
+        // new builds a Song object. The variable first refers to it.
         Song first = new Song();
+        // The dot reaches inside the object: this sets the first song's title.
         first.title = "Blue Hour";
         first.artist = "The Lanterns";
         first.seconds = 214;
 
+        // A second, separate object with its own three fields.
         Song second = new Song();
         second.title = "Low Tide";
         second.artist = "Mira Holt";
         second.seconds = 187;
 
+        // The same method, called on different objects, uses different values.
         first.play();
         second.play();
         System.out.println(first.title + " is " + first.seconds + " seconds long.");
@@ -32,6 +38,7 @@ TESTER = """public class SongTester {
 
 DEFAULTS = """public class DefaultsTester {
     public static void main(String[] args) {
+        // Nothing is set on this Song, so its fields keep the values Java starts them with.
         Song empty = new Song();
         System.out.println(empty.title);
         System.out.println(empty.seconds);
@@ -116,6 +123,45 @@ LESSON = {
                      "Every class must contain a `main` method"],
          "answer": 1,
          "explain": "The class is the blueprint, and objects are built from it. Only the class you run needs a `main` method; `Song` has none."},
+        {"type": "quiz", "id": "class-defaults",
+         "question": "A class has the fields `public int seconds;` and `public String title;`. A new object is created and nothing is set. What do the two fields hold?",
+         "choices": ["0 and `null`", "0 and an empty string", "Nothing: reading them is a compile error", "Random leftover values"],
+         "answer": 0,
+         "explain": "Java gives every field a starting value: 0 for numbers, `false` for booleans, and `null` (no object) for `String` and other object types."},
+        {"type": "predict", "id": "class-separate",
+         "prompt": "Two objects of the same class. What does this print?",
+         "files": {"Counter.java": """public class Counter {
+    public int count;
+
+    public void click() {
+        count = count + 1;
+    }
+}
+""", "Clicks.java": """public class Clicks {
+    public static void main(String[] args) {
+        Counter door = new Counter();
+        Counter gate = new Counter();
+        door.click();
+        door.click();
+        gate.click();
+        System.out.println(door.count + " " + gate.count);
+    }
+}
+"""},
+         "run": "Clicks",
+         "choices": ["3 3", "2 1", "1 1", "2 2"],
+         "answer": 1,
+         "explain": "Each object has its own `count`. Clicking `door` twice changes only `door`'s field."},
+        {"type": "quiz", "id": "class-dot",
+         "question": "`s` refers to a `Song`. Which line calls its `play` method?",
+         "choices": ["`play(s);`", "`Song.play;`", "`s.play();`", "`s->play();`"],
+         "answer": 2,
+         "explain": "Object, dot, method name, parentheses. The method then works with that object's fields."},
+        {"type": "quiz", "id": "class-blueprint",
+         "question": "What does writing `public class Song { ... }` create on its own?",
+         "choices": ["One `Song` object", "A description of what every `Song` object will have and do; no objects yet", "A variable called `Song`", "A method"],
+         "answer": 1,
+         "explain": "A class is the plan. Objects only exist once `new Song()` runs, and you can make as many as you like from one class."},
     ],
     "sources": [CLASSES_TUT, FIELDS_TUT, OBJECTS_TUT, DEV_CLASSES, HEL_4_1, JLS_DEFAULTS],
 }

@@ -45,6 +45,7 @@ CAR_TESTER = """public class CarTester {
 # ---- ParkingLot pieces, each with a blank version and a finished version ----
 
 HEAD = """public class ParkingLot {
+    // One slot per parking spot. An empty spot holds null.
     private Car[] spots;
     private String name;
 
@@ -73,11 +74,12 @@ HEAD_BLANKS = """public class ParkingLot {
 """
 
 PARK = """
+    // Puts the car in the first empty spot and reports which one. -1 means the lot is full.
     public int park(Car car) {
         for (int i = 0; i < spots.length; i++) {
             if (spots[i] == null) {
                 spots[i] = car;
-                return i;
+                return i;  // stop at the first empty spot
             }
         }
         return -1;
@@ -97,10 +99,12 @@ PARK_BLANKS = """
 """
 
 LEAVE = """
+    // Empties a spot and hands back the car that was in it.
     public Car leave(int spot) {
         if (spot < 0 || spot >= spots.length) {
             return null;
         }
+        // Remember the car before the spot is cleared, or there would be nothing to return.
         Car gone = spots[spot];
         spots[spot] = null;
         return gone;
@@ -121,6 +125,7 @@ LEAVE_BLANKS = """
 TOSTRING = """
     @Override
     public String toString() {
+        // Count the spots that hold a car.
         int parked = 0;
         for (int i = 0; i < spots.length; i++) {
             if (spots[i] != null) {
@@ -209,6 +214,7 @@ FINAL_TESTER = """public class ParkingLotTester {
 LOT_WITH_FIND = LOT_FINAL.replace("""
     @Override
     public String toString() {""", """
+    // Searches every spot. The null check comes first, so getPlate() is never called on an empty spot.
     public int findPlate(String plate) {
         for (int i = 0; i < spots.length; i++) {
             if (spots[i] != null && spots[i].getPlate().equals(plate)) {
@@ -235,8 +241,8 @@ FIND_TESTER = """public class FindTester {
         lot.park(new Car("ME-4411", "Civic"));
         lot.park(new Car("NH-2090", "Outback"));
 
-        System.out.println(lot.findPlate("NH-2090"));
-        System.out.println(lot.findPlate("ZZ-0000"));
+        System.out.println(lot.findPlate("NH-2090"));  // parked second, so it is in spot 1
+        System.out.println(lot.findPlate("ZZ-0000"));  // not in the lot
     }
 }
 """
@@ -350,6 +356,26 @@ LESSON = {
         {"type": "code", "files": {"Car.java": CAR_WITH_GETTER, "ParkingLot.java": LOT_WITH_FIND, "FindTester.java": FIND_TESTER},
          "run": "FindTester", "collapsed": True, "output": "1\n-1",
          "caption": "One possible solution"},
+        {"type": "quiz", "id": "parking-return-in-loop",
+         "question": "In `park`, why is `return i;` inside the loop, right after `spots[i] = car;`?",
+         "choices": ["So the method stops at the first empty spot instead of putting the car in every empty spot", "Because every loop must contain a `return`", "To make the loop start again", "It makes no difference where it goes"],
+         "answer": 0,
+         "explain": "`return` ends the method at once. Without it, the loop would carry on and store the same car in all the remaining empty spots."},
+        {"type": "quiz", "id": "parking-minus-one",
+         "question": "Why does `park` return -1 when the lot is full?",
+         "choices": ["Because the lot has -1 spots left", "-1 is the default value of an `int`", "It can never be a real spot number, so the caller can tell that parking failed", "Java requires it"],
+         "answer": 2,
+         "explain": "Real spot numbers are 0 to 5. Returning a value outside that range is a common way to say \"not found\" or \"no room\"."},
+        {"type": "quiz", "id": "parking-save-first",
+         "question": "In `leave`, why is the car stored in a variable before `spots[spot] = null;`?",
+         "choices": ["To make a copy of the car", "Because once the spot is set to `null`, the array no longer refers to the car, so there'd be nothing to return", "Because `null` can't be assigned to an array slot", "To check whether the lot is full"],
+         "answer": 1,
+         "explain": "The variable `gone` keeps hold of the car after the spot is cleared, so the method can hand it back."},
+        {"type": "quiz", "id": "parking-range",
+         "question": "The lot has 6 spots. Which values of `spot` pass the check `spot < 0 || spot >= spots.length` (that is, make it true and get rejected)?",
+         "choices": ["0 and 5", "Only negative numbers", "1 to 6", "Anything below 0, and anything from 6 upwards"],
+         "answer": 3,
+         "explain": "Valid spots are 0 to 5. The check is true for everything else, and `leave` returns `null` before touching the array."},
     ],
     "sources": [CLASSES_TUT, CONSTRUCTORS_TUT, ARRAYS_TUT, OBJECT_TOSTRING, HEL_4_2],
 }
