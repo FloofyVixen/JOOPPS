@@ -29555,6 +29555,58 @@ window.COURSE = {
      "explain": "Swapping the queue for a stack turns breadth-first into depth-first: same rooms, different order."
     },
     {
+     "type": "quiz",
+     "id": "choose-undo",
+     "question": "A drawing program needs an undo button that reverses the most recent action first. Which structure fits?",
+     "choices": [
+      "A queue",
+      "A stack",
+      "An array list read by index",
+      "Any of them equally"
+     ],
+     "answer": 1,
+     "explain": "The last action done is the first one undone: last in, first out."
+    },
+    {
+     "type": "quiz",
+     "id": "choose-index",
+     "question": "A program stores 10,000 scores and constantly looks them up by position (<code>get(i)</code>). It rarely adds or removes. Which fits best?",
+     "choices": [
+      "A linked list",
+      "A stack",
+      "A queue",
+      "An array list"
+     ],
+     "answer": 3,
+     "explain": "Access by index is O(1) on an array and O(n) on a linked list. With few insertions or removals, the array's weak point hardly matters."
+    },
+    {
+     "type": "quiz",
+     "id": "choose-front",
+     "question": "A program keeps inserting and removing at the <strong>front</strong> of a long list, and never reads from the middle. Which fits best?",
+     "choices": [
+      "A linked list: both are O(1) at the head",
+      "An array list",
+      "A fixed-size array",
+      "It makes no difference"
+     ],
+     "answer": 0,
+     "explain": "An array list has to shift every value for each change at index 0. A linked list changes a couple of links."
+    },
+    {
+     "type": "quiz",
+     "id": "choose-explore",
+     "question": "In the room exploration, how does the order differ between the queue and the stack?",
+     "choices": [
+      "There's no difference",
+      "The stack visits rooms in numerical order",
+      "The queue visits the rooms nearest the start first; the stack follows one path as deep as it goes before coming back",
+      "The queue visits each room twice"
+     ],
+     "answer": 2,
+     "explain": "The code is the same apart from the structure. First in, first out gives a level-by-level search; last in, first out gives a depth-first one."
+    },
+    {
      "type": "h",
      "html": "Write it yourself"
     },
@@ -29703,7 +29755,7 @@ window.COURSE = {
      "files": [
       [
        "Document.java",
-       "public class Document {\n    private String name;\n    private String text;\n    private StackADT<String> history;\n\n    public Document(String name) {\n        this.name = name;\n        this.text = \"\";\n        this.history = new LinkedStack<>();\n    }\n\n    public void append(String more) {\n        history.push(text);\n        text = text + more;\n    }\n\n    public void replace(String target, String replacement) {\n        history.push(text);\n        text = text.replace(target, replacement);\n    }\n\n    public boolean undo() {\n        if (history.isEmpty()) {\n            return false;\n        }\n        text = history.pop();\n        return true;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public String getText() {\n        return text;\n    }\n}\n"
+       "public class Document {\n    private String name;\n    private String text;\n    // Every earlier version of the text, with the most recent one on top.\n    private StackADT<String> history;\n\n    public Document(String name) {\n        this.name = name;\n        this.text = \"\";\n        this.history = new LinkedStack<>();\n    }\n\n    public void append(String more) {\n        history.push(text);\n        text = text + more;\n    }\n\n    // Like append: save the current text first, then change it.\n    public void replace(String target, String replacement) {\n        history.push(text);\n        text = text.replace(target, replacement);\n    }\n\n    public boolean undo() {\n        if (history.isEmpty()) {\n            return false;\n        }\n        text = history.pop();\n        return true;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public String getText() {\n        return text;\n    }\n}\n"
       ]
      ],
      "result": {
@@ -29720,7 +29772,7 @@ window.COURSE = {
      "files": [
       [
        "Spooler.java",
-       "public class Spooler {\n    private QueueADT<String> jobs;\n\n    public Spooler() {\n        jobs = new LinkedQueue<>();\n    }\n\n    public void submit(Document doc) {\n        jobs.enqueue(doc.getName() + \": \" + doc.getText());\n    }\n\n    public void printNext() {\n        if (jobs.isEmpty()) {\n            System.out.println(\"nothing to print\");\n        } else {\n            System.out.println(\"printing \" + jobs.dequeue());\n        }\n    }\n\n    public int waiting() {\n        return jobs.size();\n    }\n}\n"
+       "public class Spooler {\n    // Jobs wait here in the order they were submitted.\n    private QueueADT<String> jobs;\n\n    public Spooler() {\n        jobs = new LinkedQueue<>();\n    }\n\n    public void submit(Document doc) {\n        jobs.enqueue(doc.getName() + \": \" + doc.getText());\n    }\n\n    public void printNext() {\n        // Check first, so an empty queue gives a message instead of an exception.\n        if (jobs.isEmpty()) {\n            System.out.println(\"nothing to print\");\n        } else {\n            System.out.println(\"printing \" + jobs.dequeue());\n        }\n    }\n\n    public int waiting() {\n        return jobs.size();\n    }\n}\n"
       ]
      ],
      "result": {
@@ -29741,7 +29793,7 @@ window.COURSE = {
      "files": [
       [
        "Office.java",
-       "public class Office {\n    public static void main(String[] args) {\n        Document memo = new Document(\"memo\");\n        Spooler printer = new Spooler();\n\n        memo.append(\"Lunch at 12.\");\n        memo.append(\" Bring snacks.\");\n        printer.submit(memo);\n\n        memo.replace(\"12\", \"1\");\n        System.out.println(memo.getText());\n        memo.undo();\n        memo.undo();\n        System.out.println(memo.getText());\n        printer.submit(memo);\n\n        System.out.println(printer.waiting() + \" jobs waiting\");\n        printer.printNext();\n        printer.printNext();\n        printer.printNext();\n    }\n}\n"
+       "public class Office {\n    public static void main(String[] args) {\n        Document memo = new Document(\"memo\");\n        Spooler printer = new Spooler();\n\n        memo.append(\"Lunch at 12.\");\n        memo.append(\" Bring snacks.\");\n        printer.submit(memo);\n\n        memo.replace(\"12\", \"1\");\n        System.out.println(memo.getText());\n        // Two undos: the first reverses the replace, the second takes back the second append.\n        memo.undo();\n        memo.undo();\n        System.out.println(memo.getText());\n        printer.submit(memo);\n\n        System.out.println(printer.waiting() + \" jobs waiting\");\n        // Two jobs were submitted, so the third call finds the queue empty.\n        printer.printNext();\n        printer.printNext();\n        printer.printNext();\n    }\n}\n"
       ]
      ],
      "result": {
@@ -29774,11 +29826,11 @@ window.COURSE = {
      "files": [
       [
        "Document.java",
-       "public class Document {\n    private String name;\n    private String text;\n    private StackADT<String> history;\n\n    public Document(String name) {\n        this.name = name;\n        this.text = \"\";\n        this.history = new LinkedStack<>();\n    }\n\n    public void append(String more) {\n        [[save]];\n        text = text + more;\n    }\n\n    public void replace(String target, String replacement) {\n        history.push(text);\n        text = text.replace(target, replacement);\n    }\n\n    public boolean undo() {\n        if ([[check]]) {\n            return false;\n        }\n        text = [[restore]];\n        return true;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public String getText() {\n        return text;\n    }\n}\n"
+       "public class Document {\n    private String name;\n    private String text;\n    // Every earlier version of the text, with the most recent one on top.\n    private StackADT<String> history;\n\n    public Document(String name) {\n        this.name = name;\n        this.text = \"\";\n        this.history = new LinkedStack<>();\n    }\n\n    public void append(String more) {\n        [[save]];\n        text = text + more;\n    }\n\n    // Like append: save the current text first, then change it.\n    public void replace(String target, String replacement) {\n        history.push(text);\n        text = text.replace(target, replacement);\n    }\n\n    public boolean undo() {\n        if ([[check]]) {\n            return false;\n        }\n        text = [[restore]];\n        return true;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public String getText() {\n        return text;\n    }\n}\n"
       ],
       [
        "Office.java",
-       "public class Office {\n    public static void main(String[] args) {\n        Document memo = new Document(\"memo\");\n        Spooler printer = new Spooler();\n\n        memo.append(\"Lunch at 12.\");\n        memo.append(\" Bring snacks.\");\n        printer.submit(memo);\n\n        memo.replace(\"12\", \"1\");\n        System.out.println(memo.getText());\n        memo.undo();\n        memo.undo();\n        System.out.println(memo.getText());\n        printer.submit(memo);\n\n        System.out.println(printer.waiting() + \" jobs waiting\");\n        printer.printNext();\n        printer.printNext();\n        printer.printNext();\n    }\n}\n"
+       "public class Office {\n    public static void main(String[] args) {\n        Document memo = new Document(\"memo\");\n        Spooler printer = new Spooler();\n\n        memo.append(\"Lunch at 12.\");\n        memo.append(\" Bring snacks.\");\n        printer.submit(memo);\n\n        memo.replace(\"12\", \"1\");\n        System.out.println(memo.getText());\n        // Two undos: the first reverses the replace, the second takes back the second append.\n        memo.undo();\n        memo.undo();\n        System.out.println(memo.getText());\n        printer.submit(memo);\n\n        System.out.println(printer.waiting() + \" jobs waiting\");\n        // Two jobs were submitted, so the third call finds the queue empty.\n        printer.printNext();\n        printer.printNext();\n        printer.printNext();\n    }\n}\n"
       ]
      ],
      "run": "Office",
@@ -29869,6 +29921,58 @@ window.COURSE = {
      "explain": "The <code>replace</code> is undone straight away, so <code>, jam</code> is added to <code>eggs, milk</code>. The stack then holds three saved versions: the empty text from before <code>eggs</code>, the text before <code>, milk</code>, and the text before <code>, jam</code>. (The version the <code>replace</code> saved was popped by the undo.) So three undos succeed and the fourth finds the stack empty."
     },
     {
+     "type": "quiz",
+     "id": "proj-why-stack",
+     "question": "Why is <code>Document</code>'s history a stack and not a queue?",
+     "choices": [
+      "Because undo should restore the most recently saved version first",
+      "Because a stack uses less memory",
+      "Because queues can't hold strings",
+      "It could be either with the same behaviour"
+     ],
+     "answer": 0,
+     "explain": "Each change pushes the old text. Undo pops, which gives back the latest one: last in, first out."
+    },
+    {
+     "type": "quiz",
+     "id": "proj-push-first",
+     "question": "In <code>append</code>, why is <code>history.push(text);</code> done <strong>before</strong> the text is changed?",
+     "choices": [
+      "It makes no difference when it's done",
+      "To check the text for errors",
+      "Because <code>push</code> empties the stack",
+      "So the version saved is the old one, which is what undo needs to bring back"
+     ],
+     "answer": 3,
+     "explain": "Pushing after the change would save the new text, and undo would restore exactly what's already there."
+    },
+    {
+     "type": "quiz",
+     "id": "proj-interface-field",
+     "question": "The field is declared <code>private StackADT&lt;String&gt; history;</code> and created with <code>new LinkedStack&lt;&gt;()</code>. What would switching to an <code>ArrayStack</code> require?",
+     "choices": [
+      "Rewriting <code>append</code>, <code>replace</code> and <code>undo</code>",
+      "Changing one line: the <code>new</code> in the constructor",
+      "Changing the <code>StackADT</code> interface",
+      "It isn't possible"
+     ],
+     "answer": 1,
+     "explain": "The methods only use <code>push</code>, <code>pop</code> and <code>isEmpty</code>, which every <code>StackADT</code> has. That's what programming to the interface buys."
+    },
+    {
+     "type": "quiz",
+     "id": "proj-undo-empty",
+     "question": "Why does <code>undo</code> check <code>history.isEmpty()</code> and return <code>false</code>, instead of just popping?",
+     "choices": [
+      "To make undo slower",
+      "Because <code>pop</code> can't return a <code>String</code>",
+      "Because with nothing to undo, <code>pop</code> would throw an exception; returning <code>false</code> tells the caller nothing happened",
+      "Because <code>false</code> clears the document"
+     ],
+     "answer": 2,
+     "explain": "An empty history is a normal situation here, not an error, so the method handles it and reports it."
+    },
+    {
      "type": "h",
      "html": "Write it yourself"
     },
@@ -29916,11 +30020,11 @@ window.COURSE = {
       ],
       [
        "Document.java",
-       "public class Document {\n    private String name;\n    private String text;\n    private StackADT<String> history;\n\n    public Document(String name) {\n        this.name = name;\n        this.text = \"\";\n        this.history = new LinkedStack<>();\n    }\n\n    public void append(String more) {\n        history.push(text);\n        text = text + more;\n    }\n\n    public void replace(String target, String replacement) {\n        history.push(text);\n        text = text.replace(target, replacement);\n    }\n\n    public boolean undo() {\n        if (history.isEmpty()) {\n            return false;\n        }\n        text = history.pop();\n        return true;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public String getText() {\n        return text;\n    }\n}\n"
+       "public class Document {\n    private String name;\n    private String text;\n    // Every earlier version of the text, with the most recent one on top.\n    private StackADT<String> history;\n\n    public Document(String name) {\n        this.name = name;\n        this.text = \"\";\n        this.history = new LinkedStack<>();\n    }\n\n    public void append(String more) {\n        history.push(text);\n        text = text + more;\n    }\n\n    // Like append: save the current text first, then change it.\n    public void replace(String target, String replacement) {\n        history.push(text);\n        text = text.replace(target, replacement);\n    }\n\n    public boolean undo() {\n        if (history.isEmpty()) {\n            return false;\n        }\n        text = history.pop();\n        return true;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public String getText() {\n        return text;\n    }\n}\n"
       ],
       [
        "Spooler.java",
-       "public class Spooler {\n    private QueueADT<String> jobs;\n\n    public Spooler() {\n        jobs = new LinkedQueue<>();\n    }\n\n    public void submit(Document doc) {\n        jobs.enqueue(doc.getName() + \": \" + doc.getText());\n    }\n\n    public void printNext() {\n        if (jobs.isEmpty()) {\n            System.out.println(\"nothing to print\");\n        } else {\n            System.out.println(\"printing \" + jobs.dequeue());\n        }\n    }\n\n    public int waiting() {\n        return jobs.size();\n    }\n}\n"
+       "public class Spooler {\n    // Jobs wait here in the order they were submitted.\n    private QueueADT<String> jobs;\n\n    public Spooler() {\n        jobs = new LinkedQueue<>();\n    }\n\n    public void submit(Document doc) {\n        jobs.enqueue(doc.getName() + \": \" + doc.getText());\n    }\n\n    public void printNext() {\n        // Check first, so an empty queue gives a message instead of an exception.\n        if (jobs.isEmpty()) {\n            System.out.println(\"nothing to print\");\n        } else {\n            System.out.println(\"printing \" + jobs.dequeue());\n        }\n    }\n\n    public int waiting() {\n        return jobs.size();\n    }\n}\n"
       ]
      ],
      "tests": [
@@ -29963,11 +30067,11 @@ window.COURSE = {
       ],
       [
        "Document.java",
-       "public class Document {\n    private String name;\n    private String text;\n    private StackADT<String> history;\n    private StackADT<String> future;\n\n    public Document(String name) {\n        this.name = name;\n        this.text = \"\";\n        this.history = new LinkedStack<>();\n        this.future = new LinkedStack<>();\n    }\n\n    public void append(String more) {\n        history.push(text);\n        future = new LinkedStack<>();\n        text = text + more;\n    }\n\n    public void replace(String target, String replacement) {\n        history.push(text);\n        future = new LinkedStack<>();\n        text = text.replace(target, replacement);\n    }\n\n    public boolean undo() {\n        if (history.isEmpty()) {\n            return false;\n        }\n        future.push(text);\n        text = history.pop();\n        return true;\n    }\n\n    public boolean redo() {\n        if (future.isEmpty()) {\n            return false;\n        }\n        history.push(text);\n        text = future.pop();\n        return true;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public String getText() {\n        return text;\n    }\n}\n"
+       "public class Document {\n    private String name;\n    private String text;\n    // Every earlier version of the text, with the most recent one on top.\n    private StackADT<String> history;\n    private StackADT<String> future;\n\n    public Document(String name) {\n        this.name = name;\n        this.text = \"\";\n        this.history = new LinkedStack<>();\n        this.future = new LinkedStack<>();\n    }\n\n    public void append(String more) {\n        history.push(text);\n        future = new LinkedStack<>();\n        text = text + more;\n    }\n\n    // Like append: save the current text first, then change it.\n    public void replace(String target, String replacement) {\n        history.push(text);\n        future = new LinkedStack<>();\n        text = text.replace(target, replacement);\n    }\n\n    public boolean undo() {\n        if (history.isEmpty()) {\n            return false;\n        }\n        future.push(text);\n        text = history.pop();\n        return true;\n    }\n\n    public boolean redo() {\n        if (future.isEmpty()) {\n            return false;\n        }\n        history.push(text);\n        text = future.pop();\n        return true;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public String getText() {\n        return text;\n    }\n}\n"
       ],
       [
        "Spooler.java",
-       "public class Spooler {\n    private QueueADT<String> jobs;\n\n    public Spooler() {\n        jobs = new LinkedQueue<>();\n    }\n\n    public void submit(Document doc) {\n        jobs.enqueue(doc.getName() + \": \" + doc.getText());\n    }\n\n    public void printNext() {\n        if (jobs.isEmpty()) {\n            System.out.println(\"nothing to print\");\n        } else {\n            System.out.println(\"printing \" + jobs.dequeue());\n        }\n    }\n\n    public int waiting() {\n        return jobs.size();\n    }\n}\n"
+       "public class Spooler {\n    // Jobs wait here in the order they were submitted.\n    private QueueADT<String> jobs;\n\n    public Spooler() {\n        jobs = new LinkedQueue<>();\n    }\n\n    public void submit(Document doc) {\n        jobs.enqueue(doc.getName() + \": \" + doc.getText());\n    }\n\n    public void printNext() {\n        // Check first, so an empty queue gives a message instead of an exception.\n        if (jobs.isEmpty()) {\n            System.out.println(\"nothing to print\");\n        } else {\n            System.out.println(\"printing \" + jobs.dequeue());\n        }\n    }\n\n    public int waiting() {\n        return jobs.size();\n    }\n}\n"
       ],
       [
        "RedoTester.java",
@@ -30015,11 +30119,11 @@ window.COURSE = {
       ],
       [
        "Document.java",
-       "public class Document {\n    private String name;\n    private String text;\n    private StackADT<String> history;\n\n    public Document(String name) {\n        this.name = name;\n        this.text = \"\";\n        this.history = new LinkedStack<>();\n    }\n\n    public void append(String more) {\n        history.push(text);\n        text = text + more;\n    }\n\n    public void replace(String target, String replacement) {\n        history.push(text);\n        text = text.replace(target, replacement);\n    }\n\n    public boolean undo() {\n        if (history.isEmpty()) {\n            return false;\n        }\n        text = history.pop();\n        return true;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public String getText() {\n        return text;\n    }\n}\n"
+       "public class Document {\n    private String name;\n    private String text;\n    // Every earlier version of the text, with the most recent one on top.\n    private StackADT<String> history;\n\n    public Document(String name) {\n        this.name = name;\n        this.text = \"\";\n        this.history = new LinkedStack<>();\n    }\n\n    public void append(String more) {\n        history.push(text);\n        text = text + more;\n    }\n\n    // Like append: save the current text first, then change it.\n    public void replace(String target, String replacement) {\n        history.push(text);\n        text = text.replace(target, replacement);\n    }\n\n    public boolean undo() {\n        if (history.isEmpty()) {\n            return false;\n        }\n        text = history.pop();\n        return true;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public String getText() {\n        return text;\n    }\n}\n"
       ],
       [
        "Spooler.java",
-       "public class Spooler {\n    private QueueADT<String> jobs;\n\n    public Spooler() {\n        jobs = new LinkedQueue<>();\n    }\n\n    public void submit(Document doc) {\n        jobs.enqueue(doc.getName() + \": \" + doc.getText());\n    }\n\n    public void printNext() {\n        if (jobs.isEmpty()) {\n            System.out.println(\"nothing to print\");\n        } else {\n            System.out.println(\"printing \" + jobs.dequeue());\n        }\n    }\n\n    public int waiting() {\n        return jobs.size();\n    }\n}\n"
+       "public class Spooler {\n    // Jobs wait here in the order they were submitted.\n    private QueueADT<String> jobs;\n\n    public Spooler() {\n        jobs = new LinkedQueue<>();\n    }\n\n    public void submit(Document doc) {\n        jobs.enqueue(doc.getName() + \": \" + doc.getText());\n    }\n\n    public void printNext() {\n        // Check first, so an empty queue gives a message instead of an exception.\n        if (jobs.isEmpty()) {\n            System.out.println(\"nothing to print\");\n        } else {\n            System.out.println(\"printing \" + jobs.dequeue());\n        }\n    }\n\n    public int waiting() {\n        return jobs.size();\n    }\n}\n"
       ]
      ],
      "tests": [
@@ -30065,11 +30169,11 @@ window.COURSE = {
       ],
       [
        "Document.java",
-       "public class Document {\n    private String name;\n    private String text;\n    private StackADT<String> history;\n\n    public Document(String name) {\n        this.name = name;\n        this.text = \"\";\n        this.history = new LinkedStack<>();\n    }\n\n    public void append(String more) {\n        history.push(text);\n        text = text + more;\n    }\n\n    public void replace(String target, String replacement) {\n        history.push(text);\n        text = text.replace(target, replacement);\n    }\n\n    public boolean undo() {\n        if (history.isEmpty()) {\n            return false;\n        }\n        text = history.pop();\n        return true;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public String getText() {\n        return text;\n    }\n}\n"
+       "public class Document {\n    private String name;\n    private String text;\n    // Every earlier version of the text, with the most recent one on top.\n    private StackADT<String> history;\n\n    public Document(String name) {\n        this.name = name;\n        this.text = \"\";\n        this.history = new LinkedStack<>();\n    }\n\n    public void append(String more) {\n        history.push(text);\n        text = text + more;\n    }\n\n    // Like append: save the current text first, then change it.\n    public void replace(String target, String replacement) {\n        history.push(text);\n        text = text.replace(target, replacement);\n    }\n\n    public boolean undo() {\n        if (history.isEmpty()) {\n            return false;\n        }\n        text = history.pop();\n        return true;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public String getText() {\n        return text;\n    }\n}\n"
       ],
       [
        "Spooler.java",
-       "public class Spooler {\n    private QueueADT<String> jobs;\n\n    public Spooler() {\n        jobs = new LinkedQueue<>();\n    }\n\n    public void submit(Document doc) {\n        jobs.enqueue(doc.getName() + \": \" + doc.getText());\n    }\n\n    public void printNext() {\n        if (jobs.isEmpty()) {\n            System.out.println(\"nothing to print\");\n        } else {\n            System.out.println(\"printing \" + jobs.dequeue());\n        }\n    }\n\n    public int cancel(String docName) {\n        int removed = 0;\n        int n = jobs.size();\n        for (int i = 0; i < n; i++) {\n            String job = jobs.dequeue();\n            if (job.startsWith(docName + \": \")) {\n                removed++;\n            } else {\n                jobs.enqueue(job);\n            }\n        }\n        return removed;\n    }\n\n    public int waiting() {\n        return jobs.size();\n    }\n}\n"
+       "public class Spooler {\n    // Jobs wait here in the order they were submitted.\n    private QueueADT<String> jobs;\n\n    public Spooler() {\n        jobs = new LinkedQueue<>();\n    }\n\n    public void submit(Document doc) {\n        jobs.enqueue(doc.getName() + \": \" + doc.getText());\n    }\n\n    public void printNext() {\n        // Check first, so an empty queue gives a message instead of an exception.\n        if (jobs.isEmpty()) {\n            System.out.println(\"nothing to print\");\n        } else {\n            System.out.println(\"printing \" + jobs.dequeue());\n        }\n    }\n\n    public int cancel(String docName) {\n        int removed = 0;\n        int n = jobs.size();\n        for (int i = 0; i < n; i++) {\n            String job = jobs.dequeue();\n            if (job.startsWith(docName + \": \")) {\n                removed++;\n            } else {\n                jobs.enqueue(job);\n            }\n        }\n        return removed;\n    }\n\n    public int waiting() {\n        return jobs.size();\n    }\n}\n"
       ],
       [
        "CancelTester.java",
@@ -30435,7 +30539,7 @@ window.COURSE = {
      "files": [
       [
        "Kinds.java",
-       "import java.util.AbstractList;\nimport java.util.ArrayList;\nimport java.util.Collection;\nimport java.util.LinkedList;\nimport java.util.List;\n\npublic class Kinds {\n    public static void main(String[] args) {\n        ArrayList<String> array = new ArrayList<>();\n        LinkedList<String> linked = new LinkedList<>();\n\n        System.out.println(array instanceof List);\n        System.out.println(array instanceof Collection);\n        System.out.println(linked instanceof List);\n        System.out.println(array instanceof AbstractList);\n        System.out.println(array.getClass().getSuperclass());\n    }\n}\n"
+       "import java.util.AbstractList;\nimport java.util.ArrayList;\nimport java.util.Collection;\nimport java.util.LinkedList;\nimport java.util.List;\n\npublic class Kinds {\n    public static void main(String[] args) {\n        ArrayList<String> array = new ArrayList<>();\n        LinkedList<String> linked = new LinkedList<>();\n\n        // instanceof works with interfaces and abstract classes as well as ordinary classes.\n        System.out.println(array instanceof List);\n        System.out.println(array instanceof Collection);\n        System.out.println(linked instanceof List);\n        System.out.println(array instanceof AbstractList);\n        System.out.println(array.getClass().getSuperclass());  // the class that ArrayList extends\n    }\n}\n"
       ]
      ],
      "result": {
@@ -30547,7 +30651,7 @@ window.COURSE = {
      "files": [
       [
        "AnyCollection.java",
-       "import java.util.ArrayList;\nimport java.util.Collection;\nimport java.util.LinkedList;\n\npublic class AnyCollection {\n    public static int countLonger(Collection<String> words, int length) {\n        int count = 0;\n        for (String w : words) {\n            if (w.length() > length) {\n                count++;\n            }\n        }\n        return count;\n    }\n\n    public static void main(String[] args) {\n        Collection<String> a = new ArrayList<>();\n        Collection<String> b = new LinkedList<>();\n        for (String w : new String[] {\"queue\", \"list\", \"stack\", \"node\"}) {\n            a.add(w);\n            b.add(w);\n        }\n        System.out.println(countLonger(a, 4) + \" \" + countLonger(b, 4));\n        System.out.println(a.contains(\"node\") + \" \" + a.size() + \" \" + a.isEmpty());\n    }\n}\n"
+       "import java.util.ArrayList;\nimport java.util.Collection;\nimport java.util.LinkedList;\n\npublic class AnyCollection {\n    // A Collection<String> parameter accepts an ArrayList, a LinkedList, or any other collection of Strings.\n    public static int countLonger(Collection<String> words, int length) {\n        int count = 0;\n        for (String w : words) {\n            if (w.length() > length) {\n                count++;\n            }\n        }\n        return count;\n    }\n\n    public static void main(String[] args) {\n        Collection<String> a = new ArrayList<>();\n        Collection<String> b = new LinkedList<>();\n        for (String w : new String[] {\"queue\", \"list\", \"stack\", \"node\"}) {\n            a.add(w);\n            b.add(w);\n        }\n        System.out.println(countLonger(a, 4) + \" \" + countLonger(b, 4));\n        System.out.println(a.contains(\"node\") + \" \" + a.size() + \" \" + a.isEmpty());\n    }\n}\n"
       ]
      ],
      "result": {
@@ -30648,6 +30752,58 @@ window.COURSE = {
      ],
      "answer": 2,
      "explain": "Only <code>LinkedList</code> is a concrete class. The variable can still have an interface type."
+    },
+    {
+     "type": "quiz",
+     "id": "coll-instantiate",
+     "question": "Which kinds of type can be created with <code>new</code>?",
+     "choices": [
+      "Interfaces, abstract classes and concrete classes",
+      "Interfaces and concrete classes",
+      "Only concrete classes",
+      "Only abstract classes"
+     ],
+     "answer": 2,
+     "explain": "An interface has no method bodies and an abstract class has some missing. Only a concrete class is complete."
+    },
+    {
+     "type": "quiz",
+     "id": "coll-abstractlist",
+     "question": "What is <code>AbstractList</code> for?",
+     "choices": [
+      "It's another name for <code>ArrayList</code>",
+      "It writes most of the <code>List</code> methods once, so a concrete list class only has to fill in a few",
+      "It's the interface at the top of the hierarchy",
+      "It's used to create empty lists with <code>new</code>"
+     ],
+     "answer": 1,
+     "explain": "It's a partly written class sitting between the <code>List</code> interface and concrete classes such as <code>ArrayList</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "coll-param",
+     "question": "A method's parameter is <code>Collection&lt;String&gt; items</code>. Which of these can be passed to it?",
+     "choices": [
+      "An <code>ArrayList&lt;String&gt;</code> or a <code>LinkedList&lt;String&gt;</code>",
+      "Only an <code>ArrayList&lt;String&gt;</code>",
+      "Only something created with <code>new Collection&lt;&gt;()</code>",
+      "A <code>String[]</code> array"
+     ],
+     "answer": 0,
+     "explain": "Both classes implement <code>List</code>, and <code>List</code> extends <code>Collection</code>, so both are collections. An array isn't part of the hierarchy."
+    },
+    {
+     "type": "quiz",
+     "id": "coll-list-kind",
+     "question": "In Java, what kind of type is <code>List</code>?",
+     "choices": [
+      "A concrete class",
+      "An abstract class",
+      "A method",
+      "An interface (the final exam guide notes it's sometimes described as an abstract class; <code>AbstractList</code> is the abstract class beneath it)"
+     ],
+     "answer": 3,
+     "explain": "<code>List</code> is an interface that extends <code>Collection</code>. Either way, the point for the exam is the same: you can't create one with <code>new</code>."
     },
     {
      "type": "h",
@@ -30827,7 +30983,7 @@ window.COURSE = {
      "files": [
       [
        "Swap.java",
-       "import java.util.ArrayList;\nimport java.util.LinkedList;\nimport java.util.List;\n\npublic class Swap {\n    public static void fill(List<String> list) {\n        list.add(\"b\");\n        list.add(\"c\");\n        list.add(0, \"a\");\n        list.set(2, \"C\");\n    }\n\n    public static void main(String[] args) {\n        List<String> first = new ArrayList<>();\n        List<String> second = new LinkedList<>();\n        fill(first);\n        fill(second);\n        System.out.println(first + \" \" + second);\n        System.out.println(first.equals(second));\n        System.out.println(first.get(1) + \" \" + second.indexOf(\"C\"));\n    }\n}\n"
+       "import java.util.ArrayList;\nimport java.util.LinkedList;\nimport java.util.List;\n\npublic class Swap {\n    // Written against the List interface, so it works on whichever kind of list it is given.\n    public static void fill(List<String> list) {\n        list.add(\"b\");\n        list.add(\"c\");\n        list.add(0, \"a\");  // List adds positions: insert at index 0\n        list.set(2, \"C\");  // replace the element at index 2\n    }\n\n    public static void main(String[] args) {\n        List<String> first = new ArrayList<>();\n        List<String> second = new LinkedList<>();\n        fill(first);\n        fill(second);\n        System.out.println(first + \" \" + second);\n        System.out.println(first.equals(second));\n        System.out.println(first.get(1) + \" \" + second.indexOf(\"C\"));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -30853,7 +31009,7 @@ window.COURSE = {
      "files": [
       [
        "NoGet.java",
-       "import java.util.ArrayList;\nimport java.util.Collection;\n\npublic class NoGet {\n    public static void main(String[] args) {\n        Collection<String> words = new ArrayList<>();\n        words.add(\"only\");\n        System.out.println(words.get(0));\n    }\n}\n"
+       "import java.util.ArrayList;\nimport java.util.Collection;\n\npublic class NoGet {\n    public static void main(String[] args) {\n        Collection<String> words = new ArrayList<>();  // declared as a Collection, which has no positions\n        words.add(\"only\");\n        System.out.println(words.get(0));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -30890,7 +31046,7 @@ window.COURSE = {
      "files": [
       [
        "RemoveCalls.java",
-       "import java.util.ArrayList;\nimport java.util.List;\n\npublic class RemoveCalls {\n    public static void main(String[] args) {\n        List<Integer> nums = new ArrayList<>();\n        nums.add(10);\n        nums.add(20);\n        nums.add(30);\n        nums.remove(1);\n        System.out.println(nums);\n        nums.remove(Integer.valueOf(10));\n        System.out.println(nums);\n    }\n}\n"
+       "import java.util.ArrayList;\nimport java.util.List;\n\npublic class RemoveCalls {\n    public static void main(String[] args) {\n        List<Integer> nums = new ArrayList<>();\n        nums.add(10);\n        nums.add(20);\n        nums.add(30);\n        nums.remove(1);  // an int argument means: remove the element at index 1\n        System.out.println(nums);\n        nums.remove(Integer.valueOf(10));  // an Integer argument means: remove the value 10\n        System.out.println(nums);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -30912,7 +31068,7 @@ window.COURSE = {
      "files": [
       [
        "Loops.java",
-       "import java.util.LinkedList;\nimport java.util.List;\n\npublic class Loops {\n    public static void main(String[] args) {\n        List<String> list = new LinkedList<>();\n        list.add(\"x\");\n        list.add(\"y\");\n        list.add(\"z\");\n        for (String s : list) {\n            System.out.print(s + \" \");\n        }\n        System.out.println();\n        for (int i = 0; i < list.size(); i++) {\n            System.out.print(list.get(i) + \" \");\n        }\n        System.out.println();\n    }\n}\n"
+       "import java.util.LinkedList;\nimport java.util.List;\n\npublic class Loops {\n    public static void main(String[] args) {\n        List<String> list = new LinkedList<>();\n        list.add(\"x\");\n        list.add(\"y\");\n        list.add(\"z\");\n        // for-each walks the list once, which is efficient for every kind of list.\n        for (String s : list) {\n            System.out.print(s + \" \");\n        }\n        System.out.println();\n        // get(i) on a LinkedList walks from the start each time, so on a long list this loop is O(n^2).\n        for (int i = 0; i < list.size(); i++) {\n            System.out.print(list.get(i) + \" \");\n        }\n        System.out.println();\n    }\n}\n"
       ]
      ],
      "result": {
@@ -31036,6 +31192,69 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "Programming to the interface keeps the choice of implementation in one place."
+    },
+    {
+     "type": "quiz",
+     "id": "list-remove-int",
+     "question": "<code>nums</code> is a <code>List&lt;Integer&gt;</code> holding <code>[10, 20, 30]</code>. What is it after <code>nums.remove(1);</code>?",
+     "choices": [
+      "<code>[10, 30]</code>",
+      "<code>[20, 30]</code>",
+      "<code>[10, 20]</code>",
+      "<code>[10, 20, 30]</code>: there is no value 1"
+     ],
+     "answer": 0,
+     "explain": "With an <code>int</code> argument, <code>remove</code> treats it as an index. To remove the value 10, pass an <code>Integer</code>: <code>nums.remove(Integer.valueOf(10))</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "list-only",
+     "question": "Which method does <code>List</code> have that <code>Collection</code> doesn't?",
+     "choices": [
+      "<code>add(x)</code>",
+      "<code>size()</code>",
+      "<code>get(int index)</code>",
+      "<code>contains(x)</code>"
+     ],
+     "answer": 2,
+     "explain": "Positions belong to lists. A general collection only promises adding, removing, checking membership, its size, and looping."
+    },
+    {
+     "type": "quiz",
+     "id": "list-choose",
+     "question": "A list is filled once and then read by index thousands of times. Which concrete class suits it?",
+     "choices": [
+      "<code>LinkedList</code>, because <code>get(i)</code> is O(1) on it",
+      "<code>ArrayList</code>, because <code>get(i)</code> is O(1) on it",
+      "Either: they cost the same",
+      "Neither can be read by index"
+     ],
+     "answer": 1,
+     "explain": "An <code>ArrayList</code> jumps straight to a slot. A <code>LinkedList</code> has to walk to it."
+    },
+    {
+     "type": "predict",
+     "id": "list-ops",
+     "prompt": "Position-based <code>List</code> methods. What does this print?",
+     "files": [
+      [
+       "Positions.java",
+       "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Positions {\n    public static void main(String[] args) {\n        List<String> list = new ArrayList<>();\n        list.add(\"x\");\n        list.add(\"y\");\n        list.add(1, \"z\");\n        list.set(0, \"w\");\n        System.out.println(list + \" \" + list.indexOf(\"y\"));\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "[w, y, z] 1",
+      "[x, z, y] 2",
+      "[w, x, z, y] 3",
+      "[w, z, y] 2"
+     ],
+     "answer": 3,
+     "result": {
+      "kind": "ok",
+      "command": "java Positions",
+      "stdout": "[w, z, y] 2"
+     },
+     "explain": "<code>add(1, &quot;z&quot;)</code> inserts z between x and y. <code>set(0, &quot;w&quot;)</code> replaces x. y is now at index 2."
     },
     {
      "type": "h",
@@ -31196,7 +31415,7 @@ window.COURSE = {
      "files": [
       [
        "Walk.java",
-       "import java.util.ArrayList;\nimport java.util.Iterator;\n\npublic class Walk {\n    public static void main(String[] args) {\n        ArrayList<String> stops = new ArrayList<>();\n        stops.add(\"Orono\");\n        stops.add(\"Bangor\");\n        stops.add(\"Augusta\");\n\n        Iterator<String> it = stops.iterator();\n        while (it.hasNext()) {\n            String stop = it.next();\n            System.out.println(stop);\n        }\n        System.out.println(it.hasNext());\n    }\n}\n"
+       "import java.util.ArrayList;\nimport java.util.Iterator;\n\npublic class Walk {\n    public static void main(String[] args) {\n        ArrayList<String> stops = new ArrayList<>();\n        stops.add(\"Orono\");\n        stops.add(\"Bangor\");\n        stops.add(\"Augusta\");\n\n        // Ask the list for an iterator. It starts just before the first element.\n        Iterator<String> it = stops.iterator();\n        while (it.hasNext()) {\n            String stop = it.next();  // hands out one element and moves past it\n            System.out.println(stop);\n        }\n        System.out.println(it.hasNext());  // false: the iterator has reached the end\n    }\n}\n"
       ]
      ],
      "result": {
@@ -31237,7 +31456,7 @@ window.COURSE = {
      "files": [
       [
        "Words.java",
-       "import java.util.Scanner;\n\npublic class Words {\n    public static void main(String[] args) {\n        Scanner scan = new Scanner(\"the tide comes in\");\n        int count = 0;\n        while (scan.hasNext()) {\n            String word = scan.next();\n            count++;\n            System.out.println(count + \": \" + word);\n        }\n    }\n}\n"
+       "import java.util.Scanner;\n\npublic class Words {\n    public static void main(String[] args) {\n        // A Scanner can read from a String as well as from the keyboard. Either way, it is an Iterator.\n        Scanner scan = new Scanner(\"the tide comes in\");\n        int count = 0;\n        while (scan.hasNext()) {\n            String word = scan.next();\n            count++;\n            System.out.println(count + \": \" + word);\n        }\n    }\n}\n"
       ]
      ],
      "result": {
@@ -31326,7 +31545,7 @@ window.COURSE = {
      "files": [
       [
        "Filter.java",
-       "import java.util.ArrayList;\nimport java.util.Iterator;\n\npublic class Filter {\n    public static void main(String[] args) {\n        ArrayList<Integer> marks = new ArrayList<>();\n        marks.add(72);\n        marks.add(38);\n        marks.add(91);\n        marks.add(45);\n\n        Iterator<Integer> it = marks.iterator();\n        while (it.hasNext()) {\n            if (it.next() < 50) {\n                it.remove();\n            }\n        }\n        System.out.println(marks);\n    }\n}\n"
+       "import java.util.ArrayList;\nimport java.util.Iterator;\n\npublic class Filter {\n    public static void main(String[] args) {\n        ArrayList<Integer> marks = new ArrayList<>();\n        marks.add(72);\n        marks.add(38);\n        marks.add(91);\n        marks.add(45);\n\n        Iterator<Integer> it = marks.iterator();\n        while (it.hasNext()) {\n            // next() hands out a mark. If it is below 50, remove() takes that same mark out of the list.\n            if (it.next() < 50) {\n                it.remove();\n            }\n        }\n        System.out.println(marks);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -31507,6 +31726,71 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "The constructor is the starting point, <code>hasNext()</code> is the condition, and <code>next()</code> is the body plus the step to the next node."
+    },
+    {
+     "type": "quiz",
+     "id": "iter-next-does",
+     "question": "What does one call to <code>it.next()</code> do?",
+     "choices": [
+      "Returns the next element and moves the iterator past it",
+      "Checks whether another element exists",
+      "Removes the next element from the collection",
+      "Returns the element just handed out, again"
+     ],
+     "answer": 0,
+     "explain": "Every call moves on by one. Call it once per lap and store the result if you need the element more than once."
+    },
+    {
+     "type": "quiz",
+     "id": "iter-no-more",
+     "question": "<code>hasNext()</code> is <code>false</code>, and the code calls <code>next()</code> anyway. What happens?",
+     "choices": [
+      "It returns <code>null</code>",
+      "It starts again from the first element",
+      "It throws <code>NoSuchElementException</code>",
+      "Nothing"
+     ],
+     "answer": 2,
+     "explain": "There's no element to hand out. That's why the loop asks <code>hasNext()</code> before every <code>next()</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "iter-scanner",
+     "question": "How is <code>Scanner</code> related to iterators?",
+     "choices": [
+      "It isn't",
+      "<code>Scanner</code> implements <code>Iterator&lt;String&gt;</code>: its <code>hasNext()</code> and <code>next()</code> are the iterator methods",
+      "<code>Scanner</code> is an <code>Iterable</code>",
+      "<code>Scanner</code> can only be used inside a for-each loop"
+     ],
+     "answer": 1,
+     "explain": "Each <code>next()</code> hands out the next piece of input. <code>nextInt()</code> wraps <code>next()</code> and converts the text to an <code>int</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "iter-foreach-is",
+     "question": "What does <code>for (String s : list) { ... }</code> do behind the scenes?",
+     "choices": [
+      "Calls <code>list.get(i)</code> for every index",
+      "Copies the list into an array first",
+      "Sorts the list, then loops",
+      "Asks the list for an iterator, then repeats <code>hasNext()</code> and <code>next()</code> until there are no more elements"
+     ],
+     "answer": 3,
+     "explain": "For-each works on anything <code>Iterable</code>. The loop variable is given each value that <code>next()</code> returns."
+    },
+    {
+     "type": "quiz",
+     "id": "iter-safe-remove",
+     "question": "You need to delete some elements from a list while looping over it. What's the safe way?",
+     "choices": [
+      "Call <code>list.remove(x)</code> inside a for-each loop",
+      "Use an explicit <code>Iterator</code> and call its own <code>remove()</code>",
+      "Set the elements to <code>null</code>",
+      "It can't be done"
+     ],
+     "answer": 1,
+     "explain": "Changing the list behind a for-each loop's hidden iterator makes it throw <code>ConcurrentModificationException</code>. The iterator's own <code>remove()</code> keeps the two in step."
     },
     {
      "type": "h",
@@ -31746,7 +32030,7 @@ window.COURSE = {
      "files": [
       [
        "Signs.java",
-       "public class Signs {\n    public static void main(String[] args) {\n        System.out.println(\"apple\".compareTo(\"banana\"));\n        System.out.println(\"pear\".compareTo(\"pear\"));\n        System.out.println(Integer.valueOf(9).compareTo(4));\n        System.out.println(Double.valueOf(2.5).compareTo(7.0));\n    }\n}\n"
+       "public class Signs {\n    public static void main(String[] args) {\n        System.out.println(\"apple\".compareTo(\"banana\"));  // negative: apple comes first\n        System.out.println(\"pear\".compareTo(\"pear\"));  // zero: they are equal\n        System.out.println(Integer.valueOf(9).compareTo(4));  // positive: 9 is greater\n        System.out.println(Double.valueOf(2.5).compareTo(7.0));  // negative: 2.5 is less\n    }\n}\n"
       ]
      ],
      "result": {
@@ -31797,7 +32081,7 @@ window.COURSE = {
      "files": [
       [
        "SortWords.java",
-       "import java.util.Arrays;\n\npublic class SortWords {\n    public static void main(String[] args) {\n        String[] trees = {\"pine\", \"fir\", \"hemlock\", \"oak\", \"spruce\"};\n\n        Arrays.sort(trees);\n        System.out.println(Arrays.toString(trees));\n\n        Arrays.sort(trees, new ByLength());\n        System.out.println(Arrays.toString(trees));\n    }\n}\n"
+       "import java.util.Arrays;\n\npublic class SortWords {\n    public static void main(String[] args) {\n        String[] trees = {\"pine\", \"fir\", \"hemlock\", \"oak\", \"spruce\"};\n\n        // No comparator: the natural order of Strings, which is alphabetical.\n        Arrays.sort(trees);\n        System.out.println(Arrays.toString(trees));\n\n        // With a comparator: its compare method decides the order instead.\n        Arrays.sort(trees, new ByLength());\n        System.out.println(Arrays.toString(trees));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -31823,7 +32107,7 @@ window.COURSE = {
      "files": [
       [
        "Shorthand.java",
-       "import java.util.Arrays;\n\npublic class Shorthand {\n    public static void main(String[] args) {\n        String[] trees = {\"pine\", \"fir\", \"hemlock\", \"oak\", \"spruce\"};\n        Arrays.sort(trees, (a, b) -> b.length() - a.length());\n        System.out.println(Arrays.toString(trees));\n    }\n}\n"
+       "import java.util.Arrays;\n\npublic class Shorthand {\n    public static void main(String[] args) {\n        String[] trees = {\"pine\", \"fir\", \"hemlock\", \"oak\", \"spruce\"};\n        // The comparator written in place. The result is negative when a is the longer word, so longer words come first.\n        Arrays.sort(trees, (a, b) -> b.length() - a.length());\n        System.out.println(Arrays.toString(trees));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -31849,7 +32133,7 @@ window.COURSE = {
      "files": [
       [
        "Toolbox.java",
-       "import java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.List;\n\npublic class Toolbox {\n    public static void main(String[] args) {\n        List<Integer> scores = new ArrayList<>(List.of(40, 75, 20, 75, 60));\n\n        System.out.println(Collections.max(scores) + \" \" + Collections.min(scores));\n        System.out.println(Collections.frequency(scores, 75));\n\n        Collections.sort(scores);\n        System.out.println(scores);\n        System.out.println(Collections.binarySearch(scores, 60));\n\n        Collections.reverse(scores);\n        System.out.println(scores);\n\n        Collections.shuffle(scores);\n        System.out.println(scores.size());\n\n        List<Integer> others = new ArrayList<>(List.of(1, 2));\n        System.out.println(Collections.disjoint(scores, others));\n\n        Collections.fill(scores, 0);\n        System.out.println(scores);\n    }\n}\n"
+       "import java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.List;\n\npublic class Toolbox {\n    public static void main(String[] args) {\n        List<Integer> scores = new ArrayList<>(List.of(40, 75, 20, 75, 60));\n\n        System.out.println(Collections.max(scores) + \" \" + Collections.min(scores));\n        System.out.println(Collections.frequency(scores, 75));\n\n        // binarySearch only works on a sorted list, so sort comes first.\n        Collections.sort(scores);\n        System.out.println(scores);\n        System.out.println(Collections.binarySearch(scores, 60));\n\n        Collections.reverse(scores);\n        System.out.println(scores);\n\n        // shuffle gives a random order, different on every run, so only the size is printed.\n        Collections.shuffle(scores);\n        System.out.println(scores.size());\n\n        List<Integer> others = new ArrayList<>(List.of(1, 2));\n        System.out.println(Collections.disjoint(scores, others));\n\n        Collections.fill(scores, 0);\n        System.out.println(scores);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -31880,7 +32164,7 @@ window.COURSE = {
      "files": [
       [
        "ListWords.java",
-       "import java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.List;\n\npublic class ListWords {\n    public static void main(String[] args) {\n        List<String> towns = new ArrayList<>(List.of(\"Orono\", \"Bath\", \"Kennebunk\", \"Saco\"));\n\n        Collections.sort(towns);\n        System.out.println(towns + \" \" + Collections.max(towns));\n\n        Collections.sort(towns, new ByLength());\n        System.out.println(towns + \" \" + Collections.max(towns, new ByLength()));\n    }\n}\n"
+       "import java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.List;\n\npublic class ListWords {\n    public static void main(String[] args) {\n        List<String> towns = new ArrayList<>(List.of(\"Orono\", \"Bath\", \"Kennebunk\", \"Saco\"));\n\n        Collections.sort(towns);\n        System.out.println(towns + \" \" + Collections.max(towns));\n\n        // The same methods with a comparator: order by length instead of alphabetically.\n        Collections.sort(towns, new ByLength());\n        System.out.println(towns + \" \" + Collections.max(towns, new ByLength()));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -32061,6 +32345,82 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "A class can have only one <code>compareTo</code>, its natural order. Any number of comparators can supply other orders without touching the class."
+    },
+    {
+     "type": "quiz",
+     "id": "cmp-where",
+     "question": "What's the difference between <code>Comparable</code> and <code>Comparator</code>?",
+     "choices": [
+      "<code>Comparable</code> is written inside the class being ordered (<code>compareTo</code>, one natural order); a <code>Comparator</code> is a separate object (<code>compare</code>), and you can have as many as you like",
+      "They're two names for one interface",
+      "<code>Comparator</code> is only for numbers",
+      "<code>Comparable</code> needs two objects passed in; <code>Comparator</code> needs one"
+     ],
+     "answer": 0,
+     "explain": "<code>a.compareTo(b)</code> asks the object itself. <code>comparator.compare(a, b)</code> asks an outside judge."
+    },
+    {
+     "type": "quiz",
+     "id": "cmp-natural",
+     "question": "<code>String[] words = {&quot;pine&quot;, &quot;fir&quot;, &quot;oak&quot;};</code> What does <code>Arrays.sort(words);</code> give, with no comparator?",
+     "choices": [
+      "<code>[fir, oak, pine]</code>: alphabetical, the natural order of strings",
+      "<code>[oak, fir, pine]</code>",
+      "<code>[pine, fir, oak]</code>: unchanged",
+      "A compile error: a comparator is required"
+     ],
+     "answer": 0,
+     "explain": "<code>String</code> implements <code>Comparable</code>, and its <code>compareTo</code> is alphabetical, so <code>sort</code> needs nothing more."
+    },
+    {
+     "type": "quiz",
+     "id": "cmp-collections-class",
+     "question": "What is <code>Collections</code>, with an s?",
+     "choices": [
+      "The interface at the top of the hierarchy",
+      "Another name for <code>ArrayList</code>",
+      "A class of static helper methods, such as <code>Collections.sort(list)</code> and <code>Collections.max(list)</code>",
+      "An abstract class that lists extend"
+     ],
+     "answer": 2,
+     "explain": "<code>Collection</code> (no s) is the interface. <code>Collections</code> is a toolbox you call on the class itself, passing the collection in."
+    },
+    {
+     "type": "quiz",
+     "id": "cmp-binary",
+     "question": "What does <code>Collections.binarySearch(list, key)</code> need in order to work?",
+     "choices": [
+      "A <code>LinkedList</code>",
+      "A list with no duplicates",
+      "A list of strings",
+      "A list that is already sorted"
+     ],
+     "answer": 3,
+     "explain": "Binary search halves the range it's looking in each time, which only makes sense when the values are in order."
+    },
+    {
+     "type": "predict",
+     "id": "cmp-chain",
+     "prompt": "Three <code>Collections</code> methods in a row. What does this print?",
+     "files": [
+      [
+       "Chain.java",
+       "import java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.List;\n\npublic class Chain {\n    public static void main(String[] args) {\n        List<Integer> values = new ArrayList<>(List.of(3, 9, 1, 9));\n        Collections.sort(values);\n        Collections.reverse(values);\n        System.out.println(values + \" \" + Collections.frequency(values, 9) + \" \" + Collections.min(values));\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "[1, 3, 9, 9] 2 1",
+      "[9, 9, 3, 1] 2 1",
+      "[9, 1, 9, 3] 2 1",
+      "[9, 9, 3, 1] 9 3"
+     ],
+     "answer": 1,
+     "result": {
+      "kind": "ok",
+      "command": "java Chain",
+      "stdout": "[9, 9, 3, 1] 2 1"
+     },
+     "explain": "Sorting gives [1, 3, 9, 9]; reversing gives [9, 9, 3, 1]. The value 9 appears twice, and the smallest value is 1."
     },
     {
      "type": "h",
@@ -32280,7 +32640,7 @@ window.COURSE = {
      "files": [
       [
        "Unhandled.java",
-       "public class Unhandled {\n    public static int third(int[] values) {\n        return values[2];\n    }\n\n    public static void main(String[] args) {\n        System.out.println(\"start\");\n        System.out.println(third(new int[] {4, 5}));\n        System.out.println(\"end\");\n    }\n}\n"
+       "public class Unhandled {\n    public static int third(int[] values) {\n        return values[2];\n    }\n\n    public static void main(String[] args) {\n        System.out.println(\"start\");\n        System.out.println(third(new int[] {4, 5}));  // the array has no index 2, so third throws, and nothing here catches it\n        System.out.println(\"end\");\n    }\n}\n"
       ]
      ],
      "result": {
@@ -32307,7 +32667,7 @@ window.COURSE = {
      "files": [
       [
        "Handled.java",
-       "public class Handled {\n    public static int third(int[] values) {\n        return values[2];\n    }\n\n    public static void main(String[] args) {\n        System.out.println(\"start\");\n        try {\n            System.out.println(third(new int[] {4, 5}));\n            System.out.println(\"this line is skipped\");\n        } catch (ArrayIndexOutOfBoundsException e) {\n            System.out.println(\"caught: \" + e.getMessage());\n        } finally {\n            System.out.println(\"finally always runs\");\n        }\n        System.out.println(\"end\");\n    }\n}\n"
+       "public class Handled {\n    public static int third(int[] values) {\n        return values[2];\n    }\n\n    public static void main(String[] args) {\n        System.out.println(\"start\");\n        // try: run this code as normal.\n        try {\n            System.out.println(third(new int[] {4, 5}));\n            System.out.println(\"this line is skipped\");\n        } catch (ArrayIndexOutOfBoundsException e) {  // catch: runs only if that exception is thrown inside the try\n            System.out.println(\"caught: \" + e.getMessage());\n        } finally {  // finally: runs either way\n            System.out.println(\"finally always runs\");\n        }\n        System.out.println(\"end\");\n    }\n}\n"
       ]
      ],
      "result": {
@@ -32341,7 +32701,7 @@ window.COURSE = {
      "files": [
       [
        "LinkedQueue.java",
-       "public class LinkedQueue<T> implements QueueADT<T> {\n    private LinearNode<T> front;\n    private LinearNode<T> rear;\n    private int count;\n\n    @Override\n    public void enqueue(T element) {\n        LinearNode<T> node = new LinearNode<>(element);\n        if (isEmpty()) {\n            front = node;\n        } else {\n            rear.setNext(node);\n        }\n        rear = node;\n        count++;\n    }\n\n    @Override\n    public T dequeue() {\n        T result = front.getElement();\n        front = front.getNext();\n        count--;\n        if (isEmpty()) {\n            rear = null;\n        }\n        return result;\n    }\n\n    @Override\n    public T getFront() {\n        return front.getElement();\n    }\n\n    @Override\n    public boolean isEmpty() {\n        return count == 0;\n    }\n\n    @Override\n    public int size() {\n        return count;\n    }\n}\n"
+       "public class LinkedQueue<T> implements QueueADT<T> {\n    private LinearNode<T> front;  // null whenever the queue is empty\n    private LinearNode<T> rear;\n    private int count;\n\n    @Override\n    public void enqueue(T element) {\n        LinearNode<T> node = new LinearNode<>(element);\n        if (isEmpty()) {\n            front = node;\n        } else {\n            rear.setNext(node);\n        }\n        rear = node;\n        count++;\n    }\n\n    @Override\n    public T dequeue() {\n        T result = front.getElement();\n        front = front.getNext();\n        count--;\n        if (isEmpty()) {\n            rear = null;\n        }\n        return result;\n    }\n\n    @Override\n    public T getFront() {\n        return front.getElement();\n    }\n\n    @Override\n    public boolean isEmpty() {\n        return count == 0;\n    }\n\n    @Override\n    public int size() {\n        return count;\n    }\n}\n"
       ]
      ],
      "result": {
@@ -32358,7 +32718,7 @@ window.COURSE = {
      "files": [
       [
        "EmptyLine.java",
-       "public class EmptyLine {\n    public static void main(String[] args) {\n        LinkedQueue<String> line = new LinkedQueue<>();\n        line.enqueue(\"Ana\");\n        System.out.println(line.dequeue());\n        System.out.println(line.dequeue());\n        System.out.println(\"still running\");\n    }\n}\n"
+       "public class EmptyLine {\n    public static void main(String[] args) {\n        LinkedQueue<String> line = new LinkedQueue<>();\n        line.enqueue(\"Ana\");\n        System.out.println(line.dequeue());  // Ana leaves, so the queue is now empty\n        System.out.println(line.dequeue());  // front is null, so this call throws\n        System.out.println(\"still running\");\n    }\n}\n"
       ]
      ],
      "result": {
@@ -32381,7 +32741,7 @@ window.COURSE = {
      "files": [
       [
        "LinkedQueue.java",
-       "public class LinkedQueue<T> implements QueueADT<T> {\n    private LinearNode<T> front;\n    private LinearNode<T> rear;\n    private int count;\n\n    @Override\n    public void enqueue(T element) {\n        LinearNode<T> node = new LinearNode<>(element);\n        if (isEmpty()) {\n            front = node;\n        } else {\n            rear.setNext(node);\n        }\n        rear = node;\n        count++;\n    }\n\n    @Override\n    public T dequeue() {\n        try {\n            T result = front.getElement();\n            front = front.getNext();\n            count--;\n            if (isEmpty()) {\n                rear = null;\n            }\n            return result;\n        } catch (NullPointerException e) {\n            throw new EmptyCollectionException(\"queue\");\n        }\n    }\n\n    @Override\n    public T getFront() {\n        try {\n            return front.getElement();\n        } catch (NullPointerException e) {\n            throw new EmptyCollectionException(\"queue\");\n        }\n    }\n\n    @Override\n    public boolean isEmpty() {\n        return count == 0;\n    }\n\n    @Override\n    public int size() {\n        return count;\n    }\n}\n"
+       "public class LinkedQueue<T> implements QueueADT<T> {\n    private LinearNode<T> front;  // null whenever the queue is empty\n    private LinearNode<T> rear;\n    private int count;\n\n    @Override\n    public void enqueue(T element) {\n        LinearNode<T> node = new LinearNode<>(element);\n        if (isEmpty()) {\n            front = node;\n        } else {\n            rear.setNext(node);\n        }\n        rear = node;\n        count++;\n    }\n\n    @Override\n    public T dequeue() {\n        try {\n            // If the queue is empty, front is null, and this first line throws.\n            T result = front.getElement();\n            front = front.getNext();\n            count--;\n            if (isEmpty()) {\n                rear = null;\n            }\n            return result;\n        } catch (NullPointerException e) {\n            // Report what really went wrong: the queue is empty.\n            throw new EmptyCollectionException(\"queue\");\n        }\n    }\n\n    @Override\n    public T getFront() {\n        try {\n            return front.getElement();\n        } catch (NullPointerException e) {\n            throw new EmptyCollectionException(\"queue\");\n        }\n    }\n\n    @Override\n    public boolean isEmpty() {\n        return count == 0;\n    }\n\n    @Override\n    public int size() {\n        return count;\n    }\n}\n"
       ]
      ],
      "result": {
@@ -32395,7 +32755,7 @@ window.COURSE = {
     },
     {
      "type": "snippet",
-     "code": "    public T dequeue() {\n        try {\n            T result = front.getElement();\n            front = front.getNext();\n            count--;\n            if (isEmpty()) {\n                rear = null;\n            }\n            return result;\n        } catch (NullPointerException e) {\n            throw new EmptyCollectionException(\"queue\");\n        }\n    }",
+     "code": "    public T dequeue() {\n        try {\n            // If the queue is empty, front is null, and this first line throws.\n            T result = front.getElement();\n            front = front.getNext();\n            count--;\n            if (isEmpty()) {\n                rear = null;\n            }\n            return result;\n        } catch (NullPointerException e) {\n            // Report what really went wrong: the queue is empty.\n            throw new EmptyCollectionException(\"queue\");\n        }\n    }",
      "caption": null
     },
     {
@@ -32407,7 +32767,7 @@ window.COURSE = {
      "files": [
       [
        "SafeLine.java",
-       "public class SafeLine {\n    public static void main(String[] args) {\n        LinkedQueue<String> line = new LinkedQueue<>();\n        line.enqueue(\"Ana\");\n        System.out.println(line.dequeue());\n        try {\n            System.out.println(line.dequeue());\n        } catch (EmptyCollectionException e) {\n            System.out.println(\"Nobody is waiting. \" + e.getMessage());\n        }\n        line.enqueue(\"Ben\");\n        System.out.println(line.getFront() + \" \" + line.size());\n    }\n}\n"
+       "public class SafeLine {\n    public static void main(String[] args) {\n        LinkedQueue<String> line = new LinkedQueue<>();\n        line.enqueue(\"Ana\");\n        System.out.println(line.dequeue());\n        // The caller knows the queue might be empty, and says what to do if it is.\n        try {\n            System.out.println(line.dequeue());\n        } catch (EmptyCollectionException e) {\n            System.out.println(\"Nobody is waiting. \" + e.getMessage());\n        }\n        line.enqueue(\"Ben\");\n        System.out.println(line.getFront() + \" \" + line.size());\n    }\n}\n"
       ]
      ],
      "result": {
@@ -32438,7 +32798,7 @@ window.COURSE = {
      "files": [
       [
        "Checked.java",
-       "public class Checked {\n    public static void pause() {\n        Thread.sleep(10);\n    }\n\n    public static void main(String[] args) {\n        pause();\n    }\n}\n"
+       "public class Checked {\n    public static void pause() {  // no throws clause here, and no try-catch inside\n        Thread.sleep(10);\n    }\n\n    public static void main(String[] args) {\n        pause();\n    }\n}\n"
       ]
      ],
      "result": {
@@ -32456,7 +32816,7 @@ window.COURSE = {
      "files": [
       [
        "Checked.java",
-       "public class Checked {\n    public static void pause() throws InterruptedException {\n        Thread.sleep(10);\n    }\n\n    public static void main(String[] args) {\n        try {\n            pause();\n            System.out.println(\"rested\");\n        } catch (InterruptedException e) {\n            System.out.println(\"interrupted\");\n        }\n    }\n}\n"
+       "public class Checked {\n    public static void pause() throws InterruptedException {  // throws: this method passes the exception on to its caller\n        Thread.sleep(10);\n    }\n\n    public static void main(String[] args) {\n        try {\n            pause();\n            System.out.println(\"rested\");\n        } catch (InterruptedException e) {\n            System.out.println(\"interrupted\");\n        }\n    }\n}\n"
       ]
      ],
      "result": {
@@ -32503,7 +32863,7 @@ window.COURSE = {
      "files": [
       [
        "TinyStack.java",
-       "public class TinyStack {\n    private int[] values = new int[10];\n    private int top = 0;\n\n    public void push(int value) {\n        values[top] = value;\n        top++;\n    }\n\n    public int pop() {\n        if (top == 0) {\n            throw new EmptyCollectionException(\"stack\");\n        }\n        top--;\n        return values[top];\n    }\n}\n"
+       "public class TinyStack {\n    private int[] values = new int[10];\n    private int top = 0;\n\n    public void push(int value) {\n        values[top] = value;\n        top++;\n    }\n\n    public int pop() {\n        if (top == 0) {\n            // Nothing to pop. Throwing an exception that names the problem tells the caller exactly what went wrong.\n            throw new EmptyCollectionException(\"stack\");\n        }\n        top--;\n        return values[top];\n    }\n}\n"
       ],
       [
        "EmptyDemo.java",
@@ -32537,7 +32897,7 @@ window.COURSE = {
      "files": [
       [
        "Nulls.java",
-       "public class Nulls {\n    public static int lengthOrZeroCheck(String s) {\n        if (s == null) {\n            return 0;\n        }\n        return s.length();\n    }\n\n    public static int lengthOrZeroCatch(String s) {\n        try {\n            return s.length();\n        } catch (NullPointerException e) {\n            return 0;\n        }\n    }\n\n    public static void main(String[] args) {\n        System.out.println(lengthOrZeroCheck(\"node\") + \" \" + lengthOrZeroCheck(null));\n        System.out.println(lengthOrZeroCatch(\"node\") + \" \" + lengthOrZeroCatch(null));\n    }\n}\n"
+       "public class Nulls {\n    public static int lengthOrZeroCheck(String s) {\n        // Way 1: check for null before using the reference.\n        if (s == null) {\n            return 0;\n        }\n        return s.length();\n    }\n\n    public static int lengthOrZeroCatch(String s) {\n        // Way 2: go ahead, and catch the NullPointerException if s turns out to be null.\n        try {\n            return s.length();\n        } catch (NullPointerException e) {\n            return 0;\n        }\n    }\n\n    public static void main(String[] args) {\n        System.out.println(lengthOrZeroCheck(\"node\") + \" \" + lengthOrZeroCheck(null));\n        System.out.println(lengthOrZeroCatch(\"node\") + \" \" + lengthOrZeroCatch(null));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -32698,6 +33058,58 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "<code>throws</code> declares a checked exception the method may pass on. Catching happens with <code>try</code>/<code>catch</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "exc-skip-rest",
+     "question": "A <code>try</code> block has four statements, and the second one throws an exception that the <code>catch</code> handles. What runs?",
+     "choices": [
+      "All four statements, then the <code>catch</code>",
+      "Only the <code>catch</code>",
+      "The first statement, then the <code>catch</code> block, then the code after the try-catch; statements three and four are skipped",
+      "The first statement, then the program ends"
+     ],
+     "answer": 2,
+     "explain": "Execution leaves the <code>try</code> at the moment of the throw and never comes back to it."
+    },
+    {
+     "type": "quiz",
+     "id": "exc-unchecked",
+     "question": "<code>EmptyCollectionException extends RuntimeException</code>. What does that mean for code that calls <code>pop()</code>?",
+     "choices": [
+      "It must always be inside a try-catch",
+      "It's unchecked: the compiler doesn't require a <code>catch</code> or a <code>throws</code>, though you may still catch it",
+      "The exception can never be thrown",
+      "The method must be <code>static</code>"
+     ],
+     "answer": 1,
+     "explain": "Only checked exceptions (such as <code>InterruptedException</code>) force you to catch or declare them. Runtime exceptions usually point at a mistake to fix."
+    },
+    {
+     "type": "quiz",
+     "id": "exc-finally",
+     "question": "When does a <code>finally</code> block run?",
+     "choices": [
+      "Only if an exception was thrown",
+      "Only if no exception was thrown",
+      "Never, unless it's called",
+      "Whether or not an exception was thrown"
+     ],
+     "answer": 3,
+     "explain": "That makes it the place for clean-up that has to happen either way."
+    },
+    {
+     "type": "quiz",
+     "id": "exc-two-ways",
+     "question": "A method might be given a <code>null</code> reference. Which statement about the two ways of dealing with it is true?",
+     "choices": [
+      "An <code>if (x == null)</code> check avoids the exception; a try-catch lets it happen and then handles the <code>NullPointerException</code>",
+      "Only the <code>if</code> check works",
+      "Only try-catch works",
+      "Neither works: <code>null</code> always ends the program"
+     ],
+     "answer": 0,
+     "explain": "Both dodge the null. The exam guide's phrase for the second is catching null \"in a different way\"."
     },
     {
      "type": "h",
@@ -34114,7 +34526,7 @@ window.COURSE = {
      "files": [
       [
        "Children.java",
-       "public class Children {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = Sample.build();\n        TreeNode<Integer> three = root.getLeft();\n        System.out.println(\"root: \" + root.getElement());\n        System.out.println(\"children of 3: \" + three.getLeft().getElement() + \" and \" + three.getRight().getElement());\n        System.out.println(\"left child of 10: \" + root.getRight().getLeft());\n        System.out.println(\"right child of 10: \" + root.getRight().getRight().getElement());\n    }\n}\n"
+       "public class Children {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = Sample.build();\n        // From any node, getLeft() and getRight() lead to its two children.\n        TreeNode<Integer> three = root.getLeft();\n        System.out.println(\"root: \" + root.getElement());\n        System.out.println(\"children of 3: \" + three.getLeft().getElement() + \" and \" + three.getRight().getElement());\n        System.out.println(\"left child of 10: \" + root.getRight().getLeft());  // 10 has no left child, so this prints null\n        System.out.println(\"right child of 10: \" + root.getRight().getRight().getElement());\n    }\n}\n"
       ]
      ],
      "result": {
@@ -34204,6 +34616,71 @@ window.COURSE = {
      ],
      "result": null,
      "explain": "1, 4, 7 and 13 have no children. 6, 10 and 14 each have at least one."
+    },
+    {
+     "type": "quiz",
+     "id": "terms-parents",
+     "question": "How many parents can a node in a tree have?",
+     "choices": [
+      "Any number",
+      "Exactly two",
+      "At most one: every node has one parent, except the root, which has none",
+      "None"
+     ],
+     "answer": 2,
+     "explain": "That rule is what makes it a tree: there's exactly one path from the root to any node."
+    },
+    {
+     "type": "quiz",
+     "id": "terms-leaf-def",
+     "question": "What is a leaf?",
+     "choices": [
+      "A node with no children",
+      "The node at the top",
+      "A node with exactly one child",
+      "Any node on the left side"
+     ],
+     "answer": 0,
+     "explain": "A leaf is where a path from the root ends."
+    },
+    {
+     "type": "quiz",
+     "id": "terms-binary",
+     "question": "What makes a tree a <strong>binary</strong> tree?",
+     "choices": [
+      "It holds only 0s and 1s",
+      "Every node has exactly two children",
+      "It has two levels",
+      "Every node has at most two children, each identified as the left or the right one"
+     ],
+     "answer": 3,
+     "explain": "At most two: a node may have a left child, a right child, both, or neither."
+    },
+    {
+     "type": "quiz",
+     "id": "terms-height-small",
+     "question": "Using your slides' way of counting, what are the heights of a tree with one node, and of an empty tree?",
+     "choices": [
+      "1 and 0",
+      "0 and \u22121",
+      "0 and 0",
+      "1 and \u22121"
+     ],
+     "answer": 1,
+     "explain": "Height counts the links on the longest path down from the root. A single node has none, and the empty tree is one less than that."
+    },
+    {
+     "type": "quiz",
+     "id": "terms-subtree",
+     "question": "Which of these counts as a subtree of a tree?",
+     "choices": [
+      "Only the whole tree",
+      "Only a leaf",
+      "Any node together with everything below it; your slides also count the empty tree",
+      "Only the left half"
+     ],
+     "answer": 2,
+     "explain": "Every node is the root of its own smaller tree. That's the recursive definition the rest of the tree units build on."
     },
     {
      "type": "h",
@@ -34440,7 +34917,7 @@ window.COURSE = {
      "files": [
       [
        "BuildTree.java",
-       "public class BuildTree {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(50);\n        TreeNode<Integer> a = new TreeNode<>(30);\n        TreeNode<Integer> b = new TreeNode<>(70);\n        root.setLeft(a);\n        root.setRight(b);\n        a.setRight(new TreeNode<>(40));\n        b.setLeft(new TreeNode<>(60));\n        b.setRight(new TreeNode<>(80));\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+       "public class BuildTree {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(50);\n        TreeNode<Integer> a = new TreeNode<>(30);\n        TreeNode<Integer> b = new TreeNode<>(70);\n        // Each node has two links to set. A link that is never set stays null.\n        root.setLeft(a);\n        root.setRight(b);\n        a.setRight(new TreeNode<>(40));  // 30 gets a right child only\n        b.setLeft(new TreeNode<>(60));\n        b.setRight(new TreeNode<>(80));\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -34473,7 +34950,7 @@ window.COURSE = {
      "files": [
       [
        "Words.java",
-       "public class Words {\n    public static void main(String[] args) {\n        TreeNode<String> root = new TreeNode<>(\"animal\");\n        root.setLeft(new TreeNode<>(\"cat\"));\n        root.setRight(new TreeNode<>(\"dog\"));\n        root.getLeft().setElement(\"lion\");\n        System.out.println(root.getElement() + \": \" + root.getLeft().getElement() + \", \" + root.getRight().getElement());\n    }\n}\n"
+       "public class Words {\n    public static void main(String[] args) {\n        TreeNode<String> root = new TreeNode<>(\"animal\");\n        root.setLeft(new TreeNode<>(\"cat\"));\n        root.setRight(new TreeNode<>(\"dog\"));\n        // setElement changes a node's payload. Its links are untouched.\n        root.getLeft().setElement(\"lion\");\n        System.out.println(root.getElement() + \": \" + root.getLeft().getElement() + \", \" + root.getRight().getElement());\n    }\n}\n"
       ]
      ],
      "result": {
@@ -34649,6 +35126,58 @@ window.COURSE = {
      "explain": "Both hold a payload and are made with <code>new</code>. The difference is the number of links: one <code>next</code> versus a left and a right child, either of which may be <code>null</code>."
     },
     {
+     "type": "quiz",
+     "id": "node-fields",
+     "question": "What does a <code>TreeNode&lt;T&gt;</code> hold?",
+     "choices": [
+      "An element and one <code>next</code> reference",
+      "An element and two references: <code>left</code> and <code>right</code>",
+      "Two elements",
+      "An array of children"
+     ],
+     "answer": 1,
+     "explain": "One more link than a list node. That second link is what turns a chain into a branching structure."
+    },
+    {
+     "type": "quiz",
+     "id": "node-new-links",
+     "question": "Right after <code>TreeNode&lt;Integer&gt; n = new TreeNode&lt;&gt;(5);</code>, what does <code>n.getLeft()</code> return?",
+     "choices": [
+      "<code>null</code>",
+      "A node holding 0",
+      "A node holding 5",
+      "It throws an exception"
+     ],
+     "answer": 0,
+     "explain": "A new node has no children until <code>setLeft</code> or <code>setRight</code> gives it some."
+    },
+    {
+     "type": "quiz",
+     "id": "node-reach",
+     "question": "<code>root</code> holds 50, its left child holds 30, and 30's right child holds 40. Which expression gives 40?",
+     "choices": [
+      "<code>root.getRight().getLeft().getElement()</code>",
+      "<code>root.getLeft().getElement()</code>",
+      "<code>root.getElement().getRight()</code>",
+      "<code>root.getLeft().getRight().getElement()</code>"
+     ],
+     "answer": 3,
+     "explain": "Follow the path from the root: left to 30, then right to 40, then ask that node for its element."
+    },
+    {
+     "type": "quiz",
+     "id": "node-generic",
+     "question": "Why is the class written as <code>TreeNode&lt;T&gt;</code> and not with an <code>int</code> field?",
+     "choices": [
+      "Generic classes run faster",
+      "Java requires every node class to be generic",
+      "So one node class can hold integers, strings or any other type, chosen when the tree is built",
+      "So it can have more than two children"
+     ],
+     "answer": 2,
+     "explain": "It's the same idea as <code>LinearNode&lt;T&gt;</code> for linked lists."
+    },
+    {
      "type": "h",
      "html": "Write it yourself"
     },
@@ -34802,7 +35331,7 @@ window.COURSE = {
      "files": [
       [
        "Countdown.java",
-       "public class Countdown {\n    public static void countdown(int n) {\n        if (n == 0) {\n            System.out.println(\"liftoff\");\n            return;\n        }\n        System.out.println(n);\n        countdown(n - 1);\n    }\n\n    public static void main(String[] args) {\n        countdown(3);\n    }\n}\n"
+       "public class Countdown {\n    public static void countdown(int n) {\n        // Base case: the simplest input, answered without another call.\n        if (n == 0) {\n            System.out.println(\"liftoff\");\n            return;\n        }\n        System.out.println(n);\n        // Recursive case: do one step, then hand a smaller problem to the same method.\n        countdown(n - 1);\n    }\n\n    public static void main(String[] args) {\n        countdown(3);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -34828,7 +35357,7 @@ window.COURSE = {
      "files": [
       [
        "ListRecursion.java",
-       "public class ListRecursion {\n    // The size of the list starting at head: 0 for an empty list,\n    // otherwise this node plus the size of the rest.\n    public static int size(Node head) {\n        if (head == null) {\n            return 0;\n        }\n        return 1 + size(head.getNext());\n    }\n\n    public static int sum(Node head) {\n        if (head == null) {\n            return 0;\n        }\n        return head.getData() + sum(head.getNext());\n    }\n\n    public static void main(String[] args) {\n        Node head = new Node(4);\n        head.setNext(new Node(7));\n        head.getNext().setNext(new Node(2));\n        System.out.println(size(head) + \" \" + sum(head));\n        System.out.println(size(null) + \" \" + sum(null));\n    }\n}\n"
+       "public class ListRecursion {\n    // The size of the list starting at head: 0 for an empty list,\n    // otherwise this node plus the size of the rest.\n    public static int size(Node head) {\n        if (head == null) {\n            return 0;\n        }\n        return 1 + size(head.getNext());  // this node, plus the size of the rest of the list\n    }\n\n    public static int sum(Node head) {\n        if (head == null) {\n            return 0;\n        }\n        return head.getData() + sum(head.getNext());\n    }\n\n    public static void main(String[] args) {\n        Node head = new Node(4);\n        head.setNext(new Node(7));\n        head.getNext().setNext(new Node(2));\n        System.out.println(size(head) + \" \" + sum(head));\n        System.out.println(size(null) + \" \" + sum(null));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -34854,7 +35383,7 @@ window.COURSE = {
      "files": [
       [
        "TreeRecursion.java",
-       "public class TreeRecursion {\n    public static int size(TreeNode<Integer> node) {\n        if (node == null) {\n            return 0;\n        }\n        return 1 + size(node.getLeft()) + size(node.getRight());\n    }\n\n    public static int sum(TreeNode<Integer> node) {\n        if (node == null) {\n            return 0;\n        }\n        return node.getElement() + sum(node.getLeft()) + sum(node.getRight());\n    }\n\n    // Height in edges: a single node has height 0, so an empty tree is -1.\n    public static int height(TreeNode<Integer> node) {\n        if (node == null) {\n            return -1;\n        }\n        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = Sample.build();\n        System.out.println(\"size \" + size(root) + \", sum \" + sum(root) + \", height \" + height(root));\n        System.out.println(\"height of the subtree at 10: \" + height(root.getRight()));\n        System.out.println(\"height of a leaf: \" + height(new TreeNode<>(5)));\n    }\n}\n"
+       "public class TreeRecursion {\n    public static int size(TreeNode<Integer> node) {\n        // Base case: an empty tree has no nodes.\n        if (node == null) {\n            return 0;\n        }\n        // This node, plus everything in its left subtree, plus everything in its right subtree.\n        return 1 + size(node.getLeft()) + size(node.getRight());\n    }\n\n    public static int sum(TreeNode<Integer> node) {\n        if (node == null) {\n            return 0;\n        }\n        return node.getElement() + sum(node.getLeft()) + sum(node.getRight());\n    }\n\n    // Height in edges: a single node has height 0, so an empty tree is -1.\n    public static int height(TreeNode<Integer> node) {\n        if (node == null) {\n            return -1;\n        }\n        // One edge down to whichever subtree is taller.\n        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = Sample.build();\n        System.out.println(\"size \" + size(root) + \", sum \" + sum(root) + \", height \" + height(root));\n        System.out.println(\"height of the subtree at 10: \" + height(root.getRight()));\n        System.out.println(\"height of a leaf: \" + height(new TreeNode<>(5)));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -34895,7 +35424,7 @@ window.COURSE = {
      "files": [
       [
        "Inside.java",
-       "public class Inside {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = Sample.build();\n        System.out.println(root.height() + \" \" + root.isLeaf());\n        TreeNode<Integer> ten = root.getRight();\n        System.out.println(ten.height() + \" \" + ten.getRight().getLeft().isLeaf());\n    }\n}\n"
+       "public class Inside {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = Sample.build();\n        // The lecture's style: a node works these out about itself, so the call is root.height(), not height(root).\n        System.out.println(root.height() + \" \" + root.isLeaf());\n        TreeNode<Integer> ten = root.getRight();\n        System.out.println(ten.height() + \" \" + ten.getRight().getLeft().isLeaf());\n    }\n}\n"
       ]
      ],
      "result": {
@@ -34930,7 +35459,7 @@ window.COURSE = {
      "files": [
       [
        "NoBase.java",
-       "public class NoBase {\n    // Meant to add n + (n - 1) + ... + 1, but nothing ever stops it.\n    public static int sumTo(int n) {\n        return n + sumTo(n - 1);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(sumTo(3));\n    }\n}\n"
+       "public class NoBase {\n    // Meant to add n + (n - 1) + ... + 1, but nothing ever stops it.\n    public static int sumTo(int n) {\n        return n + sumTo(n - 1);  // calls itself with 2, 1, 0, -1, -2 and so on, and never stops\n    }\n\n    public static void main(String[] args) {\n        System.out.println(sumTo(3));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -35082,6 +35611,82 @@ window.COURSE = {
       "stdout": "14"
      },
      "explain": "Each call returns the biggest of its node's value and the results for its two subtrees, so <code>mystery</code> finds the largest value in the tree: 14."
+    },
+    {
+     "type": "quiz",
+     "id": "rec-parts",
+     "question": "What two parts does every working recursive method need?",
+     "choices": [
+      "A loop and a counter",
+      "A base case that answers directly, and a recursive case that calls the method on a smaller problem",
+      "Two parameters",
+      "A <code>while</code> and a <code>return</code>"
+     ],
+     "answer": 1,
+     "explain": "The recursive case makes progress towards the base case. The base case is where the calls stop."
+    },
+    {
+     "type": "quiz",
+     "id": "rec-no-base",
+     "question": "A recursive method has no base case. What happens when it runs?",
+     "choices": [
+      "It keeps calling itself until the call stack is full, then stops with a <code>StackOverflowError</code>",
+      "It returns 0",
+      "It doesn't compile",
+      "It runs forever without any error"
+     ],
+     "answer": 0,
+     "explain": "Every call waits for the next one to return, and each waiting call takes up room on the call stack."
+    },
+    {
+     "type": "quiz",
+     "id": "rec-size-base",
+     "question": "In the recursive <code>size</code> for a tree, what does the base case return, and for which input?",
+     "choices": [
+      "1, for a leaf",
+      "\u22121, for an empty tree",
+      "The root's element, for any tree",
+      "0, for an empty tree (<code>node == null</code>)"
+     ],
+     "answer": 3,
+     "explain": "An empty tree has no nodes. Every other tree is 1, for the node itself, plus the sizes of its two subtrees."
+    },
+    {
+     "type": "quiz",
+     "id": "rec-height-base",
+     "question": "Why does <code>height</code> return \u22121 for an empty tree?",
+     "choices": [
+      "It's an error code",
+      "So that a leaf comes out as 1 + max(\u22121, \u22121) = 0",
+      "Because trees can't be empty",
+      "Because \u22121 is the default value of an <code>int</code>"
+     ],
+     "answer": 1,
+     "explain": "Height counts links. A leaf has none below it, and the formula only gives 0 for a leaf if the empty subtrees beneath it count as \u22121."
+    },
+    {
+     "type": "predict",
+     "id": "rec-sum-to",
+     "prompt": "This version has its base case. What does it print?",
+     "files": [
+      [
+       "SumTo.java",
+       "public class SumTo {\n    public static int sumTo(int n) {\n        if (n == 0) {\n            return 0;\n        }\n        return n + sumTo(n - 1);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(sumTo(4));\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "4",
+      "0",
+      "10",
+      "24"
+     ],
+     "answer": 2,
+     "result": {
+      "kind": "ok",
+      "command": "java SumTo",
+      "stdout": "10"
+     },
+     "explain": "4 + sumTo(3) = 4 + 3 + sumTo(2), and so on down to sumTo(0), which is 0: 4 + 3 + 2 + 1 = 10."
     },
     {
      "type": "h",
@@ -35888,6 +36493,71 @@ window.COURSE = {
      "explain": "Postorder visits the root last, so the last value, 5, is the root. (If it had been preorder, the root would be the first value, 4.)"
     },
     {
+     "type": "quiz",
+     "id": "trav-pre-order",
+     "question": "In what order does a <strong>preorder</strong> traversal handle things at each node?",
+     "choices": [
+      "Left subtree, node, right subtree",
+      "Left subtree, right subtree, node",
+      "Node, left subtree, right subtree",
+      "Right subtree, node, left subtree"
+     ],
+     "answer": 2,
+     "explain": "Pre: the node comes before its subtrees. Inorder puts it in between, and postorder puts it after."
+    },
+    {
+     "type": "quiz",
+     "id": "trav-sorted",
+     "question": "Which traversal of a binary search tree lists the values in sorted order?",
+     "choices": [
+      "Inorder",
+      "Preorder",
+      "Postorder",
+      "None of them"
+     ],
+     "answer": 0,
+     "explain": "Everything smaller is in the left subtree and everything larger is in the right, so left, node, right comes out in order."
+    },
+    {
+     "type": "quiz",
+     "id": "trav-root-place",
+     "question": "Where does the root appear in a preorder traversal, and in a postorder traversal?",
+     "choices": [
+      "Last in both",
+      "First in both",
+      "Last in preorder, first in postorder",
+      "First in preorder, last in postorder"
+     ],
+     "answer": 3,
+     "explain": "Preorder handles a node before its subtrees; postorder, after both of them. In an inorder traversal the root is somewhere in the middle."
+    },
+    {
+     "type": "quiz",
+     "id": "trav-tiny",
+     "question": "A tree has root 2, left child 1 and right child 3. What is its <strong>postorder</strong> traversal?",
+     "choices": [
+      "2 1 3",
+      "1 3 2",
+      "1 2 3",
+      "3 1 2"
+     ],
+     "answer": 1,
+     "explain": "Left subtree (1), right subtree (3), then the node (2). Preorder would be 2 1 3 and inorder 1 2 3."
+    },
+    {
+     "type": "quiz",
+     "id": "trav-why-rec",
+     "question": "Why are tree traversals written with recursion instead of a single loop like a linked-list traversal?",
+     "choices": [
+      "Because each node has two ways onward: after finishing the left subtree, the method has to come back and do the right one, and the waiting calls remember where to come back to",
+      "Because loops can't be used with generic classes",
+      "Because recursion is always faster",
+      "Because trees can't contain <code>null</code>"
+     ],
+     "answer": 0,
+     "explain": "A list has one <code>next</code>, so one variable can follow it. A tree branches, and recursion keeps track of every branch still to be visited."
+    },
+    {
      "type": "h",
      "html": "Write it yourself"
     },
@@ -36553,7 +37223,7 @@ window.COURSE = {
      "files": [
       [
        "Capacity.java",
-       "public class Capacity {\n    public static void main(String[] args) {\n        for (int h = 0; h <= 20; h += 4) {\n            long fullTree = 1;\n            for (int level = 0; level <= h; level++) {\n                fullTree *= 2;\n            }\n            fullTree = fullTree - 1;\n            System.out.println(\"height \" + h + \": a list holds \" + (h + 1) + \" nodes, a full binary tree holds \" + fullTree);\n        }\n    }\n}\n"
+       "public class Capacity {\n    public static void main(String[] args) {\n        for (int h = 0; h <= 20; h += 4) {\n            long fullTree = 1;\n            // A full binary tree doubles at every level: 1 + 2 + 4 + ... nodes, which comes to 2^(h+1) - 1.\n            for (int level = 0; level <= h; level++) {\n                fullTree *= 2;\n            }\n            fullTree = fullTree - 1;\n            System.out.println(\"height \" + h + \": a list holds \" + (h + 1) + \" nodes, a full binary tree holds \" + fullTree);\n        }\n    }\n}\n"
       ]
      ],
      "result": {
@@ -36587,7 +37257,7 @@ window.COURSE = {
       ],
       [
        "SimpleDemo.java",
-       "public class SimpleDemo {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = null;\n        for (int v = 1; v <= 6; v++) {\n            root = Inserts.insertSimple(root, v);\n        }\n        System.out.println(TreeShow.shape(root) + \" height \" + Inserts.height(root));\n    }\n}\n"
+       "public class SimpleDemo {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = null;\n        for (int v = 1; v <= 6; v++) {\n            // Every value goes down the left side, so the tree turns into a chain.\n            root = Inserts.insertSimple(root, v);\n        }\n        System.out.println(TreeShow.shape(root) + \" height \" + Inserts.height(root));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -36633,7 +37303,7 @@ window.COURSE = {
      "files": [
       [
        "BalancedDemo.java",
-       "public class BalancedDemo {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = null;\n        for (int v = 1; v <= 7; v++) {\n            root = Inserts.insertBalanced(root, v);\n            System.out.println(TreeShow.shape(root));\n        }\n    }\n}\n"
+       "public class BalancedDemo {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = null;\n        for (int v = 1; v <= 7; v++) {\n            // The tree is printed after each insert, to show where the rule sends each new value.\n            root = Inserts.insertBalanced(root, v);\n            System.out.println(TreeShow.shape(root));\n        }\n    }\n}\n"
       ]
      ],
      "result": {
@@ -36678,7 +37348,7 @@ window.COURSE = {
       ],
       [
        "LectureStyle.java",
-       "public class LectureStyle {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(1);\n        for (int v = 2; v <= 7; v++) {\n            root.insert(v);\n        }\n        System.out.println(TreeShow.shape(root));\n        System.out.println(\"height \" + root.height() + \", balanced \" + root.isBalanced());\n    }\n}\n"
+       "public class LectureStyle {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(1);\n        for (int v = 2; v <= 7; v++) {\n            // The same rule as an instance method: the root node does the inserting itself.\n            root.insert(v);\n        }\n        System.out.println(TreeShow.shape(root));\n        System.out.println(\"height \" + root.height() + \", balanced \" + root.isBalanced());\n    }\n}\n"
       ]
      ],
      "result": {
@@ -36835,6 +37505,71 @@ window.COURSE = {
      ],
      "answer": 0,
      "explain": "Each level doubles the room, so 1,000 nodes fit in about log\u2082 1000 \u2248 10 levels (height 9). A list of 1,000 has height 999."
+    },
+    {
+     "type": "quiz",
+     "id": "tvl-list-height",
+     "question": "A linked list and a balanced binary tree each hold 1,000 nodes. Roughly how many links lie between the first node and the farthest one?",
+     "choices": [
+      "About 10 in both",
+      "999 in the list; about 10 in the tree",
+      "999 in both",
+      "About 10 in the list; 999 in the tree"
+     ],
+     "answer": 1,
+     "explain": "A list is a tree where every node has one child, so its height is n \u2212 1. A balanced tree's height is about log\u2082 n."
+    },
+    {
+     "type": "quiz",
+     "id": "tvl-simple-shape",
+     "question": "What shape does the simple insert (always go left) give after many inserts?",
+     "choices": [
+      "A chain: every node has only a left child, so the tree is really a linked list",
+      "A complete tree",
+      "A balanced tree",
+      "A tree with only right children"
+     ],
+     "answer": 0,
+     "explain": "It never looks at the tree's shape, so nothing stops one side from growing forever."
+    },
+    {
+     "type": "quiz",
+     "id": "tvl-rule-two",
+     "question": "In your class's balanced insert, the current node already has two children. Where does the new value go?",
+     "choices": [
+      "It becomes the new root",
+      "Always down the left side",
+      "Always down the right side",
+      "Down into the child whose subtree has the lower height, choosing the left one on a tie"
+     ],
+     "answer": 3,
+     "explain": "A free child slot is used first. Only when both are taken does the insert move down, and it moves towards the shorter side."
+    },
+    {
+     "type": "quiz",
+     "id": "tvl-rule-left-only",
+     "question": "And if the current node has a left child but no right child?",
+     "choices": [
+      "The new value goes under the left child",
+      "The left child is replaced",
+      "The new value becomes the right child",
+      "The insert fails"
+     ],
+     "answer": 2,
+     "explain": "The four cases, in order: empty tree, no left child, no right child, two children."
+    },
+    {
+     "type": "quiz",
+     "id": "tvl-complete-vs",
+     "question": "How are balanced and complete trees related?",
+     "choices": [
+      "Every balanced tree is complete",
+      "Every complete tree is balanced, but a balanced tree needn't be complete",
+      "They're the same thing",
+      "A complete tree is never balanced"
+     ],
+     "answer": 1,
+     "explain": "Complete is stricter: every level full except the last, which fills from the left. Balanced only asks for heights within one of each other at every node."
     },
     {
      "type": "h",
@@ -37080,7 +37815,7 @@ window.COURSE = {
      "files": [
       [
        "BSTDemo.java",
-       "public class BSTDemo {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = BST.build(8, 3, 10, 1, 6, 14, 4, 7, 13);\n        System.out.println(TreeShow.shape(root));\n        System.out.println(BST.contains(root, 7) + \" \" + BST.contains(root, 5));\n        root = BST.insert(root, 6);\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+       "public class BSTDemo {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = BST.build(8, 3, 10, 1, 6, 14, 4, 7, 13);\n        System.out.println(TreeShow.shape(root));\n        System.out.println(BST.contains(root, 7) + \" \" + BST.contains(root, 5));  // 7 is found; the search for 5 runs out of tree\n        // 6 is already in the tree, so this insert changes nothing.\n        root = BST.insert(root, 6);\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -37136,7 +37871,7 @@ window.COURSE = {
      "files": [
       [
        "SortedOrder.java",
-       "public class SortedOrder {\n    public static void main(String[] args) {\n        TreeNode<Integer> sorted = BST.build(1, 2, 3, 4, 5, 6, 7);\n        TreeNode<Integer> mixed = BST.build(4, 2, 6, 1, 3, 5, 7);\n        System.out.println(TreeShow.shape(sorted));\n        System.out.println(TreeShow.shape(mixed));\n    }\n}\n"
+       "public class SortedOrder {\n    public static void main(String[] args) {\n        // The same seven values in two different orders give two very different shapes.\n        TreeNode<Integer> sorted = BST.build(1, 2, 3, 4, 5, 6, 7);\n        TreeNode<Integer> mixed = BST.build(4, 2, 6, 1, 3, 5, 7);\n        System.out.println(TreeShow.shape(sorted));\n        System.out.println(TreeShow.shape(mixed));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -37343,6 +38078,71 @@ window.COURSE = {
      ],
      "answer": 2,
      "explain": "Sorted insertion makes a chain of height 999, so the search walks every node: O(n). A balanced tree would need about 10."
+    },
+    {
+     "type": "quiz",
+     "id": "bst-property",
+     "question": "What is the binary search tree rule?",
+     "choices": [
+      "Every parent is larger than both its children",
+      "At every node, everything in the left subtree is smaller than the node and everything in the right subtree is larger",
+      "The tree is complete",
+      "Left children are even and right children are odd"
+     ],
+     "answer": 1,
+     "explain": "The rule applies at every node, not just the root. \"Parent larger than both children\" is the heap rule from unit 25."
+    },
+    {
+     "type": "quiz",
+     "id": "bst-where-5",
+     "question": "A BST has root 8, with left child 3, whose children are 1 and 6. Where does 5 go when it's inserted?",
+     "choices": [
+      "As the left child of 6",
+      "As the right child of 3",
+      "As the right child of 1",
+      "As the right child of 8"
+     ],
+     "answer": 0,
+     "explain": "5 &lt; 8, so left to 3. 5 &gt; 3, so right to 6. 5 &lt; 6, and 6 has no left child, so that's the spot."
+    },
+    {
+     "type": "quiz",
+     "id": "bst-duplicate",
+     "question": "In this course's BST, what happens when you insert a value that's already in the tree?",
+     "choices": [
+      "It goes to the left of the equal value",
+      "It goes to the right of the equal value",
+      "It replaces the root",
+      "Nothing is added: duplicates are avoided"
+     ],
+     "answer": 3,
+     "explain": "The insert only moves left on less-than and right on greater-than. On an equal value it does neither."
+    },
+    {
+     "type": "quiz",
+     "id": "bst-search-cost",
+     "question": "What is the big O of searching a <strong>balanced</strong> binary search tree of n values, and why?",
+     "choices": [
+      "O(n): every node is visited",
+      "O(1): the value's position is computed",
+      "O(log n): each comparison discards one whole subtree, so the search follows a single path down",
+      "O(n\u00b2)"
+     ],
+     "answer": 2,
+     "explain": "It's the same idea as binary search on a sorted array. On a tree that has degenerated into a chain, the path is n long and the search is O(n)."
+    },
+    {
+     "type": "quiz",
+     "id": "bst-inorder",
+     "question": "What does an inorder traversal of a binary search tree produce?",
+     "choices": [
+      "The values in the order they were inserted",
+      "The values in sorted order",
+      "The root first",
+      "The leaves first"
+     ],
+     "answer": 1,
+     "explain": "Left subtree (smaller), node, right subtree (larger), at every node. Your slides call this great fodder for exam questions."
     },
     {
      "type": "h",
@@ -37922,11 +38722,11 @@ window.COURSE = {
      "files": [
       [
        "Walk.java",
-       "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class Walk {\n    public static String preorder(GTreeNode node) {\n        String result = node.getName() + \" \";\n        for (GTreeNode child : node.getChildren()) {\n            result += preorder(child);\n        }\n        return result;\n    }\n\n    public static String postorder(GTreeNode node) {\n        String result = \"\";\n        for (GTreeNode child : node.getChildren()) {\n            result += postorder(child);\n        }\n        return result + node.getName() + \" \";\n    }\n\n    public static String levelOrder(GTreeNode root) {\n        String result = \"\";\n        Queue<GTreeNode> toVisit = new ArrayDeque<>();\n        toVisit.add(root);\n        while (!toVisit.isEmpty()) {\n            GTreeNode node = toVisit.remove();\n            result += node.getName() + \" \";\n            for (GTreeNode child : node.getChildren()) {\n                toVisit.add(child);\n            }\n        }\n        return result;\n    }\n\n    public static int size(GTreeNode node) {\n        int count = 1;\n        for (GTreeNode child : node.getChildren()) {\n            count += size(child);\n        }\n        return count;\n    }\n\n    public static int height(GTreeNode node) {\n        int tallest = -1;\n        for (GTreeNode child : node.getChildren()) {\n            tallest = Math.max(tallest, height(child));\n        }\n        return tallest + 1;\n    }\n\n    // Preorder with indentation: a folder listing.\n    public static void list(GTreeNode node, int depth) {\n        System.out.println(\"  \".repeat(depth) + node.getName());\n        for (GTreeNode child : node.getChildren()) {\n            list(child, depth + 1);\n        }\n    }\n}\n"
+       "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class Walk {\n    // The node first, then each child's subtree in turn.\n    public static String preorder(GTreeNode node) {\n        String result = node.getName() + \" \";\n        for (GTreeNode child : node.getChildren()) {\n            result += preorder(child);\n        }\n        return result;\n    }\n\n    // Every child's subtree first, then the node.\n    public static String postorder(GTreeNode node) {\n        String result = \"\";\n        for (GTreeNode child : node.getChildren()) {\n            result += postorder(child);\n        }\n        return result + node.getName() + \" \";\n    }\n\n    // A queue hands the nodes back in the order they were found: level by level.\n    public static String levelOrder(GTreeNode root) {\n        String result = \"\";\n        Queue<GTreeNode> toVisit = new ArrayDeque<>();\n        toVisit.add(root);\n        while (!toVisit.isEmpty()) {\n            GTreeNode node = toVisit.remove();\n            result += node.getName() + \" \";\n            for (GTreeNode child : node.getChildren()) {\n                toVisit.add(child);\n            }\n        }\n        return result;\n    }\n\n    public static int size(GTreeNode node) {\n        int count = 1;\n        for (GTreeNode child : node.getChildren()) {\n            count += size(child);\n        }\n        return count;\n    }\n\n    public static int height(GTreeNode node) {\n        // A leaf has no children, so tallest stays -1 and its height comes out as 0.\n        int tallest = -1;\n        for (GTreeNode child : node.getChildren()) {\n            tallest = Math.max(tallest, height(child));\n        }\n        return tallest + 1;\n    }\n\n    // Preorder with indentation: a folder listing.\n    public static void list(GTreeNode node, int depth) {\n        System.out.println(\"  \".repeat(depth) + node.getName());\n        for (GTreeNode child : node.getChildren()) {\n            list(child, depth + 1);\n        }\n    }\n}\n"
       ],
       [
        "Folders.java",
-       "public class Folders {\n    public static void main(String[] args) {\n        GTreeNode root = new GTreeNode(\"home\");\n        GTreeNode docs = root.addChild(\"docs\");\n        GTreeNode pics = root.addChild(\"pics\");\n        root.addChild(\"todo\");\n        docs.addChild(\"cv\");\n        GTreeNode school = docs.addChild(\"school\");\n        school.addChild(\"essay\");\n        school.addChild(\"notes\");\n        pics.addChild(\"cat\");\n        System.out.println(GShow.shape(root));\n        System.out.println(Walk.preorder(root).trim());\n        System.out.println(Walk.postorder(root).trim());\n        System.out.println(Walk.levelOrder(root).trim());\n        System.out.println(\"size \" + Walk.size(root) + \", height \" + Walk.height(root));\n        System.out.println(\"children of docs: \" + docs.getChildren().size());\n        Walk.list(root, 0);\n    }\n}\n"
+       "public class Folders {\n    public static void main(String[] args) {\n        GTreeNode root = new GTreeNode(\"home\");\n        // addChild makes a new node under this one and returns it, so it can be given children of its own.\n        GTreeNode docs = root.addChild(\"docs\");\n        GTreeNode pics = root.addChild(\"pics\");\n        root.addChild(\"todo\");\n        docs.addChild(\"cv\");\n        GTreeNode school = docs.addChild(\"school\");\n        school.addChild(\"essay\");\n        school.addChild(\"notes\");\n        pics.addChild(\"cat\");\n        System.out.println(GShow.shape(root));\n        System.out.println(Walk.preorder(root).trim());\n        System.out.println(Walk.postorder(root).trim());\n        System.out.println(Walk.levelOrder(root).trim());\n        System.out.println(\"size \" + Walk.size(root) + \", height \" + Walk.height(root));\n        System.out.println(\"children of docs: \" + docs.getChildren().size());\n        Walk.list(root, 0);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -38158,6 +38958,58 @@ window.COURSE = {
      "explain": "Inorder means left subtree, node, right subtree. With three children, should the node go after the first or the second? There's no standard answer."
     },
     {
+     "type": "quiz",
+     "id": "gen-children-store",
+     "question": "How does a <code>GTreeNode</code> keep track of its children?",
+     "choices": [
+      "In <code>left</code> and <code>right</code> fields",
+      "In a single <code>next</code> field",
+      "In an <code>ArrayList</code> of nodes, so it can have any number",
+      "In a fixed array of size 2"
+     ],
+     "answer": 2,
+     "explain": "With no limit on the number of children, two named links aren't enough. The list keeps them in the order they were added."
+    },
+    {
+     "type": "quiz",
+     "id": "gen-pre-def",
+     "question": "What is a preorder traversal of a general tree?",
+     "choices": [
+      "The node first, then each child's whole subtree in turn",
+      "Every child's subtree first, then the node",
+      "The left half, the node, then the right half",
+      "All leaves first"
+     ],
+     "answer": 0,
+     "explain": "The same idea as in a binary tree, with a loop over the children in place of the two recursive calls."
+    },
+    {
+     "type": "quiz",
+     "id": "gen-height",
+     "question": "How is the height of a general tree worked out recursively?",
+     "choices": [
+      "Count the children of the root",
+      "Add up the heights of all the children",
+      "It's always the number of nodes minus 1",
+      "One more than the height of its tallest child; a leaf has height 0"
+     ],
+     "answer": 3,
+     "explain": "Only the tallest subtree matters, exactly as with <code>Math.max</code> over the left and right subtrees of a binary tree."
+    },
+    {
+     "type": "quiz",
+     "id": "gen-folder-total",
+     "question": "A folder's total size is its own files plus the totals of its subfolders. Which traversal order does that calculation follow?",
+     "choices": [
+      "Preorder",
+      "Postorder: each subfolder's total has to be known before the folder's own can be finished",
+      "Level order",
+      "Inorder"
+     ],
+     "answer": 1,
+     "explain": "Results that are built up from the children are postorder jobs. Printing an indented folder listing, where the folder comes before its contents, is preorder."
+    },
+    {
      "type": "h",
      "html": "Write it yourself"
     },
@@ -38333,7 +39185,7 @@ window.COURSE = {
      "files": [
       [
        "Balance.java",
-       "public class Balance {\n    public static int height(TreeNode<Integer> node) {\n        if (node == null) {\n            return -1;\n        }\n        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));\n    }\n\n    // Balanced: at every node, the two subtrees' heights differ by at most 1.\n    public static boolean isBalanced(TreeNode<Integer> node) {\n        if (node == null) {\n            return true;\n        }\n        int difference = Math.abs(height(node.getLeft()) - height(node.getRight()));\n        return difference <= 1 && isBalanced(node.getLeft()) && isBalanced(node.getRight());\n    }\n}\n"
+       "public class Balance {\n    public static int height(TreeNode<Integer> node) {\n        if (node == null) {\n            return -1;\n        }\n        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));\n    }\n\n    // Balanced: at every node, the two subtrees' heights differ by at most 1.\n    public static boolean isBalanced(TreeNode<Integer> node) {\n        if (node == null) {\n            return true;\n        }\n        // The check at this node. The two recursive calls below then repeat it at every node underneath.\n        int difference = Math.abs(height(node.getLeft()) - height(node.getRight()));\n        return difference <= 1 && isBalanced(node.getLeft()) && isBalanced(node.getRight());\n    }\n}\n"
       ]
      ],
      "result": {
@@ -38350,7 +39202,7 @@ window.COURSE = {
      "files": [
       [
        "Examples.java",
-       "public class Examples {\n    public static void main(String[] args) {\n        TreeNode<Integer> a = new TreeNode<>(5);\n        a.setLeft(new TreeNode<>(3));\n        a.setRight(new TreeNode<>(8));\n        a.getLeft().setLeft(new TreeNode<>(1));\n        TreeNode<Integer> b = new TreeNode<>(5);\n        b.setLeft(new TreeNode<>(3));\n        b.setRight(new TreeNode<>(8));\n        b.getLeft().setLeft(new TreeNode<>(1));\n        b.getLeft().getLeft().setLeft(new TreeNode<>(0));\n        TreeNode<Integer> c = new TreeNode<>(5);\n        c.setLeft(new TreeNode<>(3));\n        c.getLeft().setLeft(new TreeNode<>(1));\n        System.out.println(TreeShow.shape(a) + \" \" + Balance.isBalanced(a));\n        System.out.println(TreeShow.shape(b) + \" \" + Balance.isBalanced(b));\n        System.out.println(TreeShow.shape(c) + \" \" + Balance.isBalanced(c));\n    }\n}\n"
+       "public class Examples {\n    public static void main(String[] args) {\n        // Three test trees: a is balanced, b is too deep on its left, and c is a chain.\n        TreeNode<Integer> a = new TreeNode<>(5);\n        a.setLeft(new TreeNode<>(3));\n        a.setRight(new TreeNode<>(8));\n        a.getLeft().setLeft(new TreeNode<>(1));\n        TreeNode<Integer> b = new TreeNode<>(5);\n        b.setLeft(new TreeNode<>(3));\n        b.setRight(new TreeNode<>(8));\n        b.getLeft().setLeft(new TreeNode<>(1));\n        b.getLeft().getLeft().setLeft(new TreeNode<>(0));\n        TreeNode<Integer> c = new TreeNode<>(5);\n        c.setLeft(new TreeNode<>(3));\n        c.getLeft().setLeft(new TreeNode<>(1));\n        System.out.println(TreeShow.shape(a) + \" \" + Balance.isBalanced(a));\n        System.out.println(TreeShow.shape(b) + \" \" + Balance.isBalanced(b));\n        System.out.println(TreeShow.shape(c) + \" \" + Balance.isBalanced(c));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -38542,6 +39394,45 @@ window.COURSE = {
      ],
      "answer": 2,
      "explain": "Sorted order in either direction makes a chain. Middle-first insertion builds a balanced tree. A plain BST never rebalances itself."
+    },
+    {
+     "type": "quiz",
+     "id": "bal-height-calc",
+     "question": "What is the height of the tree <code>5(3(1,),8)</code>: root 5, children 3 and 8, and 1 under 3?",
+     "choices": [
+      "1",
+      "3",
+      "2",
+      "4"
+     ],
+     "answer": 2,
+     "explain": "The longest path from the root is 5 to 3 to 1: two links. The height of a tree is one more than the height of its taller subtree."
+    },
+    {
+     "type": "quiz",
+     "id": "bal-path",
+     "question": "A balanced binary tree holds a million nodes. About how long is the longest path from the root to a leaf?",
+     "choices": [
+      "About 20 links",
+      "About 1,000 links",
+      "About 500,000 links",
+      "A million links"
+     ],
+     "answer": 0,
+     "explain": "log\u2082 of a million is about 20. Fewer hops means fewer trips to memory, which is why balance is worth the effort."
+    },
+    {
+     "type": "quiz",
+     "id": "bal-all-nodes",
+     "question": "Which operation is O(n) even on a perfectly balanced tree?",
+     "choices": [
+      "Following one path from the root to a leaf",
+      "Reading the root's element",
+      "Inserting into a binary search tree",
+      "A traversal, which visits every node"
+     ],
+     "answer": 3,
+     "explain": "Balance shortens paths. It can't shorten a job that has to look at all n nodes."
     },
     {
      "type": "h",
@@ -38810,7 +39701,7 @@ window.COURSE = {
      "files": [
       [
        "RemoveDemo.java",
-       "public class RemoveDemo {\n    public static void main(String[] args) {\n        System.out.println(TreeShow.shape(Remover.sample()));\n        System.out.println(TreeShow.shape(Remover.remove(Remover.sample(), 70)));\n        System.out.println(TreeShow.shape(Remover.removeLossy(Remover.sample(), 80)));\n        System.out.println(TreeShow.shape(Remover.remove(Remover.sample(), 80)));\n    }\n}\n"
+       "public class RemoveDemo {\n    public static void main(String[] args) {\n        System.out.println(TreeShow.shape(Remover.sample()));\n        System.out.println(TreeShow.shape(Remover.remove(Remover.sample(), 70)));  // a leaf: simply unlinked\n        System.out.println(TreeShow.shape(Remover.removeLossy(Remover.sample(), 80)));  // lossy: 70 and 90 are lost along with 80\n        System.out.println(TreeShow.shape(Remover.remove(Remover.sample(), 80)));  // promotion: 90 takes the place of 80\n    }\n}\n"
       ]
      ],
      "result": {
@@ -38980,6 +39871,58 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "Promote the descendant with the greater height. The right one is only chosen when the heights are equal."
+    },
+    {
+     "type": "quiz",
+     "id": "rem-leaf-how",
+     "question": "How is a leaf removed from a tree?",
+     "choices": [
+      "Its element is set to 0",
+      "Its parent sets the link that points to it to <code>null</code>",
+      "The leaf sets its own links to <code>null</code>",
+      "The whole tree is rebuilt"
+     ],
+     "answer": 1,
+     "explain": "Nothing hangs from a leaf, so unlinking it loses nothing. The change is made in the parent, which holds the link."
+    },
+    {
+     "type": "quiz",
+     "id": "rem-one-child",
+     "question": "A node with exactly one child is removed. What takes its place?",
+     "choices": [
+      "Nothing: the child is lost",
+      "The root",
+      "Its one child, with everything below that child still attached",
+      "A new empty node"
+     ],
+     "answer": 2,
+     "explain": "With only one descendant to choose from, it's promoted, and the parent links straight to it."
+    },
+    {
+     "type": "quiz",
+     "id": "rem-from-above",
+     "question": "Why does the removal code work from the node <strong>above</strong> the one being removed?",
+     "choices": [
+      "Because the link that must change belongs to the parent: a node can't re-point the reference that leads to itself",
+      "Because the parent holds the largest value",
+      "Because the node below is always <code>null</code>",
+      "It doesn't have to"
+     ],
+     "answer": 0,
+     "explain": "In the code, each call returns the root of what's left of its subtree, and the caller, one level up, stores that in its own link."
+    },
+    {
+     "type": "quiz",
+     "id": "rem-guarantee",
+     "question": "Does promoting the taller child guarantee the tree is balanced after a removal?",
+     "choices": [
+      "Yes, always",
+      "Yes, but only in a binary search tree",
+      "It guarantees the tree is complete",
+      "No: it keeps every value and usually keeps the heights close, but a removal can still leave the tree unbalanced"
+     ],
+     "answer": 3,
+     "explain": "Removing the root of the lesson's example tree took it from height 2 to height 3. Staying balanced through removals takes extra work, such as rebuilding."
     },
     {
      "type": "h",
@@ -39652,6 +40595,58 @@ window.COURSE = {
      "caption": "Heap order holds, but there's a gap."
     },
     {
+     "type": "quiz",
+     "id": "heap-two-rules",
+     "question": "What are the two requirements of a max heap?",
+     "choices": [
+      "Sorted left to right, and balanced",
+      "Every parent is at least as large as its children, and the tree is complete",
+      "Every node has two children, and the root is the smallest value",
+      "Smaller values on the left, larger on the right"
+     ],
+     "answer": 1,
+     "explain": "Heap order and completeness. Smaller-left, larger-right is the binary search tree rule."
+    },
+    {
+     "type": "quiz",
+     "id": "heap-largest",
+     "question": "Where is the largest value in a max heap?",
+     "choices": [
+      "At the root",
+      "At the last leaf",
+      "At the rightmost node",
+      "It could be anywhere"
+     ],
+     "answer": 0,
+     "explain": "Every parent is at least as large as its children, so following parents upwards the values never get smaller."
+    },
+    {
+     "type": "quiz",
+     "id": "heap-which-array",
+     "question": "Each array stores a tree level by level. Which one is a valid max heap?",
+     "choices": [
+      "<code>[9, 5, 8, 1, 6]</code>",
+      "<code>[5, 9, 8]</code>",
+      "<code>[9, 7, 8, 1, 6]</code>",
+      "<code>[9, 8, 7, 10]</code>"
+     ],
+     "answer": 2,
+     "explain": "In <code>[9, 7, 8, 1, 6]</code>, 9 is above 7 and 8, and 7 is above 1 and 6. In the first array 6 sits under 5; in the second 9 sits under 5; in the last 10 sits under 8."
+    },
+    {
+     "type": "quiz",
+     "id": "heap-search",
+     "question": "How quickly can you find an arbitrary value, say 50, in a max heap of n values?",
+     "choices": [
+      "O(1)",
+      "O(log n), like a binary search tree",
+      "It can't be found",
+      "O(n): heap order doesn't say whether to go left or right, so you may have to look everywhere"
+     ],
+     "answer": 3,
+     "explain": "A heap is built to hand over its largest value quickly, not to be searched."
+    },
+    {
      "type": "h",
      "html": "Write it yourself"
     },
@@ -39820,7 +40815,7 @@ window.COURSE = {
      "files": [
       [
        "Family.java",
-       "public class Family {\n    public static int parent(int i) {\n        return (i - 1) / 2;\n    }\n\n    public static int left(int i) {\n        return 2 * i + 1;\n    }\n\n    public static int right(int i) {\n        return 2 * i + 2;\n    }\n\n    public static void main(String[] args) {\n        int[] heap = {90, 70, 80, 20, 60, 50, 10};\n        System.out.println(HeapTools.show(heap));\n        for (int i = 0; i < heap.length; i++) {\n            String line = \"index \" + i + \" (\" + heap[i] + \"):\";\n            if (i > 0) {\n                line += \" parent \" + heap[parent(i)];\n            }\n            if (left(i) < heap.length) {\n                line += \" left \" + heap[left(i)];\n            }\n            if (right(i) < heap.length) {\n                line += \" right \" + heap[right(i)];\n            }\n            System.out.println(line);\n        }\n    }\n}\n"
+       "public class Family {\n    // The three index formulas. Integer division rounds down, so both children of a node get the same parent.\n    public static int parent(int i) {\n        return (i - 1) / 2;\n    }\n\n    public static int left(int i) {\n        return 2 * i + 1;\n    }\n\n    public static int right(int i) {\n        return 2 * i + 2;\n    }\n\n    public static void main(String[] args) {\n        int[] heap = {90, 70, 80, 20, 60, 50, 10};\n        System.out.println(HeapTools.show(heap));\n        for (int i = 0; i < heap.length; i++) {\n            String line = \"index \" + i + \" (\" + heap[i] + \"):\";\n            if (i > 0) {\n                line += \" parent \" + heap[parent(i)];\n            }\n            // An index past the end of the array means that child doesn't exist.\n            if (left(i) < heap.length) {\n                line += \" left \" + heap[left(i)];\n            }\n            if (right(i) < heap.length) {\n                line += \" right \" + heap[right(i)];\n            }\n            System.out.println(line);\n        }\n    }\n}\n"
       ]
      ],
      "result": {
@@ -40009,6 +41004,58 @@ window.COURSE = {
      ],
      "answer": 0,
      "explain": "The next free spot is index <code>size</code>, 10. Its parent is (10 \u2212 1) / 2 = 4."
+    },
+    {
+     "type": "quiz",
+     "id": "harr-children-of",
+     "question": "In a heap stored from index 0, where are the children of the node at index 3?",
+     "choices": [
+      "Indexes 4 and 5",
+      "Indexes 7 and 8",
+      "Indexes 6 and 7",
+      "Indexes 5 and 6"
+     ],
+     "answer": 1,
+     "explain": "2 \u00d7 3 + 1 = 7 and 2 \u00d7 3 + 2 = 8."
+    },
+    {
+     "type": "quiz",
+     "id": "harr-parent-of",
+     "question": "Where is the parent of the node at index 8?",
+     "choices": [
+      "Index 4",
+      "Index 2",
+      "Index 3",
+      "Index 7"
+     ],
+     "answer": 2,
+     "explain": "(8 \u2212 1) / 2 is 3 in integer division. Index 7 has the same parent: 6 / 2 = 3."
+    },
+    {
+     "type": "quiz",
+     "id": "harr-read",
+     "question": "The heap is <code>[90, 70, 80, 20, 60]</code>. Which values are the children of 70?",
+     "choices": [
+      "20 and 60",
+      "80 and 20",
+      "90 and 80",
+      "It has none"
+     ],
+     "answer": 0,
+     "explain": "70 is at index 1, so its children are at indexes 3 and 4."
+    },
+    {
+     "type": "quiz",
+     "id": "harr-why-array",
+     "question": "Why can a heap be stored in an array with no wasted slots?",
+     "choices": [
+      "Because it's sorted",
+      "Because heaps are small",
+      "Because every value is unique",
+      "Because it's complete: listed level by level, there are no gaps"
+     ],
+     "answer": 3,
+     "explain": "Completeness means each level is full before the next begins, and the last level fills from the left."
     },
     {
      "type": "h",
@@ -40427,7 +41474,7 @@ window.COURSE = {
      "files": [
       [
        "InsertSteps.java",
-       "public class InsertSteps {\n    // Shows each step of one insertion: place the value at the end, then swap it up.\n    public static void insertShowingSteps(int[] heap, int size, int value) {\n        heap[size] = value;\n        int i = size;\n        size++;\n        System.out.println(show(heap, size));\n        while (i > 0 && heap[i] > heap[(i - 1) / 2]) {\n            int parent = (i - 1) / 2;\n            int saved = heap[i];\n            heap[i] = heap[parent];\n            heap[parent] = saved;\n            i = parent;\n            System.out.println(show(heap, size));\n        }\n    }\n\n    public static String show(int[] a, int size) {\n        String result = \"heap [\";\n        for (int i = 0; i < size; i++) {\n            result += (i > 0 ? \", \" : \"\") + a[i];\n        }\n        return result + \"]\";\n    }\n\n    public static void main(String[] args) {\n        int[] heap = new int[10];\n        int[] start = {90, 70, 80, 20, 60, 50, 10};\n        for (int i = 0; i < start.length; i++) {\n            heap[i] = start[i];\n        }\n        insertShowingSteps(heap, 7, 85);\n    }\n}\n"
+       "public class InsertSteps {\n    // Shows each step of one insertion: place the value at the end, then swap it up.\n    public static void insertShowingSteps(int[] heap, int size, int value) {\n        heap[size] = value;\n        int i = size;\n        size++;\n        System.out.println(show(heap, size));\n        // Keep swapping with the parent while the new value is bigger. Stop on reaching the root (i == 0).\n        while (i > 0 && heap[i] > heap[(i - 1) / 2]) {\n            int parent = (i - 1) / 2;\n            int saved = heap[i];\n            heap[i] = heap[parent];\n            heap[parent] = saved;\n            i = parent;\n            System.out.println(show(heap, size));\n        }\n    }\n\n    public static String show(int[] a, int size) {\n        String result = \"heap [\";\n        for (int i = 0; i < size; i++) {\n            result += (i > 0 ? \", \" : \"\") + a[i];\n        }\n        return result + \"]\";\n    }\n\n    public static void main(String[] args) {\n        int[] heap = new int[10];\n        int[] start = {90, 70, 80, 20, 60, 50, 10};\n        for (int i = 0; i < start.length; i++) {\n            heap[i] = start[i];\n        }\n        insertShowingSteps(heap, 7, 85);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -40492,7 +41539,7 @@ window.COURSE = {
      "files": [
       [
        "Inserts.java",
-       "public class Inserts {\n    public static void main(String[] args) {\n        MaxHeap h = new MaxHeap();\n        for (int v : new int[] {40, 70, 20, 90, 60}) {\n            h.insert(v);\n            System.out.println(h);\n        }\n    }\n}\n"
+       "public class Inserts {\n    public static void main(String[] args) {\n        MaxHeap h = new MaxHeap();\n        for (int v : new int[] {40, 70, 20, 90, 60}) {\n            // The heap is printed after each insert. Whatever order the values arrive in, the largest so far is at index 0.\n            h.insert(v);\n            System.out.println(h);\n        }\n    }\n}\n"
       ]
      ],
      "result": {
@@ -40594,6 +41641,58 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "At most one swap per level, and a complete tree with 1,000 nodes has height \u230alog\u2082 1000\u230b = 9. So 9 swaps at most: O(log n)."
+    },
+    {
+     "type": "quiz",
+     "id": "hins-where-first",
+     "question": "Where does a new value go first when it's inserted into a heap?",
+     "choices": [
+      "At the root",
+      "In the next free spot at the end: index <code>size</code> of the array",
+      "Wherever it fits in sorted order",
+      "Under the smallest leaf"
+     ],
+     "answer": 1,
+     "explain": "Insert first: that's the only place that keeps the tree complete. Heapify later: then repair the heap order."
+    },
+    {
+     "type": "quiz",
+     "id": "hins-stop",
+     "question": "When does heapify up stop?",
+     "choices": [
+      "After exactly one swap",
+      "When the value reaches a leaf",
+      "When the value is no bigger than its parent, or it has reached the root",
+      "When the array is full"
+     ],
+     "answer": 2,
+     "explain": "Each swap moves the value up one level. Once its parent is at least as large, heap order holds again."
+    },
+    {
+     "type": "quiz",
+     "id": "hins-small",
+     "question": "The max heap <code>[50, 30, 40]</code> gets a new value, 45. What is the array afterwards?",
+     "choices": [
+      "<code>[50, 45, 40, 30]</code>",
+      "<code>[50, 30, 40, 45]</code>",
+      "<code>[45, 50, 40, 30]</code>",
+      "<code>[50, 40, 45, 30]</code>"
+     ],
+     "answer": 0,
+     "explain": "45 goes in at index 3, under 30. It's bigger than 30, so they swap. Its new parent is 50, which is bigger, so it stops."
+    },
+    {
+     "type": "quiz",
+     "id": "hins-cost",
+     "question": "Why is inserting into a heap of n values O(log n)?",
+     "choices": [
+      "Because the array is searched",
+      "Because every value is moved",
+      "Because the heap is sorted afterwards",
+      "Because the new value can only move up one path, and a complete tree's height is about log\u2082 n"
+     ],
+     "answer": 3,
+     "explain": "At most one swap per level, and there are only about log\u2082 n levels."
     },
     {
      "type": "h",
@@ -40733,7 +41832,7 @@ window.COURSE = {
      "files": [
       [
        "RemoveSteps.java",
-       "public class RemoveSteps {\n    public static String show(int[] a, int size) {\n        String result = \"heap [\";\n        for (int i = 0; i < size; i++) {\n            result += (i > 0 ? \", \" : \"\") + a[i];\n        }\n        return result + \"]\";\n    }\n\n    public static void main(String[] args) {\n        int[] heap = {90, 85, 80, 70, 60, 50, 10, 20};\n        int size = 8;\n        int max = heap[0];\n        size--;\n        heap[0] = heap[size];\n        System.out.println(show(heap, size));\n        int i = 0;\n        while (true) {\n            int left = 2 * i + 1;\n            int right = 2 * i + 2;\n            int largest = i;\n            if (left < size && heap[left] > heap[largest]) {\n                largest = left;\n            }\n            if (right < size && heap[right] > heap[largest]) {\n                largest = right;\n            }\n            if (largest == i) {\n                break;\n            }\n            int saved = heap[i];\n            heap[i] = heap[largest];\n            heap[largest] = saved;\n            i = largest;\n            System.out.println(show(heap, size));\n        }\n        System.out.println(\"removed \" + max);\n    }\n}\n"
+       "public class RemoveSteps {\n    public static String show(int[] a, int size) {\n        String result = \"heap [\";\n        for (int i = 0; i < size; i++) {\n            result += (i > 0 ? \", \" : \"\") + a[i];\n        }\n        return result + \"]\";\n    }\n\n    public static void main(String[] args) {\n        int[] heap = {90, 85, 80, 70, 60, 50, 10, 20};\n        int size = 8;\n        // The root is the value to remove. The last value takes its place, and the heap gets one shorter.\n        int max = heap[0];\n        size--;\n        heap[0] = heap[size];\n        System.out.println(show(heap, size));\n        int i = 0;\n        while (true) {\n            int left = 2 * i + 1;\n            int right = 2 * i + 2;\n            // Find the largest of this node and its (up to two) children.\n            int largest = i;\n            if (left < size && heap[left] > heap[largest]) {\n                largest = left;\n            }\n            if (right < size && heap[right] > heap[largest]) {\n                largest = right;\n            }\n            // Neither child is bigger, so heap order is restored.\n            if (largest == i) {\n                break;\n            }\n            int saved = heap[i];\n            heap[i] = heap[largest];\n            heap[largest] = saved;\n            i = largest;\n            System.out.println(show(heap, size));\n        }\n        System.out.println(\"removed \" + max);\n    }\n}\n"
       ]
      ],
      "result": {
@@ -40777,7 +41876,7 @@ window.COURSE = {
      "files": [
       [
        "Drain.java",
-       "public class Drain {\n    public static void main(String[] args) {\n        MaxHeap h = new MaxHeap();\n        for (int v : new int[] {40, 70, 20, 90, 60, 30}) {\n            h.insert(v);\n        }\n        String out = \"\";\n        while (!h.isEmpty()) {\n            out += h.removeMax() + \" \";\n        }\n        System.out.println(out.trim());\n        h.removeMax();\n    }\n}\n"
+       "public class Drain {\n    public static void main(String[] args) {\n        MaxHeap h = new MaxHeap();\n        for (int v : new int[] {40, 70, 20, 90, 60, 30}) {\n            h.insert(v);\n        }\n        String out = \"\";\n        while (!h.isEmpty()) {\n            out += h.removeMax() + \" \";  // each call removes the largest value that is left\n        }\n        System.out.println(out.trim());\n        h.removeMax();  // the heap is empty now, so this throws EmptyCollectionException\n    }\n}\n"
       ]
      ],
      "result": {
@@ -40852,7 +41951,7 @@ window.COURSE = {
      "files": [
       [
        "JavaHeap.java",
-       "import java.util.PriorityQueue;\n\npublic class JavaHeap {\n    public static void main(String[] args) {\n        PriorityQueue<Integer> pq = new PriorityQueue<>();\n        for (int v : new int[] {40, 70, 20, 90, 60}) {\n            pq.add(v);\n        }\n        System.out.println(pq.peek());\n        String out = \"\";\n        while (!pq.isEmpty()) {\n            out += pq.poll() + \" \";\n        }\n        System.out.println(out.trim());\n    }\n}\n"
+       "import java.util.PriorityQueue;\n\npublic class JavaHeap {\n    public static void main(String[] args) {\n        // Java's PriorityQueue is a min heap: peek and poll give the smallest value, not the largest.\n        PriorityQueue<Integer> pq = new PriorityQueue<>();\n        for (int v : new int[] {40, 70, 20, 90, 60}) {\n            pq.add(v);\n        }\n        System.out.println(pq.peek());\n        String out = \"\";\n        while (!pq.isEmpty()) {\n            out += pq.poll() + \" \";\n        }\n        System.out.println(out.trim());\n    }\n}\n"
       ]
      ],
      "result": {
@@ -41012,6 +42111,71 @@ window.COURSE = {
       "stdout": "80 70 75 50 40 60 10\n80 50 70 10 40 60"
      },
      "explain": "Find the larger child (comparing against <code>largest</code>), swap if it beats the parent, and continue from the child's index."
+    },
+    {
+     "type": "quiz",
+     "id": "hrem-only-root",
+     "question": "Which value can be removed from a heap?",
+     "choices": [
+      "Any value",
+      "Only the last one",
+      "Only the root",
+      "Only a leaf"
+     ],
+     "answer": 2,
+     "explain": "A heap exists to hand out its largest value. As the exam guide puts it, heap removal doesn't take place anywhere else."
+    },
+    {
+     "type": "quiz",
+     "id": "hrem-what-moves",
+     "question": "After the root is taken out, which value is moved into its place?",
+     "choices": [
+      "The last value in the heap",
+      "The larger child",
+      "The smaller child",
+      "A zero"
+     ],
+     "answer": 0,
+     "explain": "Removing the last node is the only removal that keeps the tree complete, so its value goes to the root, and heapify down repairs the order."
+    },
+    {
+     "type": "quiz",
+     "id": "hrem-which-child",
+     "question": "During heapify down, which child does an out-of-place value swap with?",
+     "choices": [
+      "Always the left child",
+      "Always the right child",
+      "The smaller child",
+      "The larger child"
+     ],
+     "answer": 3,
+     "explain": "Whichever value moves up becomes the parent of the other child, so it has to be the larger of the two."
+    },
+    {
+     "type": "quiz",
+     "id": "hrem-small",
+     "question": "The max heap <code>[50, 45, 40, 30]</code> has its root removed. What is the array afterwards?",
+     "choices": [
+      "<code>[45, 40, 30]</code>",
+      "<code>[45, 30, 40]</code>",
+      "<code>[30, 45, 40]</code>",
+      "<code>[40, 45, 30]</code>"
+     ],
+     "answer": 1,
+     "explain": "30, the last value, moves to the root: <code>[30, 45, 40]</code>. It then swaps with its larger child, 45."
+    },
+    {
+     "type": "quiz",
+     "id": "hrem-pq",
+     "question": "<code>pq</code> is a Java <code>PriorityQueue&lt;Integer&gt;</code> holding 40, 70 and 20. What does <code>pq.poll()</code> return?",
+     "choices": [
+      "70",
+      "40",
+      "20",
+      "<code>null</code>"
+     ],
+     "answer": 2,
+     "explain": "Java's <code>PriorityQueue</code> is a min heap: the smallest value comes out first."
     },
     {
      "type": "h",
@@ -41541,7 +42705,7 @@ window.COURSE = {
      "files": [
       [
        "CodeTree.java",
-       "public class CodeTree {\n    public static void main(String[] args) {\n        HuffNode root = Huffman.build(\"abracadabra\");\n        System.out.println(Huffman.shape(root));\n        Huffman.printCodes(root, \"\");\n    }\n}\n"
+       "public class CodeTree {\n    public static void main(String[] args) {\n        HuffNode root = Huffman.build(\"abracadabra\");\n        System.out.println(Huffman.shape(root));\n        // Each code is the path from the root to that letter's leaf: 0 for every left turn, 1 for every right turn.\n        Huffman.printCodes(root, \"\");\n    }\n}\n"
       ]
      ],
      "result": {
@@ -41567,7 +42731,7 @@ window.COURSE = {
      "files": [
       [
        "Bits.java",
-       "public class Bits {\n    public static void main(String[] args) {\n        String text = \"abracadabra\";\n        HuffNode root = Huffman.build(text);\n        String encoded = \"01101110100010101101110\";\n        System.out.println(\"fixed 8-bit: \" + text.length() * 8 + \" bits\");\n        System.out.println(\"fixed 3-bit: \" + text.length() * 3 + \" bits\");\n        System.out.println(\"Huffman:     \" + encoded.length() + \" bits\");\n        System.out.println(Huffman.decode(root, encoded));\n    }\n}\n"
+       "public class Bits {\n    public static void main(String[] args) {\n        String text = \"abracadabra\";\n        HuffNode root = Huffman.build(text);\n        String encoded = \"01101110100010101101110\";\n        System.out.println(\"fixed 8-bit: \" + text.length() * 8 + \" bits\");\n        System.out.println(\"fixed 3-bit: \" + text.length() * 3 + \" bits\");\n        System.out.println(\"Huffman:     \" + encoded.length() + \" bits\");\n        // Decoding follows the bits down from the root. Each time a leaf is reached, its letter is written and the walk starts again.\n        System.out.println(Huffman.decode(root, encoded));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -41637,6 +42801,58 @@ window.COURSE = {
      ],
      "answer": 1,
      "explain": "The code is the path from the root, one bit per edge, so its length is the leaf's depth. Common characters should be shallow."
+    },
+    {
+     "type": "quiz",
+     "id": "huff-why-short",
+     "question": "Why does a variable-length code give common characters the shortest codes?",
+     "choices": [
+      "So the message as a whole takes fewer bits",
+      "So common characters are easier to read",
+      "Because short codes are required for vowels",
+      "It makes no difference to the size"
+     ],
+     "answer": 0,
+     "explain": "A character that appears a thousand times saves a thousand bits for every bit shaved off its code."
+    },
+    {
+     "type": "quiz",
+     "id": "huff-read-code",
+     "question": "How do you read a character's code from a code tree?",
+     "choices": [
+      "Count the leaves to its left",
+      "Add up the weights on the way",
+      "Read the values of the nodes above it",
+      "Follow the path from the root to its leaf: 0 for each left turn, 1 for each right turn"
+     ],
+     "answer": 3,
+     "explain": "A leaf near the root has a short path and so a short code."
+    },
+    {
+     "type": "quiz",
+     "id": "huff-leaves-only",
+     "question": "In a code tree, characters sit only at the leaves. Why does that matter?",
+     "choices": [
+      "It makes the tree complete",
+      "It guarantees that no character's code is the beginning of another's, so the bits can be decoded without separators",
+      "It sorts the characters",
+      "It doesn't matter"
+     ],
+     "answer": 1,
+     "explain": "That's the prefix rule. A path to a leaf never continues through another leaf."
+    },
+    {
+     "type": "quiz",
+     "id": "huff-fixed",
+     "question": "How many bits does an 11-character message take in a fixed 8-bit code?",
+     "choices": [
+      "11",
+      "19",
+      "88",
+      "8"
+     ],
+     "answer": 2,
+     "explain": "Every character costs 8 bits whatever it is: 11 \u00d7 8."
     },
     {
      "type": "h",
@@ -41814,7 +43030,7 @@ window.COURSE = {
      "files": [
       [
        "BuildSteps.java",
-       "import java.util.PriorityQueue;\n\npublic class BuildSteps {\n    public static void main(String[] args) {\n        String text = \"mississippi\";\n        int[] counts = Huffman.count(text);\n        PriorityQueue<HuffNode> pq = new PriorityQueue<>();\n        for (char c = 0; c < 128; c++) {\n            if (counts[c] > 0) {\n                pq.add(new HuffNode(c, counts[c]));\n            }\n        }\n        while (pq.size() > 1) {\n            HuffNode first = pq.poll();\n            HuffNode second = pq.poll();\n            HuffNode joined = new HuffNode(first, second);\n            System.out.println(\"join \" + Huffman.shape(first) + \" and \" + Huffman.shape(second) + \" into \" + joined.getWeight());\n            pq.add(joined);\n        }\n        HuffNode root = pq.poll();\n        System.out.println(Huffman.shape(root));\n        Huffman.printCodes(root, \"\");\n    }\n}\n"
+       "import java.util.PriorityQueue;\n\npublic class BuildSteps {\n    public static void main(String[] args) {\n        String text = \"mississippi\";\n        int[] counts = Huffman.count(text);\n        PriorityQueue<HuffNode> pq = new PriorityQueue<>();\n        // One single-node tree for each letter that appears, weighted by how often it appears.\n        for (char c = 0; c < 128; c++) {\n            if (counts[c] > 0) {\n                pq.add(new HuffNode(c, counts[c]));\n            }\n        }\n        // Repeatedly take out the two lightest trees and join them under a new node whose weight is their total.\n        while (pq.size() > 1) {\n            HuffNode first = pq.poll();\n            HuffNode second = pq.poll();\n            HuffNode joined = new HuffNode(first, second);\n            System.out.println(\"join \" + Huffman.shape(first) + \" and \" + Huffman.shape(second) + \" into \" + joined.getWeight());\n            pq.add(joined);\n        }\n        HuffNode root = pq.poll();\n        System.out.println(Huffman.shape(root));\n        Huffman.printCodes(root, \"\");\n    }\n}\n"
       ]
      ],
      "result": {
@@ -41953,6 +43169,58 @@ window.COURSE = {
      ],
      "result": null,
      "explain": "s 4 \u00d7 1 + i 4 \u00d7 2 + m 1 \u00d7 3 + p 2 \u00d7 3 = 4 + 8 + 3 + 6 = 21."
+    },
+    {
+     "type": "quiz",
+     "id": "huff-step",
+     "question": "What does each step of the Huffman algorithm do?",
+     "choices": [
+      "Removes the heaviest tree",
+      "Removes the two lightest trees, joins them under a new node, and puts the joined tree back",
+      "Sorts the characters alphabetically",
+      "Splits the heaviest tree in two"
+     ],
+     "answer": 1,
+     "explain": "The joined tree's weight is the sum of the two it was made from."
+    },
+    {
+     "type": "quiz",
+     "id": "huff-stop",
+     "question": "When does the algorithm stop?",
+     "choices": [
+      "When only one tree is left: that's the code tree",
+      "After one join",
+      "When every weight is equal",
+      "When the queue is empty"
+     ],
+     "answer": 0,
+     "explain": "Each join turns two trees into one, so n starting trees take n \u2212 1 joins."
+    },
+    {
+     "type": "quiz",
+     "id": "huff-deepest",
+     "question": "Which characters end up deepest in the tree, with the longest codes?",
+     "choices": [
+      "The most frequent",
+      "The first in the alphabet",
+      "The ones at the start of the text",
+      "The least frequent"
+     ],
+     "answer": 3,
+     "explain": "The lightest trees are joined first, so they sit under every later join."
+    },
+    {
+     "type": "quiz",
+     "id": "huff-pq-why",
+     "question": "Why does the algorithm keep its trees in a priority queue?",
+     "choices": [
+      "To keep them in alphabetical order",
+      "To store them in an array",
+      "Because it repeatedly needs the two lightest trees, and a priority queue (a min heap) hands those out in O(log n) each",
+      "Because trees can't be stored in a list"
+     ],
+     "answer": 2,
+     "explain": "This is the heap from units 25 and 26 doing a real job."
     },
     {
      "type": "h",

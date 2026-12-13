@@ -8,6 +8,7 @@ STEPS = """public class InsertSteps {
         int i = size;
         size++;
         System.out.println(show(heap, size));
+        // Keep swapping with the parent while the new value is bigger. Stop on reaching the root (i == 0).
         while (i > 0 && heap[i] > heap[(i - 1) / 2]) {
             int parent = (i - 1) / 2;
             int saved = heap[i];
@@ -39,6 +40,7 @@ STEPS = """public class InsertSteps {
 SEQ = main_class("Inserts", lines(
     'MaxHeap h = new MaxHeap();',
     'for (int v : new int[] {40, 70, 20, 90, 60}) {',
+    '    // The heap is printed after each insert. Whatever order the values arrive in, the largest so far is at index 0.',
     '    h.insert(v);',
     '    System.out.println(h);',
     '}'))
@@ -117,6 +119,26 @@ LESSON = {
          "choices": ["1", "About 10", "About 500", "1,000"],
          "answer": 1,
          "explain": "At most one swap per level, and a complete tree with 1,000 nodes has height ⌊log₂ 1000⌋ = 9. So 9 swaps at most: O(log n)."},
+        {"type": "quiz", "id": "hins-where-first",
+         "question": "Where does a new value go first when it's inserted into a heap?",
+         "choices": ["At the root", "In the next free spot at the end: index `size` of the array", "Wherever it fits in sorted order", "Under the smallest leaf"],
+         "answer": 1,
+         "explain": "Insert first: that's the only place that keeps the tree complete. Heapify later: then repair the heap order."},
+        {"type": "quiz", "id": "hins-stop",
+         "question": "When does heapify up stop?",
+         "choices": ["After exactly one swap", "When the value reaches a leaf", "When the value is no bigger than its parent, or it has reached the root", "When the array is full"],
+         "answer": 2,
+         "explain": "Each swap moves the value up one level. Once its parent is at least as large, heap order holds again."},
+        {"type": "quiz", "id": "hins-small",
+         "question": "The max heap `[50, 30, 40]` gets a new value, 45. What is the array afterwards?",
+         "choices": ["`[50, 45, 40, 30]`", "`[50, 30, 40, 45]`", "`[45, 50, 40, 30]`", "`[50, 40, 45, 30]`"],
+         "answer": 0,
+         "explain": "45 goes in at index 3, under 30. It's bigger than 30, so they swap. Its new parent is 50, which is bigger, so it stops."},
+        {"type": "quiz", "id": "hins-cost",
+         "question": "Why is inserting into a heap of n values O(log n)?",
+         "choices": ["Because the array is searched", "Because every value is moved", "Because the heap is sorted afterwards", "Because the new value can only move up one path, and a complete tree's height is about log₂ n"],
+         "answer": 3,
+         "explain": "At most one swap per level, and there are only about log₂ n levels."},
     ],
     "sources": [ALGS4_24, OPENDSA_HEAPS],
 }

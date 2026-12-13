@@ -2,10 +2,10 @@ from sources import ORDER_TUT, COMPARABLE_API, COMPARATOR_API, ARRAYS_API, COLLE
 
 SIGNS = """public class Signs {
     public static void main(String[] args) {
-        System.out.println("apple".compareTo("banana"));
-        System.out.println("pear".compareTo("pear"));
-        System.out.println(Integer.valueOf(9).compareTo(4));
-        System.out.println(Double.valueOf(2.5).compareTo(7.0));
+        System.out.println("apple".compareTo("banana"));  // negative: apple comes first
+        System.out.println("pear".compareTo("pear"));  // zero: they are equal
+        System.out.println(Integer.valueOf(9).compareTo(4));  // positive: 9 is greater
+        System.out.println(Double.valueOf(2.5).compareTo(7.0));  // negative: 2.5 is less
     }
 }
 """
@@ -25,9 +25,11 @@ public class SortWords {
     public static void main(String[] args) {
         String[] trees = {"pine", "fir", "hemlock", "oak", "spruce"};
 
+        // No comparator: the natural order of Strings, which is alphabetical.
         Arrays.sort(trees);
         System.out.println(Arrays.toString(trees));
 
+        // With a comparator: its compare method decides the order instead.
         Arrays.sort(trees, new ByLength());
         System.out.println(Arrays.toString(trees));
     }
@@ -38,6 +40,7 @@ LAMBDA = """import java.util.Arrays;
 public class Shorthand {
     public static void main(String[] args) {
         String[] trees = {"pine", "fir", "hemlock", "oak", "spruce"};
+        // The comparator written in place. The result is negative when a is the longer word, so longer words come first.
         Arrays.sort(trees, (a, b) -> b.length() - a.length());
         System.out.println(Arrays.toString(trees));
     }
@@ -54,6 +57,7 @@ public class Toolbox {
         System.out.println(Collections.max(scores) + " " + Collections.min(scores));
         System.out.println(Collections.frequency(scores, 75));
 
+        // binarySearch only works on a sorted list, so sort comes first.
         Collections.sort(scores);
         System.out.println(scores);
         System.out.println(Collections.binarySearch(scores, 60));
@@ -61,6 +65,7 @@ public class Toolbox {
         Collections.reverse(scores);
         System.out.println(scores);
 
+        // shuffle gives a random order, different on every run, so only the size is printed.
         Collections.shuffle(scores);
         System.out.println(scores.size());
 
@@ -83,6 +88,7 @@ public class ListWords {
         Collections.sort(towns);
         System.out.println(towns + " " + Collections.max(towns));
 
+        // The same methods with a comparator: order by length instead of alphabetically.
         Collections.sort(towns, new ByLength());
         System.out.println(towns + " " + Collections.max(towns, new ByLength()));
     }
@@ -204,6 +210,45 @@ LESSON = {
          "choices": ["Add a second `compareTo` method to `Runner`", "Write a `Comparator<Runner>` that compares names, and pass it to `Collections.sort`", "Change `compareTo` every time you need a different order", "It can't be done: a class has one order"],
          "answer": 1,
          "explain": "A class can have only one `compareTo`, its natural order. Any number of comparators can supply other orders without touching the class."},
+        {"type": "quiz", "id": "cmp-where",
+         "question": "What's the difference between `Comparable` and `Comparator`?",
+         "choices": ["`Comparable` is written inside the class being ordered (`compareTo`, one natural order); a `Comparator` is a separate object (`compare`), and you can have as many as you like", "They're two names for one interface", "`Comparator` is only for numbers", "`Comparable` needs two objects passed in; `Comparator` needs one"],
+         "answer": 0,
+         "explain": "`a.compareTo(b)` asks the object itself. `comparator.compare(a, b)` asks an outside judge."},
+        {"type": "quiz", "id": "cmp-natural",
+         "question": "`String[] words = {\"pine\", \"fir\", \"oak\"};` What does `Arrays.sort(words);` give, with no comparator?",
+         "choices": ["`[fir, oak, pine]`: alphabetical, the natural order of strings", "`[oak, fir, pine]`", "`[pine, fir, oak]`: unchanged", "A compile error: a comparator is required"],
+         "answer": 0,
+         "explain": "`String` implements `Comparable`, and its `compareTo` is alphabetical, so `sort` needs nothing more."},
+        {"type": "quiz", "id": "cmp-collections-class",
+         "question": "What is `Collections`, with an s?",
+         "choices": ["The interface at the top of the hierarchy", "Another name for `ArrayList`", "A class of static helper methods, such as `Collections.sort(list)` and `Collections.max(list)`", "An abstract class that lists extend"],
+         "answer": 2,
+         "explain": "`Collection` (no s) is the interface. `Collections` is a toolbox you call on the class itself, passing the collection in."},
+        {"type": "quiz", "id": "cmp-binary",
+         "question": "What does `Collections.binarySearch(list, key)` need in order to work?",
+         "choices": ["A `LinkedList`", "A list with no duplicates", "A list of strings", "A list that is already sorted"],
+         "answer": 3,
+         "explain": "Binary search halves the range it's looking in each time, which only makes sense when the values are in order."},
+        {"type": "predict", "id": "cmp-chain",
+         "prompt": "Three `Collections` methods in a row. What does this print?",
+         "files": {"Chain.java": """import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class Chain {
+    public static void main(String[] args) {
+        List<Integer> values = new ArrayList<>(List.of(3, 9, 1, 9));
+        Collections.sort(values);
+        Collections.reverse(values);
+        System.out.println(values + " " + Collections.frequency(values, 9) + " " + Collections.min(values));
+    }
+}
+"""},
+         "run": "Chain",
+         "choices": ["[1, 3, 9, 9] 2 1", "[9, 9, 3, 1] 2 1", "[9, 1, 9, 3] 2 1", "[9, 9, 3, 1] 9 3"],
+         "answer": 1,
+         "explain": "Sorting gives [1, 3, 9, 9]; reversing gives [9, 9, 3, 1]. The value 9 appears twice, and the smallest value is 1."},
     ],
     "sources": [ORDER_TUT, COMPARABLE_API, COMPARATOR_API, ARRAYS_API, COLLECTIONS_API, ALGO_TUT],
 }

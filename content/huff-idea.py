@@ -4,6 +4,7 @@ from ds_code import HUFF_FILES, HUFF_HIDE, main_class, lines
 DEMO = main_class("CodeTree", lines(
     'HuffNode root = Huffman.build("abracadabra");',
     'System.out.println(Huffman.shape(root));',
+    '// Each code is the path from the root to that letter\'s leaf: 0 for every left turn, 1 for every right turn.',
     'Huffman.printCodes(root, "");'))
 BITS = main_class("Bits", lines(
     'String text = "abracadabra";',
@@ -12,6 +13,7 @@ BITS = main_class("Bits", lines(
     'System.out.println("fixed 8-bit: " + text.length() * 8 + " bits");',
     'System.out.println("fixed 3-bit: " + text.length() * 3 + " bits");',
     'System.out.println("Huffman:     " + encoded.length() + " bits");',
+    '// Decoding follows the bits down from the root. Each time a leaf is reached, its letter is written and the walk starts again.',
     'System.out.println(Huffman.decode(root, encoded));'))
 DEC = main_class("Decode", lines(
     'HuffNode root = Huffman.build("abracadabra");',
@@ -68,6 +70,26 @@ LESSON = {
          "choices": ["Its position in the alphabet", "The depth of its leaf", "Its ASCII value", "The number of leaves in the tree"],
          "answer": 1,
          "explain": "The code is the path from the root, one bit per edge, so its length is the leaf's depth. Common characters should be shallow."},
+        {"type": "quiz", "id": "huff-why-short",
+         "question": "Why does a variable-length code give common characters the shortest codes?",
+         "choices": ["So the message as a whole takes fewer bits", "So common characters are easier to read", "Because short codes are required for vowels", "It makes no difference to the size"],
+         "answer": 0,
+         "explain": "A character that appears a thousand times saves a thousand bits for every bit shaved off its code."},
+        {"type": "quiz", "id": "huff-read-code",
+         "question": "How do you read a character's code from a code tree?",
+         "choices": ["Count the leaves to its left", "Add up the weights on the way", "Read the values of the nodes above it", "Follow the path from the root to its leaf: 0 for each left turn, 1 for each right turn"],
+         "answer": 3,
+         "explain": "A leaf near the root has a short path and so a short code."},
+        {"type": "quiz", "id": "huff-leaves-only",
+         "question": "In a code tree, characters sit only at the leaves. Why does that matter?",
+         "choices": ["It makes the tree complete", "It guarantees that no character's code is the beginning of another's, so the bits can be decoded without separators", "It sorts the characters", "It doesn't matter"],
+         "answer": 1,
+         "explain": "That's the prefix rule. A path to a leaf never continues through another leaf."},
+        {"type": "quiz", "id": "huff-fixed",
+         "question": "How many bits does an 11-character message take in a fixed 8-bit code?",
+         "choices": ["11", "19", "88", "8"],
+         "answer": 2,
+         "explain": "Every character costs 8 bits whatever it is: 11 × 8."},
     ],
     "sources": [ALGS4_55, OPENDSA_TRAV, PQ_API],
 }

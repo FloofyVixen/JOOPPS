@@ -4,11 +4,13 @@ from ds_code import (NODE, SAMPLE_FILES, SAMPLE_HIDE, SAMPLE_STATE, TREE_FILES, 
 
 COUNTDOWN = """public class Countdown {
     public static void countdown(int n) {
+        // Base case: the simplest input, answered without another call.
         if (n == 0) {
             System.out.println("liftoff");
             return;
         }
         System.out.println(n);
+        // Recursive case: do one step, then hand a smaller problem to the same method.
         countdown(n - 1);
     }
 
@@ -24,7 +26,7 @@ LISTREC = """public class ListRecursion {
         if (head == null) {
             return 0;
         }
-        return 1 + size(head.getNext());
+        return 1 + size(head.getNext());  // this node, plus the size of the rest of the list
     }
 
     public static int sum(Node head) {
@@ -45,9 +47,11 @@ LISTREC = """public class ListRecursion {
 """
 TREEREC = """public class TreeRecursion {
     public static int size(TreeNode<Integer> node) {
+        // Base case: an empty tree has no nodes.
         if (node == null) {
             return 0;
         }
+        // This node, plus everything in its left subtree, plus everything in its right subtree.
         return 1 + size(node.getLeft()) + size(node.getRight());
     }
 
@@ -63,6 +67,7 @@ TREEREC = """public class TreeRecursion {
         if (node == null) {
             return -1;
         }
+        // One edge down to whichever subtree is taller.
         return 1 + Math.max(height(node.getLeft()), height(node.getRight()));
     }
 
@@ -77,7 +82,7 @@ TREEREC = """public class TreeRecursion {
 NOBASE = """public class NoBase {
     // Meant to add n + (n - 1) + ... + 1, but nothing ever stops it.
     public static int sumTo(int n) {
-        return n + sumTo(n - 1);
+        return n + sumTo(n - 1);  // calls itself with 2, 1, 0, -1, -2 and so on, and never stops
     }
 
     public static void main(String[] args) {
@@ -130,6 +135,7 @@ MYST = """public class Mystery {
 
 INSIDE = main_class("Inside", lines(
     'TreeNode<Integer> root = Sample.build();',
+    '// The lecture\'s style: a node works these out about itself, so the call is root.height(), not height(root).',
     'System.out.println(root.height() + " " + root.isLeaf());',
     'TreeNode<Integer> ten = root.getRight();',
     'System.out.println(ten.height() + " " + ten.getRight().getLeft().isLeaf());',
@@ -223,6 +229,45 @@ LESSON = {
          "choices": ["14", "8", "62", "13"],
          "answer": 0,
          "explain": "Each call returns the biggest of its node's value and the results for its two subtrees, so `mystery` finds the largest value in the tree: 14."},
+        {"type": "quiz", "id": "rec-parts",
+         "question": "What two parts does every working recursive method need?",
+         "choices": ["A loop and a counter", "A base case that answers directly, and a recursive case that calls the method on a smaller problem", "Two parameters", "A `while` and a `return`"],
+         "answer": 1,
+         "explain": "The recursive case makes progress towards the base case. The base case is where the calls stop."},
+        {"type": "quiz", "id": "rec-no-base",
+         "question": "A recursive method has no base case. What happens when it runs?",
+         "choices": ["It keeps calling itself until the call stack is full, then stops with a `StackOverflowError`", "It returns 0", "It doesn't compile", "It runs forever without any error"],
+         "answer": 0,
+         "explain": "Every call waits for the next one to return, and each waiting call takes up room on the call stack."},
+        {"type": "quiz", "id": "rec-size-base",
+         "question": "In the recursive `size` for a tree, what does the base case return, and for which input?",
+         "choices": ["1, for a leaf", "−1, for an empty tree", "The root's element, for any tree", "0, for an empty tree (`node == null`)"],
+         "answer": 3,
+         "explain": "An empty tree has no nodes. Every other tree is 1, for the node itself, plus the sizes of its two subtrees."},
+        {"type": "quiz", "id": "rec-height-base",
+         "question": "Why does `height` return −1 for an empty tree?",
+         "choices": ["It's an error code", "So that a leaf comes out as 1 + max(−1, −1) = 0", "Because trees can't be empty", "Because −1 is the default value of an `int`"],
+         "answer": 1,
+         "explain": "Height counts links. A leaf has none below it, and the formula only gives 0 for a leaf if the empty subtrees beneath it count as −1."},
+        {"type": "predict", "id": "rec-sum-to",
+         "prompt": "This version has its base case. What does it print?",
+         "files": {"SumTo.java": """public class SumTo {
+    public static int sumTo(int n) {
+        if (n == 0) {
+            return 0;
+        }
+        return n + sumTo(n - 1);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(sumTo(4));
+    }
+}
+"""},
+         "run": "SumTo",
+         "choices": ["4", "0", "10", "24"],
+         "answer": 2,
+         "explain": "4 + sumTo(3) = 4 + 3 + sumTo(2), and so on down to sumTo(0), which is 0: 4 + 3 + 2 + 1 = 10."},
     ],
     "sources": [INTROCS_REC, OPENDSA_TRAV, ALGS4_32],
 }

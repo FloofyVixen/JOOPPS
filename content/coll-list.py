@@ -5,11 +5,12 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class Swap {
+    // Written against the List interface, so it works on whichever kind of list it is given.
     public static void fill(List<String> list) {
         list.add("b");
         list.add("c");
-        list.add(0, "a");
-        list.set(2, "C");
+        list.add(0, "a");  // List adds positions: insert at index 0
+        list.set(2, "C");  // replace the element at index 2
     }
 
     public static void main(String[] args) {
@@ -28,7 +29,7 @@ import java.util.Collection;
 
 public class NoGet {
     public static void main(String[] args) {
-        Collection<String> words = new ArrayList<>();
+        Collection<String> words = new ArrayList<>();  // declared as a Collection, which has no positions
         words.add("only");
         System.out.println(words.get(0));
     }
@@ -43,9 +44,9 @@ public class RemoveCalls {
         nums.add(10);
         nums.add(20);
         nums.add(30);
-        nums.remove(1);
+        nums.remove(1);  // an int argument means: remove the element at index 1
         System.out.println(nums);
-        nums.remove(Integer.valueOf(10));
+        nums.remove(Integer.valueOf(10));  // an Integer argument means: remove the value 10
         System.out.println(nums);
     }
 }
@@ -59,10 +60,12 @@ public class Loops {
         list.add("x");
         list.add("y");
         list.add("z");
+        // for-each walks the list once, which is efficient for every kind of list.
         for (String s : list) {
             System.out.print(s + " ");
         }
         System.out.println();
+        // get(i) on a LinkedList walks from the start each time, so on a long list this loop is O(n^2).
         for (int i = 0; i < list.size(); i++) {
             System.out.print(list.get(i) + " ");
         }
@@ -151,6 +154,41 @@ LESSON = {
          "choices": ["It runs faster", "The rest of the code only depends on `List`, so you can switch to another `List` implementation by changing one line", "`ArrayList` variables can't hold strings", "It uses less memory"],
          "answer": 1,
          "explain": "Programming to the interface keeps the choice of implementation in one place."},
+        {"type": "quiz", "id": "list-remove-int",
+         "question": "`nums` is a `List<Integer>` holding `[10, 20, 30]`. What is it after `nums.remove(1);`?",
+         "choices": ["`[10, 30]`", "`[20, 30]`", "`[10, 20]`", "`[10, 20, 30]`: there is no value 1"],
+         "answer": 0,
+         "explain": "With an `int` argument, `remove` treats it as an index. To remove the value 10, pass an `Integer`: `nums.remove(Integer.valueOf(10))`."},
+        {"type": "quiz", "id": "list-only",
+         "question": "Which method does `List` have that `Collection` doesn't?",
+         "choices": ["`add(x)`", "`size()`", "`get(int index)`", "`contains(x)`"],
+         "answer": 2,
+         "explain": "Positions belong to lists. A general collection only promises adding, removing, checking membership, its size, and looping."},
+        {"type": "quiz", "id": "list-choose",
+         "question": "A list is filled once and then read by index thousands of times. Which concrete class suits it?",
+         "choices": ["`LinkedList`, because `get(i)` is O(1) on it", "`ArrayList`, because `get(i)` is O(1) on it", "Either: they cost the same", "Neither can be read by index"],
+         "answer": 1,
+         "explain": "An `ArrayList` jumps straight to a slot. A `LinkedList` has to walk to it."},
+        {"type": "predict", "id": "list-ops",
+         "prompt": "Position-based `List` methods. What does this print?",
+         "files": {"Positions.java": """import java.util.ArrayList;
+import java.util.List;
+
+public class Positions {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>();
+        list.add("x");
+        list.add("y");
+        list.add(1, "z");
+        list.set(0, "w");
+        System.out.println(list + " " + list.indexOf("y"));
+    }
+}
+"""},
+         "run": "Positions",
+         "choices": ["[w, y, z] 1", "[x, z, y] 2", "[w, x, z, y] 3", "[w, z, y] 2"],
+         "answer": 3,
+         "explain": "`add(1, \"z\")` inserts z between x and y. `set(0, \"w\")` replaces x. y is now at index 2."},
     ],
     "sources": [LIST_TUT, LIST_API, COLLECTION_API, ARRAYLIST_API, LINKEDLIST_API, DEV_LISTS],
 }

@@ -5,6 +5,7 @@ CAPACITY = """public class Capacity {
     public static void main(String[] args) {
         for (int h = 0; h <= 20; h += 4) {
             long fullTree = 1;
+            // A full binary tree doubles at every level: 1 + 2 + 4 + ... nodes, which comes to 2^(h+1) - 1.
             for (int level = 0; level <= h; level++) {
                 fullTree *= 2;
             }
@@ -87,6 +88,7 @@ HIDE = TREE_HIDE + ["Inserts.java"]
 SIMPLE = main_class("SimpleDemo", lines(
     'TreeNode<Integer> root = null;',
     'for (int v = 1; v <= 6; v++) {',
+    '    // Every value goes down the left side, so the tree turns into a chain.',
     '    root = Inserts.insertSimple(root, v);',
     '}',
     'System.out.println(TreeShow.shape(root) + " height " + Inserts.height(root));',
@@ -94,6 +96,7 @@ SIMPLE = main_class("SimpleDemo", lines(
 BAL = main_class("BalancedDemo", lines(
     'TreeNode<Integer> root = null;',
     'for (int v = 1; v <= 7; v++) {',
+    '    // The tree is printed after each insert, to show where the rule sends each new value.',
     '    root = Inserts.insertBalanced(root, v);',
     '    System.out.println(TreeShow.shape(root));',
     '}',
@@ -101,6 +104,7 @@ BAL = main_class("BalancedDemo", lines(
 LECTURE = main_class("LectureStyle", lines(
     'TreeNode<Integer> root = new TreeNode<>(1);',
     'for (int v = 2; v <= 7; v++) {',
+    '    // The same rule as an instance method: the root node does the inserting itself.',
     '    root.insert(v);',
     '}',
     'System.out.println(TreeShow.shape(root));',
@@ -234,6 +238,31 @@ LESSON = {
          "choices": ["About 10", "About 500", "About 999", "About 100"],
          "answer": 0,
          "explain": "Each level doubles the room, so 1,000 nodes fit in about log₂ 1000 ≈ 10 levels (height 9). A list of 1,000 has height 999."},
+        {"type": "quiz", "id": "tvl-list-height",
+         "question": "A linked list and a balanced binary tree each hold 1,000 nodes. Roughly how many links lie between the first node and the farthest one?",
+         "choices": ["About 10 in both", "999 in the list; about 10 in the tree", "999 in both", "About 10 in the list; 999 in the tree"],
+         "answer": 1,
+         "explain": "A list is a tree where every node has one child, so its height is n − 1. A balanced tree's height is about log₂ n."},
+        {"type": "quiz", "id": "tvl-simple-shape",
+         "question": "What shape does the simple insert (always go left) give after many inserts?",
+         "choices": ["A chain: every node has only a left child, so the tree is really a linked list", "A complete tree", "A balanced tree", "A tree with only right children"],
+         "answer": 0,
+         "explain": "It never looks at the tree's shape, so nothing stops one side from growing forever."},
+        {"type": "quiz", "id": "tvl-rule-two",
+         "question": "In your class's balanced insert, the current node already has two children. Where does the new value go?",
+         "choices": ["It becomes the new root", "Always down the left side", "Always down the right side", "Down into the child whose subtree has the lower height, choosing the left one on a tie"],
+         "answer": 3,
+         "explain": "A free child slot is used first. Only when both are taken does the insert move down, and it moves towards the shorter side."},
+        {"type": "quiz", "id": "tvl-rule-left-only",
+         "question": "And if the current node has a left child but no right child?",
+         "choices": ["The new value goes under the left child", "The left child is replaced", "The new value becomes the right child", "The insert fails"],
+         "answer": 2,
+         "explain": "The four cases, in order: empty tree, no left child, no right child, two children."},
+        {"type": "quiz", "id": "tvl-complete-vs",
+         "question": "How are balanced and complete trees related?",
+         "choices": ["Every balanced tree is complete", "Every complete tree is balanced, but a balanced tree needn't be complete", "They're the same thing", "A complete tree is never balanced"],
+         "answer": 1,
+         "explain": "Complete is stricter: every level full except the last, which fills from the left. Balanced only asks for heights within one of each other at every node."},
     ],
     "sources": [ALGS4_32, ALGS4_33, OPENDSA_TRAV, QUEUE_TUT],
 }

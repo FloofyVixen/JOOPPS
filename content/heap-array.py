@@ -3,6 +3,7 @@ from ds_code import HEAP_TOOLS, main_class, lines
 
 HT = {"HeapTools.java": HEAP_TOOLS}
 FAMILY = """public class Family {
+    // The three index formulas. Integer division rounds down, so both children of a node get the same parent.
     public static int parent(int i) {
         return (i - 1) / 2;
     }
@@ -23,6 +24,7 @@ FAMILY = """public class Family {
             if (i > 0) {
                 line += " parent " + heap[parent(i)];
             }
+            // An index past the end of the array means that child doesn't exist.
             if (left(i) < heap.length) {
                 line += " left " + heap[left(i)];
             }
@@ -142,6 +144,26 @@ LESSON = {
          "choices": ["Index 10; parent at index 4", "Index 9; parent at index 4", "Index 10; parent at index 5", "Index 0; it becomes the new root"],
          "answer": 0,
          "explain": "The next free spot is index `size`, 10. Its parent is (10 − 1) / 2 = 4."},
+        {"type": "quiz", "id": "harr-children-of",
+         "question": "In a heap stored from index 0, where are the children of the node at index 3?",
+         "choices": ["Indexes 4 and 5", "Indexes 7 and 8", "Indexes 6 and 7", "Indexes 5 and 6"],
+         "answer": 1,
+         "explain": "2 × 3 + 1 = 7 and 2 × 3 + 2 = 8."},
+        {"type": "quiz", "id": "harr-parent-of",
+         "question": "Where is the parent of the node at index 8?",
+         "choices": ["Index 4", "Index 2", "Index 3", "Index 7"],
+         "answer": 2,
+         "explain": "(8 − 1) / 2 is 3 in integer division. Index 7 has the same parent: 6 / 2 = 3."},
+        {"type": "quiz", "id": "harr-read",
+         "question": "The heap is `[90, 70, 80, 20, 60]`. Which values are the children of 70?",
+         "choices": ["20 and 60", "80 and 20", "90 and 80", "It has none"],
+         "answer": 0,
+         "explain": "70 is at index 1, so its children are at indexes 3 and 4."},
+        {"type": "quiz", "id": "harr-why-array",
+         "question": "Why can a heap be stored in an array with no wasted slots?",
+         "choices": ["Because it's sorted", "Because heaps are small", "Because every value is unique", "Because it's complete: listed level by level, there are no gaps"],
+         "answer": 3,
+         "explain": "Completeness means each level is full before the next begins, and the last level fills from the left."},
     ],
     "sources": [ALGS4_24, OPENDSA_HEAPS],
 }

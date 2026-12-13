@@ -8,11 +8,13 @@ public class BuildSteps {
         String text = "mississippi";
         int[] counts = Huffman.count(text);
         PriorityQueue<HuffNode> pq = new PriorityQueue<>();
+        // One single-node tree for each letter that appears, weighted by how often it appears.
         for (char c = 0; c < 128; c++) {
             if (counts[c] > 0) {
                 pq.add(new HuffNode(c, counts[c]));
             }
         }
+        // Repeatedly take out the two lightest trees and join them under a new node whose weight is their total.
         while (pq.size() > 1) {
             HuffNode first = pq.poll();
             HuffNode second = pq.poll();
@@ -122,6 +124,26 @@ LESSON = {
          "mistakes": [{"answer": "22", "why": "That's a fixed 2-bit code for the 4 letters. Huffman does a little better."},
                       {"answer": "88", "why": "That's plain 8-bit ASCII."}],
          "explain": "s 4 × 1 + i 4 × 2 + m 1 × 3 + p 2 × 3 = 4 + 8 + 3 + 6 = 21."},
+        {"type": "quiz", "id": "huff-step",
+         "question": "What does each step of the Huffman algorithm do?",
+         "choices": ["Removes the heaviest tree", "Removes the two lightest trees, joins them under a new node, and puts the joined tree back", "Sorts the characters alphabetically", "Splits the heaviest tree in two"],
+         "answer": 1,
+         "explain": "The joined tree's weight is the sum of the two it was made from."},
+        {"type": "quiz", "id": "huff-stop",
+         "question": "When does the algorithm stop?",
+         "choices": ["When only one tree is left: that's the code tree", "After one join", "When every weight is equal", "When the queue is empty"],
+         "answer": 0,
+         "explain": "Each join turns two trees into one, so n starting trees take n − 1 joins."},
+        {"type": "quiz", "id": "huff-deepest",
+         "question": "Which characters end up deepest in the tree, with the longest codes?",
+         "choices": ["The most frequent", "The first in the alphabet", "The ones at the start of the text", "The least frequent"],
+         "answer": 3,
+         "explain": "The lightest trees are joined first, so they sit under every later join."},
+        {"type": "quiz", "id": "huff-pq-why",
+         "question": "Why does the algorithm keep its trees in a priority queue?",
+         "choices": ["To keep them in alphabetical order", "To store them in an array", "Because it repeatedly needs the two lightest trees, and a priority queue (a min heap) hands those out in O(log n) each", "Because trees can't be stored in a list"],
+         "answer": 2,
+         "explain": "This is the heap from units 25 and 26 doing a real job."},
     ],
     "sources": [ALGS4_55, PQ_API, ALGS4_24, COMPARABLE_API],
 }

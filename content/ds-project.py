@@ -4,6 +4,7 @@ from ds_code import LSTACK_FILES, LQUEUE_FILES
 DOC = """public class Document {
     private String name;
     private String text;
+    // Every earlier version of the text, with the most recent one on top.
     private StackADT<String> history;
 
     public Document(String name) {
@@ -17,6 +18,7 @@ DOC = """public class Document {
         text = text + more;
     }
 
+    // Like append: save the current text first, then change it.
     public void replace(String target, String replacement) {
         history.push(text);
         text = text.replace(target, replacement);
@@ -40,6 +42,7 @@ DOC = """public class Document {
 }
 """
 SPOOL = """public class Spooler {
+    // Jobs wait here in the order they were submitted.
     private QueueADT<String> jobs;
 
     public Spooler() {
@@ -51,6 +54,7 @@ SPOOL = """public class Spooler {
     }
 
     public void printNext() {
+        // Check first, so an empty queue gives a message instead of an exception.
         if (jobs.isEmpty()) {
             System.out.println("nothing to print");
         } else {
@@ -74,12 +78,14 @@ OFFICE = """public class Office {
 
         memo.replace("12", "1");
         System.out.println(memo.getText());
+        // Two undos: the first reverses the replace, the second takes back the second append.
         memo.undo();
         memo.undo();
         System.out.println(memo.getText());
         printer.submit(memo);
 
         System.out.println(printer.waiting() + " jobs waiting");
+        // Two jobs were submitted, so the third call finds the queue empty.
         printer.printNext();
         printer.printNext();
         printer.printNext();
@@ -165,6 +171,26 @@ LESSON = {
          "choices": ["eggs, milk, jam\ntrue true true false", "eggs, tea, jam\ntrue true true false", "eggs, milk, jam\ntrue true true true", "eggs, jam\ntrue true false false"],
          "answer": 0,
          "explain": "The `replace` is undone straight away, so `, jam` is added to `eggs, milk`. The stack then holds three saved versions: the empty text from before `eggs`, the text before `, milk`, and the text before `, jam`. (The version the `replace` saved was popped by the undo.) So three undos succeed and the fourth finds the stack empty."},
+        {"type": "quiz", "id": "proj-why-stack",
+         "question": "Why is `Document`'s history a stack and not a queue?",
+         "choices": ["Because undo should restore the most recently saved version first", "Because a stack uses less memory", "Because queues can't hold strings", "It could be either with the same behaviour"],
+         "answer": 0,
+         "explain": "Each change pushes the old text. Undo pops, which gives back the latest one: last in, first out."},
+        {"type": "quiz", "id": "proj-push-first",
+         "question": "In `append`, why is `history.push(text);` done **before** the text is changed?",
+         "choices": ["It makes no difference when it's done", "To check the text for errors", "Because `push` empties the stack", "So the version saved is the old one, which is what undo needs to bring back"],
+         "answer": 3,
+         "explain": "Pushing after the change would save the new text, and undo would restore exactly what's already there."},
+        {"type": "quiz", "id": "proj-interface-field",
+         "question": "The field is declared `private StackADT<String> history;` and created with `new LinkedStack<>()`. What would switching to an `ArrayStack` require?",
+         "choices": ["Rewriting `append`, `replace` and `undo`", "Changing one line: the `new` in the constructor", "Changing the `StackADT` interface", "It isn't possible"],
+         "answer": 1,
+         "explain": "The methods only use `push`, `pop` and `isEmpty`, which every `StackADT` has. That's what programming to the interface buys."},
+        {"type": "quiz", "id": "proj-undo-empty",
+         "question": "Why does `undo` check `history.isEmpty()` and return `false`, instead of just popping?",
+         "choices": ["To make undo slower", "Because `pop` can't return a `String`", "Because with nothing to undo, `pop` would throw an exception; returning `false` tells the caller nothing happened", "Because `false` clears the document"],
+         "answer": 2,
+         "explain": "An empty history is a normal situation here, not an error, so the method handles it and reports it."},
     ],
     "sources": [ALGS4_13, OPENDSA_STACK, OPENDSA_QUEUE, STRING_API],
 }

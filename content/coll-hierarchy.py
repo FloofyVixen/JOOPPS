@@ -11,11 +11,12 @@ public class Kinds {
         ArrayList<String> array = new ArrayList<>();
         LinkedList<String> linked = new LinkedList<>();
 
+        // instanceof works with interfaces and abstract classes as well as ordinary classes.
         System.out.println(array instanceof List);
         System.out.println(array instanceof Collection);
         System.out.println(linked instanceof List);
         System.out.println(array instanceof AbstractList);
-        System.out.println(array.getClass().getSuperclass());
+        System.out.println(array.getClass().getSuperclass());  // the class that ArrayList extends
     }
 }
 """
@@ -40,6 +41,7 @@ import java.util.Collection;
 import java.util.LinkedList;
 
 public class AnyCollection {
+    // A Collection<String> parameter accepts an ArrayList, a LinkedList, or any other collection of Strings.
     public static int countLonger(Collection<String> words, int length) {
         int count = 0;
         for (String w : words) {
@@ -148,6 +150,26 @@ LESSON = {
          "choices": ["`Collection<Integer> c = new Collection<>();`", "`List<Integer> c = new List<>();`", "`List<Integer> c = new LinkedList<>();`", "`AbstractList<Integer> c = new AbstractList<>();`"],
          "answer": 2,
          "explain": "Only `LinkedList` is a concrete class. The variable can still have an interface type."},
+        {"type": "quiz", "id": "coll-instantiate",
+         "question": "Which kinds of type can be created with `new`?",
+         "choices": ["Interfaces, abstract classes and concrete classes", "Interfaces and concrete classes", "Only concrete classes", "Only abstract classes"],
+         "answer": 2,
+         "explain": "An interface has no method bodies and an abstract class has some missing. Only a concrete class is complete."},
+        {"type": "quiz", "id": "coll-abstractlist",
+         "question": "What is `AbstractList` for?",
+         "choices": ["It's another name for `ArrayList`", "It writes most of the `List` methods once, so a concrete list class only has to fill in a few", "It's the interface at the top of the hierarchy", "It's used to create empty lists with `new`"],
+         "answer": 1,
+         "explain": "It's a partly written class sitting between the `List` interface and concrete classes such as `ArrayList`."},
+        {"type": "quiz", "id": "coll-param",
+         "question": "A method's parameter is `Collection<String> items`. Which of these can be passed to it?",
+         "choices": ["An `ArrayList<String>` or a `LinkedList<String>`", "Only an `ArrayList<String>`", "Only something created with `new Collection<>()`", "A `String[]` array"],
+         "answer": 0,
+         "explain": "Both classes implement `List`, and `List` extends `Collection`, so both are collections. An array isn't part of the hierarchy."},
+        {"type": "quiz", "id": "coll-list-kind",
+         "question": "In Java, what kind of type is `List`?",
+         "choices": ["A concrete class", "An abstract class", "A method", "An interface (the final exam guide notes it's sometimes described as an abstract class; `AbstractList` is the abstract class beneath it)"],
+         "answer": 3,
+         "explain": "`List` is an interface that extends `Collection`. Either way, the point for the exam is the same: you can't create one with `new`."},
     ],
     "sources": [COLL_IFACES, COLL_SUMMARY, COLLECTION_API, LIST_API, ABSTRACTLIST_API, ARRAYLIST_API, LINKEDLIST_API, ABSTRACT_TUT, JLS_IFACES],
 }

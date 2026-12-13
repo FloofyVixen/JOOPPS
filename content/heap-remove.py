@@ -13,6 +13,7 @@ STEPS = """public class RemoveSteps {
     public static void main(String[] args) {
         int[] heap = {90, 85, 80, 70, 60, 50, 10, 20};
         int size = 8;
+        // The root is the value to remove. The last value takes its place, and the heap gets one shorter.
         int max = heap[0];
         size--;
         heap[0] = heap[size];
@@ -21,6 +22,7 @@ STEPS = """public class RemoveSteps {
         while (true) {
             int left = 2 * i + 1;
             int right = 2 * i + 2;
+            // Find the largest of this node and its (up to two) children.
             int largest = i;
             if (left < size && heap[left] > heap[largest]) {
                 largest = left;
@@ -28,6 +30,7 @@ STEPS = """public class RemoveSteps {
             if (right < size && heap[right] > heap[largest]) {
                 largest = right;
             }
+            // Neither child is bigger, so heap order is restored.
             if (largest == i) {
                 break;
             }
@@ -48,14 +51,15 @@ DRAIN = main_class("Drain", lines(
     '}',
     'String out = "";',
     'while (!h.isEmpty()) {',
-    '    out += h.removeMax() + " ";',
+    '    out += h.removeMax() + " ";  // each call removes the largest value that is left',
     '}',
     'System.out.println(out.trim());',
-    'h.removeMax();'))
+    'h.removeMax();  // the heap is empty now, so this throws EmptyCollectionException'))
 PQ = """import java.util.PriorityQueue;
 
 public class JavaHeap {
     public static void main(String[] args) {
+        // Java's PriorityQueue is a min heap: peek and poll give the smallest value, not the largest.
         PriorityQueue<Integer> pq = new PriorityQueue<>();
         for (int v : new int[] {40, 70, 20, 90, 60}) {
             pq.add(v);
@@ -194,6 +198,31 @@ LESSON = {
                       "wrong": [{"answer": "left", "why": "If the swap went right, the moved value isn't at `left`, so the loop keeps fixing the wrong subtree."}]},
          },
          "explain": "Find the larger child (comparing against `largest`), swap if it beats the parent, and continue from the child's index."},
+        {"type": "quiz", "id": "hrem-only-root",
+         "question": "Which value can be removed from a heap?",
+         "choices": ["Any value", "Only the last one", "Only the root", "Only a leaf"],
+         "answer": 2,
+         "explain": "A heap exists to hand out its largest value. As the exam guide puts it, heap removal doesn't take place anywhere else."},
+        {"type": "quiz", "id": "hrem-what-moves",
+         "question": "After the root is taken out, which value is moved into its place?",
+         "choices": ["The last value in the heap", "The larger child", "The smaller child", "A zero"],
+         "answer": 0,
+         "explain": "Removing the last node is the only removal that keeps the tree complete, so its value goes to the root, and heapify down repairs the order."},
+        {"type": "quiz", "id": "hrem-which-child",
+         "question": "During heapify down, which child does an out-of-place value swap with?",
+         "choices": ["Always the left child", "Always the right child", "The smaller child", "The larger child"],
+         "answer": 3,
+         "explain": "Whichever value moves up becomes the parent of the other child, so it has to be the larger of the two."},
+        {"type": "quiz", "id": "hrem-small",
+         "question": "The max heap `[50, 45, 40, 30]` has its root removed. What is the array afterwards?",
+         "choices": ["`[45, 40, 30]`", "`[45, 30, 40]`", "`[30, 45, 40]`", "`[40, 45, 30]`"],
+         "answer": 1,
+         "explain": "30, the last value, moves to the root: `[30, 45, 40]`. It then swaps with its larger child, 45."},
+        {"type": "quiz", "id": "hrem-pq",
+         "question": "`pq` is a Java `PriorityQueue<Integer>` holding 40, 70 and 20. What does `pq.poll()` return?",
+         "choices": ["70", "40", "20", "`null`"],
+         "answer": 2,
+         "explain": "Java's `PriorityQueue` is a min heap: the smallest value comes out first."},
     ],
     "sources": [ALGS4_24, OPENDSA_HEAPS, PQ_API],
 }

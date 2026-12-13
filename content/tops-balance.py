@@ -14,6 +14,7 @@ CHECK = """public class Balance {
         if (node == null) {
             return true;
         }
+        // The check at this node. The two recursive calls below then repeat it at every node underneath.
         int difference = Math.abs(height(node.getLeft()) - height(node.getRight()));
         return difference <= 1 && isBalanced(node.getLeft()) && isBalanced(node.getRight());
     }
@@ -30,6 +31,7 @@ ROT = """public class Rotate {
 }
 """
 EX = main_class("Examples", lines(
+    '// Three test trees: a is balanced, b is too deep on its left, and c is a chain.',
     'TreeNode<Integer> a = new TreeNode<>(5);',
     'a.setLeft(new TreeNode<>(3));',
     'a.setRight(new TreeNode<>(8));',
@@ -141,6 +143,21 @@ LESSON = {
          "choices": ["Insert them from smallest to largest", "Insert them from largest to smallest", "Insert the middle value first, then the middle of each half, and so on", "Insert them in any order; a BST balances itself"],
          "answer": 2,
          "explain": "Sorted order in either direction makes a chain. Middle-first insertion builds a balanced tree. A plain BST never rebalances itself."},
+        {"type": "quiz", "id": "bal-height-calc",
+         "question": "What is the height of the tree `5(3(1,),8)`: root 5, children 3 and 8, and 1 under 3?",
+         "choices": ["1", "3", "2", "4"],
+         "answer": 2,
+         "explain": "The longest path from the root is 5 to 3 to 1: two links. The height of a tree is one more than the height of its taller subtree."},
+        {"type": "quiz", "id": "bal-path",
+         "question": "A balanced binary tree holds a million nodes. About how long is the longest path from the root to a leaf?",
+         "choices": ["About 20 links", "About 1,000 links", "About 500,000 links", "A million links"],
+         "answer": 0,
+         "explain": "log₂ of a million is about 20. Fewer hops means fewer trips to memory, which is why balance is worth the effort."},
+        {"type": "quiz", "id": "bal-all-nodes",
+         "question": "Which operation is O(n) even on a perfectly balanced tree?",
+         "choices": ["Following one path from the root to a leaf", "Reading the root's element", "Inserting into a binary search tree", "A traversal, which visits every node"],
+         "answer": 3,
+         "explain": "Balance shortens paths. It can't shorten a job that has to look at all n nodes."},
     ],
     "sources": [ALGS4_32, ALGS4_33, OPENDSA_TRAV],
 }

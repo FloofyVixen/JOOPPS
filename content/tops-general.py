@@ -2,6 +2,7 @@ from sources import OPENDSA_TRAV, ARRAYLIST_API, INTROCS_REC, QUEUE_TUT
 from ds_code import GTREE_NODE, GTREE_FILES, GTREE_HIDE, main_class, lines
 
 BUILD = ['GTreeNode root = new GTreeNode("home");',
+         '// addChild makes a new node under this one and returns it, so it can be given children of its own.',
          'GTreeNode docs = root.addChild("docs");',
          'GTreeNode pics = root.addChild("pics");',
          'root.addChild("todo");',
@@ -14,6 +15,7 @@ WALK = """import java.util.ArrayDeque;
 import java.util.Queue;
 
 public class Walk {
+    // The node first, then each child's subtree in turn.
     public static String preorder(GTreeNode node) {
         String result = node.getName() + " ";
         for (GTreeNode child : node.getChildren()) {
@@ -22,6 +24,7 @@ public class Walk {
         return result;
     }
 
+    // Every child's subtree first, then the node.
     public static String postorder(GTreeNode node) {
         String result = "";
         for (GTreeNode child : node.getChildren()) {
@@ -30,6 +33,7 @@ public class Walk {
         return result + node.getName() + " ";
     }
 
+    // A queue hands the nodes back in the order they were found: level by level.
     public static String levelOrder(GTreeNode root) {
         String result = "";
         Queue<GTreeNode> toVisit = new ArrayDeque<>();
@@ -53,6 +57,7 @@ public class Walk {
     }
 
     public static int height(GTreeNode node) {
+        // A leaf has no children, so tallest stays -1 and its height comes out as 0.
         int tallest = -1;
         for (GTreeNode child : node.getChildren()) {
             tallest = Math.max(tallest, height(child));
@@ -160,6 +165,26 @@ LESSON = {
          "choices": ["Because their nodes can't hold numbers", "Because with any number of children there's no single place \"between left and right\" to visit the node", "Because they can't be traversed recursively", "Because inorder needs a queue"],
          "answer": 1,
          "explain": "Inorder means left subtree, node, right subtree. With three children, should the node go after the first or the second? There's no standard answer."},
+        {"type": "quiz", "id": "gen-children-store",
+         "question": "How does a `GTreeNode` keep track of its children?",
+         "choices": ["In `left` and `right` fields", "In a single `next` field", "In an `ArrayList` of nodes, so it can have any number", "In a fixed array of size 2"],
+         "answer": 2,
+         "explain": "With no limit on the number of children, two named links aren't enough. The list keeps them in the order they were added."},
+        {"type": "quiz", "id": "gen-pre-def",
+         "question": "What is a preorder traversal of a general tree?",
+         "choices": ["The node first, then each child's whole subtree in turn", "Every child's subtree first, then the node", "The left half, the node, then the right half", "All leaves first"],
+         "answer": 0,
+         "explain": "The same idea as in a binary tree, with a loop over the children in place of the two recursive calls."},
+        {"type": "quiz", "id": "gen-height",
+         "question": "How is the height of a general tree worked out recursively?",
+         "choices": ["Count the children of the root", "Add up the heights of all the children", "It's always the number of nodes minus 1", "One more than the height of its tallest child; a leaf has height 0"],
+         "answer": 3,
+         "explain": "Only the tallest subtree matters, exactly as with `Math.max` over the left and right subtrees of a binary tree."},
+        {"type": "quiz", "id": "gen-folder-total",
+         "question": "A folder's total size is its own files plus the totals of its subfolders. Which traversal order does that calculation follow?",
+         "choices": ["Preorder", "Postorder: each subfolder's total has to be known before the folder's own can be finished", "Level order", "Inorder"],
+         "answer": 1,
+         "explain": "Results that are built up from the children are postorder jobs. Printing an indented folder listing, where the folder comes before its contents, is preorder."},
     ],
     "sources": [OPENDSA_TRAV, ARRAYLIST_API, INTROCS_REC, QUEUE_TUT],
 }

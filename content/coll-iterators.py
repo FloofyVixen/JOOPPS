@@ -11,12 +11,13 @@ public class Walk {
         stops.add("Bangor");
         stops.add("Augusta");
 
+        // Ask the list for an iterator. It starts just before the first element.
         Iterator<String> it = stops.iterator();
         while (it.hasNext()) {
-            String stop = it.next();
+            String stop = it.next();  // hands out one element and moves past it
             System.out.println(stop);
         }
-        System.out.println(it.hasNext());
+        System.out.println(it.hasNext());  // false: the iterator has reached the end
     }
 }
 """
@@ -24,6 +25,7 @@ SCAN = """import java.util.Scanner;
 
 public class Words {
     public static void main(String[] args) {
+        // A Scanner can read from a String as well as from the keyboard. Either way, it is an Iterator.
         Scanner scan = new Scanner("the tide comes in");
         int count = 0;
         while (scan.hasNext()) {
@@ -77,6 +79,7 @@ public class Filter {
 
         Iterator<Integer> it = marks.iterator();
         while (it.hasNext()) {
+            // next() hands out a mark. If it is below 50, remove() takes that same mark out of the list.
             if (it.next() < 50) {
                 it.remove();
             }
@@ -306,6 +309,31 @@ LESSON = {
          "choices": ["`current = current.getNext()`", "The loop condition, `current != null`", "`LinearNode<T> current = front`", "`count++`"],
          "answer": 1,
          "explain": "The constructor is the starting point, `hasNext()` is the condition, and `next()` is the body plus the step to the next node."},
+        {"type": "quiz", "id": "iter-next-does",
+         "question": "What does one call to `it.next()` do?",
+         "choices": ["Returns the next element and moves the iterator past it", "Checks whether another element exists", "Removes the next element from the collection", "Returns the element just handed out, again"],
+         "answer": 0,
+         "explain": "Every call moves on by one. Call it once per lap and store the result if you need the element more than once."},
+        {"type": "quiz", "id": "iter-no-more",
+         "question": "`hasNext()` is `false`, and the code calls `next()` anyway. What happens?",
+         "choices": ["It returns `null`", "It starts again from the first element", "It throws `NoSuchElementException`", "Nothing"],
+         "answer": 2,
+         "explain": "There's no element to hand out. That's why the loop asks `hasNext()` before every `next()`."},
+        {"type": "quiz", "id": "iter-scanner",
+         "question": "How is `Scanner` related to iterators?",
+         "choices": ["It isn't", "`Scanner` implements `Iterator<String>`: its `hasNext()` and `next()` are the iterator methods", "`Scanner` is an `Iterable`", "`Scanner` can only be used inside a for-each loop"],
+         "answer": 1,
+         "explain": "Each `next()` hands out the next piece of input. `nextInt()` wraps `next()` and converts the text to an `int`."},
+        {"type": "quiz", "id": "iter-foreach-is",
+         "question": "What does `for (String s : list) { ... }` do behind the scenes?",
+         "choices": ["Calls `list.get(i)` for every index", "Copies the list into an array first", "Sorts the list, then loops", "Asks the list for an iterator, then repeats `hasNext()` and `next()` until there are no more elements"],
+         "answer": 3,
+         "explain": "For-each works on anything `Iterable`. The loop variable is given each value that `next()` returns."},
+        {"type": "quiz", "id": "iter-safe-remove",
+         "question": "You need to delete some elements from a list while looping over it. What's the safe way?",
+         "choices": ["Call `list.remove(x)` inside a for-each loop", "Use an explicit `Iterator` and call its own `remove()`", "Set the elements to `null`", "It can't be done"],
+         "answer": 1,
+         "explain": "Changing the list behind a for-each loop's hidden iterator makes it throw `ConcurrentModificationException`. The iterator's own `remove()` keeps the two in step."},
     ],
     "sources": [COLLECTION_TUT, DEV_ITERATING, ITERATOR_API, ITERABLE_API, SCANNER_API, ALGS4_13],
 }

@@ -8,7 +8,7 @@ UNHANDLED = """public class Unhandled {
 
     public static void main(String[] args) {
         System.out.println("start");
-        System.out.println(third(new int[] {4, 5}));
+        System.out.println(third(new int[] {4, 5}));  // the array has no index 2, so third throws, and nothing here catches it
         System.out.println("end");
     }
 }
@@ -20,12 +20,13 @@ HANDLED = """public class Handled {
 
     public static void main(String[] args) {
         System.out.println("start");
+        // try: run this code as normal.
         try {
             System.out.println(third(new int[] {4, 5}));
             System.out.println("this line is skipped");
-        } catch (ArrayIndexOutOfBoundsException e) {
+        } catch (ArrayIndexOutOfBoundsException e) {  // catch: runs only if that exception is thrown inside the try
             System.out.println("caught: " + e.getMessage());
-        } finally {
+        } finally {  // finally: runs either way
             System.out.println("finally always runs");
         }
         System.out.println("end");
@@ -43,6 +44,7 @@ STACK = """public class TinyStack {
 
     public int pop() {
         if (top == 0) {
+            // Nothing to pop. Throwing an exception that names the problem tells the caller exactly what went wrong.
             throw new EmptyCollectionException("stack");
         }
         top--;
@@ -61,6 +63,7 @@ EMPTY = main_class("EmptyDemo", lines(
     '}'))
 NULLS = """public class Nulls {
     public static int lengthOrZeroCheck(String s) {
+        // Way 1: check for null before using the reference.
         if (s == null) {
             return 0;
         }
@@ -68,6 +71,7 @@ NULLS = """public class Nulls {
     }
 
     public static int lengthOrZeroCatch(String s) {
+        // Way 2: go ahead, and catch the NullPointerException if s turns out to be null.
         try {
             return s.length();
         } catch (NullPointerException e) {
@@ -82,7 +86,7 @@ NULLS = """public class Nulls {
 }
 """
 CHECKED = """public class Checked {
-    public static void pause() {
+    public static void pause() {  // no throws clause here, and no try-catch inside
         Thread.sleep(10);
     }
 
@@ -92,7 +96,7 @@ CHECKED = """public class Checked {
 }
 """
 CHECKED_FIX = """public class Checked {
-    public static void pause() throws InterruptedException {
+    public static void pause() throws InterruptedException {  // throws: this method passes the exception on to its caller
         Thread.sleep(10);
     }
 
@@ -138,7 +142,7 @@ P2 = """public class Flow2 {
 }
 """
 BARE_QUEUE = """public class LinkedQueue<T> implements QueueADT<T> {
-    private LinearNode<T> front;
+    private LinearNode<T> front;  // null whenever the queue is empty
     private LinearNode<T> rear;
     private int count;
 
@@ -191,6 +195,7 @@ SAFE_QUEUE = BARE_QUEUE.replace("""    public T dequeue() {
         return result;
     }""", """    public T dequeue() {
         try {
+            // If the queue is empty, front is null, and this first line throws.
             T result = front.getElement();
             front = front.getNext();
             count--;
@@ -199,6 +204,7 @@ SAFE_QUEUE = BARE_QUEUE.replace("""    public T dequeue() {
             }
             return result;
         } catch (NullPointerException e) {
+            // Report what really went wrong: the queue is empty.
             throw new EmptyCollectionException("queue");
         }
     }""").replace("""    public T getFront() {
@@ -215,13 +221,14 @@ QBASE = {"LinearNode.java": LINEAR_NODE, "QueueADT.java": QUEUE_ADT}
 BARE_DEMO = main_class("EmptyLine", lines(
     'LinkedQueue<String> line = new LinkedQueue<>();',
     'line.enqueue("Ana");',
-    'System.out.println(line.dequeue());',
-    'System.out.println(line.dequeue());',
+    'System.out.println(line.dequeue());  // Ana leaves, so the queue is now empty',
+    'System.out.println(line.dequeue());  // front is null, so this call throws',
     'System.out.println("still running");'))
 SAFE_DEMO = main_class("SafeLine", lines(
     'LinkedQueue<String> line = new LinkedQueue<>();',
     'line.enqueue("Ana");',
     'System.out.println(line.dequeue());',
+    '// The caller knows the queue might be empty, and says what to do if it is.',
     'try {',
     '    System.out.println(line.dequeue());',
     '} catch (EmptyCollectionException e) {',
@@ -273,6 +280,7 @@ LESSON = {
         {"type": "code", "files": {**QBASE, "EmptyCollectionException.java": EMPTY_COLLECTION, "LinkedQueue.java": SAFE_QUEUE}, "hide": list(QBASE) + ["EmptyCollectionException.java"], "show": False, "collapsed": True},
         {"type": "snippet", "file": "LinkedQueue.java", "code": """    public T dequeue() {
         try {
+            // If the queue is empty, front is null, and this first line throws.
             T result = front.getElement();
             front = front.getNext();
             count--;
@@ -281,6 +289,7 @@ LESSON = {
             }
             return result;
         } catch (NullPointerException e) {
+            // Report what really went wrong: the queue is empty.
             throw new EmptyCollectionException("queue");
         }
     }"""},
@@ -342,6 +351,26 @@ LESSON = {
          "choices": ["The method always throws that exception", "The method might throw it and doesn't handle it, so its callers must catch or declare it", "The method catches that exception", "The exception will be ignored"],
          "answer": 1,
          "explain": "`throws` declares a checked exception the method may pass on. Catching happens with `try`/`catch`."},
+        {"type": "quiz", "id": "exc-skip-rest",
+         "question": "A `try` block has four statements, and the second one throws an exception that the `catch` handles. What runs?",
+         "choices": ["All four statements, then the `catch`", "Only the `catch`", "The first statement, then the `catch` block, then the code after the try-catch; statements three and four are skipped", "The first statement, then the program ends"],
+         "answer": 2,
+         "explain": "Execution leaves the `try` at the moment of the throw and never comes back to it."},
+        {"type": "quiz", "id": "exc-unchecked",
+         "question": "`EmptyCollectionException extends RuntimeException`. What does that mean for code that calls `pop()`?",
+         "choices": ["It must always be inside a try-catch", "It's unchecked: the compiler doesn't require a `catch` or a `throws`, though you may still catch it", "The exception can never be thrown", "The method must be `static`"],
+         "answer": 1,
+         "explain": "Only checked exceptions (such as `InterruptedException`) force you to catch or declare them. Runtime exceptions usually point at a mistake to fix."},
+        {"type": "quiz", "id": "exc-finally",
+         "question": "When does a `finally` block run?",
+         "choices": ["Only if an exception was thrown", "Only if no exception was thrown", "Never, unless it's called", "Whether or not an exception was thrown"],
+         "answer": 3,
+         "explain": "That makes it the place for clean-up that has to happen either way."},
+        {"type": "quiz", "id": "exc-two-ways",
+         "question": "A method might be given a `null` reference. Which statement about the two ways of dealing with it is true?",
+         "choices": ["An `if (x == null)` check avoids the exception; a try-catch lets it happen and then handles the `NullPointerException`", "Only the `if` check works", "Only try-catch works", "Neither works: `null` always ends the program"],
+         "answer": 0,
+         "explain": "Both dodge the null. The exam guide's phrase for the second is catching null \"in a different way\"."},
     ],
     "sources": [EXCEPTIONS_TUT, CATCH_TUT, THROWS_TUT, UNCHECKED_TUT, NPE],
 }
