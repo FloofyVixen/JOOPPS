@@ -185,7 +185,58 @@ STATE_RE = {
 }
 
 
+def parse_tree(text, binary):
+    """Parse 8(3(1,6),10(,14)) into (value, [children]); an empty slot is None. Raises ValueError."""
+    pos = 0
+
+    def node():
+        nonlocal pos
+        start = pos
+        while pos < len(text) and text[pos] not in "(),":
+            pos += 1
+        value = text[start:pos]
+        if not value or " " in value:
+            raise ValueError(f"bad value at {start}")
+        kids = []
+        if pos < len(text) and text[pos] == "(":
+            pos += 1
+            while True:
+                if binary and pos < len(text) and text[pos] in ",)":
+                    kids.append(None)
+                else:
+                    kids.append(node())
+                if pos < len(text) and text[pos] == ",":
+                    pos += 1
+                    continue
+                if pos < len(text) and text[pos] == ")":
+                    pos += 1
+                    break
+                raise ValueError(f"expected , or ) at {pos}")
+            if binary and len(kids) != 2:
+                raise ValueError("a binary node lists exactly two child slots")
+            if binary and kids == [None, None]:
+                raise ValueError("write a leaf without brackets")
+        return (value, kids)
+
+    root = node()
+    if pos != len(text):
+        raise ValueError(f"extra text at {pos}")
+    return root
+
+
 def check_state(where, kind, state):
+    if kind in ("tree", "gtree"):
+        if state == "empty":
+            return
+        try:
+            parse_tree(state, kind == "tree")
+        except ValueError as e:
+            fail(where, f"{state!r} is not a {kind} state: {e}")
+        return
+    if kind == "heap":
+        if not re.fullmatch(r"heap \[(.*)\]", state):
+            fail(where, f"{state!r} is not a heap state")
+        return
     if kind not in STATE_RE:
         fail(where, f"unknown diagram kind {kind}")
     if not STATE_RE[kind].fullmatch(state):
@@ -196,6 +247,11 @@ def check_state(where, kind, state):
         for mark in m.group(2).split():
             if int(mark.split("=")[1]) > n:
                 fail(where, f"marker {mark} is past the end of {state!r}")
+
+
+def answer_tokens(text):
+    """Values in a typed answer: words and numbers, ignoring commas, arrows and spacing (same as app.js)."""
+    return re.findall(r"-?[A-Za-z0-9_.]+", text)
 
 
 def state_line(where, stdout, line):
@@ -374,6 +430,28 @@ def process_block(lesson_id, i, b, verified_sources):
                 "question": inline(b.get("question", "Which diagram shows the structure at the end?")),
                 "files": [[n, src] for n, src in files.items() if n not in hide],
                 "choices": choices, "answer": b["answer"], "result": res,
+                "explain": inline(b["explain"])}
+
+    if t == "answer":
+        res = run_java(b["files"], b["run"])
+        if res["kind"] != "ok":
+            fail(where, f"answer program must run: {res}")
+        expected = state_line(where, res["stdout"], b.get("line", -1))
+        if not answer_tokens(expected):
+            fail(where, "the expected answer is empty")
+        mistakes = []
+        for m in b.get("mistakes", []):
+            text = state_line(where, res["stdout"], m["line"]) if "line" in m else m["answer"]
+            if answer_tokens(text) == answer_tokens(expected):
+                fail(where, f"mistake {text!r} is the same as the answer")
+            mistakes.append({"tokens": answer_tokens(text), "why": inline(m["why"])})
+        verified_sources.extend(b["files"].values())
+        hide = b.get("hide", [])
+        return {"type": "answer", "id": b["id"], "prompt": inline(b["prompt"]),
+                "label": b.get("label", "Your answer"),
+                "files": [[n, src] for n, src in b["files"].items() if n not in hide],
+                "expected": expected, "tokens": answer_tokens(expected), "mistakes": mistakes,
+                "result": res if b.get("show_output", True) else None,
                 "explain": inline(b["explain"])}
 
     if t == "match":

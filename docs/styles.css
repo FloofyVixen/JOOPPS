@@ -447,3 +447,16 @@ details.solution summary { cursor: pointer; font-weight: 600; color: var(--accen
 .diagram-choices .choice input { align-self: center; }
 .diagram-choices.dg-wide { grid-template-columns: 1fr; }
 .diagram-choices .choice + .choice { margin-top: 0; }
+
+/* ---------- trees and heaps ---------- */
+.dg-tree { display: block; max-width: 100%; height: auto; overflow: visible; }
+.dg-edge { stroke: var(--ink); stroke-width: 2; }
+.dg-tnode { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+.dg-tlabel { fill: var(--ink); font-family: var(--font-code); font-size: 14px; }
+.dg-heaparray { margin-top: .75rem; }
+
+/* ---------- typed answers ---------- */
+.answer-row { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin-top: 1rem; }
+.answer-row label { font-weight: 700; }
+.answer-row input { flex: 1 1 16rem; font: inherit; font-family: var(--font-code); padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); }
+.answer-row input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }

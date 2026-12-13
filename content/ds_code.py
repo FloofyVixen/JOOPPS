@@ -623,3 +623,87 @@ SIMPLE_LIST = """public class SimpleLinkedList<T> {
 }
 """
 LIST_FILES = {"LinearNode.java": LINEAR_NODE, "SimpleLinkedList.java": SIMPLE_LIST}
+
+# ---- unit 22 onward: binary tree nodes ----
+TREE_NODE = """public class TreeNode {
+    private int data;
+    private TreeNode left;
+    private TreeNode right;
+
+    public TreeNode(int data) {
+        this.data = data;
+        this.left = null;
+        this.right = null;
+    }
+
+    public int getData() {
+        return data;
+    }
+
+    public TreeNode getLeft() {
+        return left;
+    }
+
+    public TreeNode getRight() {
+        return right;
+    }
+
+    public void setLeft(TreeNode left) {
+        this.left = left;
+    }
+
+    public void setRight(TreeNode right) {
+        this.right = right;
+    }
+}
+"""
+
+TREE_SHOW = """public class TreeShow {
+    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).
+    // A node with children lists its left and right child in brackets; an empty slot is left blank.
+    public static String shape(TreeNode node) {
+        if (node == null) {
+            return "empty";
+        }
+        return text(node);
+    }
+
+    private static String text(TreeNode node) {
+        if (node.getLeft() == null && node.getRight() == null) {
+            return "" + node.getData();
+        }
+        String left = node.getLeft() == null ? "" : text(node.getLeft());
+        String right = node.getRight() == null ? "" : text(node.getRight());
+        return node.getData() + "(" + left + "," + right + ")";
+    }
+}
+"""
+TREE_FILES = {"TreeNode.java": TREE_NODE, "TreeShow.java": TREE_SHOW}
+TREE_HIDE = ["TreeNode.java", "TreeShow.java"]
+
+# The tree used for most traversal examples, built by hand.
+SAMPLE_TREE = """        TreeNode root = new TreeNode(8);
+        root.setLeft(new TreeNode(3));
+        root.setRight(new TreeNode(10));
+        root.getLeft().setLeft(new TreeNode(1));
+        root.getLeft().setRight(new TreeNode(6));
+        root.getLeft().getRight().setLeft(new TreeNode(4));
+        root.getLeft().getRight().setRight(new TreeNode(7));
+        root.getRight().setRight(new TreeNode(14));
+        root.getRight().getRight().setLeft(new TreeNode(13));
+"""
+
+SAMPLE = """public class Sample {
+    // The tree used in the examples: 8 at the root.
+    public static TreeNode build() {
+""" + SAMPLE_TREE + """        return root;
+    }
+}
+"""
+SAMPLE_FILES = {**TREE_FILES, "Sample.java": SAMPLE}
+SAMPLE_HIDE = TREE_HIDE + ["Sample.java"]
+SAMPLE_STATE = "8(3(1,6(4,7)),10(,14(13,)))"
+
+
+def tree_main(name, *stmts, imports=""):
+    return main_class(name, lines(*stmts), imports)

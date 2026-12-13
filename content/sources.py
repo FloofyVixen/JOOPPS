@@ -182,3 +182,24 @@ ALGS4_41 = s("4.1 Undirected Graphs", "https://algs4.cs.princeton.edu/41graph/",
              "Princeton University, Algorithms (Sedgewick & Wayne)")
 STRING_API = s("String", "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html", API,
                "\"Strings are constant; their values cannot be changed after they are created.\"")
+
+# ---------- trees, heaps, Huffman codes, hashing, exceptions (units 22-28, final review) ----------
+PRINCETON_ALGS = "Princeton University, Algorithms (Sedgewick & Wayne)"
+INTROCS_REC = s("2.3 Recursion", "https://introcs.cs.princeton.edu/java/23recursion/",
+                "Princeton University, Computer Science: An Interdisciplinary Approach (Sedgewick & Wayne)")
+ALGS4_32 = s("3.2 Binary Search Trees", "https://algs4.cs.princeton.edu/32bst/", PRINCETON_ALGS)
+ALGS4_33 = s("3.3 Balanced Search Trees", "https://algs4.cs.princeton.edu/33balanced/", PRINCETON_ALGS)
+ALGS4_24 = s("2.4 Priority Queues", "https://algs4.cs.princeton.edu/24pq/", PRINCETON_ALGS,
+             "Binary heaps: complete trees stored in arrays, swim and sink.")
+ALGS4_34 = s("3.4 Hash Tables", "https://algs4.cs.princeton.edu/34hash/", PRINCETON_ALGS)
+ALGS4_55 = s("5.5 Data Compression", "https://algs4.cs.princeton.edu/55compression/", PRINCETON_ALGS,
+             "Includes Huffman compression.")
+OPENDSA_TRAV = s("Binary Tree Traversals", "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/BinaryTreeTraversal.html",
+                 "Virginia Tech, OpenDSA")
+OPENDSA_HEAPS = s("Heaps (course notes)", "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3notes/html/Heaps.html",
+                  "Virginia Tech, OpenDSA")
+PQ_API = s("PriorityQueue<E>", "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html", API)
+OBJECT_API = s("Object (hashCode and equals)", "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html", API)
+CATCH_TUT = s("Catching and Handling Exceptions", "https://docs.oracle.com/javase/tutorial/essential/exceptions/handling.html", ORACLE)
+THROWS_TUT = s("Specifying the Exceptions Thrown by a Method", "https://docs.oracle.com/javase/tutorial/essential/exceptions/declaring.html", ORACLE)
+UNCHECKED_TUT = s("Unchecked Exceptions: The Controversy", "https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html", ORACLE)

@@ -223,6 +223,7 @@
         break;
       case "trace": frag.appendChild(traceExercise(b)); break;
       case "match": frag.appendChild(matchExercise(b)); break;
+      case "answer": frag.appendChild(answerExercise(b)); break;
     }
     return frag;
   }
@@ -502,14 +503,156 @@
         grid.appendChild(c);
       }
       box.appendChild(grid);
+    } else if (kind === "tree" || kind === "gtree") {
+      box.appendChild(state === "empty" ? cell("empty tree", "dg-empty") : drawTree(parseTree(state, kind === "tree"), kind === "tree"));
+    } else if (kind === "heap") {
+      items = listItems(/^heap \[(.*)\]$/.exec(state)[1]);
+      box.appendChild(items.length ? drawTree(heapToTree(items, 0), true) : cell("empty heap", "dg-empty"));
+      var row = el("div", { "class": "dg-array dg-heaparray" });
+      items.forEach(function (v, i) {
+        var c = el("div", { "class": "dg-col" });
+        c.appendChild(cell(v));
+        c.appendChild(el("span", { "class": "dg-index" }, String(i)));
+        row.appendChild(c);
+      });
+      box.appendChild(row);
     }
+    return box;
+  }
+
+  // Trees use the same text as build.py: 8(3(1,6),10(,14)). A binary node lists two
+  // child slots (either may be empty); a general tree node lists any number of children.
+  function parseTree(text, binary) {
+    var pos = 0;
+    function node() {
+      var start = pos;
+      while (pos < text.length && "(),".indexOf(text[pos]) < 0) pos++;
+      var n = { value: text.slice(start, pos), kids: [] };
+      if (text[pos] === "(") {
+        pos++;
+        for (;;) {
+          if (binary && (text[pos] === "," || text[pos] === ")")) n.kids.push(null);
+          else n.kids.push(node());
+          if (text[pos] === ",") { pos++; continue; }
+          pos++;
+          break;
+        }
+      }
+      return n;
+    }
+    return node();
+  }
+
+  function heapToTree(items, i) {
+    if (i >= items.length) return null;
+    var l = heapToTree(items, 2 * i + 1), r = heapToTree(items, 2 * i + 2);
+    return { value: items[i], kids: l || r ? [l, r] : [] };
+  }
+
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function svgEl(tag, attrs) {
+    var e = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  function drawTree(root, binary) {
+    // Binary trees: x is the node's inorder position, so left and right children are
+    // always drawn to the correct side. General trees: leaves in order, parents centred.
+    var next = 0, depthMax = 0, all = [];
+    function placeBinary(n, d) {
+      if (!n) return;
+      placeBinary(n.kids[0], d + 1);
+      n.x = next++; n.d = d; all.push(n);
+      placeBinary(n.kids[1], d + 1);
+      depthMax = Math.max(depthMax, d);
+    }
+    function placeGeneral(n, d) {
+      n.d = d; all.push(n);
+      depthMax = Math.max(depthMax, d);
+      if (!n.kids.length) { n.x = next++; return; }
+      n.kids.forEach(function (k) { placeGeneral(k, d + 1); });
+      n.x = (n.kids[0].x + n.kids[n.kids.length - 1].x) / 2;
+    }
+    if (binary) placeBinary(root, 0); else placeGeneral(root, 0);
+    var gapX = 44, gapY = 58, r = 17, pad = 22;
+    var width = Math.max(1, next) * gapX + pad, height = depthMax * gapY + 2 * r + 14;
+    var svg = svgEl("svg", { "class": "dg-tree", width: width, height: height, viewBox: "0 0 " + width + " " + height, "aria-hidden": "true" });
+    function px(n) { return pad / 2 + n.x * gapX + gapX / 2; }
+    function py(n) { return r + 7 + n.d * gapY; }
+    all.forEach(function (n) {
+      n.kids.forEach(function (k) {
+        if (k) svg.appendChild(svgEl("line", { x1: px(n), y1: py(n), x2: px(k), y2: py(k), "class": "dg-edge" }));
+      });
+    });
+    all.forEach(function (n) {
+      svg.appendChild(svgEl("circle", { cx: px(n), cy: py(n), r: r, "class": "dg-tnode" }));
+      var t = svgEl("text", { x: px(n), y: py(n), "class": "dg-tlabel", "text-anchor": "middle", "dominant-baseline": "central" });
+      t.textContent = n.value;
+      svg.appendChild(t);
+    });
+    return svg;
+  }
+
+  function answerTokens(s) { return s.match(/-?[A-Za-z0-9_.]+/g) || []; }
+
+  function answerExercise(ex) {
+    var box = exerciseShell("Write the answer", null, ex.prompt);
+    ex.files.forEach(function (f) { box.appendChild(codeFile(f[0], f[1])); });
+    var id = "a-" + ex.id;
+    var row = el("div", { "class": "answer-row" });
+    row.appendChild(el("label", { "for": id }, esc(ex.label)));
+    var input = el("input", { id: id, type: "text", autocomplete: "off", spellcheck: "false" });
+    row.appendChild(input);
+    box.appendChild(row);
+    box.appendChild(el("p", { "class": "caption" }, "Separate values with spaces or commas."));
+    var actions = el("div", { "class": "actions" });
+    var checkBtn = el("button", { "class": "btn primary", type: "button" }, "Check");
+    var showBtn = el("button", { "class": "btn", type: "button" }, "Show answer");
+    actions.appendChild(checkBtn);
+    actions.appendChild(showBtn);
+    box.appendChild(actions);
+    var fb = el("div", { "class": "feedback", "aria-live": "polite" });
+    box.appendChild(fb);
+    function same(a, b) { return a.length === b.length && a.every(function (x, i) { return x.toLowerCase() === b[i].toLowerCase(); }); }
+    function reveal(ok, lead) {
+      fb.innerHTML = "";
+      var b = el("div", { "class": "box " + (ok ? "ok" : "bad") });
+      b.appendChild(el("p", { "class": "verdict " + (ok ? "ok" : "bad") }, lead));
+      b.appendChild(el("p", null, "Answer: <code>" + esc(ex.expected) + "</code>"));
+      b.appendChild(el("p", null, ex.explain));
+      if (ex.result) {
+        b.appendChild(el("p", null, "The program prints it, so you can check:"));
+        b.appendChild(terminal(ex.result, names(ex.files)));
+      }
+      fb.appendChild(b);
+    }
+    function check() {
+      var got = answerTokens(input.value);
+      fb.innerHTML = "";
+      if (!got.length) { fb.appendChild(el("p", null, "Type your answer first.")); return; }
+      if (same(got, ex.tokens)) { reveal(true, "Correct."); return; }
+      var known = ex.mistakes.filter(function (m) { return same(got, m.tokens); })[0];
+      var b = el("div", { "class": "box bad" });
+      b.appendChild(el("p", { "class": "verdict bad" }, "Not quite."));
+      if (known) b.appendChild(el("p", null, known.why));
+      else if (got.length !== ex.tokens.length) b.appendChild(el("p", null, "You have " + got.length + " values; the answer has " + ex.tokens.length + "."));
+      else {
+        var at = 0; while (at < got.length && got[at].toLowerCase() === ex.tokens[at].toLowerCase()) at++;
+        b.appendChild(el("p", null, "The first " + at + " value" + (at === 1 ? " is" : "s are") + " right. Check what comes next."));
+      }
+      fb.appendChild(b);
+    }
+    checkBtn.addEventListener("click", check);
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") check(); });
+    showBtn.addEventListener("click", function () { reveal(true, "Here's the answer."); });
     return box;
   }
 
   function traceExercise(ex) {
     var box = exerciseShell("Trace the code", null, ex.prompt);
     ex.files.forEach(function (f) { box.appendChild(codeFile(f[0], f[1])); });
-    var fs = el("fieldset", { "class": "diagram-choices" + (ex.kind === "linked" || ex.kind === "array" ? " dg-wide" : "") });
+    var fs = el("fieldset", { "class": "diagram-choices" + (ex.kind === "linked" || ex.kind === "array" || ex.kind === "heap" ? " dg-wide" : "") });
     fs.appendChild(el("legend", null, ex.question));
     var name = "q-" + ex.id;
     ex.choices.forEach(function (c, i) {
