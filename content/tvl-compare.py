@@ -1,5 +1,5 @@
 from sources import ALGS4_32, ALGS4_33, OPENDSA_TRAV, QUEUE_TUT
-from ds_code import TREE_FILES, TREE_HIDE, NODE, main_class, lines
+from ds_code import TREE_FILES, TREE_HIDE, TREE_NODE_LECTURE, main_class, lines
 
 CAPACITY = """public class Capacity {
     public static void main(String[] args) {
@@ -18,13 +18,13 @@ INSERTS = """import java.util.ArrayDeque;
 import java.util.Queue;
 
 public class Inserts {
-    // Unbalanced: always go left until there's a free spot.
-    public static TreeNode insertLeft(TreeNode root, int value) {
-        TreeNode node = new TreeNode(value);
+    // Simple insert: doesn't look at the tree's shape. Always goes left until there's a free spot.
+    public static TreeNode<Integer> insertSimple(TreeNode<Integer> root, int value) {
+        TreeNode<Integer> node = new TreeNode<>(value);
         if (root == null) {
             return node;
         }
-        TreeNode current = root;
+        TreeNode<Integer> current = root;
         while (current.getLeft() != null) {
             current = current.getLeft();
         }
@@ -32,17 +32,41 @@ public class Inserts {
         return root;
     }
 
-    // Balanced: fill the tree level by level, left to right. A queue visits
+    public static int height(TreeNode<Integer> node) {
+        if (node == null) {
+            return -1;
+        }
+        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));
+    }
+
+    // Balanced insert: returns the root of the tree after inserting.
+    public static TreeNode<Integer> insertBalanced(TreeNode<Integer> node, int value) {
+        if (node == null) {
+            return new TreeNode<>(value);                       // 1. empty tree: the new node is the root
+        }
+        if (node.getLeft() == null) {
+            node.setLeft(new TreeNode<>(value));                // 2. no left child: insert on the left
+        } else if (node.getRight() == null) {
+            node.setRight(new TreeNode<>(value));               // 3. a left child only: insert on the right
+        } else if (height(node.getLeft()) <= height(node.getRight())) {
+            insertBalanced(node.getLeft(), value);              // 4. two children: go down the lower side,
+        } else {                                                //    choosing left on a tie
+            insertBalanced(node.getRight(), value);
+        }
+        return node;
+    }
+
+    // Complete insert: fill the tree level by level, left to right. A queue visits
     // the nodes in that order; the first one with a free child slot gets the new node.
-    public static TreeNode insertLevelOrder(TreeNode root, int value) {
-        TreeNode node = new TreeNode(value);
+    public static TreeNode<Integer> insertLevelOrder(TreeNode<Integer> root, int value) {
+        TreeNode<Integer> node = new TreeNode<>(value);
         if (root == null) {
             return node;
         }
-        Queue<TreeNode> toVisit = new ArrayDeque<>();
+        Queue<TreeNode<Integer>> toVisit = new ArrayDeque<>();
         toVisit.add(root);
         while (true) {
-            TreeNode current = toVisit.remove();
+            TreeNode<Integer> current = toVisit.remove();
             if (current.getLeft() == null) {
                 current.setLeft(node);
                 return root;
@@ -55,37 +79,70 @@ public class Inserts {
             toVisit.add(current.getRight());
         }
     }
-
-    public static void main(String[] args) {
-        TreeNode chain = null;
-        TreeNode filled = null;
-        for (int v = 1; v <= 6; v++) {
-            chain = insertLeft(chain, v);
-            filled = insertLevelOrder(filled, v);
-        }
-        System.out.println(TreeShow.shape(chain));
-        System.out.println(TreeShow.shape(filled));
-    }
 }
 """
-T1 = main_class("LevelTrace", lines(
-    'TreeNode root = null;',
+FILES = {**TREE_FILES, "Inserts.java": INSERTS}
+HIDE = TREE_HIDE + ["Inserts.java"]
+
+SIMPLE = main_class("SimpleDemo", lines(
+    'TreeNode<Integer> root = null;',
+    'for (int v = 1; v <= 6; v++) {',
+    '    root = Inserts.insertSimple(root, v);',
+    '}',
+    'System.out.println(TreeShow.shape(root) + " height " + Inserts.height(root));',
+))
+BAL = main_class("BalancedDemo", lines(
+    'TreeNode<Integer> root = null;',
+    'for (int v = 1; v <= 7; v++) {',
+    '    root = Inserts.insertBalanced(root, v);',
+    '    System.out.println(TreeShow.shape(root));',
+    '}',
+))
+LECTURE = main_class("LectureStyle", lines(
+    'TreeNode<Integer> root = new TreeNode<>(1);',
+    'for (int v = 2; v <= 7; v++) {',
+    '    root.insert(v);',
+    '}',
+    'System.out.println(TreeShow.shape(root));',
+    'System.out.println("height " + root.height() + ", balanced " + root.isBalanced());',
+))
+LEVEL = main_class("LevelDemo", lines(
+    'TreeNode<Integer> root = null;',
+    'for (int v = 1; v <= 7; v++) {',
+    '    root = Inserts.insertLevelOrder(root, v);',
+    '}',
+    'System.out.println(TreeShow.shape(root));',
+))
+T1 = main_class("BalancedTrace", lines(
+    'TreeNode<Integer> root = null;',
+    'for (int v : new int[] {9, 4, 7, 2, 8}) {',
+    '    root = Inserts.insertBalanced(root, v);',
+    '}',
+    'System.out.println(TreeShow.shape(root));',
+))
+T2 = main_class("NextSpot", lines(
+    'TreeNode<Integer> root = new TreeNode<>(1);',
+    'root.setLeft(new TreeNode<>(2));',
+    'root.setRight(new TreeNode<>(3));',
+    'root.getLeft().setLeft(new TreeNode<>(4));',
+    'root.getLeft().setRight(new TreeNode<>(5));',
+    'root = Inserts.insertBalanced(root, 6);',
+    'System.out.println(TreeShow.shape(root));',
+))
+T3 = main_class("TieTrace", lines(
+    'TreeNode<Integer> root = null;',
+    'for (int v : new int[] {50, 20, 80, 10, 60, 30, 5}) {',
+    '    root = Inserts.insertBalanced(root, v);',
+    '}',
+    'System.out.println(TreeShow.shape(root));',
+))
+T4 = main_class("LevelTrace", lines(
+    'TreeNode<Integer> root = null;',
     'for (int v : new int[] {9, 4, 7, 2, 8}) {',
     '    root = Inserts.insertLevelOrder(root, v);',
     '}',
     'System.out.println(TreeShow.shape(root));',
 ))
-T2 = main_class("NextSpot", lines(
-    'TreeNode root = new TreeNode(1);',
-    'root.setLeft(new TreeNode(2));',
-    'root.setRight(new TreeNode(3));',
-    'root.getLeft().setLeft(new TreeNode(4));',
-    'root.getLeft().setRight(new TreeNode(5));',
-    'root = Inserts.insertLevelOrder(root, 6);',
-    'System.out.println(TreeShow.shape(root));',
-))
-FILES = {**TREE_FILES, "Inserts.java": INSERTS}
-HIDE = TREE_HIDE + ["Inserts.java"]
 
 LESSON = {
     "id": "tvl-compare",
@@ -93,11 +150,11 @@ LESSON = {
     "summary": "A second link lets a tree hold many more nodes within the same height, but only if it stays bushy. Where you insert new nodes decides whether it does.",
     "goals": [
         "Compare the height of a linked list and a binary tree holding the same number of nodes",
-        "Insert into an unbalanced binary tree, and see how it can turn into a list",
-        "Insert into a balanced binary tree by filling it level by level",
-        "Explain why height matters for big O",
+        "Insert with a simple rule that ignores the tree's shape, and see how it can turn a tree into a list",
+        "Insert into a balanced binary tree the way your lecture does: by comparing heights",
+        "Tell a balanced tree from a complete one",
     ],
-    "cos225": "The final exam guide asks how to insert into an unbalanced binary tree and into a balanced one, and wants you to interpret the big O of all things trees. Both depend on height, which is this lesson's theme.",
+    "cos225": "Your Trees organization slides list four possibilities for a balanced insert, ending with \"move down to the descendant with the lowest height; if equal, we'll still just pick left\". This lesson uses exactly that rule. The final exam guide asks how to insert into an unbalanced binary tree and into a balanced one, and wants you to interpret the big O of all things trees.",
     "blocks": [
         {"type": "h", "text": "Why height matters"},
         {"type": "p", "text": "To reach a node, you start at the head or root and follow links down. The longest trip is the height, so the height sets the worst-case cost of reaching a node. A list of n nodes has height n − 1. A binary tree can be much shorter, because each level can hold twice as many nodes as the one above it:"},
@@ -105,36 +162,73 @@ LESSON = {
          "after": "A full binary tree of height h has 2<sup>h+1</sup> − 1 nodes. Turned around: n nodes fit in a tree of height about log₂ n. A million nodes need a list of height 999,999, but a well-shaped tree of height only 19."},
         {"type": "p", "text": "That's only true for well-shaped trees. A tree whose nodes each have one child is a list in disguise, with all of a list's height. So the real question is where new nodes go."},
 
-        {"type": "h", "text": "Inserting into an unbalanced tree"},
-        {"type": "p", "text": "In a plain binary tree with no rule about order, a new node can go in any free child slot. The simplest method picks a spot without looking at the tree's shape, for example by always going left until there's room. It's quick to write and doesn't care how tall the tree gets. Here it is next to a balanced version, each inserting 1 to 6:"},
-        {"type": "code", "files": FILES, "run": "Inserts", "hide": TREE_HIDE},
+        {"type": "h", "text": "Simple insertion"},
+        {"type": "p", "text": "In a plain binary tree with no rule about order, a new node can go in any free child slot. A **simple insert** picks a spot without considering the structure of the tree, for example by always going left until there's room. It's quick to write and doesn't care how tall the tree gets:"},
+        {"type": "code", "files": {**FILES, "SimpleDemo.java": SIMPLE}, "run": "SimpleDemo", "hide": TREE_HIDE},
         {"type": "diagram", "kind": "tree", "state": "1(2(3(4(5(6,),),),),)",
-         "files": FILES, "run": "Inserts", "line": 0,
-         "caption": "Always going left: six nodes, height 5. It's a linked list using `left` as `next`."},
+         "files": {**FILES, "ShowSimple.java": main_class("ShowSimple", lines('TreeNode<Integer> root = null;', 'for (int v = 1; v <= 6; v++) {', '    root = Inserts.insertSimple(root, v);', '}', 'System.out.println(TreeShow.shape(root));'))},
+         "run": "ShowSimple", "caption": "Always going left: six nodes, height 5. It's a linked list using `left` as `next`. This is an **unbalanced** tree."},
 
-        {"type": "h", "text": "Inserting into a balanced tree"},
-        {"type": "p", "text": "A tree is **balanced** when, at every node, the left and right subtrees have about the same height (the usual rule is: differing by at most 1). One way to keep it that way while inserting is to fill the tree **level by level, left to right**: the new node goes in the shallowest free spot, as far left as possible. `insertLevelOrder` finds that spot with a queue, visiting nodes level by level exactly as the breadth-first search in unit 20 visited rooms."},
-        {"type": "diagram", "kind": "tree", "state": "1(2(4,5),3(6,))",
-         "files": FILES, "run": "Inserts", "line": 1,
-         "caption": "Filling level by level: the same six values, height 2."},
-        {"type": "p", "text": "A tree filled this way is called **complete**: every level is full except perhaps the last, which is filled from the left. Complete trees have the smallest possible height, about log₂ n. You'll meet them again as heaps, which must be complete."},
-        {"type": "note", "label": "The cost of finding the spot", "text": "With linked nodes, the queue may visit every node before it finds the free spot, so this insert is O(n), even though it keeps the height at O(log n). Heaps (unit 25) store a complete tree in an array, where the next free spot is simply the next index: O(1) to find."},
+        {"type": "h", "text": "Balanced insertion"},
+        {"type": "p", "text": "A tree is **balanced** when, at every node, the heights of the left and right subtrees are within one of each other. To keep a tree balanced while inserting, look at the heights before choosing a side. There are four possibilities, and `insertBalanced` above handles them in order:"},
+        {"type": "list", "items": [
+            "**The tree is empty.** The new node is the root.",
+            "**The node has no children.** Insert as its left child. (Right would work too; what matters is staying consistent.)",
+            "**The node has only a left child.** Insert as its right child. Without this step you'd have the simple insert again.",
+            "**The node has two children.** Move down to the child whose subtree has the **lower height**, and repeat from there. If the heights are equal, pick **left**.",
+        ]},
+        {"type": "p", "text": "Inserting 1 to 7 this way, printing the tree after each insert:"},
+        {"type": "code", "files": {**FILES, "BalancedDemo.java": BAL}, "run": "BalancedDemo", "hide": HIDE},
+        {"type": "diagram", "kind": "tree", "state": "1(2(4(7,),6),3(5,))",
+         "files": {**FILES, "BalancedDemo.java": BAL}, "run": "BalancedDemo", "line": -1,
+         "caption": "After inserting 1 to 7. Every node's two sides differ in height by at most 1, so the tree is balanced."},
+        {"type": "list", "items": [
+            "4 arrives when both sides have height 0: a tie, so it goes left, under 2.",
+            "5 finds the left side taller (1 against 0), so it goes right, under 3.",
+            "6 and 7 both find a tie at the root (1 against 1) and go left. 7 meets another tie at 2 and goes left again, under 4.",
+        ]},
+        {"type": "p", "text": "Notice where 7 ended up: one level deeper than it needed to be, since 3 still had a free slot. The tree is still balanced, because the rule only promises that heights stay within one of each other, not that every level fills up first."},
+        {"type": "p", "text": "In lecture this method lives inside `TreeNode` as `insert(element)`, calling `height()` on its own children. Here's that version, with `isLeaf`, `height` and `isBalanced` beside it. It builds the same tree:"},
+        {"type": "code", "files": {"TreeNode.java": TREE_NODE_LECTURE, "TreeShow.java": TREE_FILES["TreeShow.java"], "LectureStyle.java": LECTURE},
+         "run": "LectureStyle", "hide": ["TreeShow.java"]},
+        {"type": "note", "label": "Pay attention to big O", "text": "Each insert follows one short path down, but at every step it calls `height` on both children, and `height` visits every node below it. So this insert costs O(n), not O(log n). The balance it buys is what makes later searches fast."},
+
+        {"type": "h", "text": "Complete trees: a stricter shape"},
+        {"type": "p", "text": "A **complete** tree fills every level before starting the next, and fills the last level from the left. Every complete tree is balanced, but not every balanced tree is complete: the 7-node tree above is balanced and not complete. Inserting to keep a tree complete means always using the shallowest, leftmost free spot. `insertLevelOrder` finds that spot with a queue, visiting nodes level by level as the breadth-first search in unit 20 visited rooms:"},
+        {"type": "diagram", "kind": "tree", "state": "1(2(4,5),3(6,7))",
+         "files": {**FILES, "LevelDemo.java": LEVEL}, "run": "LevelDemo",
+         "caption": "1 to 7 inserted level by level: height 2, the smallest possible for seven nodes."},
+        {"type": "p", "text": "Completeness is what heaps require (unit 25): similar to balancing, but insertions must happen left to right. Heaps keep their complete tree in an array, where the next free spot is simply the next index, so they don't need the queue."},
 
         {"type": "h", "text": "Practice"},
-        {"type": "trace", "id": "tvl-level-trace", "kind": "tree",
-         "prompt": "`insertLevelOrder` is the method above. Insert 9, 4, 7, 2 and 8 in that order.",
-         "files": {**FILES, "LevelTrace.java": T1}, "run": "LevelTrace", "hide": HIDE,
+        {"type": "trace", "id": "tvl-balanced-trace", "kind": "tree",
+         "prompt": "Insert 9, 4, 7, 2 and 8, in that order, with the balanced rule: a free slot first (left before right), otherwise the side with the lower height, left on a tie.",
+         "files": {**FILES, "BalancedTrace.java": T1}, "run": "BalancedTrace", "hide": HIDE,
          "question": "Which drawing shows the tree?",
-         "choices": ["9(4(2,8),7)", "9(4(2,),7(8,))", "2(4(8,9),7)", "9(4,7(2,8))"],
-         "answer": 0,
-         "explain": "9 is the root; 4 and 7 fill the next level; 2 and 8 go into the first free slots of the level below, which are both under 4."},
+         "choices": ["9(4(2,8),7)", "9(4(2,),7(8,))", "9(4(2,),7(,8))", "9(4,7(2,8))"],
+         "answer": 1,
+         "explain": "9 is the root; 4 goes left and 7 right. For 2, both sides have height 0, so it goes left, under 4. For 8, the left side now has height 1 and the right 0, so it goes right and becomes 7's left child. (Filling level by level would have put 8 under 4 instead.)"},
         {"type": "trace", "id": "tvl-next-spot", "kind": "tree",
-         "prompt": "The tree `1(2(4,5),3)` gets one more node, 6, with `insertLevelOrder`.",
+         "prompt": "The tree `1(2(4,5),3)` gets one more node, 6, with the balanced rule.",
          "files": {**FILES, "NextSpot.java": T2}, "run": "NextSpot", "hide": HIDE,
          "question": "Where does 6 go?",
          "choices": ["1(2(4(6,),5),3)", "1(2(4,5),3(6,))", "1(2(4,5),3(,6))", "1(2(4,5(6,)),3)"],
          "answer": 1,
-         "explain": "Level by level: 1, then 2 and 3, then 4, 5. 2's slots are full, 3's left slot is the first free one."},
+         "explain": "At the root, the left side has height 1 and the right side height 0, so go right. 3 has no children, so 6 becomes its left child."},
+        {"type": "trace", "id": "tvl-tie-trace", "kind": "tree",
+         "prompt": "Insert 50, 20, 80, 10, 60, 30 and 5 with the balanced rule. Watch the ties.",
+         "files": {**FILES, "TieTrace.java": T3}, "run": "TieTrace", "hide": HIDE,
+         "question": "Which drawing shows the tree?",
+         "choices": ["50(20(10(5,),30),80(60,))", "50(20(10,30),80(60,5))", "50(20(10,30),80(60,))", "50(20(10,30(5,)),80(60,))"],
+         "answer": 0,
+         "explain": "10 goes under 20 (tie, left). 60 goes right (left is taller) and becomes 80's left child. 30: tie at the root, so left; 20 has only a left child, so 30 is its right child. 5: tie again, left; 20 has two children with equal heights, so left again; 10 has no children, so 5 is its left child."},
+        {"type": "trace", "id": "tvl-level-trace", "kind": "tree",
+         "prompt": "Now the complete rule: `insertLevelOrder` puts each value in the shallowest, leftmost free spot. Insert 9, 4, 7, 2 and 8.",
+         "files": {**FILES, "LevelTrace.java": T4}, "run": "LevelTrace", "hide": HIDE,
+         "question": "Which drawing shows the tree?",
+         "choices": ["9(4(2,8),7)", "9(4(2,),7(8,))", "2(4(8,9),7)", "9(4,7(2,8))"],
+         "answer": 0,
+         "explain": "9 is the root; 4 and 7 fill the next level; 2 and 8 go into the first free slots of the level below, which are both under 4."},
         {"type": "quiz", "id": "tvl-height",
          "question": "About how tall must a binary tree with 1,000 nodes be, at the least?",
          "choices": ["About 10", "About 500", "About 999", "About 100"],

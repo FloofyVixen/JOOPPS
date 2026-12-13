@@ -11,6 +11,32 @@ def extend(src, method):
 
 
 IDEA = [
+    task("w-hash-divfold", "Division and folding",
+         "Write `Hashes` with two static methods. `divide(int key, int size)` is the division technique: the remainder of `key` divided by `size`. `fold(int key, int size)` treats `key` as a nine-digit number, breaks it into three 3-digit pieces, adds them, and returns the sum's remainder when divided by `size`. `main` prints `divide(4821377, 1009)`, then `fold(602214076, 1009)`, each on its own line.",
+         {"Hashes.java": """public class Hashes {
+    public static int divide(int key, int size) {
+        return key % size;
+    }
+
+    public static int fold(int key, int size) {
+        int sum = key / 1000000 + key / 1000 % 1000 + key % 1000;
+        return sum % size;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(divide(4821377, 1009));
+        System.out.println(fold(602214076, 1009));
+    }
+}
+"""}, "Hashes", "375\n892",
+         tests={"CheckHashes.java": """public class CheckHashes {
+    public static void main(String[] args) {
+        System.out.println(Hashes.divide(2018, 1009) + " " + Hashes.divide(50, 7) + " " + Hashes.fold(999999999, 1009) + " " + Hashes.fold(1002003, 101));
+    }
+}
+"""}, tests_run="CheckHashes", tests_output="0 1 979 6",
+         hints=["`key / 1000000` is the first three digits, `key % 1000` the last three, and `key / 1000 % 1000` the middle three.",
+                "602 + 214 + 76 = 892, which is already less than 1009."]),
     task("w-hash-string", "A string hash by hand",
          "Write `MyHash` with `public static int hash(String s)`: start at 0, and for each character do `h = 31 * h + s.charAt(i)`, letting `int` overflow as Java's own `hashCode` does. Add `public static int slot(String s, int capacity)`, using `Math.floorMod`. `main` prints, for `\"hash\"` and `\"table\"`, whether `hash(s) == s.hashCode()` and the slot in a table of 13, on one line each.",
          {"MyHash.java": """public class MyHash {

@@ -164,7 +164,7 @@ LESSON = {
          "explain": "The compiler goes by what the variable promises. The message even says `location: variable a of type Animal`. Declaring `Dog a = new Dog(\"Rex\");` fixes it.",
          "fix": [["Fetch.java", "Animal a = new Dog", "Dog a = new Dog"]],
          "fixed_output": "Rex says Woof!\nRex fetches the ball."},
-        {"type": "p", "text": "When you have an `Animal` and need dog-only behavior, check with `instanceof` first, then **cast**: `(Dog) a` tells the compiler to treat the object as a `Dog`. Checking first matters, because casting a `Cat` to `Dog` crashes with a `ClassCastException`."},
+        {"type": "p", "text": "When you have an `Animal` and need dog-only behavior, check with `instanceof` first, then **cast**: `(Dog) a` tells the compiler to treat the object as a `Dog`. Checking first matters, because casting a `Cat` to `Dog` throws a `ClassCastException`."},
         {"type": "code", "files": {"Animal.java": ANIMAL, "Dog.java": DOG, "Cat.java": CAT, "Walk.java": CAST}, "run": "Walk"},
 
         {"type": "h", "text": "Everything is an Object"},

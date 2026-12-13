@@ -432,7 +432,7 @@ RESIZE = [
     }
 }
 """}, tests_run="CheckNameList", tests_output="0 1 false",
-         hints=["`contains` must stop at `size`: the unused slots are `null`, and calling `equals` on `null` crashes."]),
+         hints=["`contains` must stop at `size`: the unused slots are `null`, and calling `equals` on `null` throws a `NullPointerException`."]),
 
     task("w-list-insert", "Insert into a growable list",
          "Write `IntList` with `add(int)`, `get(int)`, `size()`, and `insert(int index, int value)`, which grows the array if needed, shifts later values right, and puts the value at `index`. An index from 0 to `size` is allowed (inserting at `size` appends); anything else throws `IndexOutOfBoundsException`.",

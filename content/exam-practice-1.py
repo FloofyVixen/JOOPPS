@@ -282,7 +282,7 @@ LESSON = {
          "fix": [["Fan.java", "    void turnOn() {", "    public void turnOn() {"]],
          "fixed_output": "Fan on"},
         {"type": "error", "id": "ex1-fix-loop",
-         "prompt": "This compiles, but crashes.",
+         "prompt": "This compiles, but ends with an exception when it runs.",
          "files": {"Total.java": """public class Total {
     public static void main(String[] args) {
         int[] prices = {4, 10, 6};

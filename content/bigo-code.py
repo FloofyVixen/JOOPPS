@@ -131,6 +131,8 @@ LESSON = {
             "**Nested loops** multiply: 1000 × 1000 is a million steps.",
         ]},
 
+        {"type": "note", "label": "In your lecture code", "text": "Your class's `Algorithms.java` has a constant, a linear and a quadratic piece of code working on an `ArrayList` (one `set` call, a loop of `set` calls, and a loop inside a loop), and times each with `System.nanoTime()`. Timing is a good way to see growth for yourself, but the exam guides say timing functions won't be on any exam. What's asked is the big O, read from the loops."},
+
         {"type": "h", "text": "Triangles are still quadratic"},
         {"type": "p", "text": "A common nested loop starts the inner loop at `i + 1`, so it compares each pair only once. That does about half the work of a full square:"},
         {"type": "code", "files": {"Triangle.java": TRI}, "run": "Triangle",

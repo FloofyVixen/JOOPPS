@@ -52,41 +52,42 @@ V3 = V2.replace("""    public static void main""", """    public static int dept
         System.out.println("height " + depth(heap.length - 1));""")
 
 L1 = """public class LinkedHeap {
-    public static boolean heapOrder(TreeNode node) {
+    public static boolean heapOrder(TreeNode<Integer> node) {
         if (node == null) {
             return true;
         }
-        if (node.getLeft() != null && node.getLeft().getData() > node.getData()) {
+        if (node.getLeft() != null && node.getLeft().getElement() > node.getElement()) {
             return false;
         }
-        if (node.getRight() != null && node.getRight().getData() > node.getData()) {
+        if (node.getRight() != null && node.getRight().getElement() > node.getElement()) {
             return false;
         }
         return heapOrder(node.getLeft()) && heapOrder(node.getRight());
     }
 
     public static void main(String[] args) {
-        TreeNode good = new TreeNode(9);
-        good.setLeft(new TreeNode(5));
-        good.setRight(new TreeNode(8));
-        good.getLeft().setLeft(new TreeNode(3));
-        TreeNode gap = new TreeNode(9);
-        gap.setLeft(new TreeNode(5));
-        gap.setRight(new TreeNode(8));
-        gap.getRight().setLeft(new TreeNode(3));
+        TreeNode<Integer> good = new TreeNode<>(9);
+        good.setLeft(new TreeNode<>(5));
+        good.setRight(new TreeNode<>(8));
+        good.getLeft().setLeft(new TreeNode<>(3));
+        TreeNode<Integer> gap = new TreeNode<>(9);
+        gap.setLeft(new TreeNode<>(5));
+        gap.setRight(new TreeNode<>(8));
+        gap.getRight().setLeft(new TreeNode<>(3));
         System.out.println(heapOrder(good) + " " + heapOrder(gap));
     }
 }
 """
 L2 = "import java.util.ArrayDeque;\nimport java.util.Queue;\n\n" + L1.replace("""    public static void main""", """    // Level order: once an empty slot has been seen, no more nodes may follow.
-    public static boolean isComplete(TreeNode root) {
-        Queue<TreeNode> toVisit = new ArrayDeque<>();
+    public static boolean isComplete(TreeNode<Integer> root) {
+        Queue<TreeNode<Integer>> toVisit = new ArrayDeque<>();
         toVisit.add(root);
         boolean seenGap = false;
         while (!toVisit.isEmpty()) {
-            TreeNode node = toVisit.remove();
-            TreeNode[] kids = {node.getLeft(), node.getRight()};
-            for (TreeNode kid : kids) {
+            TreeNode<Integer> node = toVisit.remove();
+            // Look at the left slot, then the right slot.
+            for (int side = 0; side < 2; side++) {
+                TreeNode<Integer> kid = (side == 0) ? node.getLeft() : node.getRight();
                 if (kid == null) {
                     seenGap = true;
                 } else {
@@ -102,7 +103,7 @@ L2 = "import java.util.ArrayDeque;\nimport java.util.Queue;\n\n" + L1.replace(""
 
     public static void main""").replace("""        System.out.println(heapOrder(good) + " " + heapOrder(gap));""", """        System.out.println(heapOrder(good) + " " + heapOrder(gap));
         System.out.println(isComplete(good) + " " + isComplete(gap));""")
-L3 = L2.replace("""    public static void main""", """    public static boolean isHeap(TreeNode root) {
+L3 = L2.replace("""    public static void main""", """    public static boolean isHeap(TreeNode<Integer> root) {
         return root == null || (heapOrder(root) && isComplete(root));
     }
 
@@ -125,9 +126,9 @@ LESSON = workshop(
              hint="8 values: indexes 0 (depth 0), 1–2 (depth 1), 3–6 (depth 2), 7 (depth 3)."),
     ]),
     guided("ws-u25-isheap", "Is this linked tree a heap?", "Check both requirements separately, then together. Create `TreeNode` too.", [
-        step("Heap order", "Write a recursive `heapOrder(TreeNode)`. Test it on two trees that both satisfy heap order, one of which has a gap.",
+        step("Heap order", "Write a recursive `heapOrder(TreeNode<Integer>)`. Test it on two trees that both satisfy heap order, one of which has a gap.",
              {"TreeNode.java": TREE_NODE, "LinkedHeap.java": L1}, "LinkedHeap", "true true"),
-        step("Completeness", "Write `isComplete(TreeNode root)` with a level-order walk: go through each node's left and then right child slot; after the first empty slot, any further node means the tree isn't complete.",
+        step("Completeness", "Write `isComplete(TreeNode<Integer> root)` with a level-order walk: go through each node's left and then right child slot; after the first empty slot, any further node means the tree isn't complete.",
              {"TreeNode.java": TREE_NODE, "LinkedHeap.java": L2}, "LinkedHeap", "true true\ntrue false"),
         step("Both rules", "Write `isHeap`: an empty tree counts as a heap; otherwise both checks must pass.",
              {"TreeNode.java": TREE_NODE, "LinkedHeap.java": L3}, "LinkedHeap", "true true\ntrue false\ntrue false true"),

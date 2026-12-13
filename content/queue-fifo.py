@@ -80,6 +80,8 @@ LESSON = {
         {"type": "p", "text": "`LinkedQueue` implements it (you'll build it in the next unit). Its `toString` lists the values from front to rear."},
         {"type": "code", "files": {**LQUEUE_FILES, "QueueDemo.java": DEMO}, "run": "QueueDemo", "hide": HIDE},
 
+        {"type": "note", "label": "In your lecture code", "text": "Your class's lecture code calls this interface `Queue<T>`, with the same five methods: `enqueue`, `dequeue`, `getFront`, `isEmpty` and `size`. This site calls it `QueueADT<T>` so that it can't be confused with Java's own `java.util.Queue` interface."},
+
         {"type": "h", "text": "Drawing a queue"},
         {"type": "p", "text": "Draw a queue as a row, with the front on the left and the rear on the right. After the three enqueues:"},
         {"type": "diagram", "kind": "queue", "state": "front [Ana, Ben, Cy] rear",

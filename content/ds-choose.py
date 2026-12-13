@@ -105,7 +105,7 @@ LESSON = {
          "items": [{"text": t, "answer": a, **({"why": w} if w else {})} for t, a, w in SCENARIOS]},
         {"type": "quiz", "id": "choose-bfs",
          "question": "In the exploration above, what would change if `withQueue` used a stack instead?",
-         "choices": ["Nothing; both visit rooms in the same order", "It would visit rooms deep down one branch before rooms closer to the start", "It would visit fewer rooms", "It would crash on the empty rooms"],
+         "choices": ["Nothing; both visit rooms in the same order", "It would visit rooms deep down one branch before rooms closer to the start", "It would visit fewer rooms", "It would throw an exception on the empty rooms"],
          "answer": 1,
          "explain": "Swapping the queue for a stack turns breadth-first into depth-first: same rooms, different order."},
     ],

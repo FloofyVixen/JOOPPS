@@ -31,7 +31,7 @@ LESSON = {
         "Read a character's code from a code tree (left is 0, right is 1)",
         "Decode a string of bits by walking the tree",
     ],
-    "cos225": "This is the course outline's \"tree organization\" unit: using a tree's shape to organise data. The final exam guide's tree questions (traversals, paths from the root, big O) all apply to code trees.",
+    "cos225": "In your slides, \"Trees organization\" means balancing and binary-search-tree ordering, which this site covers in units 23 and 24. The slides you've been given don't include Huffman codes, and the final exam guide doesn't list them, so treat this unit as extra practice on the outline's last tree topic: the guide's tree questions (traversals, paths from the root, big O) all apply to code trees.",
     "blocks": [
         {"type": "h", "text": "Fixed-length codes"},
         {"type": "p", "text": "Computers store text as numbers. In ASCII, every character takes 8 bits, so `abracadabra` (11 characters) takes 88 bits. If you only need the five letters a, b, c, d and r, 3 bits each is enough (3 bits give 8 different codes), for 33 bits. Either way, every character costs the same."},

@@ -177,7 +177,7 @@ LESSON = {
          "question": "An abstract class has 3 abstract methods. A subclass implements 2 of them. What happens?",
          "choices": ["It compiles; the third method does nothing",
                      "It's a compile error, unless the subclass is also declared `abstract`",
-                     "It compiles, but crashes when the third method is called",
+                     "It compiles, but throws an exception when the third method is called",
                      "Java writes the third method automatically"],
          "answer": 1,
          "explain": "A concrete (non-abstract) class must implement every abstract method it inherits. A subclass that's also `abstract` can leave some for its own subclasses."},

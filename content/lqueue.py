@@ -102,6 +102,8 @@ LESSON = {
          "files": {**LQUEUE_FILES, "LinkedQueueDemo.java": DEMO}, "run": "LinkedQueueDemo", "line": 2,
          "caption": "The chain after the demo: `front` refers to the head node (`b`) and `rear` to the last node (`d`)."},
 
+        {"type": "note", "label": "In your lecture code", "text": "Your class's `LinkedQueue` calls its two references `head` and `tail` (this site's `front` and `rear`) and its node class `LinkedNode<T>`. Enqueue and dequeue are O(1) in both. One real difference: its `dequeue` returns `null` for an empty queue and its `getFront` reads `head.getElement()` unguarded, where this version throws an exception. Unit 21's lesson on exceptions picks that up."},
+
         {"type": "h", "text": "Why the front is the head"},
         {"type": "p", "text": "Could the queue run the other way, with values joining at the head and leaving from the last node? Joining at the head is O(1), but leaving would mean removing the last node, and to do that you need the node **before** it, which only a full walk from the head can find. So that version's `dequeue` would be O(n). Removing is cheap at the head; adding is cheap at either end when you have a reference to it. Hence: remove at the head (front), add at the tail (rear)."},
 
@@ -133,7 +135,7 @@ LESSON = {
          "output": "x head -> y -> z -> null\nhead -> w -> null w",
          "blanks": {
              "first": {"accept": ["front = node"], "hint": "In an empty queue, the new node is the front too.",
-                       "wrong": [{"answer": "rear = node", "why": "`front` stays `null`, so the queue claims to have a value but `getFront` and `dequeue` crash."}]},
+                       "wrong": [{"answer": "rear = node", "why": "`front` stays `null`, so the queue claims to have a value but `getFront` and `dequeue` throw a `NullPointerException`."}]},
              "attach": {"accept": ["rear.setNext(node)"], "hint": "Link the new node after the current last node.",
                         "wrong": [{"answer": "node.setNext(rear)", "why": "That points the new node backwards at the old rear, and the old rear never links to it, so it's unreachable from the front."}]},
              "newrear": {"accept": ["rear = node"], "hint": "The new node is now last."},

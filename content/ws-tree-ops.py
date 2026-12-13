@@ -160,8 +160,8 @@ D3 = D2.replace("""    public static void main""", """    public static void rep
     public static void main""").replace("""        System.out.println(countFolders(home) + " folders, " + totalSize(home) + " MB");""", """        report(home, 0);""")
 
 LESSON = workshop(
-    "ws-tree-ops", "Workshop: traversals at work",
-    "Use traversals for real jobs: turn an expression tree into prefix, infix and postfix and evaluate it, add up folder sizes in a general tree, count nodes on a level and list every root-to-leaf path.",
+    "ws-tree-ops", "Workshop: trees at work",
+    "Use trees and their traversals for real jobs: turn an expression tree into prefix, infix and postfix and evaluate it, add up folder sizes in a general tree, count nodes on a level and list every root-to-leaf path.",
     ["Choose the traversal order a job needs",
      "Combine results from subtrees in postorder",
      "Pass information down the tree with an extra parameter"],
@@ -185,9 +185,9 @@ LESSON = workshop(
              hint="Calling `totalSize` at every folder revisits subtrees, which is O(n²) in the worst case. Fine for a report this size; a faster version would compute each total once."),
     ]),
     given(task("ws-u24-level", "Count the nodes on a level",
-         "Write `Level` with a recursive `public static int countAtDepth(TreeNode node, int depth)`: how many nodes are exactly `depth` edges below `node`. Base cases: an empty tree has none; depth 0 means just this node. Otherwise ask both children for `depth - 1`. `main` prints the counts for depths 0 to 4 of the example tree on one line. `TreeNode`, `TreeShow` and `Sample` are already in the editor.",
+         "Write `Level` with a recursive `public static int countAtDepth(TreeNode<Integer> node, int depth)`: how many nodes are exactly `depth` edges below `node`. Base cases: an empty tree has none; depth 0 means just this node. Otherwise ask both children for `depth - 1`. `main` prints the counts for depths 0 to 4 of the example tree on one line. `TreeNode`, `TreeShow` and `Sample` are already in the editor.",
          {"Level.java": """public class Level {
-    public static int countAtDepth(TreeNode node, int depth) {
+    public static int countAtDepth(TreeNode<Integer> node, int depth) {
         if (node == null) {
             return 0;
         }
@@ -198,7 +198,7 @@ LESSON = workshop(
     }
 
     public static void main(String[] args) {
-        TreeNode root = Sample.build();
+        TreeNode<Integer> root = Sample.build();
         String out = "";
         for (int d = 0; d <= 4; d++) {
             out += countAtDepth(root, d) + " ";
@@ -208,13 +208,13 @@ LESSON = workshop(
 }
 """}, "Level", "1 2 3 3 0"), SAMPLE_FILES),
     given(task("ws-u24-paths", "Every root-to-leaf path",
-         "Write `Paths` with a recursive `public static void printPaths(TreeNode node, String soFar)`: add the node's value to the path so far; at a leaf, print the path; otherwise continue into each non-empty child. The paths come out in preorder. `main` calls `printPaths(Sample.build(), \"\")`. `TreeNode`, `TreeShow` and `Sample` are already in the editor.",
+         "Write `Paths` with a recursive `public static void printPaths(TreeNode<Integer> node, String soFar)`: add the node's value to the path so far; at a leaf, print the path; otherwise continue into each non-empty child. The paths come out in preorder. `main` calls `printPaths(Sample.build(), \"\")`. `TreeNode`, `TreeShow` and `Sample` are already in the editor.",
          {"Paths.java": """public class Paths {
-    public static void printPaths(TreeNode node, String soFar) {
+    public static void printPaths(TreeNode<Integer> node, String soFar) {
         if (node == null) {
             return;
         }
-        String path = soFar + node.getData();
+        String path = soFar + node.getElement();
         if (node.getLeft() == null && node.getRight() == null) {
             System.out.println(path);
             return;

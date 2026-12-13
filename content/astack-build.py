@@ -108,7 +108,7 @@ LESSON = {
              "store": {"accept": ["stack[top] = element"], "hint": "`top` is the next free slot.",
                        "wrong": [{"answer": "stack[top + 1] = element", "why": "That skips a slot: the first push lands in index 1, and on a full array it runs past the end."}]},
              "inc": {"accept": ["top++", "top += 1", "top = top + 1"], "hint": "One more value.",
-                     "wrong": [{"answer": "top--", "why": "`top` must grow with each push. Going down, the next push writes to index -1 and crashes."}]},
+                     "wrong": [{"answer": "top--", "why": "`top` must grow with each push. Going down, the next push writes to index -1 and throws an exception."}]},
              "dec": {"accept": ["top--", "top -= 1", "top = top - 1"], "hint": "Move `top` back to the last filled slot.",
                      "wrong": [{"answer": "top++", "why": "That moves away from the values: it reads an empty slot and returns `null`."}]},
              "peekat": {"accept": ["top - 1"], "hint": "The top value is just below the next free slot.",

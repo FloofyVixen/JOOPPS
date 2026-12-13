@@ -313,7 +313,7 @@ LESSON = {
          "explain": "`return i;` inside the loop is what stops the car from being parked in every empty spot. The method ends at the first one it finds."},
 
         {"type": "h", "text": "Step 4: leaving"},
-        {"type": "p", "text": "`leave` first rejects spot numbers that don't exist, which would otherwise crash with `ArrayIndexOutOfBoundsException`. Then it saves the car in a variable before emptying the spot, so it can still hand that car back."},
+        {"type": "p", "text": "`leave` first rejects spot numbers that don't exist, which would otherwise throw an `ArrayIndexOutOfBoundsException`. Then it saves the car in a variable before emptying the spot, so it can still hand that car back."},
         {"type": "blanks", "id": "parking-leave", "title": "Write leave",
          "prompt": "Check the range, empty the spot, and return the car that left.",
          "files": {"Car.java": CAR, "ParkingLot.java": HEAD + PARK + LEAVE_BLANKS + TOSTRING, "ParkingLotTester.java": STEP4_TESTER},
@@ -328,7 +328,7 @@ LESSON = {
              "back": {"accept": ["gone"], "hint": "You saved the car before emptying its spot.",
                       "wrong": [{"answer": "spots[spot]", "why": "The spot was set to `null` on the line before, so this returns `null` instead of the car. That's why the car is saved in `gone` first."}]},
          },
-         "explain": "The second `leave(1)` returns `null` because spot 1 is already empty, and `leave(9)` returns `null` because there is no spot 9. Neither one crashes."},
+         "explain": "The second `leave(1)` returns `null` because spot 1 is already empty, and `leave(9)` returns `null` because there is no spot 9. Neither one throws an exception."},
 
         {"type": "h", "text": "Step 5: check the whole program"},
         {"type": "p", "text": "Here's the finished `ParkingLot`, followed by the full tester. Before you look at the output, work it out on paper. Assignments are usually graded by comparing your output with the expected output line by line."},

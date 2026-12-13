@@ -106,7 +106,7 @@ BLANKS = BRACKETS.replace("                open.push(c);", "                [[pu
 LESSON = {
     "id": "stack-use",
     "title": "Using a stack",
-    "summary": "Stacks reverse things and match things up. Java has a ready-made stack, and you've been reading one in every crash report.",
+    "summary": "Stacks reverse things and match things up. Java has a ready-made stack, and you've been reading one in every stack trace.",
     "goals": [
         "Use Java's `Deque` and `ArrayDeque` as a stack",
         "Reverse a sequence with a stack",
@@ -138,9 +138,9 @@ LESSON = {
         ]},
 
         {"type": "h", "text": "The call stack"},
-        {"type": "p", "text": "Java itself uses a stack to keep track of method calls. Calling a method pushes it; returning pops it. When a program crashes, the stack trace lists that **call stack** from the top: the method that was running, then the one that called it, down to `main`."},
+        {"type": "p", "text": "Java itself uses a stack to keep track of method calls. Calling a method pushes it; returning pops it. When an exception ends a program, the stack trace lists that **call stack** from the top: the method that was running, then the one that called it, down to `main`."},
         {"type": "code", "files": {"Calls.java": CALLS}, "run": "Calls", "expect": "runtime",
-         "after": "`main` called `first`, which called `second`, where the crash happened. The trace prints them top first: `second`, `first`, `main`."},
+         "after": "`main` called `first`, which called `second`, where the exception was thrown. The trace prints them top first: `second`, `first`, `main`."},
 
         {"type": "h", "text": "Practice"},
         {"type": "blanks", "id": "use-brackets", "title": "Finish the bracket checker",

@@ -72,7 +72,7 @@ LESSON = {
          "caption": "`String` already implements `Comparable`, comparing alphabetically (by character codes, so capital letters sort before lowercase)."},
 
         {"type": "h", "text": "Sorting something that can't be compared"},
-        {"type": "p", "text": "If the class doesn't implement `Comparable`, the code still compiles, because `Arrays.sort` accepts any array of objects. But at run time Java has no way to order them, and it crashes:"},
+        {"type": "p", "text": "If the class doesn't implement `Comparable`, the code still compiles, because `Arrays.sort` accepts any array of objects. But at run time Java has no way to order them, and it throws an exception:"},
         {"type": "code", "files": {"Song.java": SONG.replace(" implements Comparable<Song>", "").replace("""    @Override
     public int compareTo(Song other) {
         return Integer.compare(seconds, other.seconds);

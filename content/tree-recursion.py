@@ -1,5 +1,6 @@
 from sources import INTROCS_REC, OPENDSA_TRAV, ALGS4_32
-from ds_code import NODE, SAMPLE_FILES, SAMPLE_HIDE, SAMPLE_STATE, TREE_FILES, TREE_HIDE, main_class, lines
+from ds_code import (NODE, SAMPLE_FILES, SAMPLE_HIDE, SAMPLE_STATE, TREE_FILES, TREE_HIDE, TREE_NODE_LECTURE, SAMPLE,
+                     main_class, lines)
 
 COUNTDOWN = """public class Countdown {
     public static void countdown(int n) {
@@ -43,22 +44,22 @@ LISTREC = """public class ListRecursion {
 }
 """
 TREEREC = """public class TreeRecursion {
-    public static int size(TreeNode node) {
+    public static int size(TreeNode<Integer> node) {
         if (node == null) {
             return 0;
         }
         return 1 + size(node.getLeft()) + size(node.getRight());
     }
 
-    public static int sum(TreeNode node) {
+    public static int sum(TreeNode<Integer> node) {
         if (node == null) {
             return 0;
         }
-        return node.getData() + sum(node.getLeft()) + sum(node.getRight());
+        return node.getElement() + sum(node.getLeft()) + sum(node.getRight());
     }
 
     // Height in edges: a single node has height 0, so an empty tree is -1.
-    public static int height(TreeNode node) {
+    public static int height(TreeNode<Integer> node) {
         if (node == null) {
             return -1;
         }
@@ -66,10 +67,10 @@ TREEREC = """public class TreeRecursion {
     }
 
     public static void main(String[] args) {
-        TreeNode root = Sample.build();
+        TreeNode<Integer> root = Sample.build();
         System.out.println("size " + size(root) + ", sum " + sum(root) + ", height " + height(root));
         System.out.println("height of the subtree at 10: " + height(root.getRight()));
-        System.out.println("height of a leaf: " + height(new TreeNode(5)));
+        System.out.println("height of a leaf: " + height(new TreeNode<>(5)));
     }
 }
 """
@@ -85,7 +86,7 @@ NOBASE = """public class NoBase {
 }
 """
 COUNTLEAVES_BL = """public class LeafCount {
-    public static int leaves(TreeNode node) {
+    public static int leaves(TreeNode<Integer> node) {
         if (node == null) {
             return [[base]];
         }
@@ -98,24 +99,24 @@ COUNTLEAVES_BL = """public class LeafCount {
     public static void main(String[] args) {
         System.out.println(leaves(Sample.build()));
         System.out.println(leaves(null));
-        TreeNode lopsided = new TreeNode(1);
-        lopsided.setLeft(new TreeNode(2));
-        lopsided.getLeft().setLeft(new TreeNode(3));
-        lopsided.getLeft().setRight(new TreeNode(4));
+        TreeNode<Integer> lopsided = new TreeNode<>(1);
+        lopsided.setLeft(new TreeNode<>(2));
+        lopsided.getLeft().setLeft(new TreeNode<>(3));
+        lopsided.getLeft().setRight(new TreeNode<>(4));
         System.out.println(leaves(lopsided));
     }
 }
 """
 HT = main_class("Heights", lines(
-    'TreeNode root = Sample.build();',
+    'TreeNode<Integer> root = Sample.build();',
     'System.out.println(TreeRecursion.height(root.getLeft()));',
 ))
 MYST = """public class Mystery {
-    public static int mystery(TreeNode node) {
+    public static int mystery(TreeNode<Integer> node) {
         if (node == null) {
             return 0;
         }
-        int best = node.getData();
+        int best = node.getElement();
         best = Math.max(best, mystery(node.getLeft()));
         best = Math.max(best, mystery(node.getRight()));
         return best;
@@ -127,6 +128,13 @@ MYST = """public class Mystery {
 }
 """
 
+INSIDE = main_class("Inside", lines(
+    'TreeNode<Integer> root = Sample.build();',
+    'System.out.println(root.height() + " " + root.isLeaf());',
+    'TreeNode<Integer> ten = root.getRight();',
+    'System.out.println(ten.height() + " " + ten.getRight().getLeft().isLeaf());',
+))
+
 LESSON = {
     "id": "tree-recursion",
     "title": "Recursion: size, sum and height",
@@ -135,9 +143,9 @@ LESSON = {
         "Write a recursive method with a base case and a recursive case",
         "Process a linked list recursively",
         "Compute a tree's size, sum and height recursively",
-        "Recognise the crash a missing base case causes",
+        "Recognise the error a missing base case causes",
     ],
-    "cos225": "The final exam guide lists recursion as a way to traverse a linked list, and asks how a tree's height is calculated. Both are here; the traversals themselves come in unit 24.",
+    "cos225": "The final exam guide lists recursion as a way to traverse a linked list, and asks how a tree's height is calculated. Your slides say all tree traversals should be done with recursion, because loops can't follow branches. This lesson sets that up; the next one does the three traversals.",
     "blocks": [
         {"type": "h", "text": "A method that calls itself"},
         {"type": "p", "text": "A **recursive** method solves a problem by calling itself on a smaller version of the same problem. It needs two parts:"},
@@ -162,9 +170,25 @@ LESSON = {
          "run": "ShowIt", "caption": "The example tree, for checking the numbers."},
         {"type": "list", "items": [
             "**size**: an empty tree has 0 nodes; otherwise 1 (the root) plus the sizes of the two subtrees.",
-            "**height**: the root's height is one more edge than the taller of its two subtrees. With heights counted in edges, a single node has height 0, so the empty tree is given −1 to make 1 + max(−1, −1) = 0 come out right. (If your course counts nodes, the base case returns 0 instead.)",
+            "**height**: the root's height is one more edge than the taller of its two subtrees. A single node has height 0, so the empty tree is given −1, which makes 1 + max(−1, −1) = 0 come out right. These are the values your slides give: empty tree −1, single node 0.",
             "Each method visits every node once, so each is O(n).",
         ]},
+
+        {"type": "h", "text": "The same methods inside the node"},
+        {"type": "p", "text": "In lecture, methods like these are written inside the `TreeNode` class itself, so you call `root.height()` instead of `height(root)`. A method can't be called on `null`, so there's no base case for an empty tree. Instead, each method checks whether a child exists before asking it:"},
+        {"type": "code", "files": {"TreeNode.java": TREE_NODE_LECTURE, "Sample.java": SAMPLE, "Inside.java": INSIDE}, "run": "Inside",
+         "hide": ["TreeNode.java", "Sample.java"]},
+        {"type": "snippet", "code": """    public boolean isLeaf() {
+        return left == null && right == null;
+    }
+
+    // Height in edges: a leaf has height 0. A missing child counts as -1.
+    public int height() {
+        int leftHeight = (left == null) ? -1 : left.height();
+        int rightHeight = (right == null) ? -1 : right.height();
+        return 1 + Math.max(leftHeight, rightHeight);
+    }""", "caption": "Inside `TreeNode<T>`"},
+        {"type": "p", "text": "Both styles compute the same thing. The version that takes a node as a parameter handles the empty tree in one place; the version inside the class reads more naturally. On the exam, follow whichever the scaffolding uses."},
 
         {"type": "h", "text": "Forgetting the base case"},
         {"type": "p", "text": "Without a base case, the calls never stop. Each one adds a frame to the call stack until Java runs out of room and throws `StackOverflowError`:"},

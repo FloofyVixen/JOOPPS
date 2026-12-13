@@ -75,6 +75,8 @@ LESSON = {
         {"type": "code", "files": {**LSTACK_FILES, "LinkedDemo.java": DEMO}, "run": "LinkedDemo", "hide": HIDE,
          "after": "Its `toString` prints the chain from the top, so the most recent push comes first."},
 
+        {"type": "note", "label": "In your lecture code", "text": "Your class's `LinkedStack` is this structure with different names: the interface is `Stack<T>`, the node class is `LinkedNode<T>`, and the reference to the top node is a field called `head`. One real difference: its `pop` and `peek` return `null` when the stack is empty, where this version throws an exception. Unit 21's lesson on exceptions looks at both approaches."},
+
         {"type": "h", "text": "One stack, two drawings"},
         {"type": "p", "text": "The same pushes into an `ArrayStack` and a `LinkedStack` give the same stack, drawn two ways. In the array, the top is the **last** used index. In the chain, the top is the **head**:"},
         {"type": "code", "files": {**STACK_FILES, **LSTACK_FILES, "BothStacks.java": BOTH}, "run": "BothStacks",
@@ -101,7 +103,7 @@ LESSON = {
          "output": "4 3 2\nhead -> 2 -> 1 -> null",
          "blanks": {
              "link": {"accept": ["node.setNext(top)"], "hint": "The new node sits on top of the old top.",
-                      "wrong": [{"answer": "top.setNext(node)", "why": "That attaches the new node **below** the old top, and on an empty stack `top` is `null`, so it crashes."}]},
+                      "wrong": [{"answer": "top.setNext(node)", "why": "That attaches the new node **below** the old top, and on an empty stack `top` is `null`, so it throws a `NullPointerException`."}]},
              "move": {"accept": ["top = node"], "hint": "The new node is now the top.",
                       "wrong": [{"answer": "node = top", "why": "That changes the local variable, not the field, so `top` never moves and the push is lost."}]},
              "popmove": {"accept": ["top = top.getNext()"], "hint": "The node under the top becomes the top.",

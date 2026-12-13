@@ -2,22 +2,22 @@ from sources import OPENDSA_TRAV, ALGS4_32, INTROCS_REC
 from ds_code import (TREE_NODE, TREE_FILES, TREE_HIDE, SAMPLE_FILES, SAMPLE_HIDE, SAMPLE_STATE, LINEAR_NODE,
                      main_class, lines)
 
-SHOWIT = main_class("ShowSample", lines('TreeNode root = Sample.build();', 'System.out.println(TreeShow.shape(root));'))
+SHOWIT = main_class("ShowSample", lines('TreeNode<Integer> root = Sample.build();', 'System.out.println(TreeShow.shape(root));'))
 KIDS = main_class("Children", lines(
-    'TreeNode root = Sample.build();',
-    'TreeNode three = root.getLeft();',
-    'System.out.println("root: " + root.getData());',
-    'System.out.println("children of 3: " + three.getLeft().getData() + " and " + three.getRight().getData());',
+    'TreeNode<Integer> root = Sample.build();',
+    'TreeNode<Integer> three = root.getLeft();',
+    'System.out.println("root: " + root.getElement());',
+    'System.out.println("children of 3: " + three.getLeft().getElement() + " and " + three.getRight().getElement());',
     'System.out.println("left child of 10: " + root.getRight().getLeft());',
-    'System.out.println("right child of 10: " + root.getRight().getRight().getData());',
+    'System.out.println("right child of 10: " + root.getRight().getRight().getElement());',
 ))
 LEAVES = """public class Leaves {
-    public static void printLeaves(TreeNode node) {
+    public static void printLeaves(TreeNode<Integer> node) {
         if (node == null) {
             return;
         }
         if (node.getLeft() == null && node.getRight() == null) {
-            System.out.print(node.getData() + " ");
+            System.out.print(node.getElement() + " ");
         }
         printLeaves(node.getLeft());
         printLeaves(node.getRight());
@@ -30,10 +30,10 @@ LEAVES = """public class Leaves {
 }
 """
 SMALL = main_class("Small", lines(
-    'TreeNode root = new TreeNode(5);',
-    'root.setLeft(new TreeNode(2));',
-    'root.setRight(new TreeNode(9));',
-    'root.getRight().setLeft(new TreeNode(7));',
+    'TreeNode<Integer> root = new TreeNode<>(5);',
+    'root.setLeft(new TreeNode<>(2));',
+    'root.setRight(new TreeNode<>(9));',
+    'root.getRight().setLeft(new TreeNode<>(7));',
     'System.out.println(TreeShow.shape(root));',
 ))
 
@@ -47,23 +47,31 @@ LESSON = {
         "Work out the depth of a node and the height of a tree",
         "Describe a binary tree: every node has at most a left and a right child",
     ],
-    "cos225": "The final exam guide calls trees \"basically the whole point of the final section of the course\", and asks you to find immediate descendants and say how height is calculated. This unit covers both.",
+    "cos225": "This unit follows the Trees intro lecture (slides 16): the definitions, binary trees, TreeNode and the three traversals, on the same example tree. The final exam guide calls trees \"basically the whole point of the final section of the course\", and asks you to find immediate descendants and say how height is calculated.",
     "blocks": [
         {"type": "h", "text": "From one next to many"},
         {"type": "p", "text": "Each node in a linked list points to at most one other node, so the nodes form a line. Let a node point to several others and the nodes branch out instead. That's a **tree**. Trees model anything with a hierarchy: folders inside folders, a company's org chart, the parts of a sentence, or a sorted collection you want to search quickly."},
-        {"type": "p", "text": "Trees are drawn upside down, with the starting node at the top. Here's the tree this unit uses for its examples:"},
+        {"type": "p", "text": "A tree is a natural extension of a linked list, and like a list it's defined recursively. A tree is one of three things:"},
+        {"type": "list", "items": [
+            "no nodes at all: the **empty tree**;",
+            "a single node, called the **root**;",
+            "a new node whose children are the roots of other trees.",
+        ]},
+        {"type": "p", "text": "That last line is why recursion suits trees so well: every tree is built out of smaller trees."},
+        {"type": "p", "text": "Trees are drawn upside down, with the root at the top and the other nodes below it. Here's the tree this unit uses for its examples, the same one your lecture slides use:"},
         {"type": "diagram", "kind": "tree", "state": SAMPLE_STATE,
          "files": {**SAMPLE_FILES, "ShowSample.java": SHOWIT}, "run": "ShowSample",
          "caption": "A binary tree with 9 nodes. Each line joins a parent (above) to a child (below)."},
 
         {"type": "h", "text": "The vocabulary"},
         {"type": "list", "items": [
-            "**Root**: the node at the top, with no parent. Here, 8. A tree is reached through its root, as a list is through its head.",
-            "**Parent** and **child**: a line joins a parent to its child below. 3 is a child of 8; 8 is the parent of 3. A node's children are its **immediate descendants**.",
+            "**Root**: the only node with no parent. Here, 8. A tree is reached through its root, as a list is through its head.",
+            "**Child**: an immediate successor of a node. A node may have several children, so, unlike in a list, a node doesn't have one unique \"next\". 3 and 10 are the children of 8. A node's children are its **immediate descendants**.",
+            "**Parent**: the immediate predecessor of a node. 8 is the parent of 3. A node may have several children but only **one** parent.",
             "**Descendants**: a node's children, their children, and so on. Every node below 3 (1, 6, 4 and 7) is a descendant of 3.",
             "**Siblings**: children of the same parent, such as 1 and 6.",
             "**Leaf**: a node with no children: 1, 4, 7 and 13. A node with at least one child is an **internal** node.",
-            "**Subtree**: any node together with all its descendants. The node 3 is the root of the subtree 3, 1, 6, 4, 7.",
+            "**Subtree**: any node together with all its descendants. The node 6 is the root of the subtree 6, 4, 7. The empty tree counts as a subtree of every tree.",
             "**Edge** and **path**: an edge is one parent-to-child line; a path is a chain of edges going down.",
         ]},
 
@@ -72,10 +80,11 @@ LESSON = {
             "The **depth** (or **level**) of a node is the number of edges from the root down to it. The root has depth 0; 3 and 10 have depth 1; 4, 7 and 13 have depth 3.",
             "The **height** of a tree is the number of edges on the longest path from the root down to a leaf: here 3 (for example 8, 3, 6, 4). A tree of just a root has height 0. The height of a node is the height of the subtree it's the root of.",
         ]},
-        {"type": "note", "label": "Counting edges or nodes?", "text": "Some books count the **nodes** on the longest path instead of the edges, which makes every height one bigger (this tree would have height 4, and a single node height 1). This site counts edges, as Princeton's *Algorithms* does for binary search trees. Check which one your slides use, and say which you mean on an exam."},
+        {"type": "note", "label": "Counting edges", "text": "Your heap slides spell out the convention: the height of an empty tree is −1, the height of a tree with a single node is 0, and a root with one level of children has height 1. That's counting edges, and it's what this site does. (Some textbooks count nodes instead, which makes every height one bigger.)"},
 
         {"type": "h", "text": "Binary trees"},
-        {"type": "p", "text": "In a **binary tree**, every node has at most two children, called its **left** and **right** child. Left and right are different positions: 10 has a right child (14) but no left child. Most of this course's trees are binary. A node class needs one reference per child:"},
+        {"type": "p", "text": "In a **binary tree**, a node can have at most two children, and each child is either a **left** child or a **right** child. Left and right are different positions: 10 has a right child (14) but no left child. This course's first trees are all binary."},
+        {"type": "p", "text": "In many ways a tree is like a linked list: each node holds a data payload, each node links to the nodes after it (just not only one), and those links have to be kept in good order. The node class shows it: where a list node has `next`, a tree node has `left` and `right`."},
         {"type": "code", "files": {"TreeNode.java": TREE_NODE}, "show": False},
         {"type": "p", "text": "Reading a node's immediate descendants is just calling `getLeft()` and `getRight()`. A missing child is `null`:"},
         {"type": "code", "files": {**SAMPLE_FILES, "Children.java": KIDS}, "run": "Children", "hide": SAMPLE_HIDE},

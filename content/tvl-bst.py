@@ -3,36 +3,35 @@ from ds_code import TREE_FILES, TREE_HIDE, main_class, lines
 
 BST = """public class BST {
     // Insert value into the binary search tree rooted at node; returns the root.
-    public static TreeNode insert(TreeNode node, int value) {
+    public static TreeNode<Integer> insert(TreeNode<Integer> node, int value) {
         if (node == null) {
-            return new TreeNode(value);
+            return new TreeNode<>(value);
         }
-        if (value < node.getData()) {
+        if (value < node.getElement()) {
             node.setLeft(insert(node.getLeft(), value));
-        } else {
+        } else if (value > node.getElement()) {
             node.setRight(insert(node.getRight(), value));
         }
+        // An equal value is already in the tree: nothing to add.
         return node;
     }
 
-    // Walk down from the root, going left or right at each node: O(height).
-    public static boolean contains(TreeNode node, int value) {
-        TreeNode current = node;
-        while (current != null) {
-            if (value == current.getData()) {
-                return true;
-            }
-            if (value < current.getData()) {
-                current = current.getLeft();
-            } else {
-                current = current.getRight();
-            }
+    // True if the target is met on the way down; false if we run out of descendants.
+    public static boolean contains(TreeNode<Integer> node, int target) {
+        if (node == null) {
+            return false;
         }
-        return false;
+        if (target == node.getElement()) {
+            return true;
+        }
+        if (target < node.getElement()) {
+            return contains(node.getLeft(), target);
+        }
+        return contains(node.getRight(), target);
     }
 
-    public static TreeNode build(int... values) {
-        TreeNode root = null;
+    public static TreeNode<Integer> build(int... values) {
+        TreeNode<Integer> root = null;
         for (int v : values) {
             root = insert(root, v);
         }
@@ -43,46 +42,44 @@ BST = """public class BST {
 FILES = {**TREE_FILES, "BST.java": BST}
 HIDE = TREE_HIDE + ["BST.java"]
 DEMO = main_class("BSTDemo", lines(
-    'TreeNode root = BST.build(8, 3, 10, 1, 6, 14, 4, 7, 13);',
+    'TreeNode<Integer> root = BST.build(8, 3, 10, 1, 6, 14, 4, 7, 13);',
     'System.out.println(TreeShow.shape(root));',
     'System.out.println(BST.contains(root, 7) + " " + BST.contains(root, 5));',
+    'root = BST.insert(root, 6);',
+    'System.out.println(TreeShow.shape(root));',
 ))
 SORTED = main_class("SortedOrder", lines(
-    'TreeNode sorted = BST.build(1, 2, 3, 4, 5, 6, 7);',
-    'TreeNode mixed = BST.build(4, 2, 6, 1, 3, 5, 7);',
+    'TreeNode<Integer> sorted = BST.build(1, 2, 3, 4, 5, 6, 7);',
+    'TreeNode<Integer> mixed = BST.build(4, 2, 6, 1, 3, 5, 7);',
     'System.out.println(TreeShow.shape(sorted));',
     'System.out.println(TreeShow.shape(mixed));',
 ))
 PATH = """public class SearchPath {
     public static void main(String[] args) {
-        TreeNode current = BST.build(8, 3, 10, 1, 6, 14, 4, 7, 13);
+        TreeNode<Integer> current = BST.build(8, 3, 10, 1, 6, 14, 4, 7, 13);
         int target = 7;
         String path = "";
         while (current != null) {
-            path += current.getData() + " ";
-            if (target == current.getData()) {
+            path += current.getElement() + " ";
+            if (target == current.getElement()) {
                 break;
             }
-            current = target < current.getData() ? current.getLeft() : current.getRight();
+            current = target < current.getElement() ? current.getLeft() : current.getRight();
         }
         System.out.println(path.trim());
     }
 }
 """
 T1 = main_class("BSTTrace", lines(
-    'TreeNode root = BST.build(50, 30, 70, 40, 20, 60, 35);',
+    'TreeNode<Integer> root = BST.build(50, 30, 70, 40, 20, 60, 35);',
     'System.out.println(TreeShow.shape(root));',
 ))
-BL = BST.replace("""        if (value < node.getData()) {
+BL = BST.replace("""        if (value < node.getElement()) {
             node.setLeft(insert(node.getLeft(), value));
-        } else {
-            node.setRight(insert(node.getRight(), value));
-        }""", """        if ([[cmp]]) {
+        } else if (value > node.getElement()) {""", """        if ([[cmp]]) {
             node.setLeft(insert([[leftchild]], value));
-        } else {
-            node.setRight(insert(node.getRight(), value));
-        }""").replace("""        if (node == null) {
-            return new TreeNode(value);
+        } else if (value > node.getElement()) {""").replace("""        if (node == null) {
+            return new TreeNode<>(value);
         }""", """        if (node == null) {
             return [[newnode]];
         }""")
@@ -97,26 +94,38 @@ LESSON = {
     "goals": [
         "State the binary search tree property",
         "Insert into a binary search tree and draw the result",
-        "Search a binary search tree, and trace the path a search takes",
+        "Search a binary search tree recursively, and trace the path a search takes",
         "Give the big O of search and insert for balanced and unbalanced trees",
     ],
-    "cos225": "The final exam guide asks how to insert into a binary search tree, and to interpret the big O of trees. Insertion order and balance are the key to both.",
+    "cos225": "This follows the second half of the Trees organization slides: the binary search tree as the first real organization rule, insert by comparing with each node, and a recursive true-or-false search. The final exam guide asks how to insert into a binary search tree, and to interpret the big O of trees.",
     "blocks": [
         {"type": "h", "text": "The ordering rule"},
-        {"type": "p", "text": "A **binary search tree** (BST) is a binary tree where, at every node, all the values in the left subtree are smaller than the node's value and all the values in the right subtree are larger (this course sends equal values right). That rule lets you find a value the way you'd look up a word in a dictionary: compare, then discard half."},
+        {"type": "p", "text": "So far a new node could go anywhere there was room. A **binary search tree** (BST) adds organization: each left child is less than its parent, and each right child is greater than its parent. Applied all the way down, that means everything in a node's left subtree is smaller than the node, and everything in its right subtree is larger."},
+        {"type": "p", "text": "The point is searching. Binary search on a sorted array is O(log n) because each comparison throws away half of what's left. A binary search tree builds that halving into its shape: compare with a node, and you know which whole subtree to ignore."},
 
-        {"type": "h", "text": "Insert and search"},
-        {"type": "p", "text": "Both start at the root and go down: left if the value is smaller, right if it's larger or equal. A search stops when it finds the value or falls off the tree; an insert keeps going until it falls off, and puts the new node in that empty spot. New nodes are always added as leaves."},
+        {"type": "h", "text": "Inserting"},
+        {"type": "p", "text": "The value has to end up in the right place, which makes the job easier than a balanced insert: the comparisons tell you where to go. The possibilities:"},
+        {"type": "list", "items": [
+            "**The tree is empty.** The new node is the root.",
+            "**The value is less than this node.** Insert into the left subtree: if there's no left child, the new node becomes it; otherwise repeat from the left child.",
+            "**The value is greater than this node.** The same on the right.",
+        ]},
+        {"type": "p", "text": "New nodes are always added as leaves. Your slides set duplicates aside at first; in this course's code, a value that's already in the tree is simply not added again."},
         {"type": "code", "files": {**TREE_FILES, "BST.java": BST}, "hide": TREE_HIDE, "show": False},
-        {"type": "code", "files": {**FILES, "BSTDemo.java": DEMO}, "run": "BSTDemo", "hide": HIDE},
+        {"type": "code", "files": {**FILES, "BSTDemo.java": DEMO}, "run": "BSTDemo", "hide": HIDE,
+         "after": "Inserting 6 a second time changes nothing: the last line is the same tree."},
         {"type": "diagram", "kind": "tree", "state": "8(3(1,6(4,7)),10(,14(13,)))",
          "files": {**FILES, "BSTDemo.java": DEMO}, "run": "BSTDemo", "line": 0,
-         "caption": "The example tree from unit 22 is a binary search tree: it's what you get inserting 8, 3, 10, 1, 6, 14, 4, 7, 13 in that order."},
+         "caption": "The example tree from the Trees intro is a binary search tree: it's what you get inserting 8, 3, 10, 1, 6, 14, 4, 7, 13 in that order."},
+        {"type": "p", "text": "`insert` returns the root of the subtree after inserting, so `node.setLeft(insert(node.getLeft(), value))` both finds the spot and links in the new leaf."},
+
+        {"type": "h", "text": "Searching"},
+        {"type": "p", "text": "A tree has no indexes, so a search just answers `true` or `false`: `true` if the target is met on the way down, `false` if there are no more descendants to look at. It's recursive, like everything else on trees, but it only ever goes down **one** side:"},
         {"type": "list", "items": [
-            "`insert` is recursive: it returns the root of the subtree after inserting, so `node.setLeft(insert(node.getLeft(), value))` both finds the spot and links in the new leaf.",
-            "`contains` uses a loop: there's only ever one way down, so it doesn't need to explore both subtrees.",
-            "A search for 7 visits 8, 3, 6, 7. A search for 5 visits 8, 3, 6, 4 and then falls off 4's right side: not found.",
+            "A search for 7 visits 8, 3, 6, 7: found.",
+            "A search for 5 visits 8, 3, 6, 4 and then runs out of descendants on 4's right side: not found.",
         ]},
+        {"type": "p", "text": "To avoid duplicates another way, call `contains` before inserting. And remember the pattern from the traversals lesson: an **inorder** traversal of a binary search tree lists its values in sorted order (here 1 3 4 6 7 8 10 13 14). That's a good way to check whether a tree really is a BST, and, as your slides say, great fodder for exam questions."},
 
         {"type": "h", "text": "Order of insertion decides the shape"},
         {"type": "p", "text": "The same values inserted in a different order give a different tree. Inserting them already sorted is the worst case: each new value is bigger than everything so far, so it always goes right, and the tree becomes a chain:"},
@@ -131,7 +140,7 @@ LESSON = {
         {"type": "h", "text": "Big O"},
         {"type": "list", "items": [
             "Search and insert follow one path from the root, so they're **O(h)**, where h is the height.",
-            "In a **balanced** BST, h is about log₂ n, so search and insert are **O(log n)**.",
+            "In a **balanced** BST, h is about log₂ n, so search and insert are **O(log n)**. This is the answer your slides give for searching a binary search tree.",
             "In the **worst case** (a chain), h is n − 1, so they're **O(n)**, no better than a linked list.",
             "Balanced search trees, such as the red-black trees in Princeton's *Algorithms* (section 3.3), rearrange themselves on insert to stay balanced, guaranteeing O(log n). Unit 24 looks at balancing at a high level.",
         ]},
@@ -156,10 +165,10 @@ LESSON = {
          "files": {**TREE_FILES, "BST.java": BL, "BSTTester.java": BLT}, "run": "BSTTester", "hide": TREE_HIDE,
          "output": "5(2,8(6,))",
          "blanks": {
-             "newnode": {"accept": ["new TreeNode(value)"], "hint": "An empty spot is where the new leaf goes.",
+             "newnode": {"accept": ["new TreeNode<>(value)"], "hint": "An empty spot is where the new leaf goes.",
                          "wrong": [{"answer": "null", "why": "Then nothing is ever added: every insert returns an empty tree for the empty spot."}]},
-             "cmp": {"accept": ["value < node.getData()", "node.getData() > value"], "hint": "Smaller values go left.",
-                     "wrong": [{"answer": "value > node.getData()", "why": "That puts larger values on the left: the tree is a mirror image and no longer a BST by this course's rule."}]},
+             "cmp": {"accept": ["value < node.getElement()", "node.getElement() > value"], "hint": "Smaller values go left.",
+                     "wrong": [{"answer": "value > node.getElement()", "why": "That sends larger values to the left, and a smaller value now matches neither test, so it's never added: 2 and 6 are missing."}]},
              "leftchild": {"accept": ["node.getLeft()"], "hint": "Insert into the left subtree.",
                            "wrong": [{"answer": "node", "why": "That calls `insert` on the same node again and again, until Java runs out of stack."}]},
          },

@@ -2,6 +2,7 @@ from sources import (ALGS4_13, ALGS4_14, ALGS4_24, ALGS4_32, OPENDSA_TRAV, OPEND
                      POLY_TUT, OVERRIDE_TUT, EXCEPTIONS_TUT, COLL_IFACES)
 from tasks_classes import task
 from tasks_stacks import given
+from ds_code import TREE_NODE_LECTURE, TREE_SHOW, REMOVER
 from ds_code import (STACK_FILES, ARRAY_STACK, STACK_ADT, CQUEUE_FILES, NODE, NODE_FILES, LSTACK_FILES, TREE_FILES,
                      TREE_HIDE, TRAV_FILES, HEAP_FILES, HEAP_HIDE, EMPTY_COLLECTION, MAX_HEAP, all_orders, main_class, lines)
 
@@ -26,14 +27,14 @@ A_LINKED = main_class("A3", lines(
     '}',
     'head.getNext().setNext(head.getNext().getNext().getNext());',
     'System.out.println(Show.chain(head));'))
-TREE_STMTS = ['TreeNode root = new TreeNode(6);',
-              'root.setLeft(new TreeNode(4));',
-              'root.setRight(new TreeNode(9));',
-              'root.getLeft().setLeft(new TreeNode(2));',
-              'root.getLeft().setRight(new TreeNode(5));',
-              'root.getLeft().getLeft().setRight(new TreeNode(3));',
-              'root.getRight().setLeft(new TreeNode(7));',
-              'root.getRight().getLeft().setRight(new TreeNode(8));']
+TREE_STMTS = ['TreeNode<Integer> root = new TreeNode<>(6);',
+              'root.setLeft(new TreeNode<>(4));',
+              'root.setRight(new TreeNode<>(9));',
+              'root.getLeft().setLeft(new TreeNode<>(2));',
+              'root.getLeft().setRight(new TreeNode<>(5));',
+              'root.getLeft().getLeft().setRight(new TreeNode<>(3));',
+              'root.getRight().setLeft(new TreeNode<>(7));',
+              'root.getRight().getLeft().setRight(new TreeNode<>(8));']
 T_ORDERS = all_orders("Final", TREE_STMTS)
 TF = {**TRAV_FILES, "Final.java": T_ORDERS}
 TH = TREE_HIDE + ["Traversals.java", "Final.java"]
@@ -51,24 +52,40 @@ def trav(ex_id, which):
 
 
 BST_T = main_class("B1", lines(
-    'TreeNode root = null;',
+    'TreeNode<Integer> root = null;',
     'for (int v : new int[] {40, 25, 60, 30, 10, 70, 27}) {',
     '    root = insert(root, v);',
     '}',
     'System.out.println(TreeShow.shape(root));'))
 BST_T = BST_T.replace("public class B1 {", """public class B1 {
-    public static TreeNode insert(TreeNode node, int value) {
+    public static TreeNode<Integer> insert(TreeNode<Integer> node, int value) {
         if (node == null) {
-            return new TreeNode(value);
+            return new TreeNode<>(value);
         }
-        if (value < node.getData()) {
+        if (value < node.getElement()) {
             node.setLeft(insert(node.getLeft(), value));
-        } else {
+        } else if (value > node.getElement()) {
             node.setRight(insert(node.getRight(), value));
         }
         return node;
     }
 """)
+BAL_T = main_class("B2", lines(
+    'TreeNode<Integer> root = new TreeNode<>(12);',
+    'for (int v : new int[] {5, 20, 9, 30, 2, 17}) {',
+    '    root.insert(v);',
+    '}',
+    'System.out.println(TreeShow.shape(root));'))
+BAL_FILES = {"TreeNode.java": TREE_NODE_LECTURE, "TreeShow.java": TREE_SHOW, "B2.java": BAL_T}
+REM_T = main_class("B3", lines(
+    'TreeNode<Integer> root = new TreeNode<>(40);',
+    'root.setLeft(new TreeNode<>(20));',
+    'root.setRight(new TreeNode<>(60));',
+    'root.getLeft().setLeft(new TreeNode<>(10));',
+    'root.getLeft().setRight(new TreeNode<>(30));',
+    'root.getRight().setLeft(new TreeNode<>(50));',
+    'root = Remover.remove(root, 20);',
+    'System.out.println(TreeShow.shape(root));'))
 HEAP_INS = main_class("H1", lines(
     'MaxHeap h = new MaxHeap();',
     'for (int v : new int[] {15, 40, 30, 50, 10, 45}) {',
@@ -200,14 +217,14 @@ REC_CHECK = main_class("RecCheck", lines(
     'System.out.println(Recursive.sum(head) + " " + Recursive.sum(null));'))
 ONE_START = """public class OneChild {
     // Returns how many nodes in the tree have exactly one child.
-    public static int count(TreeNode node) {
+    public static int count(TreeNode<Integer> node) {
         return 0;
     }
 }
 """
 ONE_SOL = """public class OneChild {
     // Returns how many nodes in the tree have exactly one child.
-    public static int count(TreeNode node) {
+    public static int count(TreeNode<Integer> node) {
         if (node == null) {
             return 0;
         }
@@ -255,6 +272,7 @@ LESSON = {
             "Redo Exam practice 1 and 2 as well. The guide says questions will be ported forward from those exams; \"Study, your, old, tests!\"",
             "For big O answers, practise saying why: which loop, which path through the tree, what is visited.",
             "Remember the linked list rules: no tail and no doubly linked lists unless a question provides them.",
+            "For exceptions and collections, reread unit 21. The guide asks general questions about both, without code.",
         ]},
 
         {"type": "h", "text": "Part A: procedural problems"},
@@ -291,6 +309,20 @@ LESSON = {
          "choices": ["40(25(10,30(27,)),60(,70))", "40(25(10,27(,30)),60(,70))", "40(25(10,30(,27)),60(70,))", "40(10(,25(,30(27,))),60(,70))"],
          "answer": 0,
          "explain": "27 is less than 40, more than 25, less than 30: 30's left child."},
+        {"type": "trace", "id": "ex3-a-balanced", "kind": "tree",
+         "prompt": "A tree with no ordering rule uses your class's **balanced insert**: use a free child slot if there is one (left first); otherwise go down to the child with the lower height, choosing left on a tie. The root is 12, and then 5, 20, 9, 30, 2 and 17 are inserted.",
+         "files": BAL_FILES, "run": "B2", "hide": ["TreeNode.java", "TreeShow.java"],
+         "question": "Which drawing shows the tree?",
+         "choices": ["12(5(9(17,),2),20(30,))", "12(5(9,2),20(30,17))", "12(5(2,9),20(17,30))", "12(5(9,30),20(2,17))"],
+         "answer": 0,
+         "explain": "5 and 20 fill the root's slots. 9: a tie at the root, so left, into 5's left slot. 30: the right side is now lower, so under 20. 2: a tie again, left, into 5's right slot. 17: another tie, left to 5; its children tie too, so left to 9, and 17 becomes 9's left child. Filling 20's free slot instead would be level-by-level insertion; putting smaller values on the left would be a search tree."},
+        {"type": "trace", "id": "ex3-a-remove", "kind": "tree",
+         "prompt": "The node 20 is removed from the tree `40(20(10,30),60(50,))`. One of its descendants is promoted: the one with the greater height, or the right one on a tie.",
+         "files": {**TREE_FILES, "Remover.java": REMOVER, "B3.java": REM_T}, "run": "B3", "hide": TREE_HIDE + ["Remover.java"],
+         "question": "Which drawing shows the tree afterwards?",
+         "choices": ["40(30(10,),60(50,))", "40(10(,30),60(50,))", "40(,60(50,))", "40(10,60(50,30))"],
+         "answer": 0,
+         "explain": "10 and 30 have the same height, so the right one, 30, is promoted into 20's place, and 10 becomes its left child. Just cutting 20 off would lose both of its children."},
         {"type": "trace", "id": "ex3-a-heap", "kind": "heap",
          "prompt": "Insert 15, 40, 30, 50, 10 and 45 into an empty max heap, heapifying up after each.",
          "files": {**HEAP_FILES, "H1.java": HEAP_INS}, "run": "H1", "hide": HEAP_HIDE,
@@ -346,9 +378,21 @@ LESSON = {
          "choices": ["A heap orders values top to bottom (parent ≥ children) and must be complete; a BST orders them left to right and needn't be complete", "A heap can have three children per node", "A heap is always sorted left to right", "There's no difference"], "answer": 0,
          "explain": "Both are binary trees. The ordering rule and the completeness requirement are what differ."},
         {"type": "quiz", "id": "ex3-b-balance",
-         "question": "Which strategy keeps a binary search tree balanced?",
-         "choices": ["Always insert values in sorted order", "Rebuild it from its sorted (inorder) values, middle value first, or use a self-balancing tree that rotates nodes after inserts", "Insert every new value as the root's left child", "None of the above"], "answer": 1,
-         "explain": "Sorted insertion is the worst case (a chain). Middle-first rebuilding and rotations both keep the height near log₂ n."},
+         "question": "What does it mean for a binary tree to be balanced?",
+         "choices": ["Every node has exactly two children", "At every node, the heights of the two subtrees are within one of each other", "The left subtree holds smaller values than the right", "The root's two subtrees hold the same number of nodes"], "answer": 1,
+         "explain": "The check `Math.abs(leftHeight - rightHeight) <= 1` has to pass at every node, not just the root. Ordering by value is the search-tree rule, a different thing."},
+        {"type": "quiz", "id": "ex3-b-strategy",
+         "question": "Which strategy keeps a tree balanced as values are inserted?",
+         "choices": ["Insert every new value as the left child of the deepest node", "Use a free child slot if there is one; otherwise go down the side with the lower height", "Insert values into a search tree in sorted order", "Insert every new value at the root"], "answer": 1,
+         "explain": "Sending each new node to the lower side stops either side getting far ahead. Sorted insertion into a search tree is the worst case: a chain."},
+        {"type": "quiz", "id": "ex3-b-height",
+         "question": "How is the height of a tree calculated, and what is the height of a tree with a single node?",
+         "choices": ["Count the nodes; a single node has height 1", "One more than the height of its taller subtree, with an empty tree counting as −1; a single node has height 0", "Count the leaves; a single node has height 1", "The number of levels times two; a single node has height 2"], "answer": 1,
+         "explain": "Height counts the links on the longest path from the root down to a leaf. A single node has no links below it, so its height is 0, and an empty tree is −1."},
+        {"type": "quiz", "id": "ex3-b-inorder",
+         "question": "What is special about the inorder traversal of a binary search tree?",
+         "choices": ["It visits the root first", "It visits the values in sorted order, smallest to largest", "It visits the leaves first", "It visits the values in the order they were inserted"], "answer": 1,
+         "explain": "Inorder visits the left subtree (everything smaller), then the node, then the right subtree (everything larger), at every node."},
         {"type": "match", "id": "ex3-b-coll", "prompt": "Collections: interface, abstract class or concrete class?",
          "options": ["Interface", "Abstract class", "Concrete class"],
          "items": [{"text": "`Collection`", "answer": "Interface"}, {"text": "`ArrayList`", "answer": "Concrete class"},
@@ -358,6 +402,15 @@ LESSON = {
          "question": "What's the difference between a handled and an unhandled exception?",
          "choices": ["A handled exception is caught by a `catch` block and the program continues; an unhandled one reaches the top of the call stack and ends the program", "Handled exceptions are checked; unhandled ones are unchecked", "Unhandled exceptions are ignored", "There's no difference"], "answer": 0,
          "explain": "Catching says what to do instead, so execution can go on. Without a catch, Java stops the program and prints the stack trace."},
+
+        {"type": "quiz", "id": "ex3-b-crash",
+         "question": "How is an exception different from a true crash?",
+         "choices": ["They're the same thing", "An exception is a problem the program detected and reported, and it can be handled; a true crash stops the program with no chance to throw anything", "A crash can be caught with try-catch, an exception can't", "Exceptions only happen at compile time"], "answer": 1,
+         "explain": "If a program truly crashes, it doesn't have time to throw an exception. An unhandled exception ends the program too, but in an orderly way, with a report of what went wrong and where."},
+        {"type": "quiz", "id": "ex3-b-empty",
+         "question": "What is an `EmptyCollectionException` used for?",
+         "choices": ["It's thrown when a collection is full", "It's thrown when an operation needs an element and the structure (a stack, queue or heap) is empty", "It's thrown when a list is created", "It replaces every `NullPointerException` in Java"], "answer": 1,
+         "explain": "Popping or peeking an empty stack, dequeueing an empty queue, removing from an empty heap: any structure that has nothing to give."},
 
         {"type": "h", "text": "Part C: code writing"},
         {"type": "p", "text": "Each task starts with the scaffolding in the editor. Write only what's missing, then run."},

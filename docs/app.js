@@ -55,7 +55,11 @@
     return null;
   }
 
-  function finished() { return store.get("finished", []); }
+  // Lessons that were renamed keep their "finished" mark under the new id.
+  var RENAMED = { "tops-traversals": "tree-traversals", "exceptions-review": "coll-exceptions" };
+  function finished() {
+    return store.get("finished", []).map(function (id) { return RENAMED[id] || id; });
+  }
 
   // ---------- code rendering ----------
   function highlight(code) {
@@ -128,7 +132,7 @@
       parts.push('<span class="cmd">' + esc(result.command || javacCommand(fileNames)) + "</span>");
       parts.push('<span class="err">' + esc(result.text) + "</span>");
     } else {
-      title = label || (result.kind === "runtime" ? "Output: the program crashed" : "Output");
+      title = label || (result.kind === "runtime" ? "Output: the program ended with an exception" : "Output");
       parts.push('<span class="cmd">' + esc(javacCommand(fileNames)) + "</span>");
       if (result.command) parts.push('<span class="cmd">' + esc(result.command) + "</span>");
       if (result.stdout) parts.push(esc(result.stdout));

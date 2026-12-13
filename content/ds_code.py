@@ -504,6 +504,83 @@ CQUEUE_FILES = {"QueueADT.java": QUEUE_ADT, "CircularArrayQueue.java": CIRCULAR_
 LQUEUE_FILES = {"QueueADT.java": QUEUE_ADT, "LinearNode.java": LINEAR_NODE, "LinkedQueue.java": LINKED_QUEUE}
 
 
+REMOVER = """public class Remover {
+    public static int height(TreeNode<Integer> node) {
+        if (node == null) {
+            return -1;
+        }
+        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));
+    }
+
+    // Lossy removal: the node is simply cut off, and everything below it goes too.
+    public static TreeNode<Integer> removeLossy(TreeNode<Integer> node, int target) {
+        if (node == null || node.getElement() == target) {
+            return null;
+        }
+        node.setLeft(removeLossy(node.getLeft(), target));
+        node.setRight(removeLossy(node.getRight(), target));
+        return node;
+    }
+
+    // Removes the node holding target and returns the root of what's left.
+    // The node above re-links to whatever comes back, so nothing else is lost.
+    public static TreeNode<Integer> remove(TreeNode<Integer> node, int target) {
+        if (node == null) {
+            return null;
+        }
+        if (node.getElement() == target) {
+            return promote(node);
+        }
+        node.setLeft(remove(node.getLeft(), target));
+        node.setRight(remove(node.getRight(), target));
+        return node;
+    }
+
+    // Chooses the descendant that takes the removed node's place.
+    private static TreeNode<Integer> promote(TreeNode<Integer> removed) {
+        TreeNode<Integer> left = removed.getLeft();
+        TreeNode<Integer> right = removed.getRight();
+        if (left == null) {
+            return right;                       // a leaf (nothing to promote) or only a right child
+        }
+        if (right == null) {
+            return left;                        // only a left child
+        }
+        if (height(left) > height(right)) {
+            // The left side is taller: promote it, and hang the right subtree
+            // on the first free right-hand slot below it.
+            TreeNode<Integer> spot = left;
+            while (spot.getRight() != null) {
+                spot = spot.getRight();
+            }
+            spot.setRight(right);
+            return left;
+        }
+        // The right side is taller, or it's a tie: promote the right child,
+        // and hang the left subtree on the first free left-hand slot below it.
+        TreeNode<Integer> spot = right;
+        while (spot.getLeft() != null) {
+            spot = spot.getLeft();
+        }
+        spot.setLeft(left);
+        return right;
+    }
+
+    // The tree used in this lesson.
+    public static TreeNode<Integer> sample() {
+        TreeNode<Integer> root = new TreeNode<>(60);
+        root.setLeft(new TreeNode<>(35));
+        root.setRight(new TreeNode<>(80));
+        root.getLeft().setLeft(new TreeNode<>(20));
+        root.getLeft().setRight(new TreeNode<>(45));
+        root.getRight().setLeft(new TreeNode<>(70));
+        root.getRight().setRight(new TreeNode<>(90));
+        return root;
+    }
+}
+"""
+
+
 def main_class(name, body, imports=""):
     """A tester class whose main method is `body` (already indented 8 spaces)."""
     return (imports + "\n" if imports else "") + f"public class {name} {{\n    public static void main(String[] args) {{\n{body}    }}\n}}\n"
@@ -625,35 +702,80 @@ SIMPLE_LIST = """public class SimpleLinkedList<T> {
 LIST_FILES = {"LinearNode.java": LINEAR_NODE, "SimpleLinkedList.java": SIMPLE_LIST}
 
 # ---- unit 22 onward: binary tree nodes ----
-TREE_NODE = """public class TreeNode {
-    private int data;
-    private TreeNode left;
-    private TreeNode right;
+# Generic, with getElement(), like the lecture's TreeNode<T> (a LinearNode with two links).
+TREE_NODE = """public class TreeNode<T> {
+    private T element;
+    private TreeNode<T> left;
+    private TreeNode<T> right;
 
-    public TreeNode(int data) {
-        this.data = data;
+    public TreeNode(T element) {
+        this.element = element;
         this.left = null;
         this.right = null;
     }
 
-    public int getData() {
-        return data;
+    public T getElement() {
+        return element;
     }
 
-    public TreeNode getLeft() {
+    public void setElement(T element) {
+        this.element = element;
+    }
+
+    public TreeNode<T> getLeft() {
         return left;
     }
 
-    public TreeNode getRight() {
+    public TreeNode<T> getRight() {
         return right;
     }
 
-    public void setLeft(TreeNode left) {
+    public void setLeft(TreeNode<T> left) {
         this.left = left;
     }
 
-    public void setRight(TreeNode right) {
+    public void setRight(TreeNode<T> right) {
         this.right = right;
+    }
+}
+"""
+
+# The lecture's style: the tree's methods live inside the node class ("burying our methods inside of TreeNode").
+TREE_NODE_LECTURE = TREE_NODE.rstrip()[:-1].rstrip() + """
+
+    public boolean isLeaf() {
+        return left == null && right == null;
+    }
+
+    // Height in edges: a leaf has height 0. A missing child counts as -1.
+    public int height() {
+        int leftHeight = (left == null) ? -1 : left.height();
+        int rightHeight = (right == null) ? -1 : right.height();
+        return 1 + Math.max(leftHeight, rightHeight);
+    }
+
+    // Balanced at every node: the two sides' heights differ by at most 1.
+    public boolean isBalanced() {
+        int leftHeight = (left == null) ? -1 : left.height();
+        int rightHeight = (right == null) ? -1 : right.height();
+        if (Math.abs(leftHeight - rightHeight) > 1) {
+            return false;
+        }
+        return (left == null || left.isBalanced()) && (right == null || right.isBalanced());
+    }
+
+    // Balanced insert: use a free child slot (left first); otherwise
+    // go down the side with the lower height, choosing left on a tie.
+    public void insert(T element) {
+        if (left == null) {
+            left = new TreeNode<T>(element);
+        } else if (right == null) {
+            right = new TreeNode<T>(element);
+        } else if (left.height() <= right.height()) {
+            left.insert(element);
+        } else {
+            right.insert(element);
+        }
     }
 }
 """
@@ -661,20 +783,20 @@ TREE_NODE = """public class TreeNode {
 TREE_SHOW = """public class TreeShow {
     // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).
     // A node with children lists its left and right child in brackets; an empty slot is left blank.
-    public static String shape(TreeNode node) {
+    public static String shape(TreeNode<Integer> node) {
         if (node == null) {
             return "empty";
         }
         return text(node);
     }
 
-    private static String text(TreeNode node) {
+    private static String text(TreeNode<Integer> node) {
         if (node.getLeft() == null && node.getRight() == null) {
-            return "" + node.getData();
+            return "" + node.getElement();
         }
         String left = node.getLeft() == null ? "" : text(node.getLeft());
         String right = node.getRight() == null ? "" : text(node.getRight());
-        return node.getData() + "(" + left + "," + right + ")";
+        return node.getElement() + "(" + left + "," + right + ")";
     }
 }
 """
@@ -682,20 +804,20 @@ TREE_FILES = {"TreeNode.java": TREE_NODE, "TreeShow.java": TREE_SHOW}
 TREE_HIDE = ["TreeNode.java", "TreeShow.java"]
 
 # The tree used for most traversal examples, built by hand.
-SAMPLE_TREE = """        TreeNode root = new TreeNode(8);
-        root.setLeft(new TreeNode(3));
-        root.setRight(new TreeNode(10));
-        root.getLeft().setLeft(new TreeNode(1));
-        root.getLeft().setRight(new TreeNode(6));
-        root.getLeft().getRight().setLeft(new TreeNode(4));
-        root.getLeft().getRight().setRight(new TreeNode(7));
-        root.getRight().setRight(new TreeNode(14));
-        root.getRight().getRight().setLeft(new TreeNode(13));
+SAMPLE_TREE = """        TreeNode<Integer> root = new TreeNode<>(8);
+        root.setLeft(new TreeNode<>(3));
+        root.setRight(new TreeNode<>(10));
+        root.getLeft().setLeft(new TreeNode<>(1));
+        root.getLeft().setRight(new TreeNode<>(6));
+        root.getLeft().getRight().setLeft(new TreeNode<>(4));
+        root.getLeft().getRight().setRight(new TreeNode<>(7));
+        root.getRight().setRight(new TreeNode<>(14));
+        root.getRight().getRight().setLeft(new TreeNode<>(13));
 """
 
 SAMPLE = """public class Sample {
     // The tree used in the examples: 8 at the root.
-    public static TreeNode build() {
+    public static TreeNode<Integer> build() {
 """ + SAMPLE_TREE + """        return root;
     }
 }
@@ -713,39 +835,39 @@ import java.util.Queue;
 
 public class Traversals {
     // Node, then left subtree, then right subtree.
-    public static String preorder(TreeNode node) {
+    public static String preorder(TreeNode<Integer> node) {
         if (node == null) {
             return "";
         }
-        return node.getData() + " " + preorder(node.getLeft()) + preorder(node.getRight());
+        return node.getElement() + " " + preorder(node.getLeft()) + preorder(node.getRight());
     }
 
     // Left subtree, then node, then right subtree.
-    public static String inorder(TreeNode node) {
+    public static String inorder(TreeNode<Integer> node) {
         if (node == null) {
             return "";
         }
-        return inorder(node.getLeft()) + node.getData() + " " + inorder(node.getRight());
+        return inorder(node.getLeft()) + node.getElement() + " " + inorder(node.getRight());
     }
 
     // Left subtree, then right subtree, then node.
-    public static String postorder(TreeNode node) {
+    public static String postorder(TreeNode<Integer> node) {
         if (node == null) {
             return "";
         }
-        return postorder(node.getLeft()) + postorder(node.getRight()) + node.getData() + " ";
+        return postorder(node.getLeft()) + postorder(node.getRight()) + node.getElement() + " ";
     }
 
     // Level by level, left to right, using a queue.
-    public static String levelOrder(TreeNode root) {
+    public static String levelOrder(TreeNode<Integer> root) {
         String result = "";
-        Queue<TreeNode> toVisit = new ArrayDeque<>();
+        Queue<TreeNode<Integer>> toVisit = new ArrayDeque<>();
         if (root != null) {
             toVisit.add(root);
         }
         while (!toVisit.isEmpty()) {
-            TreeNode node = toVisit.remove();
-            result += node.getData() + " ";
+            TreeNode<Integer> node = toVisit.remove();
+            result += node.getElement() + " ";
             if (node.getLeft() != null) {
                 toVisit.add(node.getLeft());
             }
@@ -1138,23 +1260,32 @@ PROBE_TABLE = """public class ProbeTable {
         count = 0;
     }
 
-    // Linear probing: if the home slot is taken, try the next one, wrapping around.
-    // (This simple version doesn't grow, so it must not be filled completely.)
+    // Linear probing: if the home slot is taken, try the next one, wrapping around
+    // from the last slot to slot 0, as if the table were a ring.
     public void add(int key) {
         int i = Math.floorMod(key, slots.length);
-        while (slots[i] != null) {
-            if (slots[i] == key) {
+        for (int tries = 0; tries < slots.length; tries++) {
+            if (slots[i] == null) {
+                slots[i] = key;                 // a free slot: the key goes here
+                count++;
                 return;
+            }
+            if (slots[i] == key) {
+                return;                         // already in the table
             }
             i = (i + 1) % slots.length;
         }
-        slots[i] = key;
-        count++;
+        throw new IllegalStateException("The table is full.");
     }
 
+    // A search follows the same path, and stops when it finds the key,
+    // reaches an empty slot, or has circled the entire table.
     public boolean contains(int key) {
         int i = Math.floorMod(key, slots.length);
-        while (slots[i] != null) {
+        for (int tries = 0; tries < slots.length; tries++) {
+            if (slots[i] == null) {
+                return false;
+            }
             if (slots[i] == key) {
                 return true;
             }

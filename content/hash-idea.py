@@ -1,11 +1,62 @@
 from sources import ALGS4_34, STRING_API, OBJECT_API, JLS_REM
 from ds_code import main_class, lines
 
-IDX = main_class("Index", lines(
-    'int capacity = 10;',
-    'for (int key : new int[] {42, 17, 93, 55, 8}) {',
-    '    System.out.println(key + " goes in slot " + key % capacity);',
+DIRECT = """public class DirectTable {
+    public static void main(String[] args) {
+        // One slot for every possible 7-digit card number: 0 to 9,999,999.
+        String[] holders = new String[10_000_000];
+        holders[5551342] = "Rosa";
+        holders[2317673] = "Sam";
+        System.out.println(holders[5551342] + " " + holders[2317673] + " " + holders[4000000]);
+        System.out.println(holders.length + " slots for 2 cards");
+    }
+}
+"""
+FIRST3 = main_class("FirstThree", lines(
+    'int[] cards = {5551342, 5550977, 5551203, 5550369, 2317673};',
+    'for (int card : cards) {',
+    '    System.out.println(card + " -> " + card / 10000);',
     '}'))
+DIV = main_class("Division", lines(
+    'int size = 1009;',
+    'int[] cards = {5551342, 5550977, 5551203, 5550369, 2317673};',
+    'for (int card : cards) {',
+    '    System.out.println(card + " -> " + card % size);',
+    '}'))
+PRIME = main_class("WhyPrime", lines(
+    'int[] keys = {1000, 3000, 4000, 7000, 9000, 12000};',
+    'String round = "";',
+    'String prime = "";',
+    'for (int key : keys) {',
+    '    round += key % 1000 + " ";',
+    '    prime += key % 1009 + " ";',
+    '}',
+    'System.out.println("size 1000: " + round.trim());',
+    'System.out.println("size 1009: " + prime.trim());'))
+FOLD = """public class Folding {
+    // Breaks a 9-digit key into three 3-digit pieces and adds them.
+    public static int fold(int key) {
+        int first = key / 1000000;
+        int middle = key / 1000 % 1000;
+        int last = key % 1000;
+        return first + middle + last;
+    }
+
+    public static void main(String[] args) {
+        int key = 271828183;
+        int sum = fold(key);
+        System.out.println(sum + " " + sum % 1009);
+    }
+}
+"""
+FOLDQ = """public class FoldAnswer {
+    public static void main(String[] args) {
+        int key = 314159265;
+        int sum = key / 1000000 + key / 1000 % 1000 + key % 1000;
+        System.out.println(sum + " " + sum % 101);
+    }
+}
+"""
 STR = main_class("StringHash", lines(
     'int capacity = 11;',
     'for (String word : new String[] {"cat", "dog", "act", "tac"}) {',
@@ -58,32 +109,54 @@ SLOTS = main_class("Slots", lines(
 
 LESSON = {
     "id": "hash-idea",
-    "title": "Hash functions",
-    "summary": "A hash table finds a value by computing where it should be, instead of searching. A hash function turns a key into a number, and the remainder after dividing by the table's size picks a slot: O(1) on average.",
+    "title": "Hash tables and hash functions",
+    "summary": "A hash table finds a value by computing where it should be, instead of searching. A hash function turns a key into an index of a modest-sized array, which makes lookups constant time when things go well.",
     "goals": [
-        "Explain how a hash table turns a key into an array index",
-        "Compute slots with `key % capacity`, and use `hashCode` for strings",
-        "Say what makes a good hash function",
-        "Override `hashCode` along with `equals`",
+        "Explain why using the key itself as an array index is fast but impractical",
+        "Compute a slot with the division technique, `key % SIZE`, and say why SIZE is usually prime",
+        "Hash a long key by folding",
+        "Say what makes a good hash function, and how Java's `hashCode` fits in",
     ],
-    "cos225": "Hashing ends the course outline. It ties together arrays (the table), linked lists (next lesson's chains) and big O: the point is that a lookup doesn't depend on how many values are stored.",
+    "cos225": "This follows your Hash tables slides: constant-time lookup as the goal, a key used directly as an index, then a smaller table with a hash function, the division technique with a prime table size, and folding. The slides use phone numbers; this page uses library card numbers. The last section, on Java's `hashCode`, goes a little past the slides.",
     "blocks": [
-        {"type": "h", "text": "Compute, don't search"},
-        {"type": "p", "text": "Finding a value in an unsorted array is O(n); in a balanced search tree, O(log n). A **hash table** aims for O(1): it stores values in an array and uses the value itself to work out which slot it belongs in. To look a value up, compute the slot again and look there."},
-        {"type": "p", "text": "For whole-number keys, the simplest hash function is the remainder after dividing by the table's capacity, `key % capacity`, which always gives a slot from 0 to capacity − 1:"},
-        {"type": "code", "files": {"Index.java": IDX}, "run": "Index"},
+        {"type": "h", "text": "The goal: constant time"},
+        {"type": "p", "text": "Finding a value in an unsorted array or a linked list is O(n). A balanced search tree gets that down to O(log n). A **hash table** aims for a search and retrieval time that doesn't depend on how much data is stored at all: O(1). That's the ideal, and it's rarely achieved perfectly, but hash tables get close enough to be one of the most used structures in programming. A Python dictionary is one."},
 
-        {"type": "h", "text": "Hash codes"},
-        {"type": "p", "text": "Keys that aren't numbers need turning into one first. Every Java object has a `hashCode()` method for this. For a `String`, the documentation gives the formula: each character's code, combined as s[0]·31<sup>n−1</sup> + s[1]·31<sup>n−2</sup> + … + s[n−1]. That's the same as this loop:"},
+        {"type": "h", "text": "The key as an index"},
+        {"type": "p", "text": "Arrays already give constant-time access if you know the index. So here's the simplest idea: make the **key** the index. A library gives out seven-digit card numbers, so use an array with one slot for every possible number, from 0 to 9,999,999:"},
+        {"type": "code", "files": {"DirectTable.java": DIRECT}, "run": "DirectTable",
+         "after": "Looking up a card is a single array access, with no searching. But the library needed ten million slots to hold two cards. A real library might have a few hundred members, so almost all of the array would sit empty. This is fast, and impractical."},
+
+        {"type": "h", "text": "A smaller table and a hash function"},
+        {"type": "p", "text": "The fix is a much smaller array, say about 1,000 slots, and a **hash function**: a calculation that turns any key into an index of that array. To store a key, compute its index and put it there. To look it up, compute the index again and look there."},
+        {"type": "p", "text": "What should the calculation be? A first attempt: use the first three digits of the card number, which is `key / 10000` in integer arithmetic. That gives an index from 0 to 999:"},
+        {"type": "code", "files": {"FirstThree.java": FIRST3}, "run": "FirstThree",
+         "after": "Four of the five cards get index 555. Card numbers are given out in blocks, so most of this library's cards start with the same three digits. Two keys wanting the same slot is called a **collision**, and this hash function causes them constantly."},
+
+        {"type": "h", "text": "The division technique"},
+        {"type": "p", "text": "A better calculation uses the remainder operator: `key % SIZE`, where SIZE is the size of the table. The remainder is always from 0 to SIZE − 1, so it's always a valid index, and it depends on all of the key's digits, not just the first few. Here it is with a table of 1,009 slots:"},
+        {"type": "code", "files": {"Division.java": DIV}, "run": "Division",
+         "after": "Five cards, five different slots, even though four of them start with 555."},
+        {"type": "p", "text": "Why 1,009 and not a round 1,000? Because 1,009 is a **prime** number. Real keys aren't random: they often share a pattern, such as all ending in 000. A round table size can line up with the pattern and send many keys to the same slot. A prime size doesn't share factors with the pattern, so it spreads the same keys out:"},
+        {"type": "code", "files": {"WhyPrime.java": PRIME}, "run": "WhyPrime",
+         "after": "With 1,000 slots, every one of these keys collides in slot 0. With 1,009, each gets its own."},
+
+        {"type": "h", "text": "Folding"},
+        {"type": "p", "text": "Another technique for long keys is **folding**: break the key into pieces, add the pieces together, then use the division technique on the sum. For the nine-digit key 271-828-183, the pieces are 271, 828 and 183:"},
+        {"type": "code", "files": {"Folding.java": FOLD}, "run": "Folding",
+         "after": "271 + 828 + 183 = 1282, and 1282 % 1009 = 273, so this key goes in slot 273. Every digit of the key took part."},
+
+        {"type": "h", "text": "Keys that aren't numbers"},
+        {"type": "p", "text": "Keys such as names need turning into a number first. Every Java object has a `hashCode()` method for this. For a `String`, the documentation gives the formula: each character's code, combined as s[0]·31<sup>n−1</sup> + s[1]·31<sup>n−2</sup> + … + s[n−1]. That's the same as this loop:"},
         {"type": "code", "files": {"ByHand.java": BYHAND}, "run": "ByHand"},
         {"type": "p", "text": "Hash codes can be negative (and large ones overflow `int`), so `Math.floorMod(hash, capacity)` is safer than `%`, whose result takes the sign of the left operand:"},
         {"type": "code", "files": {"StringHash.java": STR}, "run": "StringHash",
-         "after": "`cat`, `act` and `tac` have the same letters but different hash codes, because each character is weighted by its position. Even so, different keys can land in the same slot: here `dog` and `tac` both get slot 6. That's a **collision**, and the next lesson deals with it."},
+         "after": "`cat`, `act` and `tac` have the same letters but different hash codes, because each character is weighted by its position. Even so, different keys can land in the same slot: here `dog` and `tac` both get slot 6. Collisions can be made rare, but not impossible, and the next lesson deals with them."},
 
         {"type": "h", "text": "What makes a good hash function"},
         {"type": "list", "items": [
-            "**Consistent**: the same key always gives the same hash code, or you'd look in the wrong slot.",
-            "**Spread out**: different keys should land in different slots as often as possible, so no slot gets crowded.",
+            "**Consistent**: the same key always gives the same index, or you'd look in the wrong slot.",
+            "**Spread out**: different keys should land in different slots as often as possible, even when the keys share a pattern.",
             "**Fast**: computing it must be cheap, or there's no point.",
             "**Equal keys, equal codes**: the `Object` documentation requires that if `a.equals(b)`, then `a.hashCode() == b.hashCode()`. If you override `equals`, override `hashCode` to match.",
         ]},
@@ -92,9 +165,18 @@ LESSON = {
 
         {"type": "h", "text": "Practice"},
         {"type": "answer", "id": "hash-slots",
-         "prompt": "A table has capacity 7. Using `key % 7`, which slot does each of the keys 24, 31, 9, 64 and 12 go to? Write the five slot numbers in order.",
+         "prompt": "A table has 7 slots (a prime). Using the division technique, `key % 7`, which slot does each of the keys 24, 31, 9, 64 and 12 go to? Write the five slot numbers in order.",
          "files": {"Slots.java": SLOTS}, "run": "Slots", "hide": ["Slots.java"], "label": "Slots", "show_output": False,
          "explain": "24 = 3 × 7 + 3; 31 = 4 × 7 + 3; 9 = 7 + 2; 64 = 9 × 7 + 1; 12 = 7 + 5. Note that 24 and 31 collide in slot 3."},
+        {"type": "answer", "id": "hash-fold",
+         "prompt": "Fold the key 314-159-265 in three pieces, then use the division technique with a table of 101 slots. Write the sum of the pieces, then the slot.",
+         "files": {"FoldAnswer.java": FOLDQ}, "run": "FoldAnswer", "hide": ["FoldAnswer.java"], "label": "Sum, then slot", "show_output": False,
+         "explain": "314 + 159 + 265 = 738, and 738 = 7 × 101 + 31, so the slot is 31."},
+        {"type": "quiz", "id": "hash-first3",
+         "question": "A table uses the first three digits of a seven-digit card number as its hash function. Why does that work badly for a library whose cards are numbered 5550000, 5550001, 5550002, and so on?",
+         "choices": ["Because the result isn't a valid index", "Because nearly every card starts with 555, so nearly every card collides in the same slot", "Because division is too slow", "Because card numbers are too long to divide"],
+         "answer": 1,
+         "explain": "The hash function only looks at the part of the key that the cards have in common. `key % SIZE` uses the digits that differ."},
         {"type": "quiz", "id": "hash-equals",
          "question": "A class overrides `equals` so two objects with the same id are equal, but doesn't override `hashCode`. What can go wrong in a hash table?",
          "choices": ["Nothing: `equals` is all a hash table uses", "Two equal objects can get different hash codes, land in different slots, and the table won't find one by looking up the other", "The class won't compile", "Every object lands in slot 0"],

@@ -8,9 +8,9 @@ S_NOTE = "`TreeNode`, `TreeShow` and `Sample` (whose `build()` returns the examp
 
 TERMS = [
     given(task("w-tree-kids", "Count a node's children",
-         "Write `Kids` with `public static int countChildren(TreeNode node)` (0, 1 or 2) and `public static boolean isLeaf(TreeNode node)`. `main` prints `countChildren` and `isLeaf` for the example tree's nodes 8, 10 and 13 (reach them from `Sample.build()` with `getLeft()`/`getRight()`), one node per line. " + S_NOTE,
+         "Write `Kids` with `public static int countChildren(TreeNode<Integer> node)` (0, 1 or 2) and `public static boolean isLeaf(TreeNode<Integer> node)`. `main` prints `countChildren` and `isLeaf` for the example tree's nodes 8, 10 and 13 (reach them from `Sample.build()` with `getLeft()`/`getRight()`), one node per line. " + S_NOTE,
          {"Kids.java": """public class Kids {
-    public static int countChildren(TreeNode node) {
+    public static int countChildren(TreeNode<Integer> node) {
         int count = 0;
         if (node.getLeft() != null) {
             count++;
@@ -21,14 +21,14 @@ TERMS = [
         return count;
     }
 
-    public static boolean isLeaf(TreeNode node) {
+    public static boolean isLeaf(TreeNode<Integer> node) {
         return countChildren(node) == 0;
     }
 
     public static void main(String[] args) {
-        TreeNode root = Sample.build();
-        TreeNode ten = root.getRight();
-        TreeNode thirteen = ten.getRight().getLeft();
+        TreeNode<Integer> root = Sample.build();
+        TreeNode<Integer> ten = root.getRight();
+        TreeNode<Integer> thirteen = ten.getRight().getLeft();
         System.out.println(countChildren(root) + " " + isLeaf(root));
         System.out.println(countChildren(ten) + " " + isLeaf(ten));
         System.out.println(countChildren(thirteen) + " " + isLeaf(thirteen));
@@ -37,17 +37,17 @@ TERMS = [
 """}, "Kids", "2 false\n1 false\n0 true",
          tests={"CheckKids.java": """public class CheckKids {
     public static void main(String[] args) {
-        TreeNode n = new TreeNode(1);
-        n.setRight(new TreeNode(2));
+        TreeNode<Integer> n = new TreeNode<>(1);
+        n.setRight(new TreeNode<>(2));
         System.out.println(Kids.countChildren(n) + " " + Kids.isLeaf(n.getRight()));
     }
 }
 """}, tests_run="CheckKids", tests_output="1 true"), SAMPLE_FILES),
 
     given(task("w-tree-grandkids", "Count grandchildren",
-         "Write `Grand` with `public static int grandchildren(TreeNode node)`: how many children its children have in total (no recursion needed: check each child, then each of that child's children, minding `null`s). `main` prints it for the example tree's root (8) and for the node 3. " + S_NOTE,
+         "Write `Grand` with `public static int grandchildren(TreeNode<Integer> node)`: how many children its children have in total (no recursion needed: check each child, then each of that child's children, minding `null`s). `main` prints it for the example tree's root (8) and for the node 3. " + S_NOTE,
          {"Grand.java": """public class Grand {
-    public static int childCount(TreeNode node) {
+    public static int childCount(TreeNode<Integer> node) {
         if (node == null) {
             return 0;
         }
@@ -61,12 +61,12 @@ TERMS = [
         return count;
     }
 
-    public static int grandchildren(TreeNode node) {
+    public static int grandchildren(TreeNode<Integer> node) {
         return childCount(node.getLeft()) + childCount(node.getRight());
     }
 
     public static void main(String[] args) {
-        TreeNode root = Sample.build();
+        TreeNode<Integer> root = Sample.build();
         System.out.println(grandchildren(root));
         System.out.println(grandchildren(root.getLeft()));
     }
@@ -74,7 +74,7 @@ TERMS = [
 """}, "Grand", "3\n2",
          tests={"CheckGrand.java": """public class CheckGrand {
     public static void main(String[] args) {
-        System.out.println(Grand.grandchildren(new TreeNode(1)));
+        System.out.println(Grand.grandchildren(new TreeNode<>(1)));
     }
 }
 """}, tests_run="CheckGrand", tests_output="0",
@@ -86,64 +86,44 @@ NODES = [
          "Write `Seven`, whose `main` builds the tree `4(2(1,3),6(5,7))` (root 4; 2 and 6 below it; then 1, 3, 5 and 7) with `new`, `setLeft` and `setRight`, and prints `TreeShow.shape(root)`. " + T_NOTE,
          {"Seven.java": """public class Seven {
     public static void main(String[] args) {
-        TreeNode root = new TreeNode(4);
-        TreeNode two = new TreeNode(2);
-        TreeNode six = new TreeNode(6);
+        TreeNode<Integer> root = new TreeNode<>(4);
+        TreeNode<Integer> two = new TreeNode<>(2);
+        TreeNode<Integer> six = new TreeNode<>(6);
         root.setLeft(two);
         root.setRight(six);
-        two.setLeft(new TreeNode(1));
-        two.setRight(new TreeNode(3));
-        six.setLeft(new TreeNode(5));
-        six.setRight(new TreeNode(7));
+        two.setLeft(new TreeNode<>(1));
+        two.setRight(new TreeNode<>(3));
+        six.setLeft(new TreeNode<>(5));
+        six.setRight(new TreeNode<>(7));
         System.out.println(TreeShow.shape(root));
     }
 }
 """}, "Seven", "4(2(1,3),6(5,7))"), TREE_FILES),
 
-    task("w-tree-generic", "A tree of strings",
-         "Write a generic `BinaryTreeNode<T>` (an element, left and right, a constructor, getters and setters). Then `Org`, whose `main` builds a small org chart: `CEO` at the root, `CTO` as its left child and `CFO` as its right, and `Dev` as the `CTO`'s left child. It prints the root's element, then the root's two children, then the `CTO`'s left child, each on its own line.",
-         {"BinaryTreeNode.java": """public class BinaryTreeNode<T> {
-    private T element;
-    private BinaryTreeNode<T> left;
-    private BinaryTreeNode<T> right;
-
-    public BinaryTreeNode(T element) {
-        this.element = element;
-    }
-
-    public T getElement() {
-        return element;
-    }
-
-    public BinaryTreeNode<T> getLeft() {
-        return left;
-    }
-
-    public BinaryTreeNode<T> getRight() {
-        return right;
-    }
-
-    public void setLeft(BinaryTreeNode<T> left) {
-        this.left = left;
-    }
-
-    public void setRight(BinaryTreeNode<T> right) {
-        this.right = right;
-    }
-}
-""", "Org.java": """public class Org {
+    task("w-tree-generic", "Write TreeNode from scratch",
+         "Write the generic `TreeNode<T>` class yourself, as you might on the exam: a private `element`, `left` and `right`; a constructor taking the element; and `getElement`, `setElement`, `getLeft`, `setLeft`, `getRight` and `setRight`. Then write `Org`, whose `main` builds a small org chart of strings: `CEO` at the root, `CTO` as its left child and `CFO` as its right, and `Dev` as the `CTO`'s left child. It prints the root's element, then the root's two children, then the `CTO`'s left child, each on its own line.",
+         {"TreeNode.java": TREE_FILES["TreeNode.java"], "Org.java": """public class Org {
     public static void main(String[] args) {
-        BinaryTreeNode<String> root = new BinaryTreeNode<>("CEO");
-        root.setLeft(new BinaryTreeNode<>("CTO"));
-        root.setRight(new BinaryTreeNode<>("CFO"));
-        root.getLeft().setLeft(new BinaryTreeNode<>("Dev"));
+        TreeNode<String> root = new TreeNode<>("CEO");
+        root.setLeft(new TreeNode<>("CTO"));
+        root.setRight(new TreeNode<>("CFO"));
+        root.getLeft().setLeft(new TreeNode<>("Dev"));
         System.out.println(root.getElement());
         System.out.println(root.getLeft().getElement() + " " + root.getRight().getElement());
         System.out.println(root.getLeft().getLeft().getElement());
     }
 }
 """}, "Org", "CEO\nCTO CFO\nDev",
-         checks=[{"pattern": r"class\s+BinaryTreeNode<T>", "message": "`BinaryTreeNode` is generic: `class BinaryTreeNode<T>`."}]),
+         tests={"CheckNode.java": """public class CheckNode {
+    public static void main(String[] args) {
+        TreeNode<Integer> n = new TreeNode<>(4);
+        n.setElement(5);
+        n.setRight(new TreeNode<>(9));
+        System.out.println(n.getElement() + " " + (n.getLeft() == null) + " " + n.getRight().getElement());
+    }
+}
+"""}, tests_run="CheckNode", tests_output="5 true 9",
+         checks=[{"pattern": r"class\s+TreeNode<T>", "file": "TreeNode.java", "message": "`TreeNode` is generic: `class TreeNode<T>`."}]),
 ]
 
 REC = [
@@ -177,21 +157,21 @@ REC = [
          checks=[{"pattern": r"^(?![\s\S]*\b(for|while)\b)", "file": "ListMax.java", "message": "Use recursion, not a loop."}]), {"Node.java": NODE}),
 
     given(task("w-rec-greater", "Count values above a limit",
-         "Write `Above` with a recursive `public static int countGreater(TreeNode node, int limit)`: how many nodes in the tree hold a value greater than `limit`. `main` prints it for the example tree with limits 6 and 100. " + S_NOTE,
+         "Write `Above` with a recursive `public static int countGreater(TreeNode<Integer> node, int limit)`: how many nodes in the tree hold a value greater than `limit`. `main` prints it for the example tree with limits 6 and 100. " + S_NOTE,
          {"Above.java": """public class Above {
-    public static int countGreater(TreeNode node, int limit) {
+    public static int countGreater(TreeNode<Integer> node, int limit) {
         if (node == null) {
             return 0;
         }
         int here = 0;
-        if (node.getData() > limit) {
+        if (node.getElement() > limit) {
             here = 1;
         }
         return here + countGreater(node.getLeft(), limit) + countGreater(node.getRight(), limit);
     }
 
     public static void main(String[] args) {
-        TreeNode root = Sample.build();
+        TreeNode<Integer> root = Sample.build();
         System.out.println(countGreater(root, 6));
         System.out.println(countGreater(root, 100));
     }
@@ -199,19 +179,19 @@ REC = [
 """}, "Above", "5\n0",
          tests={"CheckAbove.java": """public class CheckAbove {
     public static void main(String[] args) {
-        System.out.println(Above.countGreater(null, 0) + " " + Above.countGreater(new TreeNode(1), 0));
+        System.out.println(Above.countGreater(null, 0) + " " + Above.countGreater(new TreeNode<>(1), 0));
     }
 }
 """}, tests_run="CheckAbove", tests_output="0 1"), SAMPLE_FILES),
 
     given(task("w-rec-depth", "How deep is a value?",
-         "Write `Depth` with a recursive `public static int depthOf(TreeNode node, int target)`: the depth of the first node holding `target` (the root is depth 0), or -1 if it isn't in the tree. Check the node itself; otherwise search the left subtree, then the right; a result found below is one deeper than it is from the child. `main` prints `depthOf` 8, 6, 13 and 99 in the example tree, on one line. " + S_NOTE,
+         "Write `Depth` with a recursive `public static int depthOf(TreeNode<Integer> node, int target)`: the depth of the first node holding `target` (the root is depth 0), or -1 if it isn't in the tree. Check the node itself; otherwise search the left subtree, then the right; a result found below is one deeper than it is from the child. `main` prints `depthOf` 8, 6, 13 and 99 in the example tree, on one line. " + S_NOTE,
          {"Depth.java": """public class Depth {
-    public static int depthOf(TreeNode node, int target) {
+    public static int depthOf(TreeNode<Integer> node, int target) {
         if (node == null) {
             return -1;
         }
-        if (node.getData() == target) {
+        if (node.getElement() == target) {
             return 0;
         }
         int left = depthOf(node.getLeft(), target);
@@ -226,7 +206,7 @@ REC = [
     }
 
     public static void main(String[] args) {
-        TreeNode root = Sample.build();
+        TreeNode<Integer> root = Sample.build();
         System.out.println(depthOf(root, 8) + " " + depthOf(root, 6) + " " + depthOf(root, 13) + " " + depthOf(root, 99));
     }
 }

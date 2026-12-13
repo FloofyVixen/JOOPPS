@@ -72,9 +72,9 @@ LESSON = {
         {"type": "h", "text": "Anatomy of a runtime error"},
         {"type": "code", "files": {"Scores.java": INDEX}, "run": "Scores", "expect": "runtime"},
         {"type": "list", "items": [
-            "Output printed before the crash still appears, which shows how far the program got. Notice that \"Done\" never prints.",
+            "Output printed before the exception still appears, which shows how far the program got. Notice that \"Done\" never prints.",
             "`java.lang.ArrayIndexOutOfBoundsException` is the type of exception. The text after it explains it: index 3 was asked for, but the array only has 3 items, numbered 0 to 2.",
-            "`at Scores.main(Scores.java:5)` is the line that crashed. Later, when methods call other methods, you'll see several `at` lines. The top one is where it happened.",
+            "`at Scores.main(Scores.java:5)` is the line where the exception was thrown. Later, when methods call other methods, you'll see several `at` lines. The top one is where it happened.",
         ]},
 
         {"type": "note", "label": "In VS Code",

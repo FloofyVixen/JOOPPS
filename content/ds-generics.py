@@ -162,7 +162,7 @@ LESSON = {
          "question": "What's the main benefit of `GrowList<String>` over a list that stores plain `Object`s?",
          "choices": ["It runs faster", "The compiler rejects non-`String` items, and `get` returns a `String` with no cast", "It can hold primitives directly", "It never needs to grow"],
          "answer": 1,
-         "explain": "Generics move type mistakes from run time (a crash when you cast) to compile time (an error before the program runs), and remove casts from the code that uses the list."},
+         "explain": "Generics move type mistakes from run time (an exception when you cast) to compile time (an error before the program runs), and remove casts from the code that uses the list."},
     ],
     "sources": [GENERICS_TUT, GENERICS_WHY, ARRAYLIST_API, HEL_12_1],
 }

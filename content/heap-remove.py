@@ -157,7 +157,7 @@ LESSON = {
         {"type": "h", "text": "In the MaxHeap class"},
         {"type": "p", "text": "`removeMax` and `heapifyDown` in last lesson's `MaxHeap` do exactly this. Removing until the heap is empty gives the values from largest to smallest; one more removal throws `EmptyCollectionException`:"},
         {"type": "code", "files": {**HEAP_FILES, "Drain.java": DRAIN}, "run": "Drain", "hide": HEAP_HIDE, "expect": "runtime",
-         "after": "Inserting n values and then removing them all is a sorting algorithm, **heap sort**: O(n log n)."},
+         "after": "Inserting n values and then removing them all is a sorting algorithm, **heap sort**. A max heap hands the values back largest first, so they come out in descending order. Each of the n inserts and n removals is O(log n), so the whole sort is O(n log n), the same growth rate as quick sort and merge sort."},
 
         {"type": "h", "text": "Big O"},
         {"type": "match", "id": "hrem-bigo", "prompt": "Match each max heap operation with its big O.",

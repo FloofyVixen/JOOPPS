@@ -222,10 +222,13 @@ window.COURSE = {
   {
    "id": "collections",
    "title": "Introduction to Collections (Java)",
-   "blurb": "Java's Collection \u2192 List \u2192 ArrayList/LinkedList hierarchy, and interfaces versus abstract and concrete classes.",
+   "blurb": "Java's Collection \u2192 List \u2192 ArrayList/LinkedList hierarchy, interfaces versus abstract and concrete classes, iterators, comparators, and exceptions with try-catch.",
    "lessons": [
     "coll-hierarchy",
     "coll-list",
+    "coll-iterators",
+    "coll-compare",
+    "coll-exceptions",
     "ws-collections"
    ]
   },
@@ -241,18 +244,19 @@ window.COURSE = {
   {
    "id": "trees",
    "title": "Introduction to Trees",
-   "blurb": "Nodes with children instead of a single next: roots, leaves, height, and the recursion that walks them.",
+   "blurb": "Nodes with children instead of a single next: roots, leaves, TreeNode, recursion, and the preorder, inorder and postorder traversals.",
    "lessons": [
     "tree-terms",
     "tree-node",
     "tree-recursion",
+    "tree-traversals",
     "ws-trees"
    ]
   },
   {
    "id": "trees-vs-lists",
    "title": "Basic Trees vs Linked Lists",
-   "blurb": "What a second link buys you: inserting into unbalanced and balanced trees, and binary search trees.",
+   "blurb": "What a second link buys you: simple insertion, balanced insertion by height, and binary search trees.",
    "lessons": [
     "tvl-compare",
     "tvl-bst",
@@ -262,11 +266,11 @@ window.COURSE = {
   {
    "id": "tree-ops",
    "title": "Non-Binary Tree operations",
-   "blurb": "Preorder, inorder and postorder traversals, trees with any number of children, and keeping trees balanced.",
+   "blurb": "Trees with any number of children, what balanced means and how to stay that way, and removing a node without losing its descendants.",
    "lessons": [
-    "tops-traversals",
     "tops-general",
     "tops-balance",
+    "tops-remove",
     "ws-tree-ops"
    ]
   },
@@ -303,7 +307,7 @@ window.COURSE = {
   {
    "id": "hashing",
    "title": "Introduction to Hashing",
-   "blurb": "Finding things in constant time on average: hash functions, tables and collisions.",
+   "blurb": "Finding things in constant time: a key as an index, hash functions (division and folding), and collisions (linear probing and chaining).",
    "lessons": [
     "hash-idea",
     "hash-collisions",
@@ -314,9 +318,8 @@ window.COURSE = {
    "id": "exam-3",
    "kind": "exam",
    "title": "Exam practice 3: final",
-   "blurb": "The whole course, in the final exam's format: exceptions review, procedural problems, short answers on algorithms and trees, and code writing.",
+   "blurb": "The whole course, in the final exam's format: procedural problems, short answers on algorithms, trees and exceptions, and code writing.",
    "lessons": [
-    "exceptions-review",
     "exam-practice-3"
    ]
   }
@@ -2013,9 +2016,9 @@ window.COURSE = {
     {
      "type": "list",
      "items": [
-      "Output printed before the crash still appears, which shows how far the program got. Notice that \"Done\" never prints.",
+      "Output printed before the exception still appears, which shows how far the program got. Notice that \"Done\" never prints.",
       "<code>java.lang.ArrayIndexOutOfBoundsException</code> is the type of exception. The text after it explains it: index 3 was asked for, but the array only has 3 items, numbered 0 to 2.",
-      "<code>at Scores.main(Scores.java:5)</code> is the line that crashed. Later, when methods call other methods, you'll see several <code>at</code> lines. The top one is where it happened."
+      "<code>at Scores.main(Scores.java:5)</code> is the line where the exception was thrown. Later, when methods call other methods, you'll see several <code>at</code> lines. The top one is where it happened."
      ]
     },
     {
@@ -2164,8 +2167,8 @@ window.COURSE = {
      "type": "write",
      "id": "w-fix-crash",
      "mode": "independent",
-     "title": "Fix the crash",
-     "goal": "<code>Steps.java</code> compiles, but crashes while running. Read the exception, find the line, and fix the loop so it prints every day's steps and then the total.",
+     "title": "Fix the exception",
+     "goal": "<code>Steps.java</code> compiles, but ends with an exception while running. Read the exception, find the line, and fix the loop so it prints every day's steps and then the total.",
      "requirements": [
       "Change only the loop's condition"
      ],
@@ -5471,8 +5474,8 @@ window.COURSE = {
     {
      "type": "list",
      "items": [
-      "**Follow the <code>at</code> lines to your own code.** Read from the top: <code>totalSeconds</code> crashed on line 15 of <code>Playlist.java</code>. It was called by <code>toString</code> (line 28), which Java's own <code>println</code> called, which <code>main</code> called on line 8. Lines starting with <code>java.base/</code> are inside Java's library. Skip past them to the files you wrote.",
-      "**<code>&lt;local2&gt;</code> is the loop variable <code>i</code>.** By default, <code>javac</code> doesn't store the names of local variables in the <code>.class</code> file, so Java can only number them. Compile with <code>javac -g</code> to keep the names, and the same crash reads <code>this.songs[i]</code>:"
+      "**Follow the <code>at</code> lines to your own code.** Read from the top: <code>totalSeconds</code> threw the exception on line 15 of <code>Playlist.java</code>. It was called by <code>toString</code> (line 28), which Java's own <code>println</code> called, which <code>main</code> called on line 8. Lines starting with <code>java.base/</code> are inside Java's library. Skip past them to the files you wrote.",
+      "**<code>&lt;local2&gt;</code> is the loop variable <code>i</code>.** By default, <code>javac</code> doesn't store the names of local variables in the <code>.class</code> file, so Java can only number them. Compile with <code>javac -g</code> to keep the names, and the same exception reads <code>this.songs[i]</code>:"
      ]
     },
     {
@@ -5531,7 +5534,7 @@ window.COURSE = {
         {
          "answer": "==",
          "shown": "==",
-         "why": "This reverses the check. For the empty slot 1, <code>songs[1] == null</code> is true, so Java goes on to call <code>getTitle()</code> on <code>null</code> and crashes. (<code>&lt;local2&gt;</code> is the loop variable <code>i</code>, as explained above.)",
+         "why": "This reverses the check. For the empty slot 1, <code>songs[1] == null</code> is true, so Java goes on to call <code>getTitle()</code> on <code>null</code> and throws the exception. (<code>&lt;local2&gt;</code> is the loop variable <code>i</code>, as explained above.)",
          "result": {
           "kind": "runtime",
           "command": "java FindTester",
@@ -6574,7 +6577,7 @@ window.COURSE = {
     },
     {
      "type": "p",
-     "html": "<code>leave</code> first rejects spot numbers that don't exist, which would otherwise crash with <code>ArrayIndexOutOfBoundsException</code>. Then it saves the car in a variable before emptying the spot, so it can still hand that car back."
+     "html": "<code>leave</code> first rejects spot numbers that don't exist, which would otherwise throw an <code>ArrayIndexOutOfBoundsException</code>. Then it saves the car in a variable before emptying the spot, so it can still hand that car back."
     },
     {
      "type": "blanks",
@@ -6676,7 +6679,7 @@ window.COURSE = {
       "command": "java ParkingLotTester",
       "stdout": "Left: Outback (NH-2090)\nLeft again: null\nSpot 9: null\n2"
      },
-     "explain": "The second <code>leave(1)</code> returns <code>null</code> because spot 1 is already empty, and <code>leave(9)</code> returns <code>null</code> because there is no spot 9. Neither one crashes."
+     "explain": "The second <code>leave(1)</code> returns <code>null</code> because spot 1 is already empty, and <code>leave(9)</code> returns <code>null</code> because there is no spot 9. Neither one throws an exception."
     },
     {
      "type": "h",
@@ -8894,7 +8897,7 @@ window.COURSE = {
       "The same compile error",
       "It would compile, and <code>new Dog(&quot;Rex&quot;).speak()</code> would print <code>Rex makes a sound.</code>",
       "It would compile, and print <code>Rex says Woof!</code>",
-      "The program would crash when it runs"
+      "The program would end with an exception when it runs"
      ],
      "answer": 1,
      "explain": "Without <code>@Override</code>, <code>speek</code> is just a new method that nobody calls, and <code>Dog</code> inherits the general <code>speak()</code>. The annotation turns that silent bug into a compile error that points at the right line.",
@@ -9098,7 +9101,7 @@ window.COURSE = {
         {
          "answer": "toString()",
          "shown": "toString()",
-         "why": "Calling <code>toString()</code> here calls <code>Ebook</code>'s own <code>toString</code>, which calls itself again, forever. Java runs out of room and crashes with a <code>StackOverflowError</code>. <code>super.</code> picks the parent's version.",
+         "why": "Calling <code>toString()</code> here calls <code>Ebook</code>'s own <code>toString</code>, which calls itself again, forever. Java runs out of room and stops with a <code>StackOverflowError</code>. <code>super.</code> picks the parent's version.",
          "result": {
           "kind": "runtime",
           "command": "java EbookTester",
@@ -9446,7 +9449,7 @@ window.COURSE = {
     },
     {
      "type": "p",
-     "html": "When you have an <code>Animal</code> and need dog-only behavior, check with <code>instanceof</code> first, then <strong>cast</strong>: <code>(Dog) a</code> tells the compiler to treat the object as a <code>Dog</code>. Checking first matters, because casting a <code>Cat</code> to <code>Dog</code> crashes with a <code>ClassCastException</code>."
+     "html": "When you have an <code>Animal</code> and need dog-only behavior, check with <code>instanceof</code> first, then <strong>cast</strong>: <code>(Dog) a</code> tells the compiler to treat the object as a <code>Dog</code>. Checking first matters, because casting a <code>Cat</code> to <code>Dog</code> throws a <code>ClassCastException</code>."
     },
     {
      "type": "code",
@@ -11935,7 +11938,7 @@ window.COURSE = {
     },
     {
      "type": "p",
-     "html": "If the class doesn't implement <code>Comparable</code>, the code still compiles, because <code>Arrays.sort</code> accepts any array of objects. But at run time Java has no way to order them, and it crashes:"
+     "html": "If the class doesn't implement <code>Comparable</code>, the code still compiles, because <code>Arrays.sort</code> accepts any array of objects. But at run time Java has no way to order them, and it throws an exception:"
     },
     {
      "type": "code",
@@ -12931,7 +12934,7 @@ window.COURSE = {
      "choices": [
       "It compiles; the third method does nothing",
       "It's a compile error, unless the subclass is also declared <code>abstract</code>",
-      "It compiles, but crashes when the third method is called",
+      "It compiles, but throws an exception when the third method is called",
       "Java writes the third method automatically"
      ],
      "answer": 1,
@@ -14713,7 +14716,7 @@ window.COURSE = {
      "showResult": true,
      "collapsed": false,
      "caption": null,
-     "after": "The crash happens inside <code>ArrayIntBag.add</code> (line 12), called from <code>Overflow.main</code> (line 6). The \"Resizing an array\" lesson fixes this by growing the array when it fills up."
+     "after": "The exception is thrown inside <code>ArrayIntBag.add</code> (line 12), called from <code>Overflow.main</code> (line 6). The \"Resizing an array\" lesson fixes this by growing the array when it fills up."
     },
     {
      "type": "h",
@@ -15389,7 +15392,7 @@ window.COURSE = {
     },
     {
      "type": "p",
-     "html": "Slots beyond <code>size</code> exist in the array but hold no real values, so <code>get</code> must refuse them, even though the array itself wouldn't complain. <code>throw new IndexOutOfBoundsException(...)</code> stops the method and reports the problem, just as Java's <code>ArrayList</code> does. The message you pass becomes part of the crash report:"
+     "html": "Slots beyond <code>size</code> exist in the array but hold no real values, so <code>get</code> must refuse them, even though the array itself wouldn't complain. <code>throw new IndexOutOfBoundsException(...)</code> stops the method and reports the problem, just as Java's <code>ArrayList</code> does. The message you pass becomes part of the stack trace:"
     },
     {
      "type": "code",
@@ -15586,7 +15589,7 @@ window.COURSE = {
      ],
      "testsRun": "CheckNameList",
      "hints": [
-      "<code>contains</code> must stop at <code>size</code>: the unused slots are <code>null</code>, and calling <code>equals</code> on <code>null</code> crashes."
+      "<code>contains</code> must stop at <code>size</code>: the unused slots are <code>null</code>, and calling <code>equals</code> on <code>null</code> throws a <code>NullPointerException</code>."
      ],
      "checks": [],
      "run": "NameTester",
@@ -15886,7 +15889,7 @@ window.COURSE = {
       "It never needs to grow"
      ],
      "answer": 1,
-     "explain": "Generics move type mistakes from run time (a crash when you cast) to compile time (an error before the program runs), and remove casts from the code that uses the list."
+     "explain": "Generics move type mistakes from run time (an exception when you cast) to compile time (an error before the program runs), and remove casts from the code that uses the list."
     },
     {
      "type": "h",
@@ -16635,7 +16638,7 @@ window.COURSE = {
     {
      "type": "error",
      "id": "ex1-fix-loop",
-     "prompt": "This compiles, but crashes.",
+     "prompt": "This compiles, but ends with an exception when it runs.",
      "files": [
       [
        "Total.java",
@@ -17099,6 +17102,11 @@ window.COURSE = {
      ]
     },
     {
+     "type": "note",
+     "label": "In your lecture code",
+     "html": "Your class's lecture code calls this interface <code>Stack&lt;T&gt;</code>, with the same five methods: <code>push</code>, <code>pop</code>, <code>peek</code>, <code>isEmpty</code> and <code>size</code>. This site calls it <code>StackADT&lt;T&gt;</code> so that it can't be confused with Java's own <code>java.util.Stack</code> class."
+    },
+    {
      "type": "h",
      "html": "Drawing a stack"
     },
@@ -17134,7 +17142,7 @@ window.COURSE = {
     },
     {
      "type": "p",
-     "html": "An empty stack has no top, so <code>pop</code> and <code>peek</code> have nothing to return. <code>ArrayStack</code> throws Java's <code>EmptyStackException</code>, which crashes the program unless something catches it:"
+     "html": "An empty stack has no top, so <code>pop</code> and <code>peek</code> have nothing to return. <code>ArrayStack</code> throws Java's <code>EmptyStackException</code>, which ends the program unless something catches it:"
     },
     {
      "type": "code",
@@ -17896,7 +17904,7 @@ window.COURSE = {
    "id": "stack-use",
    "section": "arrays-stacks",
    "title": "Using a stack",
-   "summary": "Stacks reverse things and match things up. Java has a ready-made stack, and you've been reading one in every crash report.",
+   "summary": "Stacks reverse things and match things up. Java has a ready-made stack, and you've been reading one in every stack trace.",
    "goals": [
     "Use Java's <code>Deque</code> and <code>ArrayDeque</code> as a stack",
     "Reverse a sequence with a stack",
@@ -18020,7 +18028,7 @@ window.COURSE = {
     },
     {
      "type": "p",
-     "html": "Java itself uses a stack to keep track of method calls. Calling a method pushes it; returning pops it. When a program crashes, the stack trace lists that <strong>call stack</strong> from the top: the method that was running, then the one that called it, down to <code>main</code>."
+     "html": "Java itself uses a stack to keep track of method calls. Calling a method pushes it; returning pops it. When an exception ends a program, the stack trace lists that <strong>call stack</strong> from the top: the method that was running, then the one that called it, down to <code>main</code>."
     },
     {
      "type": "code",
@@ -18039,7 +18047,7 @@ window.COURSE = {
      "showResult": true,
      "collapsed": false,
      "caption": null,
-     "after": "<code>main</code> called <code>first</code>, which called <code>second</code>, where the crash happened. The trace prints them top first: <code>second</code>, <code>first</code>, <code>main</code>."
+     "after": "<code>main</code> called <code>first</code>, which called <code>second</code>, where the exception was thrown. The trace prints them top first: <code>second</code>, <code>first</code>, <code>main</code>."
     },
     {
      "type": "h",
@@ -18813,7 +18821,7 @@ window.COURSE = {
         {
          "answer": "top--",
          "shown": "top--",
-         "why": "<code>top</code> must grow with each push. Going down, the next push writes to index -1 and crashes.",
+         "why": "<code>top</code> must grow with each push. Going down, the next push writes to index -1 and throws an exception.",
          "result": {
           "kind": "runtime",
           "command": "java StackTester",
@@ -20026,6 +20034,11 @@ window.COURSE = {
      ]
     },
     {
+     "type": "note",
+     "label": "In your lecture code",
+     "html": "Your class's <code>Algorithms.java</code> has a constant, a linear and a quadratic piece of code working on an <code>ArrayList</code> (one <code>set</code> call, a loop of <code>set</code> calls, and a loop inside a loop), and times each with <code>System.nanoTime()</code>. Timing is a good way to see growth for yourself, but the exam guides say timing functions won't be on any exam. What's asked is the big O, read from the loops."
+    },
+    {
      "type": "h",
      "html": "Triangles are still quadratic"
     },
@@ -20916,6 +20929,11 @@ window.COURSE = {
      "html": "Notice that <code>Node</code> has a field of type <code>Node</code>. That's allowed: the field doesn't hold a whole node inside it, only a reference to another node object."
     },
     {
+     "type": "note",
+     "label": "In your lecture code",
+     "html": "Your class's node is <code>LinkedNode&lt;T&gt;</code>. It's generic: instead of an <code>int</code>, it stores an <code>element</code> of any type <code>T</code>, with <code>getElement</code>, <code>setElement</code>, <code>getNext</code> and <code>setNext</code>. The linking works exactly as it does here. This site's generic node, <code>LinearNode&lt;T&gt;</code>, takes over from unit 17."
+    },
+    {
      "type": "h",
      "html": "Linking nodes together"
     },
@@ -21509,7 +21527,7 @@ window.COURSE = {
         {
          "answer": "head.getNext()",
          "shown": "head.getNext()",
-         "why": "That skips the first node, and for an empty list it calls <code>getNext()</code> on <code>null</code> and crashes.",
+         "why": "That skips the first node, and for an empty list it calls <code>getNext()</code> on <code>null</code> and throws a <code>NullPointerException</code>.",
          "result": {
           "kind": "runtime",
           "command": "java CountAbove",
@@ -21532,7 +21550,7 @@ window.COURSE = {
         {
          "answer": "current.getNext()!=null",
          "shown": "current.getNext() != null",
-         "why": "That stops on the last node without counting it (20 is missed), and crashes on an empty list.",
+         "why": "That stops on the last node without counting it (20 is missed), and throws a <code>NullPointerException</code> on an empty list.",
          "result": {
           "kind": "runtime",
           "command": "java CountAbove",
@@ -23123,6 +23141,11 @@ window.COURSE = {
      "after": "Its <code>toString</code> prints the chain from the top, so the most recent push comes first."
     },
     {
+     "type": "note",
+     "label": "In your lecture code",
+     "html": "Your class's <code>LinkedStack</code> is this structure with different names: the interface is <code>Stack&lt;T&gt;</code>, the node class is <code>LinkedNode&lt;T&gt;</code>, and the reference to the top node is a field called <code>head</code>. One real difference: its <code>pop</code> and <code>peek</code> return <code>null</code> when the stack is empty, where this version throws an exception. Unit 21's lesson on exceptions looks at both approaches."
+    },
+    {
      "type": "h",
      "html": "One stack, two drawings"
     },
@@ -23220,7 +23243,7 @@ window.COURSE = {
         {
          "answer": "top.setNext(node)",
          "shown": "top.setNext(node)",
-         "why": "That attaches the new node <strong>below</strong> the old top, and on an empty stack <code>top</code> is <code>null</code>, so it crashes.",
+         "why": "That attaches the new node <strong>below</strong> the old top, and on an empty stack <code>top</code> is <code>null</code>, so it throws a <code>NullPointerException</code>.",
          "result": {
           "kind": "runtime",
           "command": "java LStackTester",
@@ -24260,6 +24283,11 @@ window.COURSE = {
      "collapsed": false,
      "caption": null,
      "after": null
+    },
+    {
+     "type": "note",
+     "label": "In your lecture code",
+     "html": "Your class's lecture code calls this interface <code>Queue&lt;T&gt;</code>, with the same five methods: <code>enqueue</code>, <code>dequeue</code>, <code>getFront</code>, <code>isEmpty</code> and <code>size</code>. This site calls it <code>QueueADT&lt;T&gt;</code> so that it can't be confused with Java's own <code>java.util.Queue</code> interface."
     },
     {
      "type": "h",
@@ -25594,6 +25622,11 @@ window.COURSE = {
      "caption": "After one dequeue, <code>b</code> and <code>c</code> have both moved left. With n values, a dequeue moves n \u2212 1 of them: O(n)."
     },
     {
+     "type": "note",
+     "label": "In your lecture code",
+     "html": "Your class's <code>ArrayQueue</code> is built on an <code>ArrayList</code> instead of a bare array: <code>enqueue</code> is <code>aList.add(element)</code> and <code>dequeue</code> is <code>aList.remove(0)</code>. It behaves like the version above, because <code>remove(0)</code> makes the <code>ArrayList</code> shift every remaining element down one place. So the <code>O(n)?</code> comment on the lecture code's <code>dequeue</code> is right: it's O(n)."
+    },
+    {
      "type": "h",
      "html": "Let the front move"
     },
@@ -26131,6 +26164,11 @@ window.COURSE = {
      "caption": "The chain after the demo: <code>front</code> refers to the head node (<code>b</code>) and <code>rear</code> to the last node (<code>d</code>)."
     },
     {
+     "type": "note",
+     "label": "In your lecture code",
+     "html": "Your class's <code>LinkedQueue</code> calls its two references <code>head</code> and <code>tail</code> (this site's <code>front</code> and <code>rear</code>) and its node class <code>LinkedNode&lt;T&gt;</code>. Enqueue and dequeue are O(1) in both. One real difference: its <code>dequeue</code> returns <code>null</code> for an empty queue and its <code>getFront</code> reads <code>head.getElement()</code> unguarded, where this version throws an exception. Unit 21's lesson on exceptions picks that up."
+    },
+    {
      "type": "h",
      "html": "Why the front is the head"
     },
@@ -26290,7 +26328,7 @@ window.COURSE = {
         {
          "answer": "rear=node",
          "shown": "rear = node",
-         "why": "<code>front</code> stays <code>null</code>, so the queue claims to have a value but <code>getFront</code> and <code>dequeue</code> crash.",
+         "why": "<code>front</code> stays <code>null</code>, so the queue claims to have a value but <code>getFront</code> and <code>dequeue</code> throw a <code>NullPointerException</code>.",
          "result": {
           "kind": "runtime",
           "command": "java LQTester",
@@ -27049,7 +27087,7 @@ window.COURSE = {
       "Nothing; both visit rooms in the same order",
       "It would visit rooms deep down one branch before rooms closer to the start",
       "It would visit fewer rooms",
-      "It would crash on the empty rooms"
+      "It would throw an exception on the empty rooms"
      ],
      "answer": 1,
      "explain": "Swapping the queue for a stack turns breadth-first into depth-first: same rooms, different order."
@@ -27259,7 +27297,7 @@ window.COURSE = {
      "items": [
       "The first job holds the memo's text <strong>as it was when submitted</strong>. Java <code>String</code>s can't change, so later edits make a new string and the queued one stays the same.",
       "Two <code>undo</code> calls step back through two changes: the <code>replace</code>, then the second <code>append</code>.",
-      "The third <code>printNext</code> finds the queue empty and says so instead of crashing."
+      "The third <code>printNext</code> finds the queue empty and says so instead of throwing an exception."
      ]
     },
     {
@@ -27896,7 +27934,7 @@ window.COURSE = {
     "Tell an interface, an abstract class and a concrete class apart, and say which can be instantiated",
     "Place <code>AbstractList</code> in the hierarchy and say what it's for"
    ],
-   "cos225": "The Exam 2 guide keeps collections to general questions: the hierarchy Collection \u2192 List \u2192 ArrayList/LinkedList, and the difference between an interface (Collection, List), an abstract class and a concrete class (ArrayList). Sets and Maps aren't on it, so they aren't here either. The final exam guide calls <code>List</code> \"an abstract class (though it is technically now an interface)\": in Java today <code>List</code> is an interface, and the abstract class under it is <code>AbstractList</code>. Answer with whichever your instructor asks for.",
+   "cos225": "This follows the first half of your Collections slides. The Exam 2 guide keeps collections to general questions: the hierarchy Collection \u2192 List \u2192 ArrayList/LinkedList, and the difference between an interface (Collection, List), an abstract class and a concrete class (ArrayList). Sets and Maps aren't on it, so they aren't here either. The final exam guide calls <code>List</code> \"an abstract class (though it is technically now an interface)\": in Java today <code>List</code> is an interface, and the abstract class under it is <code>AbstractList</code>. Answer with whichever your instructor asks for.",
    "blocks": [
     {
      "type": "h",
@@ -27904,7 +27942,7 @@ window.COURSE = {
     },
     {
      "type": "p",
-     "html": "Everything you've built in this half of the course (lists, stacks, queues) holds a group of values. Java's own versions are organised as the <strong>Collections Framework</strong>: a set of interfaces that say what each kind of collection can do, and classes that implement them."
+     "html": "Everything you've built in this half of the course (lists, stacks, queues) holds a group of values. Java's own versions are organised as the <strong>Collections Framework</strong>, in the <code>java.util</code> package: a set of interfaces that say what each kind of collection can do, and classes that implement them. It covers ArrayLists and other lists, stacks, queues, vectors, sets, maps and priority queues, along with helper methods for arrays. (Sets and maps aren't on your exams, so this unit leaves them out.)"
     },
     {
      "type": "list",
@@ -27917,6 +27955,18 @@ window.COURSE = {
     {
      "type": "p",
      "html": "Between <code>List</code> and <code>ArrayList</code> sits **<code>AbstractList&lt;E&gt;</code>**, an abstract class. It implements most of <code>List</code> on top of a few methods it leaves abstract (<code>get</code> and <code>size</code>), so a concrete list class only has to fill those in. <code>ArrayList</code> extends it."
+    },
+    {
+     "type": "p",
+     "html": "Your slides draw the framework in three columns. The parts of it this course uses:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "<strong>Interfaces</strong>: <code>Collection</code>, <code>List</code>, <code>Queue</code>, <code>Deque</code> (and <code>Set</code>).",
+      "<strong>Abstract classes</strong>: <code>AbstractCollection</code>, <code>AbstractList</code>, <code>AbstractSequentialList</code>, <code>AbstractQueue</code>.",
+      "<strong>Concrete classes</strong>: <code>ArrayList</code>, <code>LinkedList</code>, <code>Vector</code>, <code>Stack</code>, <code>PriorityQueue</code>."
+     ]
     },
     {
      "type": "code",
@@ -28642,6 +28692,1749 @@ window.COURSE = {
      "title": "Lists (Collections Framework)",
      "url": "https://dev.java/learn/api/collections-framework/lists/",
      "org": "Oracle, dev.java",
+     "note": null
+    }
+   ]
+  },
+  "coll-iterators": {
+   "id": "coll-iterators",
+   "section": "collections",
+   "title": "Iterators",
+   "summary": "An iterator is an object that hands you the elements of a collection one at a time. Java's for-each loop uses one behind the scenes, and you can write one for your own data structures.",
+   "goals": [
+    "Use an <code>Iterator</code> with <code>hasNext()</code> and <code>next()</code>",
+    "Explain how <code>Iterator</code> and <code>Iterable</code> fit together, and why for-each works on a collection",
+    "Remove elements safely while iterating",
+    "Write an iterator class for a linked queue"
+   ],
+   "cos225": "This follows the iterators part of your Collections and Pre-tree slides: the two interfaces, <code>hasNext()</code> and <code>next()</code> (and the optional <code>remove()</code>), <code>Scanner</code> as an iterator, for-each behind the scenes, <code>forEach</code>, and adding an iterator to <code>LinkedQueue</code>. The slides say iterators come back with trees.",
+   "blocks": [
+    {
+     "type": "h",
+     "html": "One element at a time"
+    },
+    {
+     "type": "p",
+     "html": "An <strong>iterator</strong> is an object that lets you reach each element of a collection, one at a time, without knowing how the collection stores them. It has two essential methods:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "<code>boolean hasNext()</code>: is there another element to hand out?",
+      "<code>T next()</code>: hand out the next element, and move past it.",
+      "Optionally, <code>void remove()</code>: remove the element that <code>next()</code> just handed out."
+     ]
+    },
+    {
+     "type": "p",
+     "html": "You get an iterator by asking a collection for one with <code>iterator()</code>:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Walk.java",
+       "import java.util.ArrayList;\nimport java.util.Iterator;\n\npublic class Walk {\n    public static void main(String[] args) {\n        ArrayList<String> stops = new ArrayList<>();\n        stops.add(\"Orono\");\n        stops.add(\"Bangor\");\n        stops.add(\"Augusta\");\n\n        Iterator<String> it = stops.iterator();\n        while (it.hasNext()) {\n            String stop = it.next();\n            System.out.println(stop);\n        }\n        System.out.println(it.hasNext());\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Walk",
+      "stdout": "Orono\nBangor\nAugusta\nfalse"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "The loop is always the same: while there's a next element, take it. After the last one, <code>hasNext()</code> is <code>false</code>. An iterator is used up once it reaches the end; to go through the list again, ask for a new one."
+    },
+    {
+     "type": "h",
+     "html": "Two interfaces"
+    },
+    {
+     "type": "list",
+     "items": [
+      "**<code>Iterator&lt;T&gt;</code>** describes the object that does the walking: <code>hasNext()</code> and <code>next()</code>.",
+      "**<code>Iterable&lt;T&gt;</code>** describes a collection that can produce an iterator. It has one method to write: <code>Iterator&lt;T&gt; iterator()</code>."
+     ]
+    },
+    {
+     "type": "p",
+     "html": "An iterator always operates on an iterable. <code>Collection</code> extends <code>Iterable</code>, which is why <code>ArrayList</code>, <code>LinkedList</code> and every other collection has an <code>iterator()</code> method."
+    },
+    {
+     "type": "h",
+     "html": "You've used one already"
+    },
+    {
+     "type": "p",
+     "html": "<code>Scanner</code> implements <code>Iterator&lt;String&gt;</code>. Every time you've called <code>next()</code> on a <code>Scanner</code>, you were calling an iterator method, and <code>hasNext()</code> is the other half. (<code>nextInt()</code> is a wrapper around <code>next()</code> that turns the text into an <code>int</code>.) Here a <code>Scanner</code> reads words from a string instead of the keyboard:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Words.java",
+       "import java.util.Scanner;\n\npublic class Words {\n    public static void main(String[] args) {\n        Scanner scan = new Scanner(\"the tide comes in\");\n        int count = 0;\n        while (scan.hasNext()) {\n            String word = scan.next();\n            count++;\n            System.out.println(count + \": \" + word);\n        }\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Words",
+      "stdout": "1: the\n2: tide\n3: comes\n4: in"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "h",
+     "html": "For-each uses an iterator"
+    },
+    {
+     "type": "p",
+     "html": "The for-each loop works on anything <code>Iterable</code>. Behind the scenes, Java asks the collection for an iterator and calls <code>hasNext()</code> and <code>next()</code> for you. The first two loops below do exactly the same thing. The third, <code>forEach</code>, is a method every <code>Iterable</code> has: you pass it what to do with each element, written as a <strong>lambda expression</strong> (<code>e -&gt; ...</code> means \"given an element e, do this\")."
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Ages.java",
+       "import java.util.Iterator;\nimport java.util.LinkedList;\n\npublic class Ages {\n    public static void main(String[] args) {\n        LinkedList<Integer> ages = new LinkedList<>();\n        ages.add(12);\n        ages.add(7);\n        ages.add(30);\n\n        // The for-each loop...\n        for (Integer k : ages) {\n            System.out.print(k + \" * \");\n        }\n        System.out.println();\n\n        // ...is this loop, written for you.\n        Iterator<Integer> it = ages.iterator();\n        while (it.hasNext()) {\n            Integer k = it.next();\n            System.out.print(k + \" * \");\n        }\n        System.out.println();\n\n        // forEach takes the loop body as a lambda expression.\n        ages.forEach(e -> System.out.print(e + \" * \"));\n        System.out.println();\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Ages",
+      "stdout": "12 * 7 * 30 * \n12 * 7 * 30 * \n12 * 7 * 30 * "
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "h",
+     "html": "Removing while iterating"
+    },
+    {
+     "type": "p",
+     "html": "The explicit loop is needed when you want to <strong>remove</strong> elements as you go. A for-each loop hides its iterator, so you can't call the iterator's <code>remove()</code>, and changing the list behind the iterator's back makes its next step fail:"
+    },
+    {
+     "type": "error",
+     "id": "iter-cme",
+     "prompt": "This tries to remove the marks below 50 inside a for-each loop.",
+     "files": [
+      [
+       "BadFilter.java",
+       "import java.util.ArrayList;\n\npublic class BadFilter {\n    public static void main(String[] args) {\n        ArrayList<Integer> marks = new ArrayList<>();\n        marks.add(72);\n        marks.add(38);\n        marks.add(91);\n        marks.add(45);\n\n        for (Integer mark : marks) {\n            if (mark < 50) {\n                marks.remove(mark);\n            }\n        }\n        System.out.println(marks);\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "runtime",
+      "command": "java BadFilter",
+      "stdout": "",
+      "text": "Exception in thread \"main\" java.util.ConcurrentModificationException\n\tat java.base/java.util.ArrayList$Itr.checkForComodification(ArrayList.java:1095)\n\tat java.base/java.util.ArrayList$Itr.next(ArrayList.java:1049)\n\tat BadFilter.main(BadFilter.java:11)"
+     },
+     "question": "What goes wrong?",
+     "choices": [
+      "It doesn't compile, because for-each loops are read-only",
+      "The list is changed while the hidden iterator is part-way through it, and the iterator throws <code>ConcurrentModificationException</code>",
+      "It removes every mark",
+      "Nothing: it prints [72, 91]"
+     ],
+     "answer": 1,
+     "explain": "The loop's hidden iterator notices that the list was modified by something other than itself, and throws. Use an explicit iterator and its own <code>remove()</code>.",
+     "fixedFiles": [
+      [
+       "BadFilter.java",
+       "import java.util.ArrayList;\n\npublic class BadFilter {\n    public static void main(String[] args) {\n        ArrayList<Integer> marks = new ArrayList<>();\n        marks.add(72);\n        marks.add(38);\n        marks.add(91);\n        marks.add(45);\n\n        java.util.Iterator<Integer> it = marks.iterator();\n        while (it.hasNext()) {\n            if (it.next() < 50) {\n                it.remove();\n            }\n        }\n        System.out.println(marks);\n    }\n}\n"
+      ]
+     ],
+     "fixedResult": {
+      "kind": "ok",
+      "command": "java BadFilter",
+      "stdout": "[72, 91]"
+     }
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Filter.java",
+       "import java.util.ArrayList;\nimport java.util.Iterator;\n\npublic class Filter {\n    public static void main(String[] args) {\n        ArrayList<Integer> marks = new ArrayList<>();\n        marks.add(72);\n        marks.add(38);\n        marks.add(91);\n        marks.add(45);\n\n        Iterator<Integer> it = marks.iterator();\n        while (it.hasNext()) {\n            if (it.next() < 50) {\n                it.remove();\n            }\n        }\n        System.out.println(marks);\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Filter",
+      "stdout": "[72, 91]"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "<code>it.remove()</code> removes the element the last <code>next()</code> returned, and the iterator stays in step with the list."
+    },
+    {
+     "type": "h",
+     "html": "An iterator for LinkedQueue"
+    },
+    {
+     "type": "p",
+     "html": "Your own structures can have iterators too. Start with the new iterator class. For a linked structure, an iterator is the traversal loop from unit 16 cut into pieces: it keeps a <code>current</code> node, <code>hasNext()</code> is the loop's condition (<code>current != null</code>), and <code>next()</code> is the loop's body and step (take the element, move to the next node)."
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "QueueIterator.java",
+       "import java.util.Iterator;\nimport java.util.NoSuchElementException;\n\npublic class QueueIterator<T> implements Iterator<T> {\n    private LinearNode<T> current;\n\n    // Starts at the node it's given: the front of the queue.\n    public QueueIterator(LinearNode<T> start) {\n        current = start;\n    }\n\n    @Override\n    public boolean hasNext() {\n        return current != null;\n    }\n\n    // Hands out the current element, then moves on to the next node.\n    @Override\n    public T next() {\n        if (!hasNext()) {\n            throw new NoSuchElementException();\n        }\n        T element = current.getElement();\n        current = current.getNext();\n        return element;\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "stdout": ""
+     },
+     "showResult": false,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "p",
+     "html": "Then <code>LinkedQueue</code> promises to be <code>Iterable</code> (<code>implements QueueADT&lt;T&gt;, Iterable&lt;T&gt;</code>) and writes the one method that promise requires:"
+    },
+    {
+     "type": "snippet",
+     "code": "    @Override\n    public Iterator<T> iterator() {\n        return new QueueIterator<>(front);\n    }",
+     "caption": null
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Line.java",
+       "import java.util.Iterator;\n\npublic class Line {\n    public static void main(String[] args) {\n        LinkedQueue<String> line = new LinkedQueue<>();\n        line.enqueue(\"Ana\");\n        line.enqueue(\"Ben\");\n        line.enqueue(\"Cy\");\n\n        Iterator<String> it = line.iterator();\n        while (it.hasNext()) {\n            System.out.println(it.next());\n        }\n\n        // Because LinkedQueue is Iterable, for-each works on it too.\n        for (String name : line) {\n            System.out.print(name + \" \");\n        }\n        System.out.println();\n        System.out.println(line.size());\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Line",
+      "stdout": "Ana\nBen\nCy\nAna Ben Cy \n3"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "Both loops visit Ana, Ben and Cy from front to rear, and neither removes anything: the queue still holds 3. The same idea works for <code>ArrayQueue</code>, <code>ArrayStack</code> and <code>LinkedStack</code>, and it comes back with trees, where an iterator hands out the nodes in a traversal order."
+    },
+    {
+     "type": "h",
+     "html": "Practice"
+    },
+    {
+     "type": "predict",
+     "id": "iter-skip",
+     "prompt": "Each trip round the loop may call <code>next()</code> twice. What does this print?",
+     "files": [
+      [
+       "Skip.java",
+       "import java.util.ArrayList;\nimport java.util.Iterator;\n\npublic class Skip {\n    public static void main(String[] args) {\n        ArrayList<String> letters = new ArrayList<>();\n        letters.add(\"a\");\n        letters.add(\"b\");\n        letters.add(\"c\");\n        letters.add(\"d\");\n\n        Iterator<String> it = letters.iterator();\n        String out = \"\";\n        while (it.hasNext()) {\n            out += it.next();\n            if (it.hasNext()) {\n                it.next();\n            }\n        }\n        System.out.println(out);\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "abcd",
+      "ac",
+      "bd",
+      "ab"
+     ],
+     "answer": 1,
+     "result": {
+      "kind": "ok",
+      "command": "java Skip",
+      "stdout": "ac"
+     },
+     "explain": "Every call to <code>next()</code> moves the iterator on. The first call in each trip adds a letter to <code>out</code>; the second skips one. So <code>a</code> is kept, <code>b</code> skipped, <code>c</code> kept, <code>d</code> skipped."
+    },
+    {
+     "type": "blanks",
+     "id": "iter-total",
+     "title": "Add up a list with an iterator",
+     "prompt": "Fill in the two iterator calls.",
+     "files": [
+      [
+       "Total.java",
+       "import java.util.ArrayList;\nimport java.util.Iterator;\n\npublic class Total {\n    public static void main(String[] args) {\n        ArrayList<Integer> prices = new ArrayList<>();\n        prices.add(4);\n        prices.add(9);\n        prices.add(2);\n\n        Iterator<Integer> it = prices.iterator();\n        int total = 0;\n        while ([[cond]]) {\n            total += [[take]];\n        }\n        System.out.println(total);\n    }\n}\n"
+      ]
+     ],
+     "run": "Total",
+     "blanks": {
+      "cond": {
+       "accept": [
+        "it.hasNext()"
+       ],
+       "solution": "it.hasNext()",
+       "hint": "Is there another element?",
+       "exact": false,
+       "wrong": [
+        {
+         "answer": "it.next()",
+         "shown": "it.next()",
+         "why": "<code>next()</code> returns an element (here an <code>Integer</code>), not a <code>boolean</code>, so it can't be a loop condition. It would also use up an element.",
+         "result": {
+          "kind": "compile",
+          "command": "javac Total.java",
+          "text": "Total.java:13: error: incompatible types: Integer cannot be converted to boolean\n        while (it.next()) {\n                      ^\n1 error"
+         }
+        }
+       ],
+       "width": 12
+      },
+      "take": {
+       "accept": [
+        "it.next()"
+       ],
+       "solution": "it.next()",
+       "hint": "Hand out the next element.",
+       "exact": false,
+       "wrong": [
+        {
+         "answer": "it.hasNext()",
+         "shown": "it.hasNext()",
+         "why": "<code>hasNext()</code> is <code>true</code> or <code>false</code>; it can't be added to an <code>int</code>.",
+         "result": {
+          "kind": "compile",
+          "command": "javac Total.java",
+          "text": "Total.java:14: error: bad operand types for binary operator '+'\n            total += it.hasNext();\n                  ^\n  first type:  int\n  second type: boolean\n1 error"
+         }
+        }
+       ],
+       "width": 12
+      }
+     },
+     "result": {
+      "kind": "ok",
+      "command": "java Total",
+      "stdout": "15"
+     },
+     "explain": "<code>hasNext()</code> asks, <code>next()</code> takes. 4 + 9 + 2 = 15."
+    },
+    {
+     "type": "quiz",
+     "id": "iter-iface",
+     "question": "A class <code>Shelf</code> should work in a for-each loop: <code>for (String title : shelf)</code>. What does it need?",
+     "choices": [
+      "To extend <code>ArrayList</code>",
+      "To implement <code>Iterable&lt;String&gt;</code>, with an <code>iterator()</code> method that returns an <code>Iterator&lt;String&gt;</code>",
+      "To implement <code>Iterator&lt;String&gt;</code> itself",
+      "A method called <code>forEach</code>"
+     ],
+     "answer": 1,
+     "explain": "For-each works on anything <code>Iterable</code>. The collection hands out an iterator; a separate iterator object does the walking."
+    },
+    {
+     "type": "quiz",
+     "id": "iter-linked",
+     "question": "In <code>QueueIterator</code>, which line of an ordinary linked-list traversal does <code>hasNext()</code> correspond to?",
+     "choices": [
+      "<code>current = current.getNext()</code>",
+      "The loop condition, <code>current != null</code>",
+      "<code>LinearNode&lt;T&gt; current = front</code>",
+      "<code>count++</code>"
+     ],
+     "answer": 1,
+     "explain": "The constructor is the starting point, <code>hasNext()</code> is the condition, and <code>next()</code> is the body plus the step to the next node."
+    },
+    {
+     "type": "h",
+     "html": "Write it yourself"
+    },
+    {
+     "type": "p",
+     "html": "Now write code with no blanks to fill in. Create each file in the editor, write the whole program, and press <strong>Run</strong>. Your code is compiled and run for real, and the task passes when the output and checks match."
+    },
+    {
+     "type": "write",
+     "id": "w-iter-longest",
+     "mode": "independent",
+     "title": "Walk a list with an iterator",
+     "goal": "Write <code>Longest</code> with <code>public static String longest(List&lt;String&gt; words)</code>, which returns the longest word (the first one, if several tie), or an empty string for an empty list. Use an explicit <code>Iterator&lt;String&gt;</code> with <code>hasNext()</code> and <code>next()</code>: no for-each loop and no <code>get</code>. <code>main</code> builds a list of <code>tern</code>, <code>sandpiper</code>, <code>gull</code> and <code>cormorant</code> and prints the result.",
+     "requirements": [],
+     "files": [
+      "Longest.java"
+     ],
+     "starter": [],
+     "tests": [
+      [
+       "CheckLongestWord.java",
+       "import java.util.ArrayList;\nimport java.util.LinkedList;\nimport java.util.List;\n\npublic class CheckLongestWord {\n    public static void main(String[] args) {\n        List<String> none = new ArrayList<>();\n        List<String> linked = new LinkedList<>();\n        linked.add(\"ox\");\n        linked.add(\"heron\");\n        linked.add(\"eagle\");\n        System.out.println(\"[\" + Longest.longest(none) + \"] \" + Longest.longest(linked));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckLongestWord",
+     "hints": [
+      "Call <code>next()</code> once per trip round the loop and keep the result in a variable; calling it twice would skip a word."
+     ],
+     "checks": [
+      {
+       "pattern": "\\.iterator\\s*\\(\\s*\\)",
+       "message": "Ask the list for its iterator with <code>words.iterator()</code>.",
+       "file": null
+      },
+      {
+       "pattern": "\\.hasNext\\s*\\(\\s*\\)",
+       "message": "Loop while the iterator <code>hasNext()</code>.",
+       "file": null
+      }
+     ],
+     "run": "Longest",
+     "output": "sandpiper",
+     "testsOutput": "[] heron",
+     "solution": [
+      [
+       "Longest.java",
+       "import java.util.ArrayList;\nimport java.util.Iterator;\nimport java.util.List;\n\npublic class Longest {\n    public static String longest(List<String> words) {\n        String best = \"\";\n        Iterator<String> it = words.iterator();\n        while (it.hasNext()) {\n            String word = it.next();\n            if (word.length() > best.length()) {\n                best = word;\n            }\n        }\n        return best;\n    }\n\n    public static void main(String[] args) {\n        List<String> birds = new ArrayList<>();\n        birds.add(\"tern\");\n        birds.add(\"sandpiper\");\n        birds.add(\"gull\");\n        birds.add(\"cormorant\");\n        System.out.println(longest(birds));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-iter-remove",
+     "mode": "independent",
+     "title": "Remove while iterating",
+     "goal": "Write <code>Tidy</code> with <code>public static void removeNegatives(List&lt;Integer&gt; values)</code>, which removes every negative number from the list it's given, using an <code>Iterator</code> and the iterator's own <code>remove()</code>. <code>main</code> builds the list 5, -2, 8, -7, -1, 3, tidies it and prints it.",
+     "requirements": [],
+     "files": [
+      "Tidy.java"
+     ],
+     "starter": [],
+     "tests": [
+      [
+       "CheckTidy.java",
+       "import java.util.LinkedList;\nimport java.util.List;\n\npublic class CheckTidy {\n    public static void main(String[] args) {\n        List<Integer> all = new LinkedList<>();\n        all.add(-4);\n        all.add(-4);\n        all.add(-9);\n        Tidy.removeNegatives(all);\n        List<Integer> mixed = new LinkedList<>();\n        mixed.add(0);\n        mixed.add(-1);\n        mixed.add(-1);\n        mixed.add(6);\n        Tidy.removeNegatives(mixed);\n        System.out.println(all + \" \" + mixed);\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckTidy",
+     "hints": [
+      "<code>it.remove()</code> removes the element the last <code>it.next()</code> returned.",
+      "Removing with <code>values.remove(...)</code> inside a for-each loop throws <code>ConcurrentModificationException</code>."
+     ],
+     "checks": [
+      {
+       "pattern": "\\.hasNext\\s*\\(\\s*\\)",
+       "message": "Use an explicit iterator: loop while it <code>hasNext()</code>.",
+       "file": null
+      }
+     ],
+     "run": "Tidy",
+     "output": "[5, 8, 3]",
+     "testsOutput": "[] [0, 6]",
+     "solution": [
+      [
+       "Tidy.java",
+       "import java.util.ArrayList;\nimport java.util.Iterator;\nimport java.util.List;\n\npublic class Tidy {\n    public static void removeNegatives(List<Integer> values) {\n        Iterator<Integer> it = values.iterator();\n        while (it.hasNext()) {\n            if (it.next() < 0) {\n                it.remove();\n            }\n        }\n    }\n\n    public static void main(String[] args) {\n        List<Integer> values = new ArrayList<>();\n        values.add(5);\n        values.add(-2);\n        values.add(8);\n        values.add(-7);\n        values.add(-1);\n        values.add(3);\n        removeNegatives(values);\n        System.out.println(values);\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-iter-pile",
+     "mode": "independent",
+     "title": "An iterator for a linked stack",
+     "goal": "Give a linked stack an iterator. Write <code>PileIterator&lt;T&gt; implements Iterator&lt;T&gt;</code>: it keeps a <code>current</code> node, starts at the node passed to its constructor, and has <code>hasNext()</code> and <code>next()</code>. Then write <code>Pile&lt;T&gt; implements Iterable&lt;T&gt;</code> with a private <code>top</code> node, <code>push(T element)</code> (adds at the top) and <code>iterator()</code>, which returns a new <code>PileIterator</code> starting at the top. <code>PileTester</code> pushes <code>plate</code>, <code>bowl</code> and <code>cup</code>, then prints them with a for-each loop, one per line. <code>LinearNode</code> is already in the editor.",
+     "requirements": [],
+     "files": [
+      "LinearNode.java",
+      "PileIterator.java",
+      "Pile.java",
+      "PileTester.java"
+     ],
+     "starter": [
+      [
+       "LinearNode.java",
+       "public class LinearNode<T> {\n    private T element;\n    private LinearNode<T> next;\n\n    public LinearNode(T element) {\n        this.element = element;\n        this.next = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public LinearNode<T> getNext() {\n        return next;\n    }\n\n    public void setNext(LinearNode<T> next) {\n        this.next = next;\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckPile.java",
+       "import java.util.Iterator;\n\npublic class CheckPile {\n    public static void main(String[] args) {\n        Pile<Integer> empty = new Pile<>();\n        Pile<Integer> pile = new Pile<>();\n        pile.push(1);\n        pile.push(2);\n        Iterator<Integer> first = pile.iterator();\n        Iterator<Integer> second = pile.iterator();\n        int sum = first.next() * 10 + first.next();\n        System.out.println(empty.iterator().hasNext() + \" \" + sum + \" \" + first.hasNext() + \" \" + second.next());\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckPile",
+     "hints": [
+      "<code>hasNext()</code> is the traversal loop's condition, <code>current != null</code>.",
+      "<code>next()</code> saves the current element, moves <code>current</code> to the next node, and returns what it saved.",
+      "Each call to <code>iterator()</code> makes a new <code>PileIterator</code>, so two loops over the same pile don't interfere."
+     ],
+     "checks": [
+      {
+       "pattern": "class\\s+Pile<T>\\s+implements\\s+Iterable<T>",
+       "message": "<code>Pile&lt;T&gt;</code> should implement <code>Iterable&lt;T&gt;</code>.",
+       "file": "Pile.java"
+      },
+      {
+       "pattern": "class\\s+PileIterator<T>\\s+implements\\s+Iterator<T>",
+       "message": "<code>PileIterator&lt;T&gt;</code> should implement <code>Iterator&lt;T&gt;</code>.",
+       "file": "PileIterator.java"
+      }
+     ],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac CheckPile.java LinearNode.java",
+      "text": "CheckPile.java:5: error: cannot find symbol\n        Pile<Integer> empty = new Pile<>();\n        ^\n  symbol:   class Pile\n  location: class CheckPile\nCheckPile.java:5: error: cannot find symbol\n        Pile<Integer> empty = new Pile<>();\n                                  ^\n  symbol:   class Pile\n  location: class CheckPile\nCheckPile.java:6: error: cannot find symbol\n        Pile<Integer> pile = new Pile<>();\n        ^\n  symbol:   class Pile\n  location: class CheckPile\nCheckPile.java:6: error: cannot find symbol\n        Pile<Integer> pile = new Pile<>();\n                                 ^\n  symbol:   class Pile\n  location: class CheckPile\n4 errors"
+     },
+     "run": "PileTester",
+     "output": "cup\nbowl\nplate",
+     "testsOutput": "false 21 false 2",
+     "solution": [
+      [
+       "LinearNode.java",
+       "public class LinearNode<T> {\n    private T element;\n    private LinearNode<T> next;\n\n    public LinearNode(T element) {\n        this.element = element;\n        this.next = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public LinearNode<T> getNext() {\n        return next;\n    }\n\n    public void setNext(LinearNode<T> next) {\n        this.next = next;\n    }\n}\n"
+      ],
+      [
+       "PileIterator.java",
+       "import java.util.Iterator;\nimport java.util.NoSuchElementException;\n\npublic class PileIterator<T> implements Iterator<T> {\n    private LinearNode<T> current;\n\n    public PileIterator(LinearNode<T> start) {\n        current = start;\n    }\n\n    @Override\n    public boolean hasNext() {\n        return current != null;\n    }\n\n    @Override\n    public T next() {\n        if (!hasNext()) {\n            throw new NoSuchElementException();\n        }\n        T element = current.getElement();\n        current = current.getNext();\n        return element;\n    }\n}\n"
+      ],
+      [
+       "Pile.java",
+       "import java.util.Iterator;\n\npublic class Pile<T> implements Iterable<T> {\n    private LinearNode<T> top;\n\n    public void push(T element) {\n        LinearNode<T> node = new LinearNode<>(element);\n        node.setNext(top);\n        top = node;\n    }\n\n    @Override\n    public Iterator<T> iterator() {\n        return new PileIterator<>(top);\n    }\n}\n"
+      ],
+      [
+       "PileTester.java",
+       "public class PileTester {\n    public static void main(String[] args) {\n        Pile<String> pile = new Pile<>();\n        pile.push(\"plate\");\n        pile.push(\"bowl\");\n        pile.push(\"cup\");\n        for (String item : pile) {\n            System.out.println(item);\n        }\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "The Collection Interface (traversing collections)",
+     "url": "https://docs.oracle.com/javase/tutorial/collections/interfaces/collection.html",
+     "org": "Oracle, The Java Tutorials",
+     "note": null
+    },
+    {
+     "title": "Iterating over the Elements of a Collection",
+     "url": "https://dev.java/learn/api/collections-framework/iterating/",
+     "org": "Oracle, dev.java",
+     "note": null
+    },
+    {
+     "title": "Iterator<E>",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Iterator.html",
+     "org": "Oracle, Java SE 21 API docs",
+     "note": null
+    },
+    {
+     "title": "Iterable<T>",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Iterable.html",
+     "org": "Oracle, Java SE 21 API docs",
+     "note": null
+    },
+    {
+     "title": "Scanner",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Scanner.html",
+     "org": "Oracle, Java SE 21 API docs",
+     "note": null
+    },
+    {
+     "title": "1.3 Bags, Queues, and Stacks",
+     "url": "https://algs4.cs.princeton.edu/13stacks/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": null
+    }
+   ]
+  },
+  "coll-compare": {
+   "id": "coll-compare",
+   "section": "collections",
+   "title": "Comparators and the Collections class",
+   "summary": "<code>Comparable</code> gives a class one natural order. A <code>Comparator</code> is a separate object that supplies a different order. <code>Arrays.sort</code> and the static methods of the <code>Collections</code> class accept either.",
+   "goals": [
+    "Read the result of <code>compareTo</code>: zero, positive or negative",
+    "Write a <code>Comparator</code> for a second way of ordering",
+    "Sort with <code>Arrays.sort</code>, with and without a <code>Comparator</code>",
+    "Use the <code>Collections</code> class's static methods: sort, reverse, shuffle, max, min, frequency and others"
+   ],
+   "cos225": "This follows the end of your Collections slides: <code>Comparable</code> and <code>compareTo</code>, <code>Comparator</code> for a new sort criterion (the slides' example is sorting words by length), <code>Arrays.sort</code> with and without a comparator, and the <code>Collections</code> class's static methods. The exam guides keep collections to general questions, so this is mostly for your programming.",
+   "blocks": [
+    {
+     "type": "h",
+     "html": "Comparable: one natural order"
+    },
+    {
+     "type": "p",
+     "html": "Unit 9 introduced <code>Comparable</code>: a class implements it and writes <code>compareTo</code>, which compares this object with another and answers with an <code>int</code>:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "<strong>zero</strong> if the two are equal,",
+      "a <strong>positive</strong> number if this object is greater (comes after),",
+      "a <strong>negative</strong> number if this object is less (comes first)."
+     ]
+    },
+    {
+     "type": "p",
+     "html": "<code>String</code>, <code>Integer</code>, <code>Double</code> and <code>Date</code> all implement it. Only the sign of the answer matters, not its size:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Signs.java",
+       "public class Signs {\n    public static void main(String[] args) {\n        System.out.println(\"apple\".compareTo(\"banana\"));\n        System.out.println(\"pear\".compareTo(\"pear\"));\n        System.out.println(Integer.valueOf(9).compareTo(4));\n        System.out.println(Double.valueOf(2.5).compareTo(7.0));\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Signs",
+      "stdout": "-1\n0\n1\n-1"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "<code>apple</code> comes before <code>banana</code> (negative), <code>pear</code> equals <code>pear</code> (zero), 9 is greater than 4 (positive), and 2.5 is less than 7.0 (negative)."
+    },
+    {
+     "type": "h",
+     "html": "Comparator: a different order"
+    },
+    {
+     "type": "p",
+     "html": "A class has only one <code>compareTo</code>, so only one natural order: for strings, alphabetical. To sort the same objects by some other criterion, write a **<code>Comparator</code>**: a separate class whose one job is to compare two objects. Its method, <code>compare(a, b)</code>, uses the same sign rule. This one orders words by length:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "ByLength.java",
+       "import java.util.Comparator;\n\npublic class ByLength implements Comparator<String> {\n    // Negative: a comes first. Positive: b comes first. Zero: they tie.\n    @Override\n    public int compare(String a, String b) {\n        return a.length() - b.length();\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "stdout": ""
+     },
+     "showResult": false,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "h",
+     "html": "Arrays.sort, with and without"
+    },
+    {
+     "type": "p",
+     "html": "<code>Arrays.sort(array)</code> uses the elements' natural order. <code>Arrays.sort(array, comparator)</code> uses the comparator's order instead:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "SortWords.java",
+       "import java.util.Arrays;\n\npublic class SortWords {\n    public static void main(String[] args) {\n        String[] trees = {\"pine\", \"fir\", \"hemlock\", \"oak\", \"spruce\"};\n\n        Arrays.sort(trees);\n        System.out.println(Arrays.toString(trees));\n\n        Arrays.sort(trees, new ByLength());\n        System.out.println(Arrays.toString(trees));\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java SortWords",
+      "stdout": "[fir, hemlock, oak, pine, spruce]\n[fir, oak, pine, spruce, hemlock]"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "First alphabetical, then by length. <code>fir</code> and <code>oak</code> tie on length, and stay in the order they were already in."
+    },
+    {
+     "type": "p",
+     "html": "A comparator needs objects to compare, so this works on a <code>String[]</code> or an <code>Integer[]</code>, not on an <code>int[]</code>."
+    },
+    {
+     "type": "p",
+     "html": "Since a comparator has only one method, Java also lets you write one in place as a lambda expression, without a separate class. This one puts the longest words first:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Shorthand.java",
+       "import java.util.Arrays;\n\npublic class Shorthand {\n    public static void main(String[] args) {\n        String[] trees = {\"pine\", \"fir\", \"hemlock\", \"oak\", \"spruce\"};\n        Arrays.sort(trees, (a, b) -> b.length() - a.length());\n        System.out.println(Arrays.toString(trees));\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Shorthand",
+      "stdout": "[hemlock, spruce, pine, fir, oak]"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "h",
+     "html": "The Collections class"
+    },
+    {
+     "type": "p",
+     "html": "Mind the names. <code>Collection</code>, without an s, is the interface at the top of the hierarchy. **<code>Collections</code><strong>, with an s, is a class full of </strong>static** helper methods that work on lists and other collections. You call them on the class, passing the collection in:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Toolbox.java",
+       "import java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.List;\n\npublic class Toolbox {\n    public static void main(String[] args) {\n        List<Integer> scores = new ArrayList<>(List.of(40, 75, 20, 75, 60));\n\n        System.out.println(Collections.max(scores) + \" \" + Collections.min(scores));\n        System.out.println(Collections.frequency(scores, 75));\n\n        Collections.sort(scores);\n        System.out.println(scores);\n        System.out.println(Collections.binarySearch(scores, 60));\n\n        Collections.reverse(scores);\n        System.out.println(scores);\n\n        Collections.shuffle(scores);\n        System.out.println(scores.size());\n\n        List<Integer> others = new ArrayList<>(List.of(1, 2));\n        System.out.println(Collections.disjoint(scores, others));\n\n        Collections.fill(scores, 0);\n        System.out.println(scores);\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Toolbox",
+      "stdout": "75 20\n2\n[20, 40, 60, 75, 75]\n2\n[75, 75, 60, 40, 20]\n5\ntrue\n[0, 0, 0, 0, 0]"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "list",
+     "items": [
+      "<code>max</code> and <code>min</code> return the largest and smallest element; <code>frequency</code> counts how often a value appears.",
+      "<code>sort</code> puts a list in order, and <code>binarySearch</code> then finds a value's index in O(log n). It only works on a sorted list.",
+      "<code>reverse</code> turns a list back to front; <code>shuffle</code> puts it in a random order (different every run, which is why the program only prints the size afterwards).",
+      "<code>disjoint</code> is <code>true</code> when two collections have no element in common; <code>fill</code> replaces every element; <code>copy</code> copies one list's elements into another."
+     ]
+    },
+    {
+     "type": "p",
+     "html": "<code>sort</code>, <code>max</code> and <code>min</code> also accept a comparator as an extra argument:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "ListWords.java",
+       "import java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.List;\n\npublic class ListWords {\n    public static void main(String[] args) {\n        List<String> towns = new ArrayList<>(List.of(\"Orono\", \"Bath\", \"Kennebunk\", \"Saco\"));\n\n        Collections.sort(towns);\n        System.out.println(towns + \" \" + Collections.max(towns));\n\n        Collections.sort(towns, new ByLength());\n        System.out.println(towns + \" \" + Collections.max(towns, new ByLength()));\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java ListWords",
+      "stdout": "[Bath, Kennebunk, Orono, Saco] Saco\n[Bath, Saco, Orono, Kennebunk] Kennebunk"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "Alphabetically, the last town is Saco. By length, it's Kennebunk."
+    },
+    {
+     "type": "h",
+     "html": "Practice"
+    },
+    {
+     "type": "predict",
+     "id": "cmp-fruit",
+     "prompt": "<code>ByLength</code> is the comparator from this lesson. What does this print?",
+     "files": [
+      [
+       "Fruit.java",
+       "import java.util.Arrays;\n\npublic class Fruit {\n    public static void main(String[] args) {\n        String[] fruit = {\"kiwi\", \"fig\", \"banana\", \"plum\"};\n        Arrays.sort(fruit, new ByLength());\n        System.out.println(Arrays.toString(fruit));\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "[fig, kiwi, plum, banana]",
+      "[banana, fig, kiwi, plum]",
+      "[fig, plum, kiwi, banana]",
+      "[banana, kiwi, plum, fig]"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java Fruit",
+      "stdout": "[fig, kiwi, plum, banana]"
+     },
+     "explain": "Shortest first: <code>fig</code> (3), then <code>kiwi</code> and <code>plum</code> (4 each, kept in their original order), then <code>banana</code> (6). The alphabetical order would be the second choice."
+    },
+    {
+     "type": "blanks",
+     "id": "cmp-desc",
+     "title": "Largest first",
+     "prompt": "Finish the comparator so that larger numbers come first.",
+     "files": [
+      [
+       "Descending.java",
+       "import java.util.Comparator;\n\npublic class Descending implements [[iface]] {\n    // Larger numbers come first.\n    @Override\n    public int compare(Integer a, Integer b) {\n        return [[expr]];\n    }\n}\n"
+      ],
+      [
+       "Countdown.java",
+       "import java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.List;\n\npublic class Countdown {\n    public static void main(String[] args) {\n        List<Integer> values = new ArrayList<>(List.of(3, 9, 1, 7));\n        Collections.sort(values, new Descending());\n        System.out.println(values);\n    }\n}\n"
+      ]
+     ],
+     "run": "Countdown",
+     "blanks": {
+      "iface": {
+       "accept": [
+        "Comparator<Integer>"
+       ],
+       "solution": "Comparator<Integer>",
+       "hint": "The interface for a separate comparing object, for <code>Integer</code>s.",
+       "exact": false,
+       "wrong": [
+        {
+         "answer": "Comparable<Integer>",
+         "shown": "Comparable<Integer>",
+         "why": "<code>Comparable</code> is for a class comparing <strong>itself</strong> with another, using <code>compareTo</code>. A separate comparing object implements <code>Comparator</code>, and <code>compare</code> wouldn't override anything in <code>Comparable</code>.",
+         "result": {
+          "kind": "compile",
+          "command": "javac Countdown.java Descending.java",
+          "text": "Countdown.java:8: error: no suitable method found for sort(List<Integer>,Descending)\n        Collections.sort(values, new Descending());\n                   ^\n    method Collections.<T#1>sort(List<T#1>) is not applicable\n      (cannot infer type-variable(s) T#1\n        (actual and formal argument lists differ in length))\n    method Collections.<T#2>sort(List<T#2>,Comparator<? super T#2>) is not applicable\n      (cannot infer type-variable(s) T#2\n        (argument mismatch; Descending cannot be converted to Comparator<? super T#2>))\n  where T#1,T#2 are type-variables:\n    T#1 extends Comparable<? super T#1> declared in method <T#1>sort(List<T#1>)\n    T#2 extends Object declared in method <T#2>sort(List<T#2>,Comparator<? super T#2>)\nDescending.java:3: error: Descending is not abstract and does not override abstract method compareTo(Integer) in Comparable\npublic class Descending implements Comparable<Integer> {\n       ^\nDescending.java:5: error: method does not override or implement a method from a supertype\n    @Override\n    ^\n3 errors"
+         }
+        }
+       ],
+       "width": 19
+      },
+      "expr": {
+       "accept": [
+        "b-a",
+        "b-a",
+        "b.compareTo(a)"
+       ],
+       "solution": "b - a",
+       "hint": "Negative when <code>a</code> should come first. <code>a</code> should come first when it's the larger one.",
+       "exact": false,
+       "wrong": [
+        {
+         "answer": "a-b",
+         "shown": "a - b",
+         "why": "That's negative when <code>a</code> is smaller, which puts small numbers first: ascending order. The list would print as [1, 3, 7, 9].",
+         "result": {
+          "kind": "ok",
+          "command": "java Countdown",
+          "stdout": "[1, 3, 7, 9]"
+         }
+        }
+       ],
+       "width": 14
+      }
+     },
+     "result": {
+      "kind": "ok",
+      "command": "java Countdown",
+      "stdout": "[9, 7, 3, 1]"
+     },
+     "explain": "<code>b - a</code> is negative when <code>a</code> is larger, so larger values come first: [9, 7, 3, 1]."
+    },
+    {
+     "type": "match",
+     "id": "cmp-tools",
+     "prompt": "Match each <code>Collections</code> method with what it does.",
+     "options": [
+      "Counts how many elements equal x",
+      "Is true when two collections share no elements",
+      "Puts the list in a random order",
+      "Puts the list in order",
+      "Replaces every element with x",
+      "Returns the largest element",
+      "Turns the list back to front"
+     ],
+     "items": [
+      {
+       "code": null,
+       "html": "<code>Collections.sort(list)</code>",
+       "answer": 3,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "<code>Collections.reverse(list)</code>",
+       "answer": 6,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "<code>Collections.shuffle(list)</code>",
+       "answer": 2,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "<code>Collections.max(c)</code>",
+       "answer": 5,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "<code>Collections.frequency(c, x)</code>",
+       "answer": 0,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "<code>Collections.disjoint(a, b)</code>",
+       "answer": 1,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "<code>Collections.fill(list, x)</code>",
+       "answer": 4,
+       "why": null
+      }
+     ],
+     "explain": null
+    },
+    {
+     "type": "quiz",
+     "id": "cmp-which",
+     "question": "A <code>Runner</code> class already implements <code>Comparable&lt;Runner&gt;</code>, ordering runners by finishing time. You also need a list of runners in order of name. What's the usual way?",
+     "choices": [
+      "Add a second <code>compareTo</code> method to <code>Runner</code>",
+      "Write a <code>Comparator&lt;Runner&gt;</code> that compares names, and pass it to <code>Collections.sort</code>",
+      "Change <code>compareTo</code> every time you need a different order",
+      "It can't be done: a class has one order"
+     ],
+     "answer": 1,
+     "explain": "A class can have only one <code>compareTo</code>, its natural order. Any number of comparators can supply other orders without touching the class."
+    },
+    {
+     "type": "h",
+     "html": "Write it yourself"
+    },
+    {
+     "type": "p",
+     "html": "Now write code with no blanks to fill in. Create each file in the editor, write the whole program, and press <strong>Run</strong>. Your code is compiled and run for real, and the task passes when the output and checks match."
+    },
+    {
+     "type": "write",
+     "id": "w-cmp-last",
+     "mode": "independent",
+     "title": "Sort by the last letter",
+     "goal": "Write <code>ByLastLetter implements Comparator&lt;String&gt;</code>: its <code>compare</code> orders two words by their <strong>last</strong> character. Then write <code>LastSort</code>, whose <code>main</code> sorts the array <code>elm</code>, <code>oak</code>, <code>maple</code>, <code>birch</code> with <code>Arrays.sort</code> and your comparator, and prints it with <code>Arrays.toString</code>.",
+     "requirements": [],
+     "files": [
+      "ByLastLetter.java",
+      "LastSort.java"
+     ],
+     "starter": [],
+     "tests": [
+      [
+       "CheckLast.java",
+       "public class CheckLast {\n    public static void main(String[] args) {\n        ByLastLetter c = new ByLastLetter();\n        System.out.println((c.compare(\"zebra\", \"ant\") < 0) + \" \" + (c.compare(\"ant\", \"zebra\") > 0) + \" \" + (c.compare(\"cat\", \"bat\") == 0));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckLast",
+     "hints": [
+      "The last character of <code>a</code> is <code>a.charAt(a.length() - 1)</code>.",
+      "Subtracting two <code>char</code>s gives an <code>int</code> with the right sign."
+     ],
+     "checks": [
+      {
+       "pattern": "implements\\s+Comparator<String>",
+       "message": "<code>ByLastLetter</code> should implement <code>Comparator&lt;String&gt;</code>.",
+       "file": "ByLastLetter.java"
+      }
+     ],
+     "run": "LastSort",
+     "output": "[maple, birch, oak, elm]",
+     "testsOutput": "true true true",
+     "solution": [
+      [
+       "ByLastLetter.java",
+       "import java.util.Comparator;\n\npublic class ByLastLetter implements Comparator<String> {\n    @Override\n    public int compare(String a, String b) {\n        return a.charAt(a.length() - 1) - b.charAt(b.length() - 1);\n    }\n}\n"
+      ],
+      [
+       "LastSort.java",
+       "import java.util.Arrays;\n\npublic class LastSort {\n    public static void main(String[] args) {\n        String[] trees = {\"elm\", \"oak\", \"maple\", \"birch\"};\n        Arrays.sort(trees, new ByLastLetter());\n        System.out.println(Arrays.toString(trees));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-cmp-parcel",
+     "mode": "independent",
+     "title": "Two orders for one class",
+     "goal": "Write <code>Parcel</code> with private <code>label</code> and <code>int grams</code>, a constructor, <code>getLabel()</code>, and <code>toString()</code> like <code>kettle(1200)</code>. It implements <code>Comparable&lt;Parcel&gt;</code>, ordered by weight, lightest first. Write <code>ByLabel implements Comparator&lt;Parcel&gt;</code>, ordering parcels alphabetically by label. <code>ParcelTester</code> puts <code>kettle</code> 1200, <code>book</code> 450 and <code>lamp</code> 900 in an <code>ArrayList</code>, sorts with <code>Collections.sort(list)</code> and prints the list, then sorts with <code>Collections.sort(list, new ByLabel())</code> and prints it again.",
+     "requirements": [],
+     "files": [
+      "Parcel.java",
+      "ByLabel.java",
+      "ParcelTester.java"
+     ],
+     "starter": [],
+     "tests": [
+      [
+       "CheckParcel.java",
+       "import java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.List;\n\npublic class CheckParcel {\n    public static void main(String[] args) {\n        List<Parcel> parcels = new ArrayList<>();\n        parcels.add(new Parcel(\"vase\", 300));\n        parcels.add(new Parcel(\"anvil\", 9000));\n        parcels.add(new Parcel(\"mug\", 250));\n        System.out.println(Collections.max(parcels) + \" \" + Collections.min(parcels) + \" \" + Collections.max(parcels, new ByLabel()) + \" \" + Collections.min(parcels, new ByLabel()));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckParcel",
+     "hints": [
+      "<code>compareTo</code> is the natural order (weight). The comparator is the second order (label).",
+      "Strings already have <code>compareTo</code>, so <code>ByLabel</code> can hand the work to it."
+     ],
+     "checks": [
+      {
+       "pattern": "implements\\s+Comparable<Parcel>",
+       "message": "<code>Parcel</code> should implement <code>Comparable&lt;Parcel&gt;</code>.",
+       "file": "Parcel.java"
+      },
+      {
+       "pattern": "implements\\s+Comparator<Parcel>",
+       "message": "<code>ByLabel</code> should implement <code>Comparator&lt;Parcel&gt;</code>.",
+       "file": "ByLabel.java"
+      }
+     ],
+     "run": "ParcelTester",
+     "output": "[book(450), lamp(900), kettle(1200)]\n[book(450), kettle(1200), lamp(900)]",
+     "testsOutput": "anvil(9000) mug(250) vase(300) anvil(9000)",
+     "solution": [
+      [
+       "Parcel.java",
+       "public class Parcel implements Comparable<Parcel> {\n    private String label;\n    private int grams;\n\n    public Parcel(String label, int grams) {\n        this.label = label;\n        this.grams = grams;\n    }\n\n    public String getLabel() {\n        return label;\n    }\n\n    @Override\n    public int compareTo(Parcel other) {\n        return grams - other.grams;\n    }\n\n    @Override\n    public String toString() {\n        return label + \"(\" + grams + \")\";\n    }\n}\n"
+      ],
+      [
+       "ByLabel.java",
+       "import java.util.Comparator;\n\npublic class ByLabel implements Comparator<Parcel> {\n    @Override\n    public int compare(Parcel a, Parcel b) {\n        return a.getLabel().compareTo(b.getLabel());\n    }\n}\n"
+      ],
+      [
+       "ParcelTester.java",
+       "import java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.List;\n\npublic class ParcelTester {\n    public static void main(String[] args) {\n        List<Parcel> parcels = new ArrayList<>();\n        parcels.add(new Parcel(\"kettle\", 1200));\n        parcels.add(new Parcel(\"book\", 450));\n        parcels.add(new Parcel(\"lamp\", 900));\n        Collections.sort(parcels);\n        System.out.println(parcels);\n        Collections.sort(parcels, new ByLabel());\n        System.out.println(parcels);\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-cmp-tools",
+     "mode": "independent",
+     "title": "The Collections toolbox",
+     "goal": "Write <code>Report</code> with two static methods that use the <code>Collections</code> class. <code>summary(List&lt;Integer&gt; values)</code> returns a string with the smallest value, the largest value, and how many times the largest appears, separated by spaces. <code>topDown(List&lt;Integer&gt; values)</code> sorts the list it's given into descending order (sort it, then reverse it). <code>main</code> builds the list 40, 75, 20, 75, 60, prints <code>summary</code>, then calls <code>topDown</code> and prints the list.",
+     "requirements": [],
+     "files": [
+      "Report.java"
+     ],
+     "starter": [],
+     "tests": [
+      [
+       "CheckReport.java",
+       "import java.util.ArrayList;\nimport java.util.List;\n\npublic class CheckReport {\n    public static void main(String[] args) {\n        List<Integer> values = new ArrayList<>();\n        values.add(-3);\n        values.add(8);\n        values.add(8);\n        values.add(8);\n        values.add(1);\n        String summary = Report.summary(values);\n        Report.topDown(values);\n        System.out.println(summary + \" \" + values);\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckReport",
+     "hints": [
+      "<code>Collections.max(values)</code>, <code>Collections.min(values)</code> and <code>Collections.frequency(values, x)</code> do the three parts of <code>summary</code>."
+     ],
+     "checks": [
+      {
+       "pattern": "Collections\\s*\\.\\s*(max|min|frequency|sort|reverse)",
+       "message": "Use the <code>Collections</code> class's static methods.",
+       "file": null
+      }
+     ],
+     "run": "Report",
+     "output": "20 75 2\n[75, 75, 60, 40, 20]",
+     "testsOutput": "-3 8 3 [8, 8, 8, 1, -3]",
+     "solution": [
+      [
+       "Report.java",
+       "import java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.List;\n\npublic class Report {\n    public static String summary(List<Integer> values) {\n        int largest = Collections.max(values);\n        return Collections.min(values) + \" \" + largest + \" \" + Collections.frequency(values, largest);\n    }\n\n    public static void topDown(List<Integer> values) {\n        Collections.sort(values);\n        Collections.reverse(values);\n    }\n\n    public static void main(String[] args) {\n        List<Integer> scores = new ArrayList<>();\n        scores.add(40);\n        scores.add(75);\n        scores.add(20);\n        scores.add(75);\n        scores.add(60);\n        System.out.println(summary(scores));\n        topDown(scores);\n        System.out.println(scores);\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Object Ordering",
+     "url": "https://docs.oracle.com/javase/tutorial/collections/interfaces/order.html",
+     "org": "Oracle, The Java Tutorials",
+     "note": null
+    },
+    {
+     "title": "Comparable<T>",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Comparable.html",
+     "org": "Oracle, Java SE 21 API docs",
+     "note": null
+    },
+    {
+     "title": "Comparator<T>",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Comparator.html",
+     "org": "Oracle, Java SE 21 API docs",
+     "note": null
+    },
+    {
+     "title": "java.util.Arrays",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html",
+     "org": "Oracle, Java SE 21 API docs",
+     "note": null
+    },
+    {
+     "title": "java.util.Collections",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collections.html",
+     "org": "Oracle, Java SE 21 API docs",
+     "note": null
+    },
+    {
+     "title": "Collections: Algorithms",
+     "url": "https://docs.oracle.com/javase/tutorial/collections/algorithms/index.html",
+     "org": "Oracle, The Java Tutorials",
+     "note": null
+    }
+   ]
+  },
+  "coll-exceptions": {
+   "id": "coll-exceptions",
+   "section": "collections",
+   "title": "Exceptions and try-catch",
+   "summary": "What an exception is, what happens when one isn't handled and when it is, and how try-catch lets a data structure such as a linked queue cope with being empty. Covers the four names the final exam guide asks about: try-catch, throws, EmptyCollectionException and NullPointerException.",
+   "goals": [
+    "Explain what an exception is, and what handled and unhandled exceptions do, and why",
+    "Tell an exception from a true crash",
+    "Use try-catch where a linked structure has to dodge a null",
+    "Say what <code>throws</code>, <code>EmptyCollectionException</code> and <code>NullPointerException</code> are for"
+   ],
+   "cos225": "This follows the exception-handling part of your Pre-tree slides: exceptions aren't crashes, unhandled ones usually end the program, handled ones let it continue, and try-catch goes wherever the linked queue needs to dodge nulls (dequeue and peek). The final exam guide asks general questions, without code, on the same ideas, plus throws, EmptyCollectionException and NullPointerException.",
+   "blocks": [
+    {
+     "type": "h",
+     "html": "What an exception is"
+    },
+    {
+     "type": "p",
+     "html": "An <strong>exception</strong> is an event that disrupts the normal flow of a program, such as reading past the end of an array or calling a method on <code>null</code>. You've been getting them for a while: null references, dividing by zero, a file that isn't found. When one happens, Java creates an exception <strong>object</strong> describing the problem (its type, a message and the stack trace) and <strong>throws</strong> it: normal execution stops at that line, and Java looks back down the call stack for code that will handle it."
+    },
+    {
+     "type": "h",
+     "html": "Unhandled: the program ends"
+    },
+    {
+     "type": "p",
+     "html": "If no method on the call stack catches the exception, it reaches the top, and Java ends the program, printing the exception and its stack trace. The final exam guide's short answer for what an unhandled exception does is \"crash the program\". <strong>Why</strong>: nothing told Java how to continue, and the program is likely too unstable to carry on safely with a missing or wrong value, so Java rarely tries."
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Unhandled.java",
+       "public class Unhandled {\n    public static int third(int[] values) {\n        return values[2];\n    }\n\n    public static void main(String[] args) {\n        System.out.println(\"start\");\n        System.out.println(third(new int[] {4, 5}));\n        System.out.println(\"end\");\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "runtime",
+      "command": "java Unhandled",
+      "stdout": "start",
+      "text": "Exception in thread \"main\" java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat Unhandled.third(Unhandled.java:3)\n\tat Unhandled.main(Unhandled.java:8)"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "<code>start</code> prints, then <code>third</code> throws, <code>main</code> doesn't catch it, and the program ends. <code>end</code> never prints."
+    },
+    {
+     "type": "h",
+     "html": "Handled: the program carries on"
+    },
+    {
+     "type": "p",
+     "html": "Sometimes an exception is something you want to account for instead. That's what <strong>try-catch</strong> is for, and it has two required parts. The <code>try</code> block is the code you want to run, executed as normal. The <code>catch</code> block (there can be several) is the code to run <strong>in the event of an exception</strong>. If the exception is thrown, the rest of the <code>try</code> is skipped, the <code>catch</code> runs, and the program continues after it. The guide's short answer for a handled exception: it doesn't crash the program. <strong>Why</strong>: the exception was dealt with, so there's no reason to stop. An optional <code>finally</code> block runs either way, which makes it the place for clean-up."
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Handled.java",
+       "public class Handled {\n    public static int third(int[] values) {\n        return values[2];\n    }\n\n    public static void main(String[] args) {\n        System.out.println(\"start\");\n        try {\n            System.out.println(third(new int[] {4, 5}));\n            System.out.println(\"this line is skipped\");\n        } catch (ArrayIndexOutOfBoundsException e) {\n            System.out.println(\"caught: \" + e.getMessage());\n        } finally {\n            System.out.println(\"finally always runs\");\n        }\n        System.out.println(\"end\");\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Handled",
+      "stdout": "start\ncaught: Index 2 out of bounds for length 2\nfinally always runs\nend"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "h",
+     "html": "An exception isn't a true crash"
+    },
+    {
+     "type": "p",
+     "html": "Your slides are firm that an exception is not itself a crash, and the exam guide asks how an exception being thrown is different from a <strong>true</strong> crash. The answer has two parts. First, exceptions are <strong>detected</strong>: Java noticed the problem, described it and reported it, and the program ending is the *result* of nobody handling it. The stack trace even says where it started. Second, a true crash, such as the power failing or the process being killed, gives the program no time to throw anything; it just stops. In the guide's words: \"Exceptions are detected, and crash is a result\", and if we truly crash our programs, \"they won't have time to throw an exception\"."
+    },
+    {
+     "type": "h",
+     "html": "Dodging nulls in a linked queue"
+    },
+    {
+     "type": "p",
+     "html": "Data structures are where this matters in this course. Here's a linked queue with nothing to protect it. When the queue is empty, <code>front</code> is <code>null</code>, so <code>front.getElement()</code> in <code>dequeue</code> and <code>getFront</code> calls a method on <code>null</code>:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "LinkedQueue.java",
+       "public class LinkedQueue<T> implements QueueADT<T> {\n    private LinearNode<T> front;\n    private LinearNode<T> rear;\n    private int count;\n\n    @Override\n    public void enqueue(T element) {\n        LinearNode<T> node = new LinearNode<>(element);\n        if (isEmpty()) {\n            front = node;\n        } else {\n            rear.setNext(node);\n        }\n        rear = node;\n        count++;\n    }\n\n    @Override\n    public T dequeue() {\n        T result = front.getElement();\n        front = front.getNext();\n        count--;\n        if (isEmpty()) {\n            rear = null;\n        }\n        return result;\n    }\n\n    @Override\n    public T getFront() {\n        return front.getElement();\n    }\n\n    @Override\n    public boolean isEmpty() {\n        return count == 0;\n    }\n\n    @Override\n    public int size() {\n        return count;\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "stdout": ""
+     },
+     "showResult": false,
+     "collapsed": true,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "EmptyLine.java",
+       "public class EmptyLine {\n    public static void main(String[] args) {\n        LinkedQueue<String> line = new LinkedQueue<>();\n        line.enqueue(\"Ana\");\n        System.out.println(line.dequeue());\n        System.out.println(line.dequeue());\n        System.out.println(\"still running\");\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "runtime",
+      "command": "java EmptyLine",
+      "stdout": "Ana",
+      "text": "Exception in thread \"main\" java.lang.NullPointerException: Cannot invoke \"LinearNode.getElement()\" because \"this.front\" is null\n\tat LinkedQueue.dequeue(LinkedQueue.java:20)\n\tat EmptyLine.main(EmptyLine.java:6)"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "The second <code>dequeue</code> throws a <code>NullPointerException</code> from inside the queue, nothing handles it, and the program ends. The message is accurate, but it talks about the queue's private <code>front</code> field, which means nothing to whoever is using the queue."
+    },
+    {
+     "type": "p",
+     "html": "When dequeueing, what we want to <strong>try</strong> is removing and returning the front element. Should that fail, we use <strong>catch</strong> to control the error. Here the catch block replaces the <code>NullPointerException</code> with one that says what actually went wrong, an <code>EmptyCollectionException</code>:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "LinkedQueue.java",
+       "public class LinkedQueue<T> implements QueueADT<T> {\n    private LinearNode<T> front;\n    private LinearNode<T> rear;\n    private int count;\n\n    @Override\n    public void enqueue(T element) {\n        LinearNode<T> node = new LinearNode<>(element);\n        if (isEmpty()) {\n            front = node;\n        } else {\n            rear.setNext(node);\n        }\n        rear = node;\n        count++;\n    }\n\n    @Override\n    public T dequeue() {\n        try {\n            T result = front.getElement();\n            front = front.getNext();\n            count--;\n            if (isEmpty()) {\n                rear = null;\n            }\n            return result;\n        } catch (NullPointerException e) {\n            throw new EmptyCollectionException(\"queue\");\n        }\n    }\n\n    @Override\n    public T getFront() {\n        try {\n            return front.getElement();\n        } catch (NullPointerException e) {\n            throw new EmptyCollectionException(\"queue\");\n        }\n    }\n\n    @Override\n    public boolean isEmpty() {\n        return count == 0;\n    }\n\n    @Override\n    public int size() {\n        return count;\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "stdout": ""
+     },
+     "showResult": false,
+     "collapsed": true,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "snippet",
+     "code": "    public T dequeue() {\n        try {\n            T result = front.getElement();\n            front = front.getNext();\n            count--;\n            if (isEmpty()) {\n                rear = null;\n            }\n            return result;\n        } catch (NullPointerException e) {\n            throw new EmptyCollectionException(\"queue\");\n        }\n    }",
+     "caption": null
+    },
+    {
+     "type": "p",
+     "html": "If <code>front</code> is <code>null</code>, the very first line of the <code>try</code> throws, so none of the lines after it run and the queue is left exactly as it was. Now code that uses the queue can handle an empty queue and keep going:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "SafeLine.java",
+       "public class SafeLine {\n    public static void main(String[] args) {\n        LinkedQueue<String> line = new LinkedQueue<>();\n        line.enqueue(\"Ana\");\n        System.out.println(line.dequeue());\n        try {\n            System.out.println(line.dequeue());\n        } catch (EmptyCollectionException e) {\n            System.out.println(\"Nobody is waiting. \" + e.getMessage());\n        }\n        line.enqueue(\"Ben\");\n        System.out.println(line.getFront() + \" \" + line.size());\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java SafeLine",
+      "stdout": "Ana\nNobody is waiting. The queue is empty.\nBen 1"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "The second <code>dequeue</code> fails, the <code>catch</code> in <code>main</code> reports it, and the program carries on: Ben joins the queue and is at the front."
+    },
+    {
+     "type": "note",
+     "label": "In your lecture code",
+     "html": "Your class's <code>LinkedQueue</code> calls its fields <code>head</code> and <code>tail</code> and its <code>dequeue</code> returns <code>null</code> for an empty queue, while its <code>getFront</code> calls <code>head.getElement()</code> unguarded, like the first version above. The catch block written in lecture may do something different from this one (print a message, or return <code>null</code>). The pattern is the same: try the normal thing, and use catch to control what happens when it fails."
+    },
+    {
+     "type": "h",
+     "html": "throws, and checked exceptions"
+    },
+    {
+     "type": "p",
+     "html": "Some exceptions are <strong>checked</strong>: the compiler insists that a method either catches them or declares them with <code>throws</code> in its header, passing the responsibility to its caller. Java's <code>Thread.sleep</code> can throw the checked <code>InterruptedException</code>:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Checked.java",
+       "public class Checked {\n    public static void pause() {\n        Thread.sleep(10);\n    }\n\n    public static void main(String[] args) {\n        pause();\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "compile",
+      "command": "javac Checked.java",
+      "text": "Checked.java:3: error: unreported exception InterruptedException; must be caught or declared to be thrown\n        Thread.sleep(10);\n                    ^\n1 error"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Checked.java",
+       "public class Checked {\n    public static void pause() throws InterruptedException {\n        Thread.sleep(10);\n    }\n\n    public static void main(String[] args) {\n        try {\n            pause();\n            System.out.println(\"rested\");\n        } catch (InterruptedException e) {\n            System.out.println(\"interrupted\");\n        }\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Checked",
+      "stdout": "rested"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "<code>pause</code> declares <code>throws InterruptedException</code>, so its caller, <code>main</code>, must catch it (or declare it too)."
+    },
+    {
+     "type": "p",
+     "html": "Exceptions that extend <code>RuntimeException</code>, such as <code>NullPointerException</code>, <code>ArrayIndexOutOfBoundsException</code> and the course's <code>EmptyCollectionException</code>, are <strong>unchecked</strong>: no <code>throws</code> or <code>catch</code> is required, because they usually signal a programming mistake that should be fixed rather than expected."
+    },
+    {
+     "type": "h",
+     "html": "EmptyCollectionException"
+    },
+    {
+     "type": "p",
+     "html": "The exam guide's line for this one: \"We use this when any structure we use is empty.\" Textbook-style data structures throw an <code>EmptyCollectionException</code> whenever an operation needs an element and the structure is <strong>empty</strong>: popping or peeking an empty stack, dequeueing an empty queue, removing from an empty heap. It isn't part of Java; it's a small class you add to your project:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "EmptyCollectionException.java",
+       "public class EmptyCollectionException extends RuntimeException {\n    public EmptyCollectionException(String collection) {\n        super(\"The \" + collection + \" is empty.\");\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "stdout": ""
+     },
+     "showResult": false,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "TinyStack.java",
+       "public class TinyStack {\n    private int[] values = new int[10];\n    private int top = 0;\n\n    public void push(int value) {\n        values[top] = value;\n        top++;\n    }\n\n    public int pop() {\n        if (top == 0) {\n            throw new EmptyCollectionException(\"stack\");\n        }\n        top--;\n        return values[top];\n    }\n}\n"
+      ],
+      [
+       "EmptyDemo.java",
+       "public class EmptyDemo {\n    public static void main(String[] args) {\n        TinyStack s = new TinyStack();\n        s.push(7);\n        try {\n            System.out.println(s.pop());\n            System.out.println(s.pop());\n        } catch (EmptyCollectionException e) {\n            System.out.println(e.getMessage());\n        }\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java EmptyDemo",
+      "stdout": "7\nThe stack is empty."
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "p",
+     "html": "Earlier units used Java's built-in equivalents for the same job (<code>EmptyStackException</code> for stacks, <code>NoSuchElementException</code> for queues). Any of them answers the same question: what should happen when someone asks an empty structure for an element?"
+    },
+    {
+     "type": "h",
+     "html": "NullPointerException"
+    },
+    {
+     "type": "p",
+     "html": "A <code>NullPointerException</code> is thrown when code uses a reference that is <code>null</code> as if it referred to an object: calling a method on it, reading a field, or taking its length. Linked lists and trees are full of <code>null</code>s (the end of a list, a missing child). You can guard against them with an <code>if (x == null)</code> check, or catch the exception, which the exam guide describes as a way \"to catch null in a different way\". Both work:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Nulls.java",
+       "public class Nulls {\n    public static int lengthOrZeroCheck(String s) {\n        if (s == null) {\n            return 0;\n        }\n        return s.length();\n    }\n\n    public static int lengthOrZeroCatch(String s) {\n        try {\n            return s.length();\n        } catch (NullPointerException e) {\n            return 0;\n        }\n    }\n\n    public static void main(String[] args) {\n        System.out.println(lengthOrZeroCheck(\"node\") + \" \" + lengthOrZeroCheck(null));\n        System.out.println(lengthOrZeroCatch(\"node\") + \" \" + lengthOrZeroCatch(null));\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Nulls",
+      "stdout": "4 0\n4 0"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "h",
+     "html": "Practice"
+    },
+    {
+     "type": "predict",
+     "id": "exc-flow",
+     "prompt": "The loop goes one index too far. What does it print?",
+     "files": [
+      [
+       "Flow.java",
+       "public class Flow {\n    public static void main(String[] args) {\n        int[] data = {1, 2, 3};\n        String out = \"\";\n        for (int i = 0; i <= 3; i++) {\n            try {\n                out += data[i] + \" \";\n            } catch (ArrayIndexOutOfBoundsException e) {\n                out += \"oops \";\n            }\n        }\n        System.out.println(out.trim());\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "1 2 3 oops",
+      "1 2 3",
+      "oops",
+      "The program ends with an exception after 1 2 3"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java Flow",
+      "stdout": "1 2 3 oops"
+     },
+     "explain": "The <code>try</code> is inside the loop, so the bad index is caught, <code>oops</code> is added, and the loop (which was ending anyway) finishes normally."
+    },
+    {
+     "type": "predict",
+     "id": "exc-flow2",
+     "prompt": "What does this print?",
+     "files": [
+      [
+       "Flow2.java",
+       "public class Flow2 {\n    public static void main(String[] args) {\n        String s = null;\n        try {\n            System.out.println(\"a\");\n            System.out.println(s.length());\n            System.out.println(\"b\");\n        } catch (NullPointerException e) {\n            System.out.println(\"c\");\n        } finally {\n            System.out.println(\"d\");\n        }\n        System.out.println(\"e\");\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "a\nc\nd\ne",
+      "a\nb\nd\ne",
+      "a\nc\ne",
+      "a\nc\nd"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java Flow2",
+      "stdout": "a\nc\nd\ne"
+     },
+     "explain": "<code>a</code> prints; <code>s.length()</code> throws, so <code>b</code> is skipped; the catch prints <code>c</code>; <code>finally</code> prints <code>d</code>; then the program continues with <code>e</code>."
+    },
+    {
+     "type": "match",
+     "id": "exc-causes",
+     "prompt": "Match each situation with what Java throws.",
+     "options": [
+      "NullPointerException",
+      "ArrayIndexOutOfBoundsException",
+      "EmptyCollectionException",
+      "StackOverflowError",
+      "ArithmeticException"
+     ],
+     "items": [
+      {
+       "code": null,
+       "html": "Calling a method on a variable that holds <code>null</code>",
+       "answer": 0,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "Reading <code>values[5]</code> from an array of length 5",
+       "answer": 1,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "Popping a textbook-style stack that holds nothing",
+       "answer": 2,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "A recursive method with no base case",
+       "answer": 3,
+       "why": null
+      },
+      {
+       "code": null,
+       "html": "Dividing an <code>int</code> by zero",
+       "answer": 4,
+       "why": null
+      }
+     ],
+     "explain": null
+    },
+    {
+     "type": "quiz",
+     "id": "exc-parts",
+     "question": "What are the two required parts of a try-catch, and what does each hold?",
+     "choices": [
+      "<code>try</code> holds the code to run if something goes wrong; <code>catch</code> holds the normal code",
+      "<code>try</code> holds the code to run as normal; <code>catch</code> holds the code to run if an exception is thrown",
+      "<code>try</code> holds the test; <code>catch</code> holds the loop",
+      "<code>try</code> and <code>finally</code>; <code>catch</code> is optional"
+     ],
+     "answer": 1,
+     "explain": "The <code>try</code> block runs like any other code. A <code>catch</code> block only runs when the exception it names is thrown inside the <code>try</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "exc-queue",
+     "question": "In the linked queue above, why does calling <code>dequeue</code> on an empty queue raise a <code>NullPointerException</code> in the first place?",
+     "choices": [
+      "Because <code>count</code> is 0",
+      "Because <code>front</code> is <code>null</code>, and <code>front.getElement()</code> calls a method on <code>null</code>",
+      "Because queues can't be empty",
+      "Because <code>rear</code> wasn't updated"
+     ],
+     "answer": 1,
+     "explain": "An empty linked queue has no nodes, so <code>front</code> holds <code>null</code>. Wrapping that line in a <code>try</code> and catching the exception is how the queue dodges the null."
+    },
+    {
+     "type": "quiz",
+     "id": "exc-unhandled",
+     "question": "What happens when an exception is thrown and no method on the call stack catches it?",
+     "choices": [
+      "Java skips the bad line and carries on",
+      "The program ends, printing the exception and its stack trace",
+      "The method returns 0",
+      "The compiler refuses to compile the program"
+     ],
+     "answer": 1,
+     "explain": "An unhandled exception travels up the call stack; if it reaches the top, the program stops and Java reports it."
+    },
+    {
+     "type": "quiz",
+     "id": "exc-throws",
+     "question": "What does <code>throws InterruptedException</code> in a method header mean?",
+     "choices": [
+      "The method always throws that exception",
+      "The method might throw it and doesn't handle it, so its callers must catch or declare it",
+      "The method catches that exception",
+      "The exception will be ignored"
+     ],
+     "answer": 1,
+     "explain": "<code>throws</code> declares a checked exception the method may pass on. Catching happens with <code>try</code>/<code>catch</code>."
+    },
+    {
+     "type": "h",
+     "html": "Write it yourself"
+    },
+    {
+     "type": "p",
+     "html": "Now write code with no blanks to fill in. Create each file in the editor, write the whole program, and press <strong>Run</strong>. Your code is compiled and run for real, and the task passes when the output and checks match."
+    },
+    {
+     "type": "write",
+     "id": "w-exc-lookup",
+     "mode": "independent",
+     "title": "Handled, so it carries on",
+     "goal": "Write <code>Lookup</code> with <code>public static String at(String[] names, int index)</code>. It <strong>tries</strong> to return <code>names[index]</code>; if that throws an <code>ArrayIndexOutOfBoundsException</code>, it catches it and returns <code>nobody</code>. Use try-catch, not an <code>if</code>. <code>main</code> has the names <code>Ana</code> and <code>Ben</code>, prints <code>at</code> for indexes 1, 5 and -1 on one line, then prints <code>done</code>.",
+     "requirements": [],
+     "files": [
+      "Lookup.java"
+     ],
+     "starter": [],
+     "tests": [
+      [
+       "CheckLookup.java",
+       "public class CheckLookup {\n    public static void main(String[] args) {\n        System.out.println(Lookup.at(new String[] {}, 0) + \" \" + Lookup.at(new String[] {\"Cy\"}, 0));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckLookup",
+     "hints": [
+      "The <code>return names[index];</code> line goes inside the <code>try</code> block."
+     ],
+     "checks": [
+      {
+       "pattern": "catch\\s*\\(\\s*ArrayIndexOutOfBoundsException",
+       "message": "Catch the <code>ArrayIndexOutOfBoundsException</code> with a try-catch.",
+       "file": null
+      }
+     ],
+     "run": "Lookup",
+     "output": "Ben nobody nobody\ndone",
+     "testsOutput": "nobody Cy",
+     "solution": [
+      [
+       "Lookup.java",
+       "public class Lookup {\n    public static String at(String[] names, int index) {\n        try {\n            return names[index];\n        } catch (ArrayIndexOutOfBoundsException e) {\n            return \"nobody\";\n        }\n    }\n\n    public static void main(String[] args) {\n        String[] names = {\"Ana\", \"Ben\"};\n        System.out.println(at(names, 1) + \" \" + at(names, 5) + \" \" + at(names, -1));\n        System.out.println(\"done\");\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-exc-stack",
+     "mode": "independent",
+     "title": "Dodging null in a linked stack",
+     "goal": "Write <code>NodeStack&lt;T&gt;</code>: a linked stack with a private <code>top</code> node, <code>push(T element)</code>, <code>pop()</code> and <code>peek()</code>. Don't check for an empty stack with an <code>if</code>. Instead, <code>pop</code> and <code>peek</code> <strong>try</strong> to use <code>top</code>, and <strong>catch</strong> the <code>NullPointerException</code> that an empty stack causes, throwing <code>new EmptyCollectionException(&quot;stack&quot;)</code> in its place. <code>StackTester</code> pushes <code>a</code> and <code>b</code>, then pops three times inside one try block, printing each value. Its catch block prints the exception's message, and after the try-catch it prints <code>still running</code>. <code>LinearNode</code> and <code>EmptyCollectionException</code> are already in the editor.",
+     "requirements": [],
+     "files": [
+      "LinearNode.java",
+      "EmptyCollectionException.java",
+      "NodeStack.java",
+      "StackTester.java"
+     ],
+     "starter": [
+      [
+       "LinearNode.java",
+       "public class LinearNode<T> {\n    private T element;\n    private LinearNode<T> next;\n\n    public LinearNode(T element) {\n        this.element = element;\n        this.next = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public LinearNode<T> getNext() {\n        return next;\n    }\n\n    public void setNext(LinearNode<T> next) {\n        this.next = next;\n    }\n}\n"
+      ],
+      [
+       "EmptyCollectionException.java",
+       "public class EmptyCollectionException extends RuntimeException {\n    public EmptyCollectionException(String collection) {\n        super(\"The \" + collection + \" is empty.\");\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckNodeStack.java",
+       "public class CheckNodeStack {\n    public static void main(String[] args) {\n        NodeStack<Integer> stack = new NodeStack<>();\n        String out = \"\";\n        try {\n            stack.peek();\n        } catch (EmptyCollectionException e) {\n            out += \"peek \";\n        }\n        stack.push(4);\n        out += stack.peek() + \" \" + stack.pop() + \" \";\n        try {\n            stack.pop();\n        } catch (EmptyCollectionException e) {\n            out += \"pop\";\n        }\n        System.out.println(out);\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckNodeStack",
+     "hints": [
+      "When the stack is empty, <code>top</code> is <code>null</code>, so <code>top.getElement()</code> throws a <code>NullPointerException</code>.",
+      "Put the lines that use <code>top</code> inside <code>try { ... }</code>, followed by <code>catch (NullPointerException e) { throw new EmptyCollectionException(&quot;stack&quot;); }</code>."
+     ],
+     "checks": [
+      {
+       "pattern": "catch\\s*\\(\\s*NullPointerException",
+       "message": "<code>pop</code> and <code>peek</code> should catch the <code>NullPointerException</code>.",
+       "file": "NodeStack.java"
+      },
+      {
+       "pattern": "catch\\s*\\(\\s*EmptyCollectionException",
+       "message": "<code>StackTester</code> should catch the <code>EmptyCollectionException</code>.",
+       "file": "StackTester.java"
+      }
+     ],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac CheckNodeStack.java EmptyCollectionException.java LinearNode.java",
+      "text": "CheckNodeStack.java:3: error: cannot find symbol\n        NodeStack<Integer> stack = new NodeStack<>();\n        ^\n  symbol:   class NodeStack\n  location: class CheckNodeStack\nCheckNodeStack.java:3: error: cannot find symbol\n        NodeStack<Integer> stack = new NodeStack<>();\n                                       ^\n  symbol:   class NodeStack\n  location: class CheckNodeStack\n2 errors"
+     },
+     "run": "StackTester",
+     "output": "b\na\nThe stack is empty.\nstill running",
+     "testsOutput": "peek 4 4 pop",
+     "solution": [
+      [
+       "LinearNode.java",
+       "public class LinearNode<T> {\n    private T element;\n    private LinearNode<T> next;\n\n    public LinearNode(T element) {\n        this.element = element;\n        this.next = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public LinearNode<T> getNext() {\n        return next;\n    }\n\n    public void setNext(LinearNode<T> next) {\n        this.next = next;\n    }\n}\n"
+      ],
+      [
+       "EmptyCollectionException.java",
+       "public class EmptyCollectionException extends RuntimeException {\n    public EmptyCollectionException(String collection) {\n        super(\"The \" + collection + \" is empty.\");\n    }\n}\n"
+      ],
+      [
+       "NodeStack.java",
+       "public class NodeStack<T> {\n    private LinearNode<T> top;\n\n    public void push(T element) {\n        LinearNode<T> node = new LinearNode<>(element);\n        node.setNext(top);\n        top = node;\n    }\n\n    public T pop() {\n        try {\n            T result = top.getElement();\n            top = top.getNext();\n            return result;\n        } catch (NullPointerException e) {\n            throw new EmptyCollectionException(\"stack\");\n        }\n    }\n\n    public T peek() {\n        try {\n            return top.getElement();\n        } catch (NullPointerException e) {\n            throw new EmptyCollectionException(\"stack\");\n        }\n    }\n}\n"
+      ],
+      [
+       "StackTester.java",
+       "public class StackTester {\n    public static void main(String[] args) {\n        NodeStack<String> stack = new NodeStack<>();\n        stack.push(\"a\");\n        stack.push(\"b\");\n        try {\n            System.out.println(stack.pop());\n            System.out.println(stack.pop());\n            System.out.println(stack.pop());\n        } catch (EmptyCollectionException e) {\n            System.out.println(e.getMessage());\n        }\n        System.out.println(\"still running\");\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-exc-full",
+     "mode": "independent",
+     "title": "Your own exception",
+     "goal": "Write <code>FullCollectionException extends RuntimeException</code>. Its constructor takes the name of a collection and passes the message <code>The &lt;name&gt; is full.</code> to <code>super</code>. Write <code>Shelf</code> with room for two books (an array of 2 strings and a count), <code>add(String title)</code>, which throws <code>new FullCollectionException(&quot;shelf&quot;)</code> when there's no room, and <code>size()</code>. <code>ShelfTester</code> adds <code>Dune</code>, <code>Emma</code> and <code>Ulysses</code> inside a try block; its catch block prints the exception's message; then it prints the shelf's size.",
+     "requirements": [],
+     "files": [
+      "FullCollectionException.java",
+      "Shelf.java",
+      "ShelfTester.java"
+     ],
+     "starter": [],
+     "tests": [
+      [
+       "CheckShelf.java",
+       "public class CheckShelf {\n    public static void main(String[] args) {\n        RuntimeException e = new FullCollectionException(\"tray\");\n        Shelf shelf = new Shelf();\n        shelf.add(\"A\");\n        System.out.println(e.getMessage() + \" \" + shelf.size());\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckShelf",
+     "hints": [
+      "<code>super(message)</code> hands the message to <code>RuntimeException</code>, which is what <code>getMessage()</code> returns later.",
+      "Check for a full shelf before storing the title."
+     ],
+     "checks": [
+      {
+       "pattern": "class\\s+FullCollectionException\\s+extends\\s+RuntimeException",
+       "message": "<code>FullCollectionException</code> should extend <code>RuntimeException</code>.",
+       "file": "FullCollectionException.java"
+      }
+     ],
+     "run": "ShelfTester",
+     "output": "The shelf is full.\n2",
+     "testsOutput": "The tray is full. 1",
+     "solution": [
+      [
+       "FullCollectionException.java",
+       "public class FullCollectionException extends RuntimeException {\n    public FullCollectionException(String collection) {\n        super(\"The \" + collection + \" is full.\");\n    }\n}\n"
+      ],
+      [
+       "Shelf.java",
+       "public class Shelf {\n    private String[] books = new String[2];\n    private int count = 0;\n\n    public void add(String title) {\n        if (count == books.length) {\n            throw new FullCollectionException(\"shelf\");\n        }\n        books[count] = title;\n        count++;\n    }\n\n    public int size() {\n        return count;\n    }\n}\n"
+      ],
+      [
+       "ShelfTester.java",
+       "public class ShelfTester {\n    public static void main(String[] args) {\n        Shelf shelf = new Shelf();\n        try {\n            shelf.add(\"Dune\");\n            shelf.add(\"Emma\");\n            shelf.add(\"Ulysses\");\n        } catch (FullCollectionException e) {\n            System.out.println(e.getMessage());\n        }\n        System.out.println(shelf.size());\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "What Is an Exception?",
+     "url": "https://docs.oracle.com/javase/tutorial/essential/exceptions/definition.html",
+     "org": "Oracle, The Java Tutorials",
+     "note": null
+    },
+    {
+     "title": "Catching and Handling Exceptions",
+     "url": "https://docs.oracle.com/javase/tutorial/essential/exceptions/handling.html",
+     "org": "Oracle, The Java Tutorials",
+     "note": null
+    },
+    {
+     "title": "Specifying the Exceptions Thrown by a Method",
+     "url": "https://docs.oracle.com/javase/tutorial/essential/exceptions/declaring.html",
+     "org": "Oracle, The Java Tutorials",
+     "note": null
+    },
+    {
+     "title": "Unchecked Exceptions: The Controversy",
+     "url": "https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html",
+     "org": "Oracle, The Java Tutorials",
+     "note": null
+    },
+    {
+     "title": "NullPointerException",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/NullPointerException.html",
+     "org": "Oracle, Java SE 21 API docs",
      "note": null
     }
    ]
@@ -29751,7 +31544,7 @@ window.COURSE = {
     "Work out the depth of a node and the height of a tree",
     "Describe a binary tree: every node has at most a left and a right child"
    ],
-   "cos225": "The final exam guide calls trees \"basically the whole point of the final section of the course\", and asks you to find immediate descendants and say how height is calculated. This unit covers both.",
+   "cos225": "This unit follows the Trees intro lecture (slides 16): the definitions, binary trees, TreeNode and the three traversals, on the same example tree. The final exam guide calls trees \"basically the whole point of the final section of the course\", and asks you to find immediate descendants and say how height is calculated.",
    "blocks": [
     {
      "type": "h",
@@ -29763,7 +31556,23 @@ window.COURSE = {
     },
     {
      "type": "p",
-     "html": "Trees are drawn upside down, with the starting node at the top. Here's the tree this unit uses for its examples:"
+     "html": "A tree is a natural extension of a linked list, and like a list it's defined recursively. A tree is one of three things:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "no nodes at all: the <strong>empty tree</strong>;",
+      "a single node, called the <strong>root</strong>;",
+      "a new node whose children are the roots of other trees."
+     ]
+    },
+    {
+     "type": "p",
+     "html": "That last line is why recursion suits trees so well: every tree is built out of smaller trees."
+    },
+    {
+     "type": "p",
+     "html": "Trees are drawn upside down, with the root at the top and the other nodes below it. Here's the tree this unit uses for its examples, the same one your lecture slides use:"
     },
     {
      "type": "diagram",
@@ -29779,12 +31588,13 @@ window.COURSE = {
     {
      "type": "list",
      "items": [
-      "<strong>Root</strong>: the node at the top, with no parent. Here, 8. A tree is reached through its root, as a list is through its head.",
-      "<strong>Parent</strong> and <strong>child</strong>: a line joins a parent to its child below. 3 is a child of 8; 8 is the parent of 3. A node's children are its <strong>immediate descendants</strong>.",
+      "<strong>Root</strong>: the only node with no parent. Here, 8. A tree is reached through its root, as a list is through its head.",
+      "<strong>Child</strong>: an immediate successor of a node. A node may have several children, so, unlike in a list, a node doesn't have one unique \"next\". 3 and 10 are the children of 8. A node's children are its <strong>immediate descendants</strong>.",
+      "<strong>Parent</strong>: the immediate predecessor of a node. 8 is the parent of 3. A node may have several children but only <strong>one</strong> parent.",
       "<strong>Descendants</strong>: a node's children, their children, and so on. Every node below 3 (1, 6, 4 and 7) is a descendant of 3.",
       "<strong>Siblings</strong>: children of the same parent, such as 1 and 6.",
       "<strong>Leaf</strong>: a node with no children: 1, 4, 7 and 13. A node with at least one child is an <strong>internal</strong> node.",
-      "<strong>Subtree</strong>: any node together with all its descendants. The node 3 is the root of the subtree 3, 1, 6, 4, 7.",
+      "<strong>Subtree</strong>: any node together with all its descendants. The node 6 is the root of the subtree 6, 4, 7. The empty tree counts as a subtree of every tree.",
       "<strong>Edge</strong> and <strong>path</strong>: an edge is one parent-to-child line; a path is a chain of edges going down."
      ]
     },
@@ -29801,8 +31611,8 @@ window.COURSE = {
     },
     {
      "type": "note",
-     "label": "Counting edges or nodes?",
-     "html": "Some books count the <strong>nodes</strong> on the longest path instead of the edges, which makes every height one bigger (this tree would have height 4, and a single node height 1). This site counts edges, as Princeton's *Algorithms* does for binary search trees. Check which one your slides use, and say which you mean on an exam."
+     "label": "Counting edges",
+     "html": "Your heap slides spell out the convention: the height of an empty tree is \u22121, the height of a tree with a single node is 0, and a root with one level of children has height 1. That's counting edges, and it's what this site does. (Some textbooks count nodes instead, which makes every height one bigger.)"
     },
     {
      "type": "h",
@@ -29810,14 +31620,18 @@ window.COURSE = {
     },
     {
      "type": "p",
-     "html": "In a <strong>binary tree</strong>, every node has at most two children, called its <strong>left</strong> and <strong>right</strong> child. Left and right are different positions: 10 has a right child (14) but no left child. Most of this course's trees are binary. A node class needs one reference per child:"
+     "html": "In a <strong>binary tree</strong>, a node can have at most two children, and each child is either a <strong>left</strong> child or a <strong>right</strong> child. Left and right are different positions: 10 has a right child (14) but no left child. This course's first trees are all binary."
+    },
+    {
+     "type": "p",
+     "html": "In many ways a tree is like a linked list: each node holds a data payload, each node links to the nodes after it (just not only one), and those links have to be kept in good order. The node class shows it: where a list node has <code>next</code>, a tree node has <code>left</code> and <code>right</code>."
     },
     {
      "type": "code",
      "files": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ]
      ],
      "result": {
@@ -29838,7 +31652,7 @@ window.COURSE = {
      "files": [
       [
        "Children.java",
-       "public class Children {\n    public static void main(String[] args) {\n        TreeNode root = Sample.build();\n        TreeNode three = root.getLeft();\n        System.out.println(\"root: \" + root.getData());\n        System.out.println(\"children of 3: \" + three.getLeft().getData() + \" and \" + three.getRight().getData());\n        System.out.println(\"left child of 10: \" + root.getRight().getLeft());\n        System.out.println(\"right child of 10: \" + root.getRight().getRight().getData());\n    }\n}\n"
+       "public class Children {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = Sample.build();\n        TreeNode<Integer> three = root.getLeft();\n        System.out.println(\"root: \" + root.getElement());\n        System.out.println(\"children of 3: \" + three.getLeft().getElement() + \" and \" + three.getRight().getElement());\n        System.out.println(\"left child of 10: \" + root.getRight().getLeft());\n        System.out.println(\"right child of 10: \" + root.getRight().getRight().getElement());\n    }\n}\n"
       ]
      ],
      "result": {
@@ -29942,7 +31756,7 @@ window.COURSE = {
      "id": "w-tree-kids",
      "mode": "independent",
      "title": "Count a node's children",
-     "goal": "Write <code>Kids</code> with <code>public static int countChildren(TreeNode node)</code> (0, 1 or 2) and <code>public static boolean isLeaf(TreeNode node)</code>. <code>main</code> prints <code>countChildren</code> and <code>isLeaf</code> for the example tree's nodes 8, 10 and 13 (reach them from <code>Sample.build()</code> with <code>getLeft()</code>/<code>getRight()</code>), one node per line. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> (whose <code>build()</code> returns the example tree, rooted at 8) are already in the editor.",
+     "goal": "Write <code>Kids</code> with <code>public static int countChildren(TreeNode&lt;Integer&gt; node)</code> (0, 1 or 2) and <code>public static boolean isLeaf(TreeNode&lt;Integer&gt; node)</code>. <code>main</code> prints <code>countChildren</code> and <code>isLeaf</code> for the example tree's nodes 8, 10 and 13 (reach them from <code>Sample.build()</code> with <code>getLeft()</code>/<code>getRight()</code>), one node per line. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> (whose <code>build()</code> returns the example tree, rooted at 8) are already in the editor.",
      "requirements": [],
      "files": [
       "TreeNode.java",
@@ -29953,21 +31767,21 @@ window.COURSE = {
      "starter": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "Sample.java",
-       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode<Integer> build() {\n        TreeNode<Integer> root = new TreeNode<>(8);\n        root.setLeft(new TreeNode<>(3));\n        root.setRight(new TreeNode<>(10));\n        root.getLeft().setLeft(new TreeNode<>(1));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getRight().setLeft(new TreeNode<>(4));\n        root.getLeft().getRight().setRight(new TreeNode<>(7));\n        root.getRight().setRight(new TreeNode<>(14));\n        root.getRight().getRight().setLeft(new TreeNode<>(13));\n        return root;\n    }\n}\n"
       ]
      ],
      "tests": [
       [
        "CheckKids.java",
-       "public class CheckKids {\n    public static void main(String[] args) {\n        TreeNode n = new TreeNode(1);\n        n.setRight(new TreeNode(2));\n        System.out.println(Kids.countChildren(n) + \" \" + Kids.isLeaf(n.getRight()));\n    }\n}\n"
+       "public class CheckKids {\n    public static void main(String[] args) {\n        TreeNode<Integer> n = new TreeNode<>(1);\n        n.setRight(new TreeNode<>(2));\n        System.out.println(Kids.countChildren(n) + \" \" + Kids.isLeaf(n.getRight()));\n    }\n}\n"
       ]
      ],
      "testsRun": "CheckKids",
@@ -29984,19 +31798,19 @@ window.COURSE = {
      "solution": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "Sample.java",
-       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode<Integer> build() {\n        TreeNode<Integer> root = new TreeNode<>(8);\n        root.setLeft(new TreeNode<>(3));\n        root.setRight(new TreeNode<>(10));\n        root.getLeft().setLeft(new TreeNode<>(1));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getRight().setLeft(new TreeNode<>(4));\n        root.getLeft().getRight().setRight(new TreeNode<>(7));\n        root.getRight().setRight(new TreeNode<>(14));\n        root.getRight().getRight().setLeft(new TreeNode<>(13));\n        return root;\n    }\n}\n"
       ],
       [
        "Kids.java",
-       "public class Kids {\n    public static int countChildren(TreeNode node) {\n        int count = 0;\n        if (node.getLeft() != null) {\n            count++;\n        }\n        if (node.getRight() != null) {\n            count++;\n        }\n        return count;\n    }\n\n    public static boolean isLeaf(TreeNode node) {\n        return countChildren(node) == 0;\n    }\n\n    public static void main(String[] args) {\n        TreeNode root = Sample.build();\n        TreeNode ten = root.getRight();\n        TreeNode thirteen = ten.getRight().getLeft();\n        System.out.println(countChildren(root) + \" \" + isLeaf(root));\n        System.out.println(countChildren(ten) + \" \" + isLeaf(ten));\n        System.out.println(countChildren(thirteen) + \" \" + isLeaf(thirteen));\n    }\n}\n"
+       "public class Kids {\n    public static int countChildren(TreeNode<Integer> node) {\n        int count = 0;\n        if (node.getLeft() != null) {\n            count++;\n        }\n        if (node.getRight() != null) {\n            count++;\n        }\n        return count;\n    }\n\n    public static boolean isLeaf(TreeNode<Integer> node) {\n        return countChildren(node) == 0;\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = Sample.build();\n        TreeNode<Integer> ten = root.getRight();\n        TreeNode<Integer> thirteen = ten.getRight().getLeft();\n        System.out.println(countChildren(root) + \" \" + isLeaf(root));\n        System.out.println(countChildren(ten) + \" \" + isLeaf(ten));\n        System.out.println(countChildren(thirteen) + \" \" + isLeaf(thirteen));\n    }\n}\n"
       ]
      ]
     },
@@ -30005,7 +31819,7 @@ window.COURSE = {
      "id": "w-tree-grandkids",
      "mode": "independent",
      "title": "Count grandchildren",
-     "goal": "Write <code>Grand</code> with <code>public static int grandchildren(TreeNode node)</code>: how many children its children have in total (no recursion needed: check each child, then each of that child's children, minding <code>null</code>s). <code>main</code> prints it for the example tree's root (8) and for the node 3. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> (whose <code>build()</code> returns the example tree, rooted at 8) are already in the editor.",
+     "goal": "Write <code>Grand</code> with <code>public static int grandchildren(TreeNode&lt;Integer&gt; node)</code>: how many children its children have in total (no recursion needed: check each child, then each of that child's children, minding <code>null</code>s). <code>main</code> prints it for the example tree's root (8) and for the node 3. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> (whose <code>build()</code> returns the example tree, rooted at 8) are already in the editor.",
      "requirements": [],
      "files": [
       "TreeNode.java",
@@ -30016,21 +31830,21 @@ window.COURSE = {
      "starter": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "Sample.java",
-       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode<Integer> build() {\n        TreeNode<Integer> root = new TreeNode<>(8);\n        root.setLeft(new TreeNode<>(3));\n        root.setRight(new TreeNode<>(10));\n        root.getLeft().setLeft(new TreeNode<>(1));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getRight().setLeft(new TreeNode<>(4));\n        root.getLeft().getRight().setRight(new TreeNode<>(7));\n        root.getRight().setRight(new TreeNode<>(14));\n        root.getRight().getRight().setLeft(new TreeNode<>(13));\n        return root;\n    }\n}\n"
       ]
      ],
      "tests": [
       [
        "CheckGrand.java",
-       "public class CheckGrand {\n    public static void main(String[] args) {\n        System.out.println(Grand.grandchildren(new TreeNode(1)));\n    }\n}\n"
+       "public class CheckGrand {\n    public static void main(String[] args) {\n        System.out.println(Grand.grandchildren(new TreeNode<>(1)));\n    }\n}\n"
       ]
      ],
      "testsRun": "CheckGrand",
@@ -30041,7 +31855,7 @@ window.COURSE = {
      "starterResult": {
       "kind": "compile",
       "command": "javac CheckGrand.java Sample.java TreeNode.java TreeShow.java",
-      "text": "CheckGrand.java:3: error: cannot find symbol\n        System.out.println(Grand.grandchildren(new TreeNode(1)));\n                           ^\n  symbol:   variable Grand\n  location: class CheckGrand\n1 error"
+      "text": "CheckGrand.java:3: error: cannot find symbol\n        System.out.println(Grand.grandchildren(new TreeNode<>(1)));\n                           ^\n  symbol:   variable Grand\n  location: class CheckGrand\n1 error"
      },
      "run": "Grand",
      "output": "3\n2",
@@ -30049,19 +31863,19 @@ window.COURSE = {
      "solution": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "Sample.java",
-       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode<Integer> build() {\n        TreeNode<Integer> root = new TreeNode<>(8);\n        root.setLeft(new TreeNode<>(3));\n        root.setRight(new TreeNode<>(10));\n        root.getLeft().setLeft(new TreeNode<>(1));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getRight().setLeft(new TreeNode<>(4));\n        root.getLeft().getRight().setRight(new TreeNode<>(7));\n        root.getRight().setRight(new TreeNode<>(14));\n        root.getRight().getRight().setLeft(new TreeNode<>(13));\n        return root;\n    }\n}\n"
       ],
       [
        "Grand.java",
-       "public class Grand {\n    public static int childCount(TreeNode node) {\n        if (node == null) {\n            return 0;\n        }\n        int count = 0;\n        if (node.getLeft() != null) {\n            count++;\n        }\n        if (node.getRight() != null) {\n            count++;\n        }\n        return count;\n    }\n\n    public static int grandchildren(TreeNode node) {\n        return childCount(node.getLeft()) + childCount(node.getRight());\n    }\n\n    public static void main(String[] args) {\n        TreeNode root = Sample.build();\n        System.out.println(grandchildren(root));\n        System.out.println(grandchildren(root.getLeft()));\n    }\n}\n"
+       "public class Grand {\n    public static int childCount(TreeNode<Integer> node) {\n        if (node == null) {\n            return 0;\n        }\n        int count = 0;\n        if (node.getLeft() != null) {\n            count++;\n        }\n        if (node.getRight() != null) {\n            count++;\n        }\n        return count;\n    }\n\n    public static int grandchildren(TreeNode<Integer> node) {\n        return childCount(node.getLeft()) + childCount(node.getRight());\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = Sample.build();\n        System.out.println(grandchildren(root));\n        System.out.println(grandchildren(root.getLeft()));\n    }\n}\n"
       ]
      ]
     }
@@ -30093,12 +31907,12 @@ window.COURSE = {
    "title": "TreeNode: building a binary tree",
    "summary": "A binary tree node is a linked node with two links instead of one. You build a tree the same way you built a linked list: create nodes with <code>new</code>, then connect them.",
    "goals": [
-    "Write a <code>TreeNode</code> class with a data payload and left and right references",
+    "Write a generic <code>TreeNode&lt;T&gt;</code> class with an element and left and right references",
     "Tell a tree node from a linked-list node",
     "Build a tree by hand with <code>new</code>, <code>setLeft</code> and <code>setRight</code>",
     "Draw the tree a piece of code builds"
    ],
-   "cos225": "The final exam guide: \"Be prepared to create a TreeNode, and distinguish it from a LinkedList.\"",
+   "cos225": "In lecture, the TreeNode was made by modifying the linked node class, and that's how this lesson builds it: the same <code>getElement()</code> and <code>setElement()</code>, with <code>getLeft()</code>/<code>getRight()</code> in place of <code>getNext()</code>. The final exam guide: \"Be prepared to create a TreeNode, and distinguish it from a LinkedList.\"",
    "blocks": [
     {
      "type": "h",
@@ -30106,14 +31920,14 @@ window.COURSE = {
     },
     {
      "type": "p",
-     "html": "Put a linked-list node and a binary tree node side by side. Both hold a data payload; the list node has one reference, <code>next</code>, and the tree node has two, <code>left</code> and <code>right</code>:"
+     "html": "Put a linked-list node and a binary tree node side by side. Both hold an element (the data payload) of any type <code>T</code>. The list node has one reference, <code>next</code>; the tree node has two, <code>left</code> and <code>right</code>. To turn one into the other, replace <code>next</code>, <code>getNext</code> and <code>setNext</code> with a left and a right version of each:"
     },
     {
      "type": "code",
      "files": [
       [
-       "Node.java",
-       "public class Node {\n    private int data;\n    private Node next;\n\n    public Node(int data) {\n        this.data = data;\n        this.next = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public Node getNext() {\n        return next;\n    }\n\n    public void setNext(Node next) {\n        this.next = next;\n    }\n}\n"
+       "LinearNode.java",
+       "public class LinearNode<T> {\n    private T element;\n    private LinearNode<T> next;\n\n    public LinearNode(T element) {\n        this.element = element;\n        this.next = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public LinearNode<T> getNext() {\n        return next;\n    }\n\n    public void setNext(LinearNode<T> next) {\n        this.next = next;\n    }\n}\n"
       ]
      ],
      "result": {
@@ -30122,7 +31936,7 @@ window.COURSE = {
      },
      "showResult": false,
      "collapsed": false,
-     "caption": "Unit 16's linked-list node",
+     "caption": "Unit 17's linked-list node",
      "after": null
     },
     {
@@ -30130,7 +31944,7 @@ window.COURSE = {
      "files": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ]
      ],
      "result": {
@@ -30145,9 +31959,10 @@ window.COURSE = {
     {
      "type": "list",
      "items": [
-      "Like <code>Node</code>, <code>TreeNode</code> refers to its own class: a field of type <code>TreeNode</code> holds a reference to another node, not a whole node.",
+      "Like the list node, <code>TreeNode&lt;T&gt;</code> refers to its own class: a field of type <code>TreeNode&lt;T&gt;</code> holds a reference to another node, not a whole node.",
       "A new node starts with both children <code>null</code>: it's a leaf. On its own, it's already a complete tree of one node, just as a single node is a complete linked list.",
-      "The tree is reached through a reference to its <strong>root</strong>, as a list is through its <strong>head</strong>."
+      "The tree is reached through a reference to its <strong>root</strong>, as a list is through its <strong>head</strong>.",
+      "Most examples in these units hold whole numbers, so their type is <code>TreeNode&lt;Integer&gt;</code>."
      ]
     },
     {
@@ -30163,7 +31978,7 @@ window.COURSE = {
      "files": [
       [
        "BuildTree.java",
-       "public class BuildTree {\n    public static void main(String[] args) {\n        TreeNode root = new TreeNode(50);\n        TreeNode a = new TreeNode(30);\n        TreeNode b = new TreeNode(70);\n        root.setLeft(a);\n        root.setRight(b);\n        a.setRight(new TreeNode(40));\n        b.setLeft(new TreeNode(60));\n        b.setRight(new TreeNode(80));\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+       "public class BuildTree {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(50);\n        TreeNode<Integer> a = new TreeNode<>(30);\n        TreeNode<Integer> b = new TreeNode<>(70);\n        root.setLeft(a);\n        root.setRight(b);\n        a.setRight(new TreeNode<>(40));\n        b.setLeft(new TreeNode<>(60));\n        b.setRight(new TreeNode<>(80));\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -30189,24 +32004,30 @@ window.COURSE = {
     },
     {
      "type": "p",
-     "html": "The payload can be an object instead of an <code>int</code>. A generic node works for any type, just as <code>LinearNode&lt;T&gt;</code> did for lists:"
+     "html": "Because the node is generic, the element can be any object. <code>setElement</code> replaces a node's element without touching its links:"
     },
     {
      "type": "code",
      "files": [
       [
-       "BinaryTreeNode.java",
-       "public class BinaryTreeNode<T> {\n    private T element;\n    private BinaryTreeNode<T> left;\n    private BinaryTreeNode<T> right;\n\n    public BinaryTreeNode(T element) {\n        this.element = element;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public BinaryTreeNode<T> getLeft() {\n        return left;\n    }\n\n    public BinaryTreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(BinaryTreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(BinaryTreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+       "Words.java",
+       "public class Words {\n    public static void main(String[] args) {\n        TreeNode<String> root = new TreeNode<>(\"animal\");\n        root.setLeft(new TreeNode<>(\"cat\"));\n        root.setRight(new TreeNode<>(\"dog\"));\n        root.getLeft().setElement(\"lion\");\n        System.out.println(root.getElement() + \": \" + root.getLeft().getElement() + \", \" + root.getRight().getElement());\n    }\n}\n"
       ]
      ],
      "result": {
       "kind": "ok",
-      "stdout": ""
+      "command": "java Words",
+      "stdout": "animal: lion, dog"
      },
-     "showResult": false,
+     "showResult": true,
      "collapsed": false,
      "caption": null,
      "after": null
+    },
+    {
+     "type": "note",
+     "label": "A class around the nodes",
+     "html": "A linked queue kept its nodes private inside a <code>LinkedQueue</code> class. Trees usually get the same treatment: a wrapper class that holds the root and offers insert, remove, size, isEmpty, contains and toString. Unit 23's workshop builds one. Until then, like your lecture, these lessons work with the nodes directly."
     },
     {
      "type": "h",
@@ -30236,7 +32057,7 @@ window.COURSE = {
      "files": [
       [
        "TreeTrace.java",
-       "public class TreeTrace {\n    public static void main(String[] args) {\n        TreeNode root = new TreeNode(6);\n        TreeNode x = new TreeNode(2);\n        TreeNode y = new TreeNode(9);\n        root.setRight(x);\n        x.setLeft(y);\n        y.setRight(new TreeNode(4));\n        root.setLeft(new TreeNode(5));\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+       "public class TreeTrace {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(6);\n        TreeNode<Integer> x = new TreeNode<>(2);\n        TreeNode<Integer> y = new TreeNode<>(9);\n        root.setRight(x);\n        x.setLeft(y);\n        y.setRight(new TreeNode<>(4));\n        root.setLeft(new TreeNode<>(5));\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
       ]
      ],
      "choices": [
@@ -30262,7 +32083,7 @@ window.COURSE = {
      "files": [
       [
        "Rewire.java",
-       "public class Rewire {\n    public static void main(String[] args) {\n        TreeNode root = new TreeNode(1);\n        root.setLeft(new TreeNode(2));\n        root.setRight(new TreeNode(3));\n        root.getLeft().setLeft(new TreeNode(4));\n        TreeNode moved = root.getLeft();\n        root.setLeft(root.getRight());\n        root.setRight(moved);\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+       "public class Rewire {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(1);\n        root.setLeft(new TreeNode<>(2));\n        root.setRight(new TreeNode<>(3));\n        root.getLeft().setLeft(new TreeNode<>(4));\n        TreeNode<Integer> moved = root.getLeft();\n        root.setLeft(root.getRight());\n        root.setRight(moved);\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
       ]
      ],
      "choices": [
@@ -30287,7 +32108,7 @@ window.COURSE = {
      "files": [
       [
        "Fill.java",
-       "public class Fill {\n    public static void main(String[] args) {\n        TreeNode root = new TreeNode(10);\n        root.[[a]](new TreeNode(5));\n        root.[[b]](new TreeNode(20));\n        root.[[c]].setRight(new TreeNode(25));\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+       "public class Fill {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(10);\n        root.[[a]](new TreeNode<>(5));\n        root.[[b]](new TreeNode<>(20));\n        root.[[c]].setRight(new TreeNode<>(25));\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
       ]
      ],
      "run": "Fill",
@@ -30355,12 +32176,12 @@ window.COURSE = {
     {
      "type": "quiz",
      "id": "node-vs-list",
-     "question": "Which statement best tells a <code>TreeNode</code> from a linked-list <code>Node</code>?",
+     "question": "Which statement best tells a <code>TreeNode</code> from a linked-list node?",
      "choices": [
-      "A <code>TreeNode</code> can't hold an <code>int</code>",
-      "A <code>TreeNode</code> has two child references, left and right, where a <code>Node</code> has one <code>next</code>",
+      "A <code>TreeNode</code> can't hold numbers",
+      "A <code>TreeNode</code> has two child references, left and right, where a list node has one <code>next</code>",
       "A <code>TreeNode</code> must always have two children",
-      "A <code>Node</code> can't be created with <code>new</code>"
+      "A list node can't be created with <code>new</code>"
      ],
      "answer": 1,
      "explain": "Both hold a payload and are made with <code>new</code>. The difference is the number of links: one <code>next</code> versus a left and a right child, either of which may be <code>null</code>."
@@ -30388,11 +32209,11 @@ window.COURSE = {
      "starter": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ]
      ],
      "tests": [],
@@ -30411,15 +32232,15 @@ window.COURSE = {
      "solution": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "Seven.java",
-       "public class Seven {\n    public static void main(String[] args) {\n        TreeNode root = new TreeNode(4);\n        TreeNode two = new TreeNode(2);\n        TreeNode six = new TreeNode(6);\n        root.setLeft(two);\n        root.setRight(six);\n        two.setLeft(new TreeNode(1));\n        two.setRight(new TreeNode(3));\n        six.setLeft(new TreeNode(5));\n        six.setRight(new TreeNode(7));\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+       "public class Seven {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(4);\n        TreeNode<Integer> two = new TreeNode<>(2);\n        TreeNode<Integer> six = new TreeNode<>(6);\n        root.setLeft(two);\n        root.setRight(six);\n        two.setLeft(new TreeNode<>(1));\n        two.setRight(new TreeNode<>(3));\n        six.setLeft(new TreeNode<>(5));\n        six.setRight(new TreeNode<>(7));\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
       ]
      ]
     },
@@ -30427,35 +32248,40 @@ window.COURSE = {
      "type": "write",
      "id": "w-tree-generic",
      "mode": "independent",
-     "title": "A tree of strings",
-     "goal": "Write a generic <code>BinaryTreeNode&lt;T&gt;</code> (an element, left and right, a constructor, getters and setters). Then <code>Org</code>, whose <code>main</code> builds a small org chart: <code>CEO</code> at the root, <code>CTO</code> as its left child and <code>CFO</code> as its right, and <code>Dev</code> as the <code>CTO</code>'s left child. It prints the root's element, then the root's two children, then the <code>CTO</code>'s left child, each on its own line.",
+     "title": "Write TreeNode from scratch",
+     "goal": "Write the generic <code>TreeNode&lt;T&gt;</code> class yourself, as you might on the exam: a private <code>element</code>, <code>left</code> and <code>right</code>; a constructor taking the element; and <code>getElement</code>, <code>setElement</code>, <code>getLeft</code>, <code>setLeft</code>, <code>getRight</code> and <code>setRight</code>. Then write <code>Org</code>, whose <code>main</code> builds a small org chart of strings: <code>CEO</code> at the root, <code>CTO</code> as its left child and <code>CFO</code> as its right, and <code>Dev</code> as the <code>CTO</code>'s left child. It prints the root's element, then the root's two children, then the <code>CTO</code>'s left child, each on its own line.",
      "requirements": [],
      "files": [
-      "BinaryTreeNode.java",
+      "TreeNode.java",
       "Org.java"
      ],
      "starter": [],
-     "tests": [],
-     "testsRun": null,
+     "tests": [
+      [
+       "CheckNode.java",
+       "public class CheckNode {\n    public static void main(String[] args) {\n        TreeNode<Integer> n = new TreeNode<>(4);\n        n.setElement(5);\n        n.setRight(new TreeNode<>(9));\n        System.out.println(n.getElement() + \" \" + (n.getLeft() == null) + \" \" + n.getRight().getElement());\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckNode",
      "hints": [],
      "checks": [
       {
-       "pattern": "class\\s+BinaryTreeNode<T>",
-       "message": "<code>BinaryTreeNode</code> is generic: <code>class BinaryTreeNode&lt;T&gt;</code>.",
-       "file": null
+       "pattern": "class\\s+TreeNode<T>",
+       "message": "<code>TreeNode</code> is generic: <code>class TreeNode&lt;T&gt;</code>.",
+       "file": "TreeNode.java"
       }
      ],
      "run": "Org",
      "output": "CEO\nCTO CFO\nDev",
-     "testsOutput": null,
+     "testsOutput": "5 true 9",
      "solution": [
       [
-       "BinaryTreeNode.java",
-       "public class BinaryTreeNode<T> {\n    private T element;\n    private BinaryTreeNode<T> left;\n    private BinaryTreeNode<T> right;\n\n    public BinaryTreeNode(T element) {\n        this.element = element;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public BinaryTreeNode<T> getLeft() {\n        return left;\n    }\n\n    public BinaryTreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(BinaryTreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(BinaryTreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "Org.java",
-       "public class Org {\n    public static void main(String[] args) {\n        BinaryTreeNode<String> root = new BinaryTreeNode<>(\"CEO\");\n        root.setLeft(new BinaryTreeNode<>(\"CTO\"));\n        root.setRight(new BinaryTreeNode<>(\"CFO\"));\n        root.getLeft().setLeft(new BinaryTreeNode<>(\"Dev\"));\n        System.out.println(root.getElement());\n        System.out.println(root.getLeft().getElement() + \" \" + root.getRight().getElement());\n        System.out.println(root.getLeft().getLeft().getElement());\n    }\n}\n"
+       "public class Org {\n    public static void main(String[] args) {\n        TreeNode<String> root = new TreeNode<>(\"CEO\");\n        root.setLeft(new TreeNode<>(\"CTO\"));\n        root.setRight(new TreeNode<>(\"CFO\"));\n        root.getLeft().setLeft(new TreeNode<>(\"Dev\"));\n        System.out.println(root.getElement());\n        System.out.println(root.getLeft().getElement() + \" \" + root.getRight().getElement());\n        System.out.println(root.getLeft().getLeft().getElement());\n    }\n}\n"
       ]
      ]
     }
@@ -30490,9 +32316,9 @@ window.COURSE = {
     "Write a recursive method with a base case and a recursive case",
     "Process a linked list recursively",
     "Compute a tree's size, sum and height recursively",
-    "Recognise the crash a missing base case causes"
+    "Recognise the error a missing base case causes"
    ],
-   "cos225": "The final exam guide lists recursion as a way to traverse a linked list, and asks how a tree's height is calculated. Both are here; the traversals themselves come in unit 24.",
+   "cos225": "The final exam guide lists recursion as a way to traverse a linked list, and asks how a tree's height is calculated. Your slides say all tree traversals should be done with recursion, because loops can't follow branches. This lesson sets that up; the next one does the three traversals.",
    "blocks": [
     {
      "type": "h",
@@ -30566,7 +32392,7 @@ window.COURSE = {
      "files": [
       [
        "TreeRecursion.java",
-       "public class TreeRecursion {\n    public static int size(TreeNode node) {\n        if (node == null) {\n            return 0;\n        }\n        return 1 + size(node.getLeft()) + size(node.getRight());\n    }\n\n    public static int sum(TreeNode node) {\n        if (node == null) {\n            return 0;\n        }\n        return node.getData() + sum(node.getLeft()) + sum(node.getRight());\n    }\n\n    // Height in edges: a single node has height 0, so an empty tree is -1.\n    public static int height(TreeNode node) {\n        if (node == null) {\n            return -1;\n        }\n        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));\n    }\n\n    public static void main(String[] args) {\n        TreeNode root = Sample.build();\n        System.out.println(\"size \" + size(root) + \", sum \" + sum(root) + \", height \" + height(root));\n        System.out.println(\"height of the subtree at 10: \" + height(root.getRight()));\n        System.out.println(\"height of a leaf: \" + height(new TreeNode(5)));\n    }\n}\n"
+       "public class TreeRecursion {\n    public static int size(TreeNode<Integer> node) {\n        if (node == null) {\n            return 0;\n        }\n        return 1 + size(node.getLeft()) + size(node.getRight());\n    }\n\n    public static int sum(TreeNode<Integer> node) {\n        if (node == null) {\n            return 0;\n        }\n        return node.getElement() + sum(node.getLeft()) + sum(node.getRight());\n    }\n\n    // Height in edges: a single node has height 0, so an empty tree is -1.\n    public static int height(TreeNode<Integer> node) {\n        if (node == null) {\n            return -1;\n        }\n        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = Sample.build();\n        System.out.println(\"size \" + size(root) + \", sum \" + sum(root) + \", height \" + height(root));\n        System.out.println(\"height of the subtree at 10: \" + height(root.getRight()));\n        System.out.println(\"height of a leaf: \" + height(new TreeNode<>(5)));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -30590,9 +32416,44 @@ window.COURSE = {
      "type": "list",
      "items": [
       "<strong>size</strong>: an empty tree has 0 nodes; otherwise 1 (the root) plus the sizes of the two subtrees.",
-      "<strong>height</strong>: the root's height is one more edge than the taller of its two subtrees. With heights counted in edges, a single node has height 0, so the empty tree is given \u22121 to make 1 + max(\u22121, \u22121) = 0 come out right. (If your course counts nodes, the base case returns 0 instead.)",
+      "<strong>height</strong>: the root's height is one more edge than the taller of its two subtrees. A single node has height 0, so the empty tree is given \u22121, which makes 1 + max(\u22121, \u22121) = 0 come out right. These are the values your slides give: empty tree \u22121, single node 0.",
       "Each method visits every node once, so each is O(n)."
      ]
+    },
+    {
+     "type": "h",
+     "html": "The same methods inside the node"
+    },
+    {
+     "type": "p",
+     "html": "In lecture, methods like these are written inside the <code>TreeNode</code> class itself, so you call <code>root.height()</code> instead of <code>height(root)</code>. A method can't be called on <code>null</code>, so there's no base case for an empty tree. Instead, each method checks whether a child exists before asking it:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Inside.java",
+       "public class Inside {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = Sample.build();\n        System.out.println(root.height() + \" \" + root.isLeaf());\n        TreeNode<Integer> ten = root.getRight();\n        System.out.println(ten.height() + \" \" + ten.getRight().getLeft().isLeaf());\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Inside",
+      "stdout": "3 false\n2 true"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "snippet",
+     "code": "    public boolean isLeaf() {\n        return left == null && right == null;\n    }\n\n    // Height in edges: a leaf has height 0. A missing child counts as -1.\n    public int height() {\n        int leftHeight = (left == null) ? -1 : left.height();\n        int rightHeight = (right == null) ? -1 : right.height();\n        return 1 + Math.max(leftHeight, rightHeight);\n    }",
+     "caption": "Inside <code>TreeNode&lt;T&gt;</code>"
+    },
+    {
+     "type": "p",
+     "html": "Both styles compute the same thing. The version that takes a node as a parameter handles the empty tree in one place; the version inside the class reads more naturally. On the exam, follow whichever the scaffolding uses."
     },
     {
      "type": "h",
@@ -30633,7 +32494,7 @@ window.COURSE = {
      "files": [
       [
        "LeafCount.java",
-       "public class LeafCount {\n    public static int leaves(TreeNode node) {\n        if (node == null) {\n            return [[base]];\n        }\n        if ([[isleaf]]) {\n            return 1;\n        }\n        return [[recurse]];\n    }\n\n    public static void main(String[] args) {\n        System.out.println(leaves(Sample.build()));\n        System.out.println(leaves(null));\n        TreeNode lopsided = new TreeNode(1);\n        lopsided.setLeft(new TreeNode(2));\n        lopsided.getLeft().setLeft(new TreeNode(3));\n        lopsided.getLeft().setRight(new TreeNode(4));\n        System.out.println(leaves(lopsided));\n    }\n}\n"
+       "public class LeafCount {\n    public static int leaves(TreeNode<Integer> node) {\n        if (node == null) {\n            return [[base]];\n        }\n        if ([[isleaf]]) {\n            return 1;\n        }\n        return [[recurse]];\n    }\n\n    public static void main(String[] args) {\n        System.out.println(leaves(Sample.build()));\n        System.out.println(leaves(null));\n        TreeNode<Integer> lopsided = new TreeNode<>(1);\n        lopsided.setLeft(new TreeNode<>(2));\n        lopsided.getLeft().setLeft(new TreeNode<>(3));\n        lopsided.getLeft().setRight(new TreeNode<>(4));\n        System.out.println(leaves(lopsided));\n    }\n}\n"
       ]
      ],
      "run": "LeafCount",
@@ -30708,7 +32569,7 @@ window.COURSE = {
      "files": [
       [
        "Heights.java",
-       "public class Heights {\n    public static void main(String[] args) {\n        TreeNode root = Sample.build();\n        System.out.println(TreeRecursion.height(root.getLeft()));\n    }\n}\n"
+       "public class Heights {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = Sample.build();\n        System.out.println(TreeRecursion.height(root.getLeft()));\n    }\n}\n"
       ]
      ],
      "expected": "2",
@@ -30743,7 +32604,7 @@ window.COURSE = {
      "files": [
       [
        "Mystery.java",
-       "public class Mystery {\n    public static int mystery(TreeNode node) {\n        if (node == null) {\n            return 0;\n        }\n        int best = node.getData();\n        best = Math.max(best, mystery(node.getLeft()));\n        best = Math.max(best, mystery(node.getRight()));\n        return best;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(mystery(Sample.build()));\n    }\n}\n"
+       "public class Mystery {\n    public static int mystery(TreeNode<Integer> node) {\n        if (node == null) {\n            return 0;\n        }\n        int best = node.getElement();\n        best = Math.max(best, mystery(node.getLeft()));\n        best = Math.max(best, mystery(node.getRight()));\n        return best;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(mystery(Sample.build()));\n    }\n}\n"
       ]
      ],
      "choices": [
@@ -30824,7 +32685,7 @@ window.COURSE = {
      "id": "w-rec-greater",
      "mode": "independent",
      "title": "Count values above a limit",
-     "goal": "Write <code>Above</code> with a recursive <code>public static int countGreater(TreeNode node, int limit)</code>: how many nodes in the tree hold a value greater than <code>limit</code>. <code>main</code> prints it for the example tree with limits 6 and 100. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> (whose <code>build()</code> returns the example tree, rooted at 8) are already in the editor.",
+     "goal": "Write <code>Above</code> with a recursive <code>public static int countGreater(TreeNode&lt;Integer&gt; node, int limit)</code>: how many nodes in the tree hold a value greater than <code>limit</code>. <code>main</code> prints it for the example tree with limits 6 and 100. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> (whose <code>build()</code> returns the example tree, rooted at 8) are already in the editor.",
      "requirements": [],
      "files": [
       "TreeNode.java",
@@ -30835,21 +32696,21 @@ window.COURSE = {
      "starter": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "Sample.java",
-       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode<Integer> build() {\n        TreeNode<Integer> root = new TreeNode<>(8);\n        root.setLeft(new TreeNode<>(3));\n        root.setRight(new TreeNode<>(10));\n        root.getLeft().setLeft(new TreeNode<>(1));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getRight().setLeft(new TreeNode<>(4));\n        root.getLeft().getRight().setRight(new TreeNode<>(7));\n        root.getRight().setRight(new TreeNode<>(14));\n        root.getRight().getRight().setLeft(new TreeNode<>(13));\n        return root;\n    }\n}\n"
       ]
      ],
      "tests": [
       [
        "CheckAbove.java",
-       "public class CheckAbove {\n    public static void main(String[] args) {\n        System.out.println(Above.countGreater(null, 0) + \" \" + Above.countGreater(new TreeNode(1), 0));\n    }\n}\n"
+       "public class CheckAbove {\n    public static void main(String[] args) {\n        System.out.println(Above.countGreater(null, 0) + \" \" + Above.countGreater(new TreeNode<>(1), 0));\n    }\n}\n"
       ]
      ],
      "testsRun": "CheckAbove",
@@ -30858,7 +32719,7 @@ window.COURSE = {
      "starterResult": {
       "kind": "compile",
       "command": "javac CheckAbove.java Sample.java TreeNode.java TreeShow.java",
-      "text": "CheckAbove.java:3: error: cannot find symbol\n        System.out.println(Above.countGreater(null, 0) + \" \" + Above.countGreater(new TreeNode(1), 0));\n                           ^\n  symbol:   variable Above\n  location: class CheckAbove\nCheckAbove.java:3: error: cannot find symbol\n        System.out.println(Above.countGreater(null, 0) + \" \" + Above.countGreater(new TreeNode(1), 0));\n                                                               ^\n  symbol:   variable Above\n  location: class CheckAbove\n2 errors"
+      "text": "CheckAbove.java:3: error: cannot find symbol\n        System.out.println(Above.countGreater(null, 0) + \" \" + Above.countGreater(new TreeNode<>(1), 0));\n                           ^\n  symbol:   variable Above\n  location: class CheckAbove\nCheckAbove.java:3: error: cannot find symbol\n        System.out.println(Above.countGreater(null, 0) + \" \" + Above.countGreater(new TreeNode<>(1), 0));\n                                                               ^\n  symbol:   variable Above\n  location: class CheckAbove\n2 errors"
      },
      "run": "Above",
      "output": "5\n0",
@@ -30866,19 +32727,19 @@ window.COURSE = {
      "solution": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "Sample.java",
-       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode<Integer> build() {\n        TreeNode<Integer> root = new TreeNode<>(8);\n        root.setLeft(new TreeNode<>(3));\n        root.setRight(new TreeNode<>(10));\n        root.getLeft().setLeft(new TreeNode<>(1));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getRight().setLeft(new TreeNode<>(4));\n        root.getLeft().getRight().setRight(new TreeNode<>(7));\n        root.getRight().setRight(new TreeNode<>(14));\n        root.getRight().getRight().setLeft(new TreeNode<>(13));\n        return root;\n    }\n}\n"
       ],
       [
        "Above.java",
-       "public class Above {\n    public static int countGreater(TreeNode node, int limit) {\n        if (node == null) {\n            return 0;\n        }\n        int here = 0;\n        if (node.getData() > limit) {\n            here = 1;\n        }\n        return here + countGreater(node.getLeft(), limit) + countGreater(node.getRight(), limit);\n    }\n\n    public static void main(String[] args) {\n        TreeNode root = Sample.build();\n        System.out.println(countGreater(root, 6));\n        System.out.println(countGreater(root, 100));\n    }\n}\n"
+       "public class Above {\n    public static int countGreater(TreeNode<Integer> node, int limit) {\n        if (node == null) {\n            return 0;\n        }\n        int here = 0;\n        if (node.getElement() > limit) {\n            here = 1;\n        }\n        return here + countGreater(node.getLeft(), limit) + countGreater(node.getRight(), limit);\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = Sample.build();\n        System.out.println(countGreater(root, 6));\n        System.out.println(countGreater(root, 100));\n    }\n}\n"
       ]
      ]
     },
@@ -30887,7 +32748,7 @@ window.COURSE = {
      "id": "w-rec-depth",
      "mode": "independent",
      "title": "How deep is a value?",
-     "goal": "Write <code>Depth</code> with a recursive <code>public static int depthOf(TreeNode node, int target)</code>: the depth of the first node holding <code>target</code> (the root is depth 0), or -1 if it isn't in the tree. Check the node itself; otherwise search the left subtree, then the right; a result found below is one deeper than it is from the child. <code>main</code> prints <code>depthOf</code> 8, 6, 13 and 99 in the example tree, on one line. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> (whose <code>build()</code> returns the example tree, rooted at 8) are already in the editor.",
+     "goal": "Write <code>Depth</code> with a recursive <code>public static int depthOf(TreeNode&lt;Integer&gt; node, int target)</code>: the depth of the first node holding <code>target</code> (the root is depth 0), or -1 if it isn't in the tree. Check the node itself; otherwise search the left subtree, then the right; a result found below is one deeper than it is from the child. <code>main</code> prints <code>depthOf</code> 8, 6, 13 and 99 in the example tree, on one line. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> (whose <code>build()</code> returns the example tree, rooted at 8) are already in the editor.",
      "requirements": [],
      "files": [
       "TreeNode.java",
@@ -30898,15 +32759,15 @@ window.COURSE = {
      "starter": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "Sample.java",
-       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode<Integer> build() {\n        TreeNode<Integer> root = new TreeNode<>(8);\n        root.setLeft(new TreeNode<>(3));\n        root.setRight(new TreeNode<>(10));\n        root.getLeft().setLeft(new TreeNode<>(1));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getRight().setLeft(new TreeNode<>(4));\n        root.getLeft().getRight().setRight(new TreeNode<>(7));\n        root.getRight().setRight(new TreeNode<>(14));\n        root.getRight().getRight().setLeft(new TreeNode<>(13));\n        return root;\n    }\n}\n"
       ]
      ],
      "tests": [],
@@ -30927,19 +32788,19 @@ window.COURSE = {
      "solution": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "Sample.java",
-       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode<Integer> build() {\n        TreeNode<Integer> root = new TreeNode<>(8);\n        root.setLeft(new TreeNode<>(3));\n        root.setRight(new TreeNode<>(10));\n        root.getLeft().setLeft(new TreeNode<>(1));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getRight().setLeft(new TreeNode<>(4));\n        root.getLeft().getRight().setRight(new TreeNode<>(7));\n        root.getRight().setRight(new TreeNode<>(14));\n        root.getRight().getRight().setLeft(new TreeNode<>(13));\n        return root;\n    }\n}\n"
       ],
       [
        "Depth.java",
-       "public class Depth {\n    public static int depthOf(TreeNode node, int target) {\n        if (node == null) {\n            return -1;\n        }\n        if (node.getData() == target) {\n            return 0;\n        }\n        int left = depthOf(node.getLeft(), target);\n        if (left != -1) {\n            return left + 1;\n        }\n        int right = depthOf(node.getRight(), target);\n        if (right != -1) {\n            return right + 1;\n        }\n        return -1;\n    }\n\n    public static void main(String[] args) {\n        TreeNode root = Sample.build();\n        System.out.println(depthOf(root, 8) + \" \" + depthOf(root, 6) + \" \" + depthOf(root, 13) + \" \" + depthOf(root, 99));\n    }\n}\n"
+       "public class Depth {\n    public static int depthOf(TreeNode<Integer> node, int target) {\n        if (node == null) {\n            return -1;\n        }\n        if (node.getElement() == target) {\n            return 0;\n        }\n        int left = depthOf(node.getLeft(), target);\n        if (left != -1) {\n            return left + 1;\n        }\n        int right = depthOf(node.getRight(), target);\n        if (right != -1) {\n            return right + 1;\n        }\n        return -1;\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = Sample.build();\n        System.out.println(depthOf(root, 8) + \" \" + depthOf(root, 6) + \" \" + depthOf(root, 13) + \" \" + depthOf(root, 99));\n    }\n}\n"
       ]
      ]
     }
@@ -30965,1457 +32826,9 @@ window.COURSE = {
     }
    ]
   },
-  "ws-trees": {
-   "id": "ws-trees",
+  "tree-traversals": {
+   "id": "tree-traversals",
    "section": "trees",
-   "title": "Workshop: trees and recursion",
-   "summary": "Measure a tree with recursion, process a linked list recursively (including printing it backwards, which loops can't easily do), then mirror a tree and compare two trees' shapes.",
-   "goals": [
-    "Write recursive methods with a correct base case for <code>null</code>",
-    "Combine the results from a node's two subtrees",
-    "Choose where the work goes: before the recursive call or after it"
-   ],
-   "cos225": null,
-   "blocks": [
-    {
-     "type": "h",
-     "html": "How this workshop works"
-    },
-    {
-     "type": "p",
-     "html": "Two guided tasks build a program one step at a time; a step is done when your output matches, and your code carries over to the next step. Then two independent tasks give you only the goal, the expected output and a test file. Create every file yourself with <strong>New file</strong>."
-    },
-    {
-     "type": "h",
-     "html": "Guided 1: Measure a tree"
-    },
-    {
-     "type": "write",
-     "id": "ws-u22-measure",
-     "mode": "guided",
-     "title": "Measure a tree",
-     "goal": "Build a small tree by hand and compute its size, height and leaves recursively. Create <code>TreeNode</code> too.",
-     "requirements": [],
-     "files": [
-      "TreeNode.java",
-      "Measure.java"
-     ],
-     "starter": [],
-     "tests": [],
-     "testsRun": null,
-     "hints": [],
-     "checks": [],
-     "steps": [
-      {
-       "title": "Size",
-       "text": "Create <code>TreeNode</code> (an <code>int</code> payload, <code>left</code>, <code>right</code>, getters and setters). In <code>Measure</code>, build the tree <code>1(2(4,5(6,)),3)</code> by hand and write a recursive <code>size</code>.",
-       "hint": null,
-       "files": [
-        "TreeNode.java",
-        "Measure.java"
-       ],
-       "run": "Measure",
-       "output": "size 6",
-       "checks": [],
-       "solution": [
-        [
-         "TreeNode.java",
-         "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
-        ],
-        [
-         "Measure.java",
-         "public class Measure {\n    public static int size(TreeNode node) {\n        if (node == null) {\n            return 0;\n        }\n        return 1 + size(node.getLeft()) + size(node.getRight());\n    }\n\n    public static void main(String[] args) {\n        TreeNode root = new TreeNode(1);\n        root.setLeft(new TreeNode(2));\n        root.setRight(new TreeNode(3));\n        root.getLeft().setLeft(new TreeNode(4));\n        root.getLeft().setRight(new TreeNode(5));\n        root.getLeft().getRight().setLeft(new TreeNode(6));\n        System.out.println(\"size \" + size(root));\n    }\n}\n"
-        ]
-       ]
-      },
-      {
-       "title": "Height",
-       "text": "Add a recursive <code>height</code> counting edges (an empty tree is -1). Print the height of the tree and of each of the root's subtrees.",
-       "hint": "The right subtree is the single node 3, so its height is 0.",
-       "files": [
-        "TreeNode.java",
-        "Measure.java"
-       ],
-       "run": "Measure",
-       "output": "size 6\nheight 3, left subtree 2, right subtree 0",
-       "checks": [],
-       "solution": [
-        [
-         "TreeNode.java",
-         "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
-        ],
-        [
-         "Measure.java",
-         "public class Measure {\n    public static int size(TreeNode node) {\n        if (node == null) {\n            return 0;\n        }\n        return 1 + size(node.getLeft()) + size(node.getRight());\n    }\n\n    public static int height(TreeNode node) {\n        if (node == null) {\n            return -1;\n        }\n        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));\n    }\n\n    public static void main(String[] args) {\n        TreeNode root = new TreeNode(1);\n        root.setLeft(new TreeNode(2));\n        root.setRight(new TreeNode(3));\n        root.getLeft().setLeft(new TreeNode(4));\n        root.getLeft().setRight(new TreeNode(5));\n        root.getLeft().getRight().setLeft(new TreeNode(6));\n        System.out.println(\"size \" + size(root));\n        System.out.println(\"height \" + height(root) + \", left subtree \" + height(root.getLeft()) + \", right subtree \" + height(root.getRight()));\n    }\n}\n"
-        ]
-       ]
-      },
-      {
-       "title": "Leaves and internal nodes",
-       "text": "Add a recursive <code>leaves</code>. Every node is either a leaf or internal, so the internal count is <code>size - leaves</code>.",
-       "hint": null,
-       "files": [
-        "TreeNode.java",
-        "Measure.java"
-       ],
-       "run": "Measure",
-       "output": "size 6\nheight 3, left subtree 2, right subtree 0\n3 leaves, 3 internal nodes",
-       "checks": [],
-       "solution": [
-        [
-         "TreeNode.java",
-         "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
-        ],
-        [
-         "Measure.java",
-         "public class Measure {\n    public static int size(TreeNode node) {\n        if (node == null) {\n            return 0;\n        }\n        return 1 + size(node.getLeft()) + size(node.getRight());\n    }\n\n    public static int height(TreeNode node) {\n        if (node == null) {\n            return -1;\n        }\n        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));\n    }\n\n    public static int leaves(TreeNode node) {\n        if (node == null) {\n            return 0;\n        }\n        if (node.getLeft() == null && node.getRight() == null) {\n            return 1;\n        }\n        return leaves(node.getLeft()) + leaves(node.getRight());\n    }\n\n    public static void main(String[] args) {\n        TreeNode root = new TreeNode(1);\n        root.setLeft(new TreeNode(2));\n        root.setRight(new TreeNode(3));\n        root.getLeft().setLeft(new TreeNode(4));\n        root.getLeft().setRight(new TreeNode(5));\n        root.getLeft().getRight().setLeft(new TreeNode(6));\n        System.out.println(\"size \" + size(root));\n        System.out.println(\"height \" + height(root) + \", left subtree \" + height(root.getLeft()) + \", right subtree \" + height(root.getRight()));\n        int leafCount = leaves(root);\n        System.out.println(leafCount + \" leaves, \" + (size(root) - leafCount) + \" internal nodes\");\n    }\n}\n"
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "type": "h",
-     "html": "Guided 2: Recursion on a linked list"
-    },
-    {
-     "type": "write",
-     "id": "ws-u22-listrec",
-     "mode": "guided",
-     "title": "Recursion on a linked list",
-     "goal": "Each node on its own is a linked list, so a list method can handle the head and recurse on <code>head.getNext()</code>.",
-     "requirements": [],
-     "files": [
-      "Node.java",
-      "ListRec.java"
-     ],
-     "starter": [],
-     "tests": [],
-     "testsRun": null,
-     "hints": [],
-     "checks": [],
-     "steps": [
-      {
-       "title": "Print forwards",
-       "text": "Create <code>Node</code> (an <code>int</code> payload and <code>next</code>). In <code>ListRec</code>, write a recursive <code>printForward(Node head)</code>: at <code>null</code>, end the line; otherwise print this value and a space, then recurse on the rest.",
-       "hint": null,
-       "files": [
-        "Node.java",
-        "ListRec.java"
-       ],
-       "run": "ListRec",
-       "output": "1 2 3",
-       "checks": [],
-       "solution": [
-        [
-         "Node.java",
-         "public class Node {\n    private int data;\n    private Node next;\n\n    public Node(int data) {\n        this.data = data;\n        this.next = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public Node getNext() {\n        return next;\n    }\n\n    public void setNext(Node next) {\n        this.next = next;\n    }\n}\n"
-        ],
-        [
-         "ListRec.java",
-         "public class ListRec {\n    public static void printForward(Node head) {\n        if (head == null) {\n            System.out.println();\n            return;\n        }\n        System.out.print(head.getData() + \" \");\n        printForward(head.getNext());\n    }\n\n    public static void main(String[] args) {\n        Node head = new Node(1);\n        head.setNext(new Node(2));\n        head.getNext().setNext(new Node(3));\n        printForward(head);\n    }\n}\n"
-        ]
-       ]
-      },
-      {
-       "title": "Print backwards",
-       "text": "Write <code>printBackward(Node head)</code>: recurse on the rest <strong>first</strong>, then print this value. The printing happens as the calls return, so the last node prints first. No stack or reversing needed: the call stack does it.",
-       "hint": "The only difference from <code>printForward</code> is the order of the two lines.",
-       "files": [
-        "Node.java",
-        "ListRec.java"
-       ],
-       "run": "ListRec",
-       "output": "1 2 3\n3 2 1",
-       "checks": [],
-       "solution": [
-        [
-         "Node.java",
-         "public class Node {\n    private int data;\n    private Node next;\n\n    public Node(int data) {\n        this.data = data;\n        this.next = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public Node getNext() {\n        return next;\n    }\n\n    public void setNext(Node next) {\n        this.next = next;\n    }\n}\n"
-        ],
-        [
-         "ListRec.java",
-         "public class ListRec {\n    public static void printForward(Node head) {\n        if (head == null) {\n            System.out.println();\n            return;\n        }\n        System.out.print(head.getData() + \" \");\n        printForward(head.getNext());\n    }\n\n    public static void printBackward(Node head) {\n        if (head == null) {\n            return;\n        }\n        printBackward(head.getNext());\n        System.out.print(head.getData() + \" \");\n    }\n\n    public static void main(String[] args) {\n        Node head = new Node(1);\n        head.setNext(new Node(2));\n        head.getNext().setNext(new Node(3));\n        printForward(head);\n        printBackward(head);\n        System.out.println();\n    }\n}\n"
-        ]
-       ]
-      },
-      {
-       "title": "Contains",
-       "text": "Write a recursive <code>contains(Node head, int target)</code> with two base cases: an empty list (not found), and a head holding the target (found).",
-       "hint": null,
-       "files": [
-        "Node.java",
-        "ListRec.java"
-       ],
-       "run": "ListRec",
-       "output": "1 2 3\n3 2 1\ntrue false false",
-       "checks": [],
-       "solution": [
-        [
-         "Node.java",
-         "public class Node {\n    private int data;\n    private Node next;\n\n    public Node(int data) {\n        this.data = data;\n        this.next = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public Node getNext() {\n        return next;\n    }\n\n    public void setNext(Node next) {\n        this.next = next;\n    }\n}\n"
-        ],
-        [
-         "ListRec.java",
-         "public class ListRec {\n    public static void printForward(Node head) {\n        if (head == null) {\n            System.out.println();\n            return;\n        }\n        System.out.print(head.getData() + \" \");\n        printForward(head.getNext());\n    }\n\n    public static void printBackward(Node head) {\n        if (head == null) {\n            return;\n        }\n        printBackward(head.getNext());\n        System.out.print(head.getData() + \" \");\n    }\n\n    public static boolean contains(Node head, int target) {\n        if (head == null) {\n            return false;\n        }\n        if (head.getData() == target) {\n            return true;\n        }\n        return contains(head.getNext(), target);\n    }\n\n    public static void main(String[] args) {\n        Node head = new Node(1);\n        head.setNext(new Node(2));\n        head.getNext().setNext(new Node(3));\n        printForward(head);\n        printBackward(head);\n        System.out.println();\n        System.out.println(contains(head, 3) + \" \" + contains(head, 7) + \" \" + contains(null, 1));\n    }\n}\n"
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "type": "h",
-     "html": "Independent 1: Mirror a tree"
-    },
-    {
-     "type": "write",
-     "id": "ws-u22-mirror",
-     "mode": "independent",
-     "title": "Mirror a tree",
-     "goal": "Write <code>Mirror</code> with a recursive <code>public static void mirror(TreeNode node)</code> that swaps every node's left and right children, so the tree becomes its mirror image. Swap this node's children, then mirror each subtree. <code>main</code> builds <code>1(2(4,),3)</code>, mirrors it and prints <code>TreeShow.shape</code>. <code>TreeNode</code> and <code>TreeShow</code> are already in the editor.",
-     "requirements": [],
-     "files": [
-      "TreeNode.java",
-      "TreeShow.java",
-      "Mirror.java"
-     ],
-     "starter": [
-      [
-       "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
-      ],
-      [
-       "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
-      ]
-     ],
-     "tests": [
-      [
-       "CheckMirror.java",
-       "public class CheckMirror {\n    public static void main(String[] args) {\n        Mirror.mirror(null);\n        TreeNode r = new TreeNode(5);\n        r.setRight(new TreeNode(6));\n        r.getRight().setRight(new TreeNode(7));\n        Mirror.mirror(r);\n        System.out.println(TreeShow.shape(r));\n    }\n}\n"
-      ]
-     ],
-     "testsRun": "CheckMirror",
-     "hints": [],
-     "checks": [],
-     "starterResult": {
-      "kind": "compile",
-      "command": "javac CheckMirror.java TreeNode.java TreeShow.java",
-      "text": "CheckMirror.java:3: error: cannot find symbol\n        Mirror.mirror(null);\n        ^\n  symbol:   variable Mirror\n  location: class CheckMirror\nCheckMirror.java:7: error: cannot find symbol\n        Mirror.mirror(r);\n        ^\n  symbol:   variable Mirror\n  location: class CheckMirror\n2 errors"
-     },
-     "run": "Mirror",
-     "output": "1(3,2(,4))",
-     "testsOutput": "5(6(7,),)",
-     "solution": [
-      [
-       "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
-      ],
-      [
-       "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
-      ],
-      [
-       "Mirror.java",
-       "public class Mirror {\n    public static void mirror(TreeNode node) {\n        if (node == null) {\n            return;\n        }\n        TreeNode saved = node.getLeft();\n        node.setLeft(node.getRight());\n        node.setRight(saved);\n        mirror(node.getLeft());\n        mirror(node.getRight());\n    }\n\n    public static void main(String[] args) {\n        TreeNode root = new TreeNode(1);\n        root.setLeft(new TreeNode(2));\n        root.setRight(new TreeNode(3));\n        root.getLeft().setLeft(new TreeNode(4));\n        mirror(root);\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
-      ]
-     ]
-    },
-    {
-     "type": "h",
-     "html": "Independent 2: Same shape?"
-    },
-    {
-     "type": "write",
-     "id": "ws-u22-sameshape",
-     "mode": "independent",
-     "title": "Same shape?",
-     "goal": "Write <code>Shape</code> with a recursive <code>public static boolean sameShape(TreeNode a, TreeNode b)</code>: <code>true</code> if the two trees have the same structure, whatever their values. Both empty: true. Exactly one empty: false. Otherwise both left subtrees must match and both right subtrees must match. <code>main</code> prints it for <code>1(2,3)</code> versus <code>9(8,7)</code>, and <code>1(2,3)</code> versus <code>1(2(4,),3)</code>. <code>TreeNode</code> and <code>TreeShow</code> are already in the editor.",
-     "requirements": [],
-     "files": [
-      "TreeNode.java",
-      "TreeShow.java",
-      "Shape.java"
-     ],
-     "starter": [
-      [
-       "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
-      ],
-      [
-       "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
-      ]
-     ],
-     "tests": [
-      [
-       "CheckShape.java",
-       "public class CheckShape {\n    public static void main(String[] args) {\n        System.out.println(Shape.sameShape(null, null) + \" \" + Shape.sameShape(new TreeNode(1), null));\n    }\n}\n"
-      ]
-     ],
-     "testsRun": "CheckShape",
-     "hints": [],
-     "checks": [],
-     "starterResult": {
-      "kind": "compile",
-      "command": "javac CheckShape.java TreeNode.java TreeShow.java",
-      "text": "CheckShape.java:3: error: cannot find symbol\n        System.out.println(Shape.sameShape(null, null) + \" \" + Shape.sameShape(new TreeNode(1), null));\n                           ^\n  symbol:   variable Shape\n  location: class CheckShape\nCheckShape.java:3: error: cannot find symbol\n        System.out.println(Shape.sameShape(null, null) + \" \" + Shape.sameShape(new TreeNode(1), null));\n                                                               ^\n  symbol:   variable Shape\n  location: class CheckShape\n2 errors"
-     },
-     "run": "Shape",
-     "output": "true\nfalse",
-     "testsOutput": "true false",
-     "solution": [
-      [
-       "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
-      ],
-      [
-       "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
-      ],
-      [
-       "Shape.java",
-       "public class Shape {\n    public static boolean sameShape(TreeNode a, TreeNode b) {\n        if (a == null && b == null) {\n            return true;\n        }\n        if (a == null || b == null) {\n            return false;\n        }\n        return sameShape(a.getLeft(), b.getLeft()) && sameShape(a.getRight(), b.getRight());\n    }\n\n    public static TreeNode three(int root, int left, int right) {\n        TreeNode n = new TreeNode(root);\n        n.setLeft(new TreeNode(left));\n        n.setRight(new TreeNode(right));\n        return n;\n    }\n\n    public static void main(String[] args) {\n        TreeNode a = three(1, 2, 3);\n        TreeNode b = three(9, 8, 7);\n        TreeNode c = three(1, 2, 3);\n        c.getLeft().setLeft(new TreeNode(4));\n        System.out.println(sameShape(a, b));\n        System.out.println(sameShape(a, c));\n    }\n}\n"
-      ]
-     ]
-    }
-   ],
-   "sources": [
-    {
-     "title": "2.3 Recursion",
-     "url": "https://introcs.cs.princeton.edu/java/23recursion/",
-     "org": "Princeton University, Computer Science: An Interdisciplinary Approach (Sedgewick & Wayne)",
-     "note": null
-    },
-    {
-     "title": "Binary Tree Traversals",
-     "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/BinaryTreeTraversal.html",
-     "org": "Virginia Tech, OpenDSA",
-     "note": null
-    },
-    {
-     "title": "3.2 Binary Search Trees",
-     "url": "https://algs4.cs.princeton.edu/32bst/",
-     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
-     "note": null
-    }
-   ]
-  },
-  "tvl-compare": {
-   "id": "tvl-compare",
-   "section": "trees-vs-lists",
-   "title": "Nodes with one link versus two",
-   "summary": "A second link lets a tree hold many more nodes within the same height, but only if it stays bushy. Where you insert new nodes decides whether it does.",
-   "goals": [
-    "Compare the height of a linked list and a binary tree holding the same number of nodes",
-    "Insert into an unbalanced binary tree, and see how it can turn into a list",
-    "Insert into a balanced binary tree by filling it level by level",
-    "Explain why height matters for big O"
-   ],
-   "cos225": "The final exam guide asks how to insert into an unbalanced binary tree and into a balanced one, and wants you to interpret the big O of all things trees. Both depend on height, which is this lesson's theme.",
-   "blocks": [
-    {
-     "type": "h",
-     "html": "Why height matters"
-    },
-    {
-     "type": "p",
-     "html": "To reach a node, you start at the head or root and follow links down. The longest trip is the height, so the height sets the worst-case cost of reaching a node. A list of n nodes has height n \u2212 1. A binary tree can be much shorter, because each level can hold twice as many nodes as the one above it:"
-    },
-    {
-     "type": "code",
-     "files": [
-      [
-       "Capacity.java",
-       "public class Capacity {\n    public static void main(String[] args) {\n        for (int h = 0; h <= 20; h += 4) {\n            long fullTree = 1;\n            for (int level = 0; level <= h; level++) {\n                fullTree *= 2;\n            }\n            fullTree = fullTree - 1;\n            System.out.println(\"height \" + h + \": a list holds \" + (h + 1) + \" nodes, a full binary tree holds \" + fullTree);\n        }\n    }\n}\n"
-      ]
-     ],
-     "result": {
-      "kind": "ok",
-      "command": "java Capacity",
-      "stdout": "height 0: a list holds 1 nodes, a full binary tree holds 1\nheight 4: a list holds 5 nodes, a full binary tree holds 31\nheight 8: a list holds 9 nodes, a full binary tree holds 511\nheight 12: a list holds 13 nodes, a full binary tree holds 8191\nheight 16: a list holds 17 nodes, a full binary tree holds 131071\nheight 20: a list holds 21 nodes, a full binary tree holds 2097151"
-     },
-     "showResult": true,
-     "collapsed": false,
-     "caption": null,
-     "after": "A full binary tree of height h has 2&lt;sup&gt;h+1&lt;/sup&gt; \u2212 1 nodes. Turned around: n nodes fit in a tree of height about log\u2082 n. A million nodes need a list of height 999,999, but a well-shaped tree of height only 19."
-    },
-    {
-     "type": "p",
-     "html": "That's only true for well-shaped trees. A tree whose nodes each have one child is a list in disguise, with all of a list's height. So the real question is where new nodes go."
-    },
-    {
-     "type": "h",
-     "html": "Inserting into an unbalanced tree"
-    },
-    {
-     "type": "p",
-     "html": "In a plain binary tree with no rule about order, a new node can go in any free child slot. The simplest method picks a spot without looking at the tree's shape, for example by always going left until there's room. It's quick to write and doesn't care how tall the tree gets. Here it is next to a balanced version, each inserting 1 to 6:"
-    },
-    {
-     "type": "code",
-     "files": [
-      [
-       "Inserts.java",
-       "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class Inserts {\n    // Unbalanced: always go left until there's a free spot.\n    public static TreeNode insertLeft(TreeNode root, int value) {\n        TreeNode node = new TreeNode(value);\n        if (root == null) {\n            return node;\n        }\n        TreeNode current = root;\n        while (current.getLeft() != null) {\n            current = current.getLeft();\n        }\n        current.setLeft(node);\n        return root;\n    }\n\n    // Balanced: fill the tree level by level, left to right. A queue visits\n    // the nodes in that order; the first one with a free child slot gets the new node.\n    public static TreeNode insertLevelOrder(TreeNode root, int value) {\n        TreeNode node = new TreeNode(value);\n        if (root == null) {\n            return node;\n        }\n        Queue<TreeNode> toVisit = new ArrayDeque<>();\n        toVisit.add(root);\n        while (true) {\n            TreeNode current = toVisit.remove();\n            if (current.getLeft() == null) {\n                current.setLeft(node);\n                return root;\n            }\n            if (current.getRight() == null) {\n                current.setRight(node);\n                return root;\n            }\n            toVisit.add(current.getLeft());\n            toVisit.add(current.getRight());\n        }\n    }\n\n    public static void main(String[] args) {\n        TreeNode chain = null;\n        TreeNode filled = null;\n        for (int v = 1; v <= 6; v++) {\n            chain = insertLeft(chain, v);\n            filled = insertLevelOrder(filled, v);\n        }\n        System.out.println(TreeShow.shape(chain));\n        System.out.println(TreeShow.shape(filled));\n    }\n}\n"
-      ]
-     ],
-     "result": {
-      "kind": "ok",
-      "command": "java Inserts",
-      "stdout": "1(2(3(4(5(6,),),),),)\n1(2(4,5),3(6,))"
-     },
-     "showResult": true,
-     "collapsed": false,
-     "caption": null,
-     "after": null
-    },
-    {
-     "type": "diagram",
-     "kind": "tree",
-     "state": "1(2(3(4(5(6,),),),),)",
-     "label": null,
-     "caption": "Always going left: six nodes, height 5. It's a linked list using <code>left</code> as <code>next</code>."
-    },
-    {
-     "type": "h",
-     "html": "Inserting into a balanced tree"
-    },
-    {
-     "type": "p",
-     "html": "A tree is <strong>balanced</strong> when, at every node, the left and right subtrees have about the same height (the usual rule is: differing by at most 1). One way to keep it that way while inserting is to fill the tree <strong>level by level, left to right</strong>: the new node goes in the shallowest free spot, as far left as possible. <code>insertLevelOrder</code> finds that spot with a queue, visiting nodes level by level exactly as the breadth-first search in unit 20 visited rooms."
-    },
-    {
-     "type": "diagram",
-     "kind": "tree",
-     "state": "1(2(4,5),3(6,))",
-     "label": null,
-     "caption": "Filling level by level: the same six values, height 2."
-    },
-    {
-     "type": "p",
-     "html": "A tree filled this way is called <strong>complete</strong>: every level is full except perhaps the last, which is filled from the left. Complete trees have the smallest possible height, about log\u2082 n. You'll meet them again as heaps, which must be complete."
-    },
-    {
-     "type": "note",
-     "label": "The cost of finding the spot",
-     "html": "With linked nodes, the queue may visit every node before it finds the free spot, so this insert is O(n), even though it keeps the height at O(log n). Heaps (unit 25) store a complete tree in an array, where the next free spot is simply the next index: O(1) to find."
-    },
-    {
-     "type": "h",
-     "html": "Practice"
-    },
-    {
-     "type": "trace",
-     "id": "tvl-level-trace",
-     "kind": "tree",
-     "prompt": "<code>insertLevelOrder</code> is the method above. Insert 9, 4, 7, 2 and 8 in that order.",
-     "question": "Which drawing shows the tree?",
-     "files": [
-      [
-       "LevelTrace.java",
-       "public class LevelTrace {\n    public static void main(String[] args) {\n        TreeNode root = null;\n        for (int v : new int[] {9, 4, 7, 2, 8}) {\n            root = Inserts.insertLevelOrder(root, v);\n        }\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
-      ]
-     ],
-     "choices": [
-      "9(4(2,8),7)",
-      "9(4(2,),7(8,))",
-      "2(4(8,9),7)",
-      "9(4,7(2,8))"
-     ],
-     "answer": 0,
-     "result": {
-      "kind": "ok",
-      "command": "java LevelTrace",
-      "stdout": "9(4(2,8),7)"
-     },
-     "explain": "9 is the root; 4 and 7 fill the next level; 2 and 8 go into the first free slots of the level below, which are both under 4."
-    },
-    {
-     "type": "trace",
-     "id": "tvl-next-spot",
-     "kind": "tree",
-     "prompt": "The tree <code>1(2(4,5),3)</code> gets one more node, 6, with <code>insertLevelOrder</code>.",
-     "question": "Where does 6 go?",
-     "files": [
-      [
-       "NextSpot.java",
-       "public class NextSpot {\n    public static void main(String[] args) {\n        TreeNode root = new TreeNode(1);\n        root.setLeft(new TreeNode(2));\n        root.setRight(new TreeNode(3));\n        root.getLeft().setLeft(new TreeNode(4));\n        root.getLeft().setRight(new TreeNode(5));\n        root = Inserts.insertLevelOrder(root, 6);\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
-      ]
-     ],
-     "choices": [
-      "1(2(4(6,),5),3)",
-      "1(2(4,5),3(6,))",
-      "1(2(4,5),3(,6))",
-      "1(2(4,5(6,)),3)"
-     ],
-     "answer": 1,
-     "result": {
-      "kind": "ok",
-      "command": "java NextSpot",
-      "stdout": "1(2(4,5),3(6,))"
-     },
-     "explain": "Level by level: 1, then 2 and 3, then 4, 5. 2's slots are full, 3's left slot is the first free one."
-    },
-    {
-     "type": "quiz",
-     "id": "tvl-height",
-     "question": "About how tall must a binary tree with 1,000 nodes be, at the least?",
-     "choices": [
-      "About 10",
-      "About 500",
-      "About 999",
-      "About 100"
-     ],
-     "answer": 0,
-     "explain": "Each level doubles the room, so 1,000 nodes fit in about log\u2082 1000 \u2248 10 levels (height 9). A list of 1,000 has height 999."
-    },
-    {
-     "type": "h",
-     "html": "Write it yourself"
-    },
-    {
-     "type": "p",
-     "html": "Now write code with no blanks to fill in. Create each file in the editor, write the whole program, and press <strong>Run</strong>. Your code is compiled and run for real, and the task passes when the output and checks match."
-    },
-    {
-     "type": "write",
-     "id": "w-tvl-level",
-     "mode": "independent",
-     "title": "Fill a tree level by level",
-     "goal": "Write <code>Filler</code> with <code>public static TreeNode insertLevelOrder(TreeNode root, int value)</code>, which puts a new node in the shallowest, leftmost free child slot and returns the root (a new node if the tree was empty). Use a <code>Queue&lt;TreeNode&gt;</code> to visit nodes level by level. <code>main</code> inserts 1 to 7 and prints <code>TreeShow.shape</code>. <code>TreeNode</code> and <code>TreeShow</code> are already in the editor.",
-     "requirements": [],
-     "files": [
-      "TreeNode.java",
-      "TreeShow.java",
-      "Filler.java"
-     ],
-     "starter": [
-      [
-       "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
-      ],
-      [
-       "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
-      ]
-     ],
-     "tests": [
-      [
-       "CheckFiller.java",
-       "public class CheckFiller {\n    public static void main(String[] args) {\n        TreeNode root = null;\n        for (int v = 10; v <= 13; v++) {\n            root = Filler.insertLevelOrder(root, v);\n        }\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
-      ]
-     ],
-     "testsRun": "CheckFiller",
-     "hints": [],
-     "checks": [],
-     "starterResult": {
-      "kind": "compile",
-      "command": "javac CheckFiller.java TreeNode.java TreeShow.java",
-      "text": "CheckFiller.java:5: error: cannot find symbol\n            root = Filler.insertLevelOrder(root, v);\n                   ^\n  symbol:   variable Filler\n  location: class CheckFiller\n1 error"
-     },
-     "run": "Filler",
-     "output": "1(2(4,5),3(6,7))",
-     "testsOutput": "10(11(13,),12)",
-     "solution": [
-      [
-       "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
-      ],
-      [
-       "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
-      ],
-      [
-       "Filler.java",
-       "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class Filler {\n    public static TreeNode insertLevelOrder(TreeNode root, int value) {\n        TreeNode node = new TreeNode(value);\n        if (root == null) {\n            return node;\n        }\n        Queue<TreeNode> toVisit = new ArrayDeque<>();\n        toVisit.add(root);\n        while (!toVisit.isEmpty()) {\n            TreeNode current = toVisit.remove();\n            if (current.getLeft() == null) {\n                current.setLeft(node);\n                return root;\n            }\n            if (current.getRight() == null) {\n                current.setRight(node);\n                return root;\n            }\n            toVisit.add(current.getLeft());\n            toVisit.add(current.getRight());\n        }\n        return root;\n    }\n\n    public static void main(String[] args) {\n        TreeNode root = null;\n        for (int v = 1; v <= 7; v++) {\n            root = insertLevelOrder(root, v);\n        }\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
-      ]
-     ]
-    },
-    {
-     "type": "write",
-     "id": "w-tvl-capacity",
-     "mode": "independent",
-     "title": "How many fit?",
-     "goal": "Write <code>Fit</code> with two methods: <code>public static long maxNodes(int height)</code>, the most nodes a binary tree of that height (in edges) can hold, 2&lt;sup&gt;height+1&lt;/sup&gt; \u2212 1, computed with a loop; and <code>public static int minHeight(long n)</code>, the smallest height that can hold <code>n</code> nodes (n \u2265 1): start at height 0 and go up until <code>maxNodes</code> is at least <code>n</code>. <code>main</code> prints <code>maxNodes(3)</code>, <code>minHeight(1000)</code> and <code>minHeight(1)</code> on one line.",
-     "requirements": [],
-     "files": [
-      "Fit.java"
-     ],
-     "starter": [],
-     "tests": [
-      [
-       "CheckFit.java",
-       "public class CheckFit {\n    public static void main(String[] args) {\n        System.out.println(Fit.maxNodes(0) + \" \" + Fit.minHeight(15) + \" \" + Fit.minHeight(16) + \" \" + Fit.minHeight(1000000));\n    }\n}\n"
-      ]
-     ],
-     "testsRun": "CheckFit",
-     "hints": [],
-     "checks": [],
-     "run": "Fit",
-     "output": "15 9 0",
-     "testsOutput": "1 3 4 19",
-     "solution": [
-      [
-       "Fit.java",
-       "public class Fit {\n    public static long maxNodes(int height) {\n        long nodes = 1;\n        for (int level = 0; level <= height; level++) {\n            nodes *= 2;\n        }\n        return nodes - 1;\n    }\n\n    public static int minHeight(long n) {\n        int height = 0;\n        while (maxNodes(height) < n) {\n            height++;\n        }\n        return height;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(maxNodes(3) + \" \" + minHeight(1000) + \" \" + minHeight(1));\n    }\n}\n"
-      ]
-     ]
-    }
-   ],
-   "sources": [
-    {
-     "title": "3.2 Binary Search Trees",
-     "url": "https://algs4.cs.princeton.edu/32bst/",
-     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
-     "note": null
-    },
-    {
-     "title": "3.3 Balanced Search Trees",
-     "url": "https://algs4.cs.princeton.edu/33balanced/",
-     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
-     "note": null
-    },
-    {
-     "title": "Binary Tree Traversals",
-     "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/BinaryTreeTraversal.html",
-     "org": "Virginia Tech, OpenDSA",
-     "note": null
-    },
-    {
-     "title": "The Queue Interface",
-     "url": "https://docs.oracle.com/javase/tutorial/collections/interfaces/queue.html",
-     "org": "Oracle, The Java Tutorials",
-     "note": null
-    }
-   ]
-  },
-  "tvl-bst": {
-   "id": "tvl-bst",
-   "section": "trees-vs-lists",
-   "title": "Binary search trees",
-   "summary": "A binary search tree keeps every smaller value to the left and every larger one to the right, so a search goes down a single path. It's fast when the tree is balanced, and as slow as a list when it isn't.",
-   "goals": [
-    "State the binary search tree property",
-    "Insert into a binary search tree and draw the result",
-    "Search a binary search tree, and trace the path a search takes",
-    "Give the big O of search and insert for balanced and unbalanced trees"
-   ],
-   "cos225": "The final exam guide asks how to insert into a binary search tree, and to interpret the big O of trees. Insertion order and balance are the key to both.",
-   "blocks": [
-    {
-     "type": "h",
-     "html": "The ordering rule"
-    },
-    {
-     "type": "p",
-     "html": "A <strong>binary search tree</strong> (BST) is a binary tree where, at every node, all the values in the left subtree are smaller than the node's value and all the values in the right subtree are larger (this course sends equal values right). That rule lets you find a value the way you'd look up a word in a dictionary: compare, then discard half."
-    },
-    {
-     "type": "h",
-     "html": "Insert and search"
-    },
-    {
-     "type": "p",
-     "html": "Both start at the root and go down: left if the value is smaller, right if it's larger or equal. A search stops when it finds the value or falls off the tree; an insert keeps going until it falls off, and puts the new node in that empty spot. New nodes are always added as leaves."
-    },
-    {
-     "type": "code",
-     "files": [
-      [
-       "BST.java",
-       "public class BST {\n    // Insert value into the binary search tree rooted at node; returns the root.\n    public static TreeNode insert(TreeNode node, int value) {\n        if (node == null) {\n            return new TreeNode(value);\n        }\n        if (value < node.getData()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else {\n            node.setRight(insert(node.getRight(), value));\n        }\n        return node;\n    }\n\n    // Walk down from the root, going left or right at each node: O(height).\n    public static boolean contains(TreeNode node, int value) {\n        TreeNode current = node;\n        while (current != null) {\n            if (value == current.getData()) {\n                return true;\n            }\n            if (value < current.getData()) {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n        }\n        return false;\n    }\n\n    public static TreeNode build(int... values) {\n        TreeNode root = null;\n        for (int v : values) {\n            root = insert(root, v);\n        }\n        return root;\n    }\n}\n"
-      ]
-     ],
-     "result": {
-      "kind": "ok",
-      "stdout": ""
-     },
-     "showResult": false,
-     "collapsed": false,
-     "caption": null,
-     "after": null
-    },
-    {
-     "type": "code",
-     "files": [
-      [
-       "BSTDemo.java",
-       "public class BSTDemo {\n    public static void main(String[] args) {\n        TreeNode root = BST.build(8, 3, 10, 1, 6, 14, 4, 7, 13);\n        System.out.println(TreeShow.shape(root));\n        System.out.println(BST.contains(root, 7) + \" \" + BST.contains(root, 5));\n    }\n}\n"
-      ]
-     ],
-     "result": {
-      "kind": "ok",
-      "command": "java BSTDemo",
-      "stdout": "8(3(1,6(4,7)),10(,14(13,)))\ntrue false"
-     },
-     "showResult": true,
-     "collapsed": false,
-     "caption": null,
-     "after": null
-    },
-    {
-     "type": "diagram",
-     "kind": "tree",
-     "state": "8(3(1,6(4,7)),10(,14(13,)))",
-     "label": null,
-     "caption": "The example tree from unit 22 is a binary search tree: it's what you get inserting 8, 3, 10, 1, 6, 14, 4, 7, 13 in that order."
-    },
-    {
-     "type": "list",
-     "items": [
-      "<code>insert</code> is recursive: it returns the root of the subtree after inserting, so <code>node.setLeft(insert(node.getLeft(), value))</code> both finds the spot and links in the new leaf.",
-      "<code>contains</code> uses a loop: there's only ever one way down, so it doesn't need to explore both subtrees.",
-      "A search for 7 visits 8, 3, 6, 7. A search for 5 visits 8, 3, 6, 4 and then falls off 4's right side: not found."
-     ]
-    },
-    {
-     "type": "h",
-     "html": "Order of insertion decides the shape"
-    },
-    {
-     "type": "p",
-     "html": "The same values inserted in a different order give a different tree. Inserting them already sorted is the worst case: each new value is bigger than everything so far, so it always goes right, and the tree becomes a chain:"
-    },
-    {
-     "type": "code",
-     "files": [
-      [
-       "SortedOrder.java",
-       "public class SortedOrder {\n    public static void main(String[] args) {\n        TreeNode sorted = BST.build(1, 2, 3, 4, 5, 6, 7);\n        TreeNode mixed = BST.build(4, 2, 6, 1, 3, 5, 7);\n        System.out.println(TreeShow.shape(sorted));\n        System.out.println(TreeShow.shape(mixed));\n    }\n}\n"
-      ]
-     ],
-     "result": {
-      "kind": "ok",
-      "command": "java SortedOrder",
-      "stdout": "1(,2(,3(,4(,5(,6(,7))))))\n4(2(1,3),6(5,7))"
-     },
-     "showResult": true,
-     "collapsed": false,
-     "caption": null,
-     "after": null
-    },
-    {
-     "type": "diagram",
-     "kind": "tree",
-     "state": "1(,2(,3(,4(,5(,6(,7))))))",
-     "label": null,
-     "caption": "1 to 7 inserted in order: height 6, a list."
-    },
-    {
-     "type": "diagram",
-     "kind": "tree",
-     "state": "4(2(1,3),6(5,7))",
-     "label": null,
-     "caption": "The same values starting from the middle: height 2, perfectly balanced."
-    },
-    {
-     "type": "h",
-     "html": "Big O"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Search and insert follow one path from the root, so they're <strong>O(h)</strong>, where h is the height.",
-      "In a <strong>balanced</strong> BST, h is about log\u2082 n, so search and insert are <strong>O(log n)</strong>.",
-      "In the <strong>worst case</strong> (a chain), h is n \u2212 1, so they're <strong>O(n)</strong>, no better than a linked list.",
-      "Balanced search trees, such as the red-black trees in Princeton's *Algorithms* (section 3.3), rearrange themselves on insert to stay balanced, guaranteeing O(log n). Unit 24 looks at balancing at a high level."
-     ]
-    },
-    {
-     "type": "h",
-     "html": "Practice"
-    },
-    {
-     "type": "trace",
-     "id": "bst-trace",
-     "kind": "tree",
-     "prompt": "Insert 50, 30, 70, 40, 20, 60 and 35, in that order, into an empty BST.",
-     "question": "Which drawing shows the tree?",
-     "files": [
-      [
-       "BSTTrace.java",
-       "public class BSTTrace {\n    public static void main(String[] args) {\n        TreeNode root = BST.build(50, 30, 70, 40, 20, 60, 35);\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
-      ]
-     ],
-     "choices": [
-      "50(30(20,40(35,)),70(60,))",
-      "50(30(20,35(,40)),70(60,))",
-      "50(30(20,40(,35)),70(60,))",
-      "50(30(20,40),70(60,35))"
-     ],
-     "answer": 0,
-     "result": {
-      "kind": "ok",
-      "command": "java BSTTrace",
-      "stdout": "50(30(20,40(35,)),70(60,))"
-     },
-     "explain": "35 is less than 50 (go left), more than 30 (go right), less than 40 (go left): it becomes 40's left child."
-    },
-    {
-     "type": "answer",
-     "id": "bst-path",
-     "prompt": "In the example tree above (root 8), list the values a search for 7 visits, in order.",
-     "label": "Path",
-     "files": [],
-     "expected": "8 3 6 7",
-     "tokens": [
-      "8",
-      "3",
-      "6",
-      "7"
-     ],
-     "mistakes": [
-      {
-       "tokens": [
-        "8",
-        "10",
-        "14",
-        "13"
-       ],
-       "why": "7 is smaller than 8, so the search goes left, not right."
-      },
-      {
-       "tokens": [
-        "8",
-        "3",
-        "1"
-       ],
-       "why": "7 is bigger than 3, so the search goes right at 3."
-      }
-     ],
-     "result": null,
-     "explain": "7 &lt; 8, go left to 3; 7 &gt; 3, go right to 6; 7 &gt; 6, go right to 7: found."
-    },
-    {
-     "type": "blanks",
-     "id": "bst-blanks",
-     "title": "Recursive insert",
-     "prompt": "Fill in the blanks in <code>insert</code>.",
-     "files": [
-      [
-       "BST.java",
-       "public class BST {\n    // Insert value into the binary search tree rooted at node; returns the root.\n    public static TreeNode insert(TreeNode node, int value) {\n        if (node == null) {\n            return [[newnode]];\n        }\n        if ([[cmp]]) {\n            node.setLeft(insert([[leftchild]], value));\n        } else {\n            node.setRight(insert(node.getRight(), value));\n        }\n        return node;\n    }\n\n    // Walk down from the root, going left or right at each node: O(height).\n    public static boolean contains(TreeNode node, int value) {\n        TreeNode current = node;\n        while (current != null) {\n            if (value == current.getData()) {\n                return true;\n            }\n            if (value < current.getData()) {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n        }\n        return false;\n    }\n\n    public static TreeNode build(int... values) {\n        TreeNode root = null;\n        for (int v : values) {\n            root = insert(root, v);\n        }\n        return root;\n    }\n}\n"
-      ],
-      [
-       "BSTTester.java",
-       "public class BSTTester {\n    public static void main(String[] args) {\n        System.out.println(TreeShow.shape(BST.build(5, 2, 8, 6)));\n    }\n}\n"
-      ]
-     ],
-     "run": "BSTTester",
-     "blanks": {
-      "newnode": {
-       "accept": [
-        "new TreeNode(value)"
-       ],
-       "solution": "new TreeNode(value)",
-       "hint": "An empty spot is where the new leaf goes.",
-       "exact": false,
-       "wrong": [
-        {
-         "answer": "null",
-         "shown": "null",
-         "why": "Then nothing is ever added: every insert returns an empty tree for the empty spot.",
-         "result": {
-          "kind": "ok",
-          "command": "java BSTTester",
-          "stdout": "empty"
-         }
-        }
-       ],
-       "width": 19
-      },
-      "cmp": {
-       "accept": [
-        "value<node.getData()",
-        "node.getData()>value"
-       ],
-       "solution": "value < node.getData()",
-       "hint": "Smaller values go left.",
-       "exact": false,
-       "wrong": [
-        {
-         "answer": "value>node.getData()",
-         "shown": "value > node.getData()",
-         "why": "That puts larger values on the left: the tree is a mirror image and no longer a BST by this course's rule.",
-         "result": {
-          "kind": "ok",
-          "command": "java BSTTester",
-          "stdout": "5(8(,6),2)"
-         }
-        }
-       ],
-       "width": 22
-      },
-      "leftchild": {
-       "accept": [
-        "node.getLeft()"
-       ],
-       "solution": "node.getLeft()",
-       "hint": "Insert into the left subtree.",
-       "exact": false,
-       "wrong": [
-        {
-         "answer": "node",
-         "shown": "node",
-         "why": "That calls <code>insert</code> on the same node again and again, until Java runs out of stack.",
-         "result": {
-          "kind": "runtime",
-          "command": "java BSTTester",
-          "stdout": "",
-          "text": "Exception in thread \"main\" java.lang.StackOverflowError\n\tat BST.insert(BST.java:8)\n\tat BST.insert(BST.java:8)\n\tat BST.insert(BST.java:8)\n\tat BST.insert(BST.java:8)\n\tat BST.insert(BST.java:8)\n\tat BST.insert(BST.java:8)\n\tat BST.insert(BST.java:8)\n\tat BST.insert(BST.java:8)\n\tat BST.insert(BST.java:8)\n\tat BST.insert(BST.java:8)\n\tat BST.insert(BST.java:8)\n\t... (1013 more lines not shown)"
-         }
-        }
-       ],
-       "width": 14
-      }
-     },
-     "result": {
-      "kind": "ok",
-      "command": "java BSTTester",
-      "stdout": "5(2,8(6,))"
-     },
-     "explain": "Empty spot: make the leaf. Otherwise recurse into the side the value belongs on, and link the result back in."
-    },
-    {
-     "type": "quiz",
-     "id": "bst-bigo",
-     "question": "You insert the values 1 to 1,000 into an empty BST in increasing order, then search for 1,000. How many nodes does the search visit?",
-     "choices": [
-      "About 10",
-      "About 500",
-      "1,000",
-      "1"
-     ],
-     "answer": 2,
-     "explain": "Sorted insertion makes a chain of height 999, so the search walks every node: O(n). A balanced tree would need about 10."
-    },
-    {
-     "type": "h",
-     "html": "Write it yourself"
-    },
-    {
-     "type": "p",
-     "html": "Now write code with no blanks to fill in. Create each file in the editor, write the whole program, and press <strong>Run</strong>. Your code is compiled and run for real, and the task passes when the output and checks match."
-    },
-    {
-     "type": "write",
-     "id": "w-bst-minmax",
-     "mode": "independent",
-     "title": "Smallest and largest",
-     "goal": "Write <code>Extremes</code> with <code>public static int min(TreeNode root)</code> and <code>public static int max(TreeNode root)</code> for a non-empty BST, using loops: the smallest value is as far left as you can go, the largest as far right. <code>main</code> builds <code>BST.build(8, 3, 10, 1, 6, 14, 4, 7, 13)</code> and prints both. <code>TreeNode</code>, <code>TreeShow</code> and the lesson's <code>BST</code> (with <code>insert</code>, <code>contains</code> and <code>build</code>) are already in the editor.",
-     "requirements": [],
-     "files": [
-      "TreeNode.java",
-      "TreeShow.java",
-      "BST.java",
-      "Extremes.java"
-     ],
-     "starter": [
-      [
-       "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
-      ],
-      [
-       "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
-      ],
-      [
-       "BST.java",
-       "public class BST {\n    // Insert value into the binary search tree rooted at node; returns the root.\n    public static TreeNode insert(TreeNode node, int value) {\n        if (node == null) {\n            return new TreeNode(value);\n        }\n        if (value < node.getData()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else {\n            node.setRight(insert(node.getRight(), value));\n        }\n        return node;\n    }\n\n    // Walk down from the root, going left or right at each node: O(height).\n    public static boolean contains(TreeNode node, int value) {\n        TreeNode current = node;\n        while (current != null) {\n            if (value == current.getData()) {\n                return true;\n            }\n            if (value < current.getData()) {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n        }\n        return false;\n    }\n\n    public static TreeNode build(int... values) {\n        TreeNode root = null;\n        for (int v : values) {\n            root = insert(root, v);\n        }\n        return root;\n    }\n}\n"
-      ]
-     ],
-     "tests": [
-      [
-       "CheckExtremes.java",
-       "public class CheckExtremes {\n    public static void main(String[] args) {\n        System.out.println(Extremes.min(new TreeNode(5)) + \" \" + Extremes.max(BST.build(5, 9, 7)));\n    }\n}\n"
-      ]
-     ],
-     "testsRun": "CheckExtremes",
-     "hints": [],
-     "checks": [],
-     "starterResult": {
-      "kind": "compile",
-      "command": "javac BST.java CheckExtremes.java TreeNode.java TreeShow.java",
-      "text": "CheckExtremes.java:3: error: cannot find symbol\n        System.out.println(Extremes.min(new TreeNode(5)) + \" \" + Extremes.max(BST.build(5, 9, 7)));\n                           ^\n  symbol:   variable Extremes\n  location: class CheckExtremes\nCheckExtremes.java:3: error: cannot find symbol\n        System.out.println(Extremes.min(new TreeNode(5)) + \" \" + Extremes.max(BST.build(5, 9, 7)));\n                                                                 ^\n  symbol:   variable Extremes\n  location: class CheckExtremes\n2 errors"
-     },
-     "run": "Extremes",
-     "output": "1 14",
-     "testsOutput": "5 9",
-     "solution": [
-      [
-       "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
-      ],
-      [
-       "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
-      ],
-      [
-       "BST.java",
-       "public class BST {\n    // Insert value into the binary search tree rooted at node; returns the root.\n    public static TreeNode insert(TreeNode node, int value) {\n        if (node == null) {\n            return new TreeNode(value);\n        }\n        if (value < node.getData()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else {\n            node.setRight(insert(node.getRight(), value));\n        }\n        return node;\n    }\n\n    // Walk down from the root, going left or right at each node: O(height).\n    public static boolean contains(TreeNode node, int value) {\n        TreeNode current = node;\n        while (current != null) {\n            if (value == current.getData()) {\n                return true;\n            }\n            if (value < current.getData()) {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n        }\n        return false;\n    }\n\n    public static TreeNode build(int... values) {\n        TreeNode root = null;\n        for (int v : values) {\n            root = insert(root, v);\n        }\n        return root;\n    }\n}\n"
-      ],
-      [
-       "Extremes.java",
-       "public class Extremes {\n    public static int min(TreeNode root) {\n        TreeNode current = root;\n        while (current.getLeft() != null) {\n            current = current.getLeft();\n        }\n        return current.getData();\n    }\n\n    public static int max(TreeNode root) {\n        TreeNode current = root;\n        while (current.getRight() != null) {\n            current = current.getRight();\n        }\n        return current.getData();\n    }\n\n    public static void main(String[] args) {\n        TreeNode root = BST.build(8, 3, 10, 1, 6, 14, 4, 7, 13);\n        System.out.println(min(root) + \" \" + max(root));\n    }\n}\n"
-      ]
-     ]
-    },
-    {
-     "type": "write",
-     "id": "w-bst-count",
-     "mode": "independent",
-     "title": "Count the comparisons",
-     "goal": "Write <code>Steps</code> with <code>public static int comparisons(TreeNode root, int target)</code>: search the BST with a loop and return how many nodes the search visits (whether or not it finds the target). <code>main</code> prints it for target 13 in <code>BST.build(8, 3, 10, 1, 6, 14, 4, 7, 13)</code> and in <code>BST.build(1, 3, 4, 6, 7, 8, 10, 13, 14)</code> (the same values, sorted). <code>TreeNode</code>, <code>TreeShow</code> and the lesson's <code>BST</code> (with <code>insert</code>, <code>contains</code> and <code>build</code>) are already in the editor.",
-     "requirements": [],
-     "files": [
-      "TreeNode.java",
-      "TreeShow.java",
-      "BST.java",
-      "Steps.java"
-     ],
-     "starter": [
-      [
-       "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
-      ],
-      [
-       "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
-      ],
-      [
-       "BST.java",
-       "public class BST {\n    // Insert value into the binary search tree rooted at node; returns the root.\n    public static TreeNode insert(TreeNode node, int value) {\n        if (node == null) {\n            return new TreeNode(value);\n        }\n        if (value < node.getData()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else {\n            node.setRight(insert(node.getRight(), value));\n        }\n        return node;\n    }\n\n    // Walk down from the root, going left or right at each node: O(height).\n    public static boolean contains(TreeNode node, int value) {\n        TreeNode current = node;\n        while (current != null) {\n            if (value == current.getData()) {\n                return true;\n            }\n            if (value < current.getData()) {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n        }\n        return false;\n    }\n\n    public static TreeNode build(int... values) {\n        TreeNode root = null;\n        for (int v : values) {\n            root = insert(root, v);\n        }\n        return root;\n    }\n}\n"
-      ]
-     ],
-     "tests": [
-      [
-       "CheckSteps.java",
-       "public class CheckSteps {\n    public static void main(String[] args) {\n        System.out.println(Steps.comparisons(null, 1) + \" \" + Steps.comparisons(BST.build(5, 2), 3));\n    }\n}\n"
-      ]
-     ],
-     "testsRun": "CheckSteps",
-     "hints": [],
-     "checks": [],
-     "starterResult": {
-      "kind": "compile",
-      "command": "javac BST.java CheckSteps.java TreeNode.java TreeShow.java",
-      "text": "CheckSteps.java:3: error: cannot find symbol\n        System.out.println(Steps.comparisons(null, 1) + \" \" + Steps.comparisons(BST.build(5, 2), 3));\n                           ^\n  symbol:   variable Steps\n  location: class CheckSteps\nCheckSteps.java:3: error: cannot find symbol\n        System.out.println(Steps.comparisons(null, 1) + \" \" + Steps.comparisons(BST.build(5, 2), 3));\n                                                              ^\n  symbol:   variable Steps\n  location: class CheckSteps\n2 errors"
-     },
-     "run": "Steps",
-     "output": "4\n8",
-     "testsOutput": "0 2",
-     "solution": [
-      [
-       "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
-      ],
-      [
-       "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
-      ],
-      [
-       "BST.java",
-       "public class BST {\n    // Insert value into the binary search tree rooted at node; returns the root.\n    public static TreeNode insert(TreeNode node, int value) {\n        if (node == null) {\n            return new TreeNode(value);\n        }\n        if (value < node.getData()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else {\n            node.setRight(insert(node.getRight(), value));\n        }\n        return node;\n    }\n\n    // Walk down from the root, going left or right at each node: O(height).\n    public static boolean contains(TreeNode node, int value) {\n        TreeNode current = node;\n        while (current != null) {\n            if (value == current.getData()) {\n                return true;\n            }\n            if (value < current.getData()) {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n        }\n        return false;\n    }\n\n    public static TreeNode build(int... values) {\n        TreeNode root = null;\n        for (int v : values) {\n            root = insert(root, v);\n        }\n        return root;\n    }\n}\n"
-      ],
-      [
-       "Steps.java",
-       "public class Steps {\n    public static int comparisons(TreeNode root, int target) {\n        int visited = 0;\n        TreeNode current = root;\n        while (current != null) {\n            visited++;\n            if (target == current.getData()) {\n                return visited;\n            }\n            if (target < current.getData()) {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n        }\n        return visited;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(comparisons(BST.build(8, 3, 10, 1, 6, 14, 4, 7, 13), 13));\n        System.out.println(comparisons(BST.build(1, 3, 4, 6, 7, 8, 10, 13, 14), 13));\n    }\n}\n"
-      ]
-     ]
-    }
-   ],
-   "sources": [
-    {
-     "title": "3.2 Binary Search Trees",
-     "url": "https://algs4.cs.princeton.edu/32bst/",
-     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
-     "note": null
-    },
-    {
-     "title": "3.3 Balanced Search Trees",
-     "url": "https://algs4.cs.princeton.edu/33balanced/",
-     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
-     "note": null
-    },
-    {
-     "title": "Binary Tree Traversals",
-     "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/BinaryTreeTraversal.html",
-     "org": "Virginia Tech, OpenDSA",
-     "note": null
-    },
-    {
-     "title": "1.4 Analysis of Algorithms",
-     "url": "https://algs4.cs.princeton.edu/14analysis/",
-     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
-     "note": null
-    }
-   ]
-  },
-  "ws-trees-vs-lists": {
-   "id": "ws-trees-vs-lists",
-   "section": "trees-vs-lists",
-   "title": "Workshop: search trees",
-   "summary": "Wrap a binary search tree in a class, measure how insertion order changes its height, and build balanced trees on purpose.",
-   "goals": [
-    "Keep a tree's root private inside a class, with public methods that hide the recursion",
-    "Explain how insertion order decides a BST's height, and so its big O",
-    "Build a balanced tree directly from sorted data"
-   ],
-   "cos225": null,
-   "blocks": [
-    {
-     "type": "h",
-     "html": "How this workshop works"
-    },
-    {
-     "type": "p",
-     "html": "Two guided tasks build a program one step at a time; a step is done when your output matches, and your code carries over to the next step. Then two independent tasks give you only the goal, the expected output and a test file. Create every file yourself with <strong>New file</strong>."
-    },
-    {
-     "type": "h",
-     "html": "Guided 1: A BST class"
-    },
-    {
-     "type": "write",
-     "id": "ws-u23-intbst",
-     "mode": "guided",
-     "title": "A BST class",
-     "goal": "Put the tree inside a class, as <code>SimpleLinkedList</code> did for nodes. Public methods take only values; private helpers do the recursion on nodes.",
-     "requirements": [],
-     "files": [
-      "TreeNode.java",
-      "IntBST.java",
-      "BSTTester.java"
-     ],
-     "starter": [],
-     "tests": [],
-     "testsRun": null,
-     "hints": [],
-     "checks": [],
-     "steps": [
-      {
-       "title": "Insert and size",
-       "text": "Create <code>TreeNode</code>. Write <code>IntBST</code> with a private <code>root</code> and <code>count</code>. The public <code>insert(int)</code> calls a private recursive <code>insert(TreeNode, int)</code> and stores the returned root.",
-       "hint": "Two methods can share a name if their parameters differ: that's overloading.",
-       "files": [
-        "TreeNode.java",
-        "IntBST.java",
-        "BSTTester.java"
-       ],
-       "run": "BSTTester",
-       "output": "5",
-       "checks": [],
-       "solution": [
-        [
-         "TreeNode.java",
-         "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
-        ],
-        [
-         "IntBST.java",
-         "public class IntBST {\n    private TreeNode root;\n    private int count;\n\n    public void insert(int value) {\n        root = insert(root, value);\n        count++;\n    }\n\n    private TreeNode insert(TreeNode node, int value) {\n        if (node == null) {\n            return new TreeNode(value);\n        }\n        if (value < node.getData()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else {\n            node.setRight(insert(node.getRight(), value));\n        }\n        return node;\n    }\n\n    public int size() {\n        return count;\n    }\n}\n"
-        ],
-        [
-         "BSTTester.java",
-         "public class BSTTester {\n    public static void main(String[] args) {\n        IntBST tree = new IntBST();\n        for (int v : new int[] {40, 20, 60, 10, 30}) {\n            tree.insert(v);\n        }\n        System.out.println(tree.size());\n    }\n}\n"
-        ]
-       ]
-      },
-      {
-       "title": "Contains",
-       "text": "Add <code>contains(int)</code>, walking down from <code>root</code> with a loop.",
-       "hint": null,
-       "files": [
-        "TreeNode.java",
-        "IntBST.java",
-        "BSTTester.java"
-       ],
-       "run": "BSTTester",
-       "output": "5 true false",
-       "checks": [],
-       "solution": [
-        [
-         "TreeNode.java",
-         "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
-        ],
-        [
-         "IntBST.java",
-         "public class IntBST {\n    private TreeNode root;\n    private int count;\n\n    public void insert(int value) {\n        root = insert(root, value);\n        count++;\n    }\n\n    private TreeNode insert(TreeNode node, int value) {\n        if (node == null) {\n            return new TreeNode(value);\n        }\n        if (value < node.getData()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else {\n            node.setRight(insert(node.getRight(), value));\n        }\n        return node;\n    }\n\n    public boolean contains(int value) {\n        TreeNode current = root;\n        while (current != null) {\n            if (value == current.getData()) {\n                return true;\n            }\n            current = value < current.getData() ? current.getLeft() : current.getRight();\n        }\n        return false;\n    }\n\n    public int size() {\n        return count;\n    }\n}\n"
-        ],
-        [
-         "BSTTester.java",
-         "public class BSTTester {\n    public static void main(String[] args) {\n        IntBST tree = new IntBST();\n        for (int v : new int[] {40, 20, 60, 10, 30}) {\n            tree.insert(v);\n        }\n        System.out.println(tree.size() + \" \" + tree.contains(30) + \" \" + tree.contains(35));\n    }\n}\n"
-        ]
-       ]
-      },
-      {
-       "title": "Height, and insertion order",
-       "text": "Add <code>height()</code> (with a private recursive helper). Insert 1 to 15 in order into one tree, and the same numbers middle-first into another, and compare their heights.",
-       "hint": "Height 14 means a search can visit all 15 nodes; height 3 means at most 4.",
-       "files": [
-        "TreeNode.java",
-        "IntBST.java",
-        "BSTTester.java"
-       ],
-       "run": "BSTTester",
-       "output": "sorted order: size 15, height 14\nmiddle first: size 15, height 3",
-       "checks": [],
-       "solution": [
-        [
-         "TreeNode.java",
-         "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
-        ],
-        [
-         "IntBST.java",
-         "public class IntBST {\n    private TreeNode root;\n    private int count;\n\n    public void insert(int value) {\n        root = insert(root, value);\n        count++;\n    }\n\n    private TreeNode insert(TreeNode node, int value) {\n        if (node == null) {\n            return new TreeNode(value);\n        }\n        if (value < node.getData()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else {\n            node.setRight(insert(node.getRight(), value));\n        }\n        return node;\n    }\n\n    public boolean contains(int value) {\n        TreeNode current = root;\n        while (current != null) {\n            if (value == current.getData()) {\n                return true;\n            }\n            current = value < current.getData() ? current.getLeft() : current.getRight();\n        }\n        return false;\n    }\n\n    public int size() {\n        return count;\n    }\n\n    public int height() {\n        return height(root);\n    }\n\n    private int height(TreeNode node) {\n        if (node == null) {\n            return -1;\n        }\n        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));\n    }\n}\n"
-        ],
-        [
-         "BSTTester.java",
-         "public class BSTTester {\n    public static void main(String[] args) {\n        IntBST sorted = new IntBST();\n        IntBST mixed = new IntBST();\n        int[] order = {8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15};\n        for (int i = 0; i < order.length; i++) {\n            sorted.insert(i + 1);\n            mixed.insert(order[i]);\n        }\n        System.out.println(\"sorted order: size \" + sorted.size() + \", height \" + sorted.height());\n        System.out.println(\"middle first: size \" + mixed.size() + \", height \" + mixed.height());\n    }\n}\n"
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "type": "h",
-     "html": "Guided 2: Build a balanced tree from sorted data"
-    },
-    {
-     "type": "write",
-     "id": "ws-u23-balance",
-     "mode": "guided",
-     "title": "Build a balanced tree from sorted data",
-     "goal": "If you already have the values sorted, you can build a perfectly balanced BST: the middle value is the root, the left half builds the left subtree, the right half the right.",
-     "requirements": [],
-     "files": [
-      "TreeNode.java",
-      "TreeShow.java",
-      "Balanced.java"
-     ],
-     "starter": [],
-     "tests": [],
-     "testsRun": null,
-     "hints": [],
-     "checks": [],
-     "steps": [
-      {
-       "title": "The middle is the root",
-       "text": "In <code>Balanced</code>, write <code>build(int[] sorted, int low, int high)</code>, which returns the root of a tree holding <code>sorted[low..high]</code>: if <code>low &gt; high</code>, return <code>null</code>; otherwise make a node of the middle value and build its two subtrees recursively from the halves.",
-       "hint": null,
-       "files": [
-        "TreeNode.java",
-        "TreeShow.java",
-        "Balanced.java"
-       ],
-       "run": "Balanced",
-       "output": "4(2(1,3),6(5,7))",
-       "checks": [],
-       "solution": [
-        [
-         "TreeNode.java",
-         "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
-        ],
-        [
-         "TreeShow.java",
-         "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
-        ],
-        [
-         "Balanced.java",
-         "public class Balanced {\n    public static TreeNode build(int[] sorted, int low, int high) {\n        if (low > high) {\n            return null;\n        }\n        int mid = (low + high) / 2;\n        TreeNode node = new TreeNode(sorted[mid]);\n        node.setLeft(build(sorted, low, mid - 1));\n        node.setRight(build(sorted, mid + 1, high));\n        return node;\n    }\n\n    public static void main(String[] args) {\n        int[] values = {1, 2, 3, 4, 5, 6, 7};\n        System.out.println(TreeShow.shape(build(values, 0, values.length - 1)));\n    }\n}\n"
-        ]
-       ]
-      },
-      {
-       "title": "Any size",
-       "text": "Try 10 values. With an even count, <code>(low + high) / 2</code> picks the left of the two middles, and the tree is still balanced: subtree heights never differ by more than 1.",
-       "hint": null,
-       "files": [
-        "TreeNode.java",
-        "TreeShow.java",
-        "Balanced.java"
-       ],
-       "run": "Balanced",
-       "output": "5(2(1,3(,4)),8(6(,7),9(,10)))",
-       "checks": [],
-       "solution": [
-        [
-         "TreeNode.java",
-         "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
-        ],
-        [
-         "TreeShow.java",
-         "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
-        ],
-        [
-         "Balanced.java",
-         "public class Balanced {\n    public static TreeNode build(int[] sorted, int low, int high) {\n        if (low > high) {\n            return null;\n        }\n        int mid = (low + high) / 2;\n        TreeNode node = new TreeNode(sorted[mid]);\n        node.setLeft(build(sorted, low, mid - 1));\n        node.setRight(build(sorted, mid + 1, high));\n        return node;\n    }\n\n    public static void main(String[] args) {\n        int[] values = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};\n        System.out.println(TreeShow.shape(build(values, 0, values.length - 1)));\n    }\n}\n"
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "type": "h",
-     "html": "Independent 1: Is it a BST?"
-    },
-    {
-     "type": "write",
-     "id": "ws-u23-isbst",
-     "mode": "independent",
-     "title": "Is it a BST?",
-     "goal": "Checking each node against its own children isn't enough: every value in a left subtree must be smaller than the node, however deep. Write <code>Check</code> with <code>public static boolean isBST(TreeNode node, long low, long high)</code>: <code>null</code> is fine; otherwise the node's value must satisfy <code>low &lt;= value &lt; high</code>, and its left subtree must fit in <code>[low, value)</code> and its right in <code>[value, high)</code>. <code>main</code> prints <code>isBST(root, Long.MIN_VALUE, Long.MAX_VALUE)</code> for <code>BST.build(8, 3, 10, 1, 6)</code>, then for that tree after changing its root's left child to a node holding 9 (by <code>setLeft(new TreeNode(9))</code>). <code>TreeNode</code>, <code>TreeShow</code> and <code>BST</code> are already in the editor.",
-     "requirements": [],
-     "files": [
-      "TreeNode.java",
-      "TreeShow.java",
-      "BST.java",
-      "Check.java"
-     ],
-     "starter": [
-      [
-       "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
-      ],
-      [
-       "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
-      ],
-      [
-       "BST.java",
-       "public class BST {\n    // Insert value into the binary search tree rooted at node; returns the root.\n    public static TreeNode insert(TreeNode node, int value) {\n        if (node == null) {\n            return new TreeNode(value);\n        }\n        if (value < node.getData()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else {\n            node.setRight(insert(node.getRight(), value));\n        }\n        return node;\n    }\n\n    // Walk down from the root, going left or right at each node: O(height).\n    public static boolean contains(TreeNode node, int value) {\n        TreeNode current = node;\n        while (current != null) {\n            if (value == current.getData()) {\n                return true;\n            }\n            if (value < current.getData()) {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n        }\n        return false;\n    }\n\n    public static TreeNode build(int... values) {\n        TreeNode root = null;\n        for (int v : values) {\n            root = insert(root, v);\n        }\n        return root;\n    }\n}\n"
-      ]
-     ],
-     "tests": [
-      [
-       "CheckCheck.java",
-       "public class CheckCheck {\n    public static void main(String[] args) {\n        TreeNode root = BST.build(8, 3, 10);\n        root.getLeft().setRight(new TreeNode(12));\n        System.out.println(Check.isBST(root, Long.MIN_VALUE, Long.MAX_VALUE) + \" \" + Check.isBST(null, 0, 1));\n    }\n}\n"
-      ]
-     ],
-     "testsRun": "CheckCheck",
-     "hints": [
-      "In the test, 12 is a valid right child of 3, but it's in 8's left subtree, so it must be less than 8."
-     ],
-     "checks": [],
-     "starterResult": {
-      "kind": "compile",
-      "command": "javac BST.java CheckCheck.java TreeNode.java TreeShow.java",
-      "text": "CheckCheck.java:5: error: cannot find symbol\n        System.out.println(Check.isBST(root, Long.MIN_VALUE, Long.MAX_VALUE) + \" \" + Check.isBST(null, 0, 1));\n                           ^\n  symbol:   variable Check\n  location: class CheckCheck\nCheckCheck.java:5: error: cannot find symbol\n        System.out.println(Check.isBST(root, Long.MIN_VALUE, Long.MAX_VALUE) + \" \" + Check.isBST(null, 0, 1));\n                                                                                     ^\n  symbol:   variable Check\n  location: class CheckCheck\n2 errors"
-     },
-     "run": "Check",
-     "output": "true\nfalse",
-     "testsOutput": "false true",
-     "solution": [
-      [
-       "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
-      ],
-      [
-       "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
-      ],
-      [
-       "BST.java",
-       "public class BST {\n    // Insert value into the binary search tree rooted at node; returns the root.\n    public static TreeNode insert(TreeNode node, int value) {\n        if (node == null) {\n            return new TreeNode(value);\n        }\n        if (value < node.getData()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else {\n            node.setRight(insert(node.getRight(), value));\n        }\n        return node;\n    }\n\n    // Walk down from the root, going left or right at each node: O(height).\n    public static boolean contains(TreeNode node, int value) {\n        TreeNode current = node;\n        while (current != null) {\n            if (value == current.getData()) {\n                return true;\n            }\n            if (value < current.getData()) {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n        }\n        return false;\n    }\n\n    public static TreeNode build(int... values) {\n        TreeNode root = null;\n        for (int v : values) {\n            root = insert(root, v);\n        }\n        return root;\n    }\n}\n"
-      ],
-      [
-       "Check.java",
-       "public class Check {\n    public static boolean isBST(TreeNode node, long low, long high) {\n        if (node == null) {\n            return true;\n        }\n        int value = node.getData();\n        if (value < low || value >= high) {\n            return false;\n        }\n        return isBST(node.getLeft(), low, value) && isBST(node.getRight(), value, high);\n    }\n\n    public static void main(String[] args) {\n        TreeNode root = BST.build(8, 3, 10, 1, 6);\n        System.out.println(isBST(root, Long.MIN_VALUE, Long.MAX_VALUE));\n        root.setLeft(new TreeNode(9));\n        System.out.println(isBST(root, Long.MIN_VALUE, Long.MAX_VALUE));\n    }\n}\n"
-      ]
-     ]
-    },
-    {
-     "type": "h",
-     "html": "Independent 2: Count values in a range"
-    },
-    {
-     "type": "write",
-     "id": "ws-u23-range",
-     "mode": "independent",
-     "title": "Count values in a range",
-     "goal": "Write <code>Range</code> with a recursive <code>public static int countBetween(TreeNode node, int low, int high)</code>: how many values in the BST are between <code>low</code> and <code>high</code> inclusive. Use the BST rule to skip subtrees: if the node's value is below <code>low</code>, only the right subtree can have matches; if above <code>high</code>, only the left. <code>main</code> prints it for <code>BST.build(8, 3, 10, 1, 6, 14, 4, 7, 13)</code> with ranges 4\u201310 and 15\u201320. <code>TreeNode</code>, <code>TreeShow</code> and <code>BST</code> are already in the editor.",
-     "requirements": [],
-     "files": [
-      "TreeNode.java",
-      "TreeShow.java",
-      "BST.java",
-      "Range.java"
-     ],
-     "starter": [
-      [
-       "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
-      ],
-      [
-       "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
-      ],
-      [
-       "BST.java",
-       "public class BST {\n    // Insert value into the binary search tree rooted at node; returns the root.\n    public static TreeNode insert(TreeNode node, int value) {\n        if (node == null) {\n            return new TreeNode(value);\n        }\n        if (value < node.getData()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else {\n            node.setRight(insert(node.getRight(), value));\n        }\n        return node;\n    }\n\n    // Walk down from the root, going left or right at each node: O(height).\n    public static boolean contains(TreeNode node, int value) {\n        TreeNode current = node;\n        while (current != null) {\n            if (value == current.getData()) {\n                return true;\n            }\n            if (value < current.getData()) {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n        }\n        return false;\n    }\n\n    public static TreeNode build(int... values) {\n        TreeNode root = null;\n        for (int v : values) {\n            root = insert(root, v);\n        }\n        return root;\n    }\n}\n"
-      ]
-     ],
-     "tests": [
-      [
-       "CheckRange.java",
-       "public class CheckRange {\n    public static void main(String[] args) {\n        System.out.println(Range.countBetween(BST.build(5, 5, 5), 5, 5));\n    }\n}\n"
-      ]
-     ],
-     "testsRun": "CheckRange",
-     "hints": [],
-     "checks": [],
-     "starterResult": {
-      "kind": "compile",
-      "command": "javac BST.java CheckRange.java TreeNode.java TreeShow.java",
-      "text": "CheckRange.java:3: error: cannot find symbol\n        System.out.println(Range.countBetween(BST.build(5, 5, 5), 5, 5));\n                           ^\n  symbol:   variable Range\n  location: class CheckRange\n1 error"
-     },
-     "run": "Range",
-     "output": "5\n0",
-     "testsOutput": "3",
-     "solution": [
-      [
-       "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
-      ],
-      [
-       "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
-      ],
-      [
-       "BST.java",
-       "public class BST {\n    // Insert value into the binary search tree rooted at node; returns the root.\n    public static TreeNode insert(TreeNode node, int value) {\n        if (node == null) {\n            return new TreeNode(value);\n        }\n        if (value < node.getData()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else {\n            node.setRight(insert(node.getRight(), value));\n        }\n        return node;\n    }\n\n    // Walk down from the root, going left or right at each node: O(height).\n    public static boolean contains(TreeNode node, int value) {\n        TreeNode current = node;\n        while (current != null) {\n            if (value == current.getData()) {\n                return true;\n            }\n            if (value < current.getData()) {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n        }\n        return false;\n    }\n\n    public static TreeNode build(int... values) {\n        TreeNode root = null;\n        for (int v : values) {\n            root = insert(root, v);\n        }\n        return root;\n    }\n}\n"
-      ],
-      [
-       "Range.java",
-       "public class Range {\n    public static int countBetween(TreeNode node, int low, int high) {\n        if (node == null) {\n            return 0;\n        }\n        int value = node.getData();\n        if (value < low) {\n            return countBetween(node.getRight(), low, high);\n        }\n        if (value > high) {\n            return countBetween(node.getLeft(), low, high);\n        }\n        return 1 + countBetween(node.getLeft(), low, high) + countBetween(node.getRight(), low, high);\n    }\n\n    public static void main(String[] args) {\n        TreeNode root = BST.build(8, 3, 10, 1, 6, 14, 4, 7, 13);\n        System.out.println(countBetween(root, 4, 10));\n        System.out.println(countBetween(root, 15, 20));\n    }\n}\n"
-      ]
-     ]
-    }
-   ],
-   "sources": [
-    {
-     "title": "3.2 Binary Search Trees",
-     "url": "https://algs4.cs.princeton.edu/32bst/",
-     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
-     "note": null
-    },
-    {
-     "title": "3.3 Balanced Search Trees",
-     "url": "https://algs4.cs.princeton.edu/33balanced/",
-     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
-     "note": null
-    },
-    {
-     "title": "Binary Tree Traversals",
-     "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/BinaryTreeTraversal.html",
-     "org": "Virginia Tech, OpenDSA",
-     "note": null
-    }
-   ]
-  },
-  "tops-traversals": {
-   "id": "tops-traversals",
-   "section": "tree-ops",
    "title": "Preorder, inorder and postorder",
    "summary": "A traversal visits every node of a tree once. The three classic orders differ only in when a node is visited compared with its two subtrees.",
    "goals": [
@@ -32424,44 +32837,35 @@ window.COURSE = {
     "Do a level-order traversal with a queue",
     "Explain why inorder gives a binary search tree's values in sorted order"
    ],
-   "cos225": "The final exam guide says it will \"heavily challenge you on tree traversals\": preorder, inorder and postorder, answered as a list of numbers. This lesson has plenty of practice in exactly that form.",
+   "cos225": "Your Trees intro slides give the three traversals as recursive print methods and run them on this same tree. The final exam guide says it will \"heavily challenge you on tree traversals\": preorder, inorder and postorder \"as we did in class\", answered as a list of numbers. This lesson has plenty of practice in exactly that form.",
    "blocks": [
+    {
+     "type": "h",
+     "html": "Why recursion"
+    },
+    {
+     "type": "p",
+     "html": "A <strong>traversal</strong> is a specific pattern of access that visits every node of a tree. A <code>for</code> loop was enough for a linked list, because a list is linear: there's only ever one next node. A tree branches. You don't know how long each subtree is or where the branches are, so a traversal is written with <strong>recursion</strong>: deal with one node, and let the same method deal with each of its subtrees."
+    },
     {
      "type": "h",
      "html": "Three orders, one pattern"
     },
     {
      "type": "p",
-     "html": "Every recursive traversal does three things at each node: visit the node itself, traverse its left subtree, traverse its right subtree. Left always comes before right. The only question is where the visit goes:"
+     "html": "Every traversal does three things at each node: visit the node itself, traverse its left subtree, traverse its right subtree. Left always comes before right. The only question is where the visit goes:"
     },
     {
      "type": "list",
      "items": [
-      "<strong>Preorder</strong>: node, left, right. The node comes *pre*, before its subtrees.",
-      "<strong>Inorder</strong>: left, node, right. The node comes *in* between them.",
-      "<strong>Postorder</strong>: left, right, node. The node comes *post*, after them."
+      "<strong>Inorder</strong>: left, <strong>node</strong>, right. The node comes *in* between its subtrees.",
+      "<strong>Preorder</strong>: <strong>node</strong>, left, right. The node comes *pre*, before them.",
+      "<strong>Postorder</strong>: left, right, <strong>node</strong>. The node comes *post*, after them."
      ]
     },
     {
-     "type": "code",
-     "files": [
-      [
-       "Traversals.java",
-       "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class Traversals {\n    // Node, then left subtree, then right subtree.\n    public static String preorder(TreeNode node) {\n        if (node == null) {\n            return \"\";\n        }\n        return node.getData() + \" \" + preorder(node.getLeft()) + preorder(node.getRight());\n    }\n\n    // Left subtree, then node, then right subtree.\n    public static String inorder(TreeNode node) {\n        if (node == null) {\n            return \"\";\n        }\n        return inorder(node.getLeft()) + node.getData() + \" \" + inorder(node.getRight());\n    }\n\n    // Left subtree, then right subtree, then node.\n    public static String postorder(TreeNode node) {\n        if (node == null) {\n            return \"\";\n        }\n        return postorder(node.getLeft()) + postorder(node.getRight()) + node.getData() + \" \";\n    }\n\n    // Level by level, left to right, using a queue.\n    public static String levelOrder(TreeNode root) {\n        String result = \"\";\n        Queue<TreeNode> toVisit = new ArrayDeque<>();\n        if (root != null) {\n            toVisit.add(root);\n        }\n        while (!toVisit.isEmpty()) {\n            TreeNode node = toVisit.remove();\n            result += node.getData() + \" \";\n            if (node.getLeft() != null) {\n                toVisit.add(node.getLeft());\n            }\n            if (node.getRight() != null) {\n                toVisit.add(node.getRight());\n            }\n        }\n        return result;\n    }\n}\n"
-      ]
-     ],
-     "result": {
-      "kind": "ok",
-      "stdout": ""
-     },
-     "showResult": false,
-     "collapsed": false,
-     "caption": null,
-     "after": null
-    },
-    {
      "type": "p",
-     "html": "Here they are on the example tree from unit 22, with level order last:"
+     "html": "In code, the three methods are the same four lines in a different order. Here they are on the example tree:"
     },
     {
      "type": "diagram",
@@ -32474,8 +32878,59 @@ window.COURSE = {
      "type": "code",
      "files": [
       [
+       "PrintTraversals.java",
+       "public class PrintTraversals {\n    public static void inorderPrint(TreeNode<Integer> node) {\n        if (node == null) {\n            return;                                   // empty tree: no work to do\n        }\n        inorderPrint(node.getLeft());                 // the whole left subtree\n        System.out.print(node.getElement() + \" \");    // then the node itself\n        inorderPrint(node.getRight());                // then the whole right subtree\n    }\n\n    public static void preorderPrint(TreeNode<Integer> node) {\n        if (node == null) {\n            return;\n        }\n        System.out.print(node.getElement() + \" \");\n        preorderPrint(node.getLeft());\n        preorderPrint(node.getRight());\n    }\n\n    public static void postorderPrint(TreeNode<Integer> node) {\n        if (node == null) {\n            return;\n        }\n        postorderPrint(node.getLeft());\n        postorderPrint(node.getRight());\n        System.out.print(node.getElement() + \" \");\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = Sample.build();\n        inorderPrint(root);\n        System.out.println();\n        preorderPrint(root);\n        System.out.println();\n        postorderPrint(root);\n        System.out.println();\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java PrintTraversals",
+      "stdout": "1 3 4 6 7 8 10 13 14 \n8 3 1 6 4 7 10 14 13 \n1 4 7 6 3 13 14 10 8 "
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "p",
+     "html": "Notice the patterns:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "<strong>Inorder</strong> printed the values in sorted order. That happens whenever the tree is a binary search tree (unit 23), and it's a quick way to check whether a tree is one.",
+      "<strong>Preorder</strong> always starts with the root.",
+      "<strong>Postorder</strong> always ends with the root, and every node comes after all of its descendants."
+     ]
+    },
+    {
+     "type": "p",
+     "html": "The practice below needs traversals as text it can check, so the site also has a <code>Traversals</code> class whose methods return the list as a <code>String</code> instead of printing it. It adds a fourth order, <strong>level order</strong>, which isn't recursive:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Traversals.java",
+       "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class Traversals {\n    // Node, then left subtree, then right subtree.\n    public static String preorder(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"\";\n        }\n        return node.getElement() + \" \" + preorder(node.getLeft()) + preorder(node.getRight());\n    }\n\n    // Left subtree, then node, then right subtree.\n    public static String inorder(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"\";\n        }\n        return inorder(node.getLeft()) + node.getElement() + \" \" + inorder(node.getRight());\n    }\n\n    // Left subtree, then right subtree, then node.\n    public static String postorder(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"\";\n        }\n        return postorder(node.getLeft()) + postorder(node.getRight()) + node.getElement() + \" \";\n    }\n\n    // Level by level, left to right, using a queue.\n    public static String levelOrder(TreeNode<Integer> root) {\n        String result = \"\";\n        Queue<TreeNode<Integer>> toVisit = new ArrayDeque<>();\n        if (root != null) {\n            toVisit.add(root);\n        }\n        while (!toVisit.isEmpty()) {\n            TreeNode<Integer> node = toVisit.remove();\n            result += node.getElement() + \" \";\n            if (node.getLeft() != null) {\n                toVisit.add(node.getLeft());\n            }\n            if (node.getRight() != null) {\n                toVisit.add(node.getRight());\n            }\n        }\n        return result;\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "stdout": ""
+     },
+     "showResult": false,
+     "collapsed": true,
+     "caption": "Show Traversals.java",
+     "after": null
+    },
+    {
+     "type": "code",
+     "files": [
+      [
        "AllOrders.java",
-       "public class AllOrders {\n    public static void main(String[] args) {\n        TreeNode root = Sample.build();\n        System.out.println(TreeShow.shape(root));\n        System.out.println(Traversals.preorder(root).trim());\n        System.out.println(Traversals.inorder(root).trim());\n        System.out.println(Traversals.postorder(root).trim());\n        System.out.println(Traversals.levelOrder(root).trim());\n    }\n}\n"
+       "public class AllOrders {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = Sample.build();\n        System.out.println(TreeShow.shape(root));\n        System.out.println(Traversals.preorder(root).trim());\n        System.out.println(Traversals.inorder(root).trim());\n        System.out.println(Traversals.postorder(root).trim());\n        System.out.println(Traversals.levelOrder(root).trim());\n    }\n}\n"
       ]
      ],
      "result": {
@@ -32501,20 +32956,12 @@ window.COURSE = {
      "html": "A quick check: trace a line around the outside of the tree, starting left of the root and keeping the tree on your right. Preorder lists each node the first time you pass it (on its left side), inorder when you pass underneath it, and postorder the last time (on its right side)."
     },
     {
-     "type": "list",
-     "items": [
-      "Preorder always starts with the root. Postorder always ends with it.",
-      "In postorder, every node comes after all of its descendants, so leaves come before their parents.",
-      "In a binary search tree, <strong>inorder lists the values in sorted order</strong>: everything smaller (the left subtree) comes before the node, and everything larger after. The example tree is a BST, so its inorder is 1 3 4 6 7 8 10 13 14."
-     ]
-    },
-    {
      "type": "h",
      "html": "Level order"
     },
     {
      "type": "p",
-     "html": "Level order isn't recursive. It uses a queue, exactly like breadth-first search: take a node from the front, visit it, add its children to the back. Nodes come out one level at a time, left to right."
+     "html": "Level order goes beyond the three traversals in your slides, but it comes back with heaps, which store a tree level by level. It uses a queue, exactly like breadth-first search: take a node from the front, visit it, add its children to the back. Nodes come out one level at a time, left to right."
     },
     {
      "type": "h",
@@ -32991,7 +33438,7 @@ window.COURSE = {
      "id": "w-trav-prelist",
      "mode": "independent",
      "title": "Preorder into a list",
-     "goal": "Write <code>Pre</code> with <code>public static ArrayList&lt;Integer&gt; preorder(TreeNode root)</code>, returning the preorder traversal as a list. Use a private recursive helper <code>preorder(TreeNode node, ArrayList&lt;Integer&gt; out)</code> that adds to the one list as it goes. <code>main</code> prints the list for the example tree. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> (whose <code>build()</code> returns the example tree rooted at 8) are already in the editor.",
+     "goal": "Write <code>Pre</code> with <code>public static ArrayList&lt;Integer&gt; preorder(TreeNode&lt;Integer&gt; root)</code>, returning the preorder traversal as a list. Use a private recursive helper <code>preorder(TreeNode&lt;Integer&gt; node, ArrayList&lt;Integer&gt; out)</code> that adds to the one list as it goes. <code>main</code> prints the list for the example tree. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> (whose <code>build()</code> returns the example tree rooted at 8) are already in the editor.",
      "requirements": [],
      "files": [
       "TreeNode.java",
@@ -33002,21 +33449,21 @@ window.COURSE = {
      "starter": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "Sample.java",
-       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode<Integer> build() {\n        TreeNode<Integer> root = new TreeNode<>(8);\n        root.setLeft(new TreeNode<>(3));\n        root.setRight(new TreeNode<>(10));\n        root.getLeft().setLeft(new TreeNode<>(1));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getRight().setLeft(new TreeNode<>(4));\n        root.getLeft().getRight().setRight(new TreeNode<>(7));\n        root.getRight().setRight(new TreeNode<>(14));\n        root.getRight().getRight().setLeft(new TreeNode<>(13));\n        return root;\n    }\n}\n"
       ]
      ],
      "tests": [
       [
        "CheckPre.java",
-       "public class CheckPre {\n    public static void main(String[] args) {\n        TreeNode t = new TreeNode(2);\n        t.setRight(new TreeNode(9));\n        System.out.println(Pre.preorder(null) + \" \" + Pre.preorder(t));\n    }\n}\n"
+       "public class CheckPre {\n    public static void main(String[] args) {\n        TreeNode<Integer> t = new TreeNode<>(2);\n        t.setRight(new TreeNode<>(9));\n        System.out.println(Pre.preorder(null) + \" \" + Pre.preorder(t));\n    }\n}\n"
       ]
      ],
      "testsRun": "CheckPre",
@@ -33033,19 +33480,19 @@ window.COURSE = {
      "solution": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "Sample.java",
-       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode<Integer> build() {\n        TreeNode<Integer> root = new TreeNode<>(8);\n        root.setLeft(new TreeNode<>(3));\n        root.setRight(new TreeNode<>(10));\n        root.getLeft().setLeft(new TreeNode<>(1));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getRight().setLeft(new TreeNode<>(4));\n        root.getLeft().getRight().setRight(new TreeNode<>(7));\n        root.getRight().setRight(new TreeNode<>(14));\n        root.getRight().getRight().setLeft(new TreeNode<>(13));\n        return root;\n    }\n}\n"
       ],
       [
        "Pre.java",
-       "import java.util.ArrayList;\n\npublic class Pre {\n    public static ArrayList<Integer> preorder(TreeNode root) {\n        ArrayList<Integer> out = new ArrayList<>();\n        preorder(root, out);\n        return out;\n    }\n\n    private static void preorder(TreeNode node, ArrayList<Integer> out) {\n        if (node == null) {\n            return;\n        }\n        out.add(node.getData());\n        preorder(node.getLeft(), out);\n        preorder(node.getRight(), out);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(preorder(Sample.build()));\n    }\n}\n"
+       "import java.util.ArrayList;\n\npublic class Pre {\n    public static ArrayList<Integer> preorder(TreeNode<Integer> root) {\n        ArrayList<Integer> out = new ArrayList<>();\n        preorder(root, out);\n        return out;\n    }\n\n    private static void preorder(TreeNode<Integer> node, ArrayList<Integer> out) {\n        if (node == null) {\n            return;\n        }\n        out.add(node.getElement());\n        preorder(node.getLeft(), out);\n        preorder(node.getRight(), out);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(preorder(Sample.build()));\n    }\n}\n"
       ]
      ]
     },
@@ -33054,7 +33501,7 @@ window.COURSE = {
      "id": "w-trav-postlist",
      "mode": "independent",
      "title": "Postorder into a list",
-     "goal": "Write <code>Post</code> with <code>public static ArrayList&lt;Integer&gt; postorder(TreeNode root)</code>, the same way as preorder but adding each node <strong>after</strong> its two subtrees. <code>main</code> prints the list for the example tree. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> (whose <code>build()</code> returns the example tree rooted at 8) are already in the editor.",
+     "goal": "Write <code>Post</code> with <code>public static ArrayList&lt;Integer&gt; postorder(TreeNode&lt;Integer&gt; root)</code>, the same way as preorder but adding each node <strong>after</strong> its two subtrees. <code>main</code> prints the list for the example tree. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> (whose <code>build()</code> returns the example tree rooted at 8) are already in the editor.",
      "requirements": [],
      "files": [
       "TreeNode.java",
@@ -33065,15 +33512,15 @@ window.COURSE = {
      "starter": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "Sample.java",
-       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode<Integer> build() {\n        TreeNode<Integer> root = new TreeNode<>(8);\n        root.setLeft(new TreeNode<>(3));\n        root.setRight(new TreeNode<>(10));\n        root.getLeft().setLeft(new TreeNode<>(1));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getRight().setLeft(new TreeNode<>(4));\n        root.getLeft().getRight().setRight(new TreeNode<>(7));\n        root.getRight().setRight(new TreeNode<>(14));\n        root.getRight().getRight().setLeft(new TreeNode<>(13));\n        return root;\n    }\n}\n"
       ]
      ],
      "tests": [],
@@ -33092,19 +33539,19 @@ window.COURSE = {
      "solution": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "Sample.java",
-       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode<Integer> build() {\n        TreeNode<Integer> root = new TreeNode<>(8);\n        root.setLeft(new TreeNode<>(3));\n        root.setRight(new TreeNode<>(10));\n        root.getLeft().setLeft(new TreeNode<>(1));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getRight().setLeft(new TreeNode<>(4));\n        root.getLeft().getRight().setRight(new TreeNode<>(7));\n        root.getRight().setRight(new TreeNode<>(14));\n        root.getRight().getRight().setLeft(new TreeNode<>(13));\n        return root;\n    }\n}\n"
       ],
       [
        "Post.java",
-       "import java.util.ArrayList;\n\npublic class Post {\n    public static ArrayList<Integer> postorder(TreeNode root) {\n        ArrayList<Integer> out = new ArrayList<>();\n        postorder(root, out);\n        return out;\n    }\n\n    private static void postorder(TreeNode node, ArrayList<Integer> out) {\n        if (node == null) {\n            return;\n        }\n        postorder(node.getLeft(), out);\n        postorder(node.getRight(), out);\n        out.add(node.getData());\n    }\n\n    public static void main(String[] args) {\n        System.out.println(postorder(Sample.build()));\n    }\n}\n"
+       "import java.util.ArrayList;\n\npublic class Post {\n    public static ArrayList<Integer> postorder(TreeNode<Integer> root) {\n        ArrayList<Integer> out = new ArrayList<>();\n        postorder(root, out);\n        return out;\n    }\n\n    private static void postorder(TreeNode<Integer> node, ArrayList<Integer> out) {\n        if (node == null) {\n            return;\n        }\n        postorder(node.getLeft(), out);\n        postorder(node.getRight(), out);\n        out.add(node.getElement());\n    }\n\n    public static void main(String[] args) {\n        System.out.println(postorder(Sample.build()));\n    }\n}\n"
       ]
      ]
     },
@@ -33113,7 +33560,7 @@ window.COURSE = {
      "id": "w-trav-level",
      "mode": "independent",
      "title": "Level order with a queue",
-     "goal": "Write <code>Levels</code> with <code>public static ArrayList&lt;Integer&gt; levelOrder(TreeNode root)</code>, using a <code>Queue&lt;TreeNode&gt;</code>: remove a node, add its value to the list, then add its non-null children to the queue. <code>main</code> prints the list for the example tree. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> (whose <code>build()</code> returns the example tree rooted at 8) are already in the editor.",
+     "goal": "Write <code>Levels</code> with <code>public static ArrayList&lt;Integer&gt; levelOrder(TreeNode&lt;Integer&gt; root)</code>, using a <code>Queue&lt;TreeNode&lt;Integer&gt;&gt;</code>: remove a node, add its value to the list, then add its non-null children to the queue. <code>main</code> prints the list for the example tree. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> (whose <code>build()</code> returns the example tree rooted at 8) are already in the editor.",
      "requirements": [],
      "files": [
       "TreeNode.java",
@@ -33124,15 +33571,15 @@ window.COURSE = {
      "starter": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "Sample.java",
-       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode<Integer> build() {\n        TreeNode<Integer> root = new TreeNode<>(8);\n        root.setLeft(new TreeNode<>(3));\n        root.setRight(new TreeNode<>(10));\n        root.getLeft().setLeft(new TreeNode<>(1));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getRight().setLeft(new TreeNode<>(4));\n        root.getLeft().getRight().setRight(new TreeNode<>(7));\n        root.getRight().setRight(new TreeNode<>(14));\n        root.getRight().getRight().setLeft(new TreeNode<>(13));\n        return root;\n    }\n}\n"
       ]
      ],
      "tests": [
@@ -33145,8 +33592,8 @@ window.COURSE = {
      "hints": [],
      "checks": [
       {
-       "pattern": "Queue<TreeNode>",
-       "message": "Use a <code>Queue&lt;TreeNode&gt;</code>.",
+       "pattern": "Queue<TreeNode<Integer>>",
+       "message": "Use a <code>Queue&lt;TreeNode&lt;Integer&gt;&gt;</code>.",
        "file": null
       }
      ],
@@ -33161,19 +33608,96 @@ window.COURSE = {
      "solution": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "Sample.java",
-       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode<Integer> build() {\n        TreeNode<Integer> root = new TreeNode<>(8);\n        root.setLeft(new TreeNode<>(3));\n        root.setRight(new TreeNode<>(10));\n        root.getLeft().setLeft(new TreeNode<>(1));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getRight().setLeft(new TreeNode<>(4));\n        root.getLeft().getRight().setRight(new TreeNode<>(7));\n        root.getRight().setRight(new TreeNode<>(14));\n        root.getRight().getRight().setLeft(new TreeNode<>(13));\n        return root;\n    }\n}\n"
       ],
       [
        "Levels.java",
-       "import java.util.ArrayDeque;\nimport java.util.ArrayList;\nimport java.util.Queue;\n\npublic class Levels {\n    public static ArrayList<Integer> levelOrder(TreeNode root) {\n        ArrayList<Integer> out = new ArrayList<>();\n        Queue<TreeNode> toVisit = new ArrayDeque<>();\n        if (root != null) {\n            toVisit.add(root);\n        }\n        while (!toVisit.isEmpty()) {\n            TreeNode node = toVisit.remove();\n            out.add(node.getData());\n            if (node.getLeft() != null) {\n                toVisit.add(node.getLeft());\n            }\n            if (node.getRight() != null) {\n                toVisit.add(node.getRight());\n            }\n        }\n        return out;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(levelOrder(Sample.build()));\n    }\n}\n"
+       "import java.util.ArrayDeque;\nimport java.util.ArrayList;\nimport java.util.Queue;\n\npublic class Levels {\n    public static ArrayList<Integer> levelOrder(TreeNode<Integer> root) {\n        ArrayList<Integer> out = new ArrayList<>();\n        Queue<TreeNode<Integer>> toVisit = new ArrayDeque<>();\n        if (root != null) {\n            toVisit.add(root);\n        }\n        while (!toVisit.isEmpty()) {\n            TreeNode<Integer> node = toVisit.remove();\n            out.add(node.getElement());\n            if (node.getLeft() != null) {\n                toVisit.add(node.getLeft());\n            }\n            if (node.getRight() != null) {\n                toVisit.add(node.getRight());\n            }\n        }\n        return out;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(levelOrder(Sample.build()));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-trav-iterator",
+     "mode": "independent",
+     "title": "An inorder iterator",
+     "goal": "Your slides say iterators come back with trees. Write <code>InorderIterator implements Iterator&lt;Integer&gt;</code>. Its constructor takes a tree's root and fills a private <code>ArrayList&lt;Integer&gt;</code> with the tree's elements in inorder, using a private recursive helper. <code>hasNext()</code> and <code>next()</code> then hand the elements out one at a time, keeping track of a position in the list. <code>IterTester</code> makes an <code>InorderIterator</code> for <code>Sample.build()</code> and prints every element on one line, each followed by a space, with a <code>while</code> loop. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> (whose <code>build()</code> returns the example tree rooted at 8) are already in the editor.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "TreeShow.java",
+      "Sample.java",
+      "InorderIterator.java",
+      "IterTester.java"
+     ],
+     "starter": [
+      [
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "Sample.java",
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode<Integer> build() {\n        TreeNode<Integer> root = new TreeNode<>(8);\n        root.setLeft(new TreeNode<>(3));\n        root.setRight(new TreeNode<>(10));\n        root.getLeft().setLeft(new TreeNode<>(1));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getRight().setLeft(new TreeNode<>(4));\n        root.getLeft().getRight().setRight(new TreeNode<>(7));\n        root.getRight().setRight(new TreeNode<>(14));\n        root.getRight().getRight().setLeft(new TreeNode<>(13));\n        return root;\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckIter.java",
+       "public class CheckIter {\n    public static void main(String[] args) {\n        InorderIterator none = new InorderIterator(null);\n        TreeNode<Integer> root = new TreeNode<>(5);\n        root.setRight(new TreeNode<>(9));\n        root.getRight().setLeft(new TreeNode<>(7));\n        InorderIterator it = new InorderIterator(root);\n        System.out.println(none.hasNext() + \" \" + it.next() + \" \" + it.next() + \" \" + it.next() + \" \" + it.hasNext());\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckIter",
+     "hints": [
+      "The helper is an inorder traversal that adds to the list instead of printing: left subtree, the node, right subtree.",
+      "<code>hasNext()</code> is true while <code>position</code> is less than the list's size."
+     ],
+     "checks": [
+      {
+       "pattern": "implements\\s+Iterator<Integer>",
+       "message": "<code>InorderIterator</code> should implement <code>Iterator&lt;Integer&gt;</code>.",
+       "file": "InorderIterator.java"
+      }
+     ],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac CheckIter.java Sample.java TreeNode.java TreeShow.java",
+      "text": "CheckIter.java:3: error: cannot find symbol\n        InorderIterator none = new InorderIterator(null);\n        ^\n  symbol:   class InorderIterator\n  location: class CheckIter\nCheckIter.java:3: error: cannot find symbol\n        InorderIterator none = new InorderIterator(null);\n                                   ^\n  symbol:   class InorderIterator\n  location: class CheckIter\nCheckIter.java:7: error: cannot find symbol\n        InorderIterator it = new InorderIterator(root);\n        ^\n  symbol:   class InorderIterator\n  location: class CheckIter\nCheckIter.java:7: error: cannot find symbol\n        InorderIterator it = new InorderIterator(root);\n                                 ^\n  symbol:   class InorderIterator\n  location: class CheckIter\n4 errors"
+     },
+     "run": "IterTester",
+     "output": "1 3 4 6 7 8 10 13 14",
+     "testsOutput": "false 5 7 9 false",
+     "solution": [
+      [
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "Sample.java",
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode<Integer> build() {\n        TreeNode<Integer> root = new TreeNode<>(8);\n        root.setLeft(new TreeNode<>(3));\n        root.setRight(new TreeNode<>(10));\n        root.getLeft().setLeft(new TreeNode<>(1));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getRight().setLeft(new TreeNode<>(4));\n        root.getLeft().getRight().setRight(new TreeNode<>(7));\n        root.getRight().setRight(new TreeNode<>(14));\n        root.getRight().getRight().setLeft(new TreeNode<>(13));\n        return root;\n    }\n}\n"
+      ],
+      [
+       "InorderIterator.java",
+       "import java.util.ArrayList;\nimport java.util.Iterator;\n\npublic class InorderIterator implements Iterator<Integer> {\n    private ArrayList<Integer> elements = new ArrayList<>();\n    private int position = 0;\n\n    public InorderIterator(TreeNode<Integer> root) {\n        fill(root);\n    }\n\n    private void fill(TreeNode<Integer> node) {\n        if (node == null) {\n            return;\n        }\n        fill(node.getLeft());\n        elements.add(node.getElement());\n        fill(node.getRight());\n    }\n\n    @Override\n    public boolean hasNext() {\n        return position < elements.size();\n    }\n\n    @Override\n    public Integer next() {\n        Integer element = elements.get(position);\n        position++;\n        return element;\n    }\n}\n"
+      ],
+      [
+       "IterTester.java",
+       "public class IterTester {\n    public static void main(String[] args) {\n        InorderIterator it = new InorderIterator(Sample.build());\n        String out = \"\";\n        while (it.hasNext()) {\n            out += it.next() + \" \";\n        }\n        System.out.println(out.trim());\n    }\n}\n"
       ]
      ]
     }
@@ -33201,6 +33725,1683 @@ window.COURSE = {
      "title": "The Queue Interface",
      "url": "https://docs.oracle.com/javase/tutorial/collections/interfaces/queue.html",
      "org": "Oracle, The Java Tutorials",
+     "note": null
+    }
+   ]
+  },
+  "ws-trees": {
+   "id": "ws-trees",
+   "section": "trees",
+   "title": "Workshop: trees and recursion",
+   "summary": "Measure a tree with recursion, process a linked list recursively (including printing it backwards, which loops can't easily do), then mirror a tree and compare two trees' shapes.",
+   "goals": [
+    "Write recursive methods with a correct base case for <code>null</code>",
+    "Combine the results from a node's two subtrees",
+    "Choose where the work goes: before the recursive call or after it"
+   ],
+   "cos225": null,
+   "blocks": [
+    {
+     "type": "h",
+     "html": "How this workshop works"
+    },
+    {
+     "type": "p",
+     "html": "Two guided tasks build a program one step at a time; a step is done when your output matches, and your code carries over to the next step. Then two independent tasks give you only the goal, the expected output and a test file. Create every file yourself with <strong>New file</strong>."
+    },
+    {
+     "type": "h",
+     "html": "Guided 1: Measure a tree"
+    },
+    {
+     "type": "write",
+     "id": "ws-u22-measure",
+     "mode": "guided",
+     "title": "Measure a tree",
+     "goal": "Build a small tree by hand and compute its size, height and leaves recursively. Create <code>TreeNode</code> too.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "Measure.java"
+     ],
+     "starter": [],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [],
+     "steps": [
+      {
+       "title": "Size",
+       "text": "Create <code>TreeNode</code> (an <code>int</code> payload, <code>left</code>, <code>right</code>, getters and setters). In <code>Measure</code>, build the tree <code>1(2(4,5(6,)),3)</code> by hand and write a recursive <code>size</code>.",
+       "hint": null,
+       "files": [
+        "TreeNode.java",
+        "Measure.java"
+       ],
+       "run": "Measure",
+       "output": "size 6",
+       "checks": [],
+       "solution": [
+        [
+         "TreeNode.java",
+         "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+        ],
+        [
+         "Measure.java",
+         "public class Measure {\n    public static int size(TreeNode<Integer> node) {\n        if (node == null) {\n            return 0;\n        }\n        return 1 + size(node.getLeft()) + size(node.getRight());\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(1);\n        root.setLeft(new TreeNode<>(2));\n        root.setRight(new TreeNode<>(3));\n        root.getLeft().setLeft(new TreeNode<>(4));\n        root.getLeft().setRight(new TreeNode<>(5));\n        root.getLeft().getRight().setLeft(new TreeNode<>(6));\n        System.out.println(\"size \" + size(root));\n    }\n}\n"
+        ]
+       ]
+      },
+      {
+       "title": "Height",
+       "text": "Add a recursive <code>height</code> counting edges (an empty tree is -1). Print the height of the tree and of each of the root's subtrees.",
+       "hint": "The right subtree is the single node 3, so its height is 0.",
+       "files": [
+        "TreeNode.java",
+        "Measure.java"
+       ],
+       "run": "Measure",
+       "output": "size 6\nheight 3, left subtree 2, right subtree 0",
+       "checks": [],
+       "solution": [
+        [
+         "TreeNode.java",
+         "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+        ],
+        [
+         "Measure.java",
+         "public class Measure {\n    public static int size(TreeNode<Integer> node) {\n        if (node == null) {\n            return 0;\n        }\n        return 1 + size(node.getLeft()) + size(node.getRight());\n    }\n\n    public static int height(TreeNode<Integer> node) {\n        if (node == null) {\n            return -1;\n        }\n        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(1);\n        root.setLeft(new TreeNode<>(2));\n        root.setRight(new TreeNode<>(3));\n        root.getLeft().setLeft(new TreeNode<>(4));\n        root.getLeft().setRight(new TreeNode<>(5));\n        root.getLeft().getRight().setLeft(new TreeNode<>(6));\n        System.out.println(\"size \" + size(root));\n        System.out.println(\"height \" + height(root) + \", left subtree \" + height(root.getLeft()) + \", right subtree \" + height(root.getRight()));\n    }\n}\n"
+        ]
+       ]
+      },
+      {
+       "title": "Leaves and internal nodes",
+       "text": "Add a recursive <code>leaves</code>. Every node is either a leaf or internal, so the internal count is <code>size - leaves</code>.",
+       "hint": null,
+       "files": [
+        "TreeNode.java",
+        "Measure.java"
+       ],
+       "run": "Measure",
+       "output": "size 6\nheight 3, left subtree 2, right subtree 0\n3 leaves, 3 internal nodes",
+       "checks": [],
+       "solution": [
+        [
+         "TreeNode.java",
+         "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+        ],
+        [
+         "Measure.java",
+         "public class Measure {\n    public static int size(TreeNode<Integer> node) {\n        if (node == null) {\n            return 0;\n        }\n        return 1 + size(node.getLeft()) + size(node.getRight());\n    }\n\n    public static int height(TreeNode<Integer> node) {\n        if (node == null) {\n            return -1;\n        }\n        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));\n    }\n\n    public static int leaves(TreeNode<Integer> node) {\n        if (node == null) {\n            return 0;\n        }\n        if (node.getLeft() == null && node.getRight() == null) {\n            return 1;\n        }\n        return leaves(node.getLeft()) + leaves(node.getRight());\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(1);\n        root.setLeft(new TreeNode<>(2));\n        root.setRight(new TreeNode<>(3));\n        root.getLeft().setLeft(new TreeNode<>(4));\n        root.getLeft().setRight(new TreeNode<>(5));\n        root.getLeft().getRight().setLeft(new TreeNode<>(6));\n        System.out.println(\"size \" + size(root));\n        System.out.println(\"height \" + height(root) + \", left subtree \" + height(root.getLeft()) + \", right subtree \" + height(root.getRight()));\n        int leafCount = leaves(root);\n        System.out.println(leafCount + \" leaves, \" + (size(root) - leafCount) + \" internal nodes\");\n    }\n}\n"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Guided 2: Recursion on a linked list"
+    },
+    {
+     "type": "write",
+     "id": "ws-u22-listrec",
+     "mode": "guided",
+     "title": "Recursion on a linked list",
+     "goal": "Each node on its own is a linked list, so a list method can handle the head and recurse on <code>head.getNext()</code>.",
+     "requirements": [],
+     "files": [
+      "Node.java",
+      "ListRec.java"
+     ],
+     "starter": [],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [],
+     "steps": [
+      {
+       "title": "Print forwards",
+       "text": "Create <code>Node</code> (an <code>int</code> payload and <code>next</code>). In <code>ListRec</code>, write a recursive <code>printForward(Node head)</code>: at <code>null</code>, end the line; otherwise print this value and a space, then recurse on the rest.",
+       "hint": null,
+       "files": [
+        "Node.java",
+        "ListRec.java"
+       ],
+       "run": "ListRec",
+       "output": "1 2 3",
+       "checks": [],
+       "solution": [
+        [
+         "Node.java",
+         "public class Node {\n    private int data;\n    private Node next;\n\n    public Node(int data) {\n        this.data = data;\n        this.next = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public Node getNext() {\n        return next;\n    }\n\n    public void setNext(Node next) {\n        this.next = next;\n    }\n}\n"
+        ],
+        [
+         "ListRec.java",
+         "public class ListRec {\n    public static void printForward(Node head) {\n        if (head == null) {\n            System.out.println();\n            return;\n        }\n        System.out.print(head.getData() + \" \");\n        printForward(head.getNext());\n    }\n\n    public static void main(String[] args) {\n        Node head = new Node(1);\n        head.setNext(new Node(2));\n        head.getNext().setNext(new Node(3));\n        printForward(head);\n    }\n}\n"
+        ]
+       ]
+      },
+      {
+       "title": "Print backwards",
+       "text": "Write <code>printBackward(Node head)</code>: recurse on the rest <strong>first</strong>, then print this value. The printing happens as the calls return, so the last node prints first. No stack or reversing needed: the call stack does it.",
+       "hint": "The only difference from <code>printForward</code> is the order of the two lines.",
+       "files": [
+        "Node.java",
+        "ListRec.java"
+       ],
+       "run": "ListRec",
+       "output": "1 2 3\n3 2 1",
+       "checks": [],
+       "solution": [
+        [
+         "Node.java",
+         "public class Node {\n    private int data;\n    private Node next;\n\n    public Node(int data) {\n        this.data = data;\n        this.next = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public Node getNext() {\n        return next;\n    }\n\n    public void setNext(Node next) {\n        this.next = next;\n    }\n}\n"
+        ],
+        [
+         "ListRec.java",
+         "public class ListRec {\n    public static void printForward(Node head) {\n        if (head == null) {\n            System.out.println();\n            return;\n        }\n        System.out.print(head.getData() + \" \");\n        printForward(head.getNext());\n    }\n\n    public static void printBackward(Node head) {\n        if (head == null) {\n            return;\n        }\n        printBackward(head.getNext());\n        System.out.print(head.getData() + \" \");\n    }\n\n    public static void main(String[] args) {\n        Node head = new Node(1);\n        head.setNext(new Node(2));\n        head.getNext().setNext(new Node(3));\n        printForward(head);\n        printBackward(head);\n        System.out.println();\n    }\n}\n"
+        ]
+       ]
+      },
+      {
+       "title": "Contains",
+       "text": "Write a recursive <code>contains(Node head, int target)</code> with two base cases: an empty list (not found), and a head holding the target (found).",
+       "hint": null,
+       "files": [
+        "Node.java",
+        "ListRec.java"
+       ],
+       "run": "ListRec",
+       "output": "1 2 3\n3 2 1\ntrue false false",
+       "checks": [],
+       "solution": [
+        [
+         "Node.java",
+         "public class Node {\n    private int data;\n    private Node next;\n\n    public Node(int data) {\n        this.data = data;\n        this.next = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public Node getNext() {\n        return next;\n    }\n\n    public void setNext(Node next) {\n        this.next = next;\n    }\n}\n"
+        ],
+        [
+         "ListRec.java",
+         "public class ListRec {\n    public static void printForward(Node head) {\n        if (head == null) {\n            System.out.println();\n            return;\n        }\n        System.out.print(head.getData() + \" \");\n        printForward(head.getNext());\n    }\n\n    public static void printBackward(Node head) {\n        if (head == null) {\n            return;\n        }\n        printBackward(head.getNext());\n        System.out.print(head.getData() + \" \");\n    }\n\n    public static boolean contains(Node head, int target) {\n        if (head == null) {\n            return false;\n        }\n        if (head.getData() == target) {\n            return true;\n        }\n        return contains(head.getNext(), target);\n    }\n\n    public static void main(String[] args) {\n        Node head = new Node(1);\n        head.setNext(new Node(2));\n        head.getNext().setNext(new Node(3));\n        printForward(head);\n        printBackward(head);\n        System.out.println();\n        System.out.println(contains(head, 3) + \" \" + contains(head, 7) + \" \" + contains(null, 1));\n    }\n}\n"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Independent 1: Mirror a tree"
+    },
+    {
+     "type": "write",
+     "id": "ws-u22-mirror",
+     "mode": "independent",
+     "title": "Mirror a tree",
+     "goal": "Write <code>Mirror</code> with a recursive <code>public static void mirror(TreeNode&lt;Integer&gt; node)</code> that swaps every node's left and right children, so the tree becomes its mirror image. Swap this node's children, then mirror each subtree. <code>main</code> builds <code>1(2(4,),3)</code>, mirrors it and prints <code>TreeShow.shape</code>. <code>TreeNode</code> and <code>TreeShow</code> are already in the editor.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "TreeShow.java",
+      "Mirror.java"
+     ],
+     "starter": [
+      [
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckMirror.java",
+       "public class CheckMirror {\n    public static void main(String[] args) {\n        Mirror.mirror(null);\n        TreeNode<Integer> r = new TreeNode<>(5);\n        r.setRight(new TreeNode<>(6));\n        r.getRight().setRight(new TreeNode<>(7));\n        Mirror.mirror(r);\n        System.out.println(TreeShow.shape(r));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckMirror",
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac CheckMirror.java TreeNode.java TreeShow.java",
+      "text": "CheckMirror.java:3: error: cannot find symbol\n        Mirror.mirror(null);\n        ^\n  symbol:   variable Mirror\n  location: class CheckMirror\nCheckMirror.java:7: error: cannot find symbol\n        Mirror.mirror(r);\n        ^\n  symbol:   variable Mirror\n  location: class CheckMirror\n2 errors"
+     },
+     "run": "Mirror",
+     "output": "1(3,2(,4))",
+     "testsOutput": "5(6(7,),)",
+     "solution": [
+      [
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "Mirror.java",
+       "public class Mirror {\n    public static void mirror(TreeNode<Integer> node) {\n        if (node == null) {\n            return;\n        }\n        TreeNode<Integer> saved = node.getLeft();\n        node.setLeft(node.getRight());\n        node.setRight(saved);\n        mirror(node.getLeft());\n        mirror(node.getRight());\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(1);\n        root.setLeft(new TreeNode<>(2));\n        root.setRight(new TreeNode<>(3));\n        root.getLeft().setLeft(new TreeNode<>(4));\n        mirror(root);\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Independent 2: Same shape?"
+    },
+    {
+     "type": "write",
+     "id": "ws-u22-sameshape",
+     "mode": "independent",
+     "title": "Same shape?",
+     "goal": "Write <code>Shape</code> with a recursive <code>public static boolean sameShape(TreeNode&lt;Integer&gt; a, TreeNode&lt;Integer&gt; b)</code>: <code>true</code> if the two trees have the same structure, whatever their values. Both empty: true. Exactly one empty: false. Otherwise both left subtrees must match and both right subtrees must match. <code>main</code> prints it for <code>1(2,3)</code> versus <code>9(8,7)</code>, and <code>1(2,3)</code> versus <code>1(2(4,),3)</code>. <code>TreeNode</code> and <code>TreeShow</code> are already in the editor.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "TreeShow.java",
+      "Shape.java"
+     ],
+     "starter": [
+      [
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckShape.java",
+       "public class CheckShape {\n    public static void main(String[] args) {\n        System.out.println(Shape.sameShape(null, null) + \" \" + Shape.sameShape(new TreeNode<>(1), null));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckShape",
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac CheckShape.java TreeNode.java TreeShow.java",
+      "text": "CheckShape.java:3: error: cannot find symbol\n        System.out.println(Shape.sameShape(null, null) + \" \" + Shape.sameShape(new TreeNode<>(1), null));\n                           ^\n  symbol:   variable Shape\n  location: class CheckShape\nCheckShape.java:3: error: cannot find symbol\n        System.out.println(Shape.sameShape(null, null) + \" \" + Shape.sameShape(new TreeNode<>(1), null));\n                                                               ^\n  symbol:   variable Shape\n  location: class CheckShape\n2 errors"
+     },
+     "run": "Shape",
+     "output": "true\nfalse",
+     "testsOutput": "true false",
+     "solution": [
+      [
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "Shape.java",
+       "public class Shape {\n    public static boolean sameShape(TreeNode<Integer> a, TreeNode<Integer> b) {\n        if (a == null && b == null) {\n            return true;\n        }\n        if (a == null || b == null) {\n            return false;\n        }\n        return sameShape(a.getLeft(), b.getLeft()) && sameShape(a.getRight(), b.getRight());\n    }\n\n    public static TreeNode<Integer> three(int root, int left, int right) {\n        TreeNode<Integer> n = new TreeNode<>(root);\n        n.setLeft(new TreeNode<>(left));\n        n.setRight(new TreeNode<>(right));\n        return n;\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> a = three(1, 2, 3);\n        TreeNode<Integer> b = three(9, 8, 7);\n        TreeNode<Integer> c = three(1, 2, 3);\n        c.getLeft().setLeft(new TreeNode<>(4));\n        System.out.println(sameShape(a, b));\n        System.out.println(sameShape(a, c));\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "2.3 Recursion",
+     "url": "https://introcs.cs.princeton.edu/java/23recursion/",
+     "org": "Princeton University, Computer Science: An Interdisciplinary Approach (Sedgewick & Wayne)",
+     "note": null
+    },
+    {
+     "title": "Binary Tree Traversals",
+     "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/BinaryTreeTraversal.html",
+     "org": "Virginia Tech, OpenDSA",
+     "note": null
+    },
+    {
+     "title": "3.2 Binary Search Trees",
+     "url": "https://algs4.cs.princeton.edu/32bst/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": null
+    }
+   ]
+  },
+  "tvl-compare": {
+   "id": "tvl-compare",
+   "section": "trees-vs-lists",
+   "title": "Nodes with one link versus two",
+   "summary": "A second link lets a tree hold many more nodes within the same height, but only if it stays bushy. Where you insert new nodes decides whether it does.",
+   "goals": [
+    "Compare the height of a linked list and a binary tree holding the same number of nodes",
+    "Insert with a simple rule that ignores the tree's shape, and see how it can turn a tree into a list",
+    "Insert into a balanced binary tree the way your lecture does: by comparing heights",
+    "Tell a balanced tree from a complete one"
+   ],
+   "cos225": "Your Trees organization slides list four possibilities for a balanced insert, ending with \"move down to the descendant with the lowest height; if equal, we'll still just pick left\". This lesson uses exactly that rule. The final exam guide asks how to insert into an unbalanced binary tree and into a balanced one, and wants you to interpret the big O of all things trees.",
+   "blocks": [
+    {
+     "type": "h",
+     "html": "Why height matters"
+    },
+    {
+     "type": "p",
+     "html": "To reach a node, you start at the head or root and follow links down. The longest trip is the height, so the height sets the worst-case cost of reaching a node. A list of n nodes has height n \u2212 1. A binary tree can be much shorter, because each level can hold twice as many nodes as the one above it:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Capacity.java",
+       "public class Capacity {\n    public static void main(String[] args) {\n        for (int h = 0; h <= 20; h += 4) {\n            long fullTree = 1;\n            for (int level = 0; level <= h; level++) {\n                fullTree *= 2;\n            }\n            fullTree = fullTree - 1;\n            System.out.println(\"height \" + h + \": a list holds \" + (h + 1) + \" nodes, a full binary tree holds \" + fullTree);\n        }\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Capacity",
+      "stdout": "height 0: a list holds 1 nodes, a full binary tree holds 1\nheight 4: a list holds 5 nodes, a full binary tree holds 31\nheight 8: a list holds 9 nodes, a full binary tree holds 511\nheight 12: a list holds 13 nodes, a full binary tree holds 8191\nheight 16: a list holds 17 nodes, a full binary tree holds 131071\nheight 20: a list holds 21 nodes, a full binary tree holds 2097151"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "A full binary tree of height h has 2&lt;sup&gt;h+1&lt;/sup&gt; \u2212 1 nodes. Turned around: n nodes fit in a tree of height about log\u2082 n. A million nodes need a list of height 999,999, but a well-shaped tree of height only 19."
+    },
+    {
+     "type": "p",
+     "html": "That's only true for well-shaped trees. A tree whose nodes each have one child is a list in disguise, with all of a list's height. So the real question is where new nodes go."
+    },
+    {
+     "type": "h",
+     "html": "Simple insertion"
+    },
+    {
+     "type": "p",
+     "html": "In a plain binary tree with no rule about order, a new node can go in any free child slot. A <strong>simple insert</strong> picks a spot without considering the structure of the tree, for example by always going left until there's room. It's quick to write and doesn't care how tall the tree gets:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Inserts.java",
+       "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class Inserts {\n    // Simple insert: doesn't look at the tree's shape. Always goes left until there's a free spot.\n    public static TreeNode<Integer> insertSimple(TreeNode<Integer> root, int value) {\n        TreeNode<Integer> node = new TreeNode<>(value);\n        if (root == null) {\n            return node;\n        }\n        TreeNode<Integer> current = root;\n        while (current.getLeft() != null) {\n            current = current.getLeft();\n        }\n        current.setLeft(node);\n        return root;\n    }\n\n    public static int height(TreeNode<Integer> node) {\n        if (node == null) {\n            return -1;\n        }\n        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));\n    }\n\n    // Balanced insert: returns the root of the tree after inserting.\n    public static TreeNode<Integer> insertBalanced(TreeNode<Integer> node, int value) {\n        if (node == null) {\n            return new TreeNode<>(value);                       // 1. empty tree: the new node is the root\n        }\n        if (node.getLeft() == null) {\n            node.setLeft(new TreeNode<>(value));                // 2. no left child: insert on the left\n        } else if (node.getRight() == null) {\n            node.setRight(new TreeNode<>(value));               // 3. a left child only: insert on the right\n        } else if (height(node.getLeft()) <= height(node.getRight())) {\n            insertBalanced(node.getLeft(), value);              // 4. two children: go down the lower side,\n        } else {                                                //    choosing left on a tie\n            insertBalanced(node.getRight(), value);\n        }\n        return node;\n    }\n\n    // Complete insert: fill the tree level by level, left to right. A queue visits\n    // the nodes in that order; the first one with a free child slot gets the new node.\n    public static TreeNode<Integer> insertLevelOrder(TreeNode<Integer> root, int value) {\n        TreeNode<Integer> node = new TreeNode<>(value);\n        if (root == null) {\n            return node;\n        }\n        Queue<TreeNode<Integer>> toVisit = new ArrayDeque<>();\n        toVisit.add(root);\n        while (true) {\n            TreeNode<Integer> current = toVisit.remove();\n            if (current.getLeft() == null) {\n                current.setLeft(node);\n                return root;\n            }\n            if (current.getRight() == null) {\n                current.setRight(node);\n                return root;\n            }\n            toVisit.add(current.getLeft());\n            toVisit.add(current.getRight());\n        }\n    }\n}\n"
+      ],
+      [
+       "SimpleDemo.java",
+       "public class SimpleDemo {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = null;\n        for (int v = 1; v <= 6; v++) {\n            root = Inserts.insertSimple(root, v);\n        }\n        System.out.println(TreeShow.shape(root) + \" height \" + Inserts.height(root));\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java SimpleDemo",
+      "stdout": "1(2(3(4(5(6,),),),),) height 5"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "1(2(3(4(5(6,),),),),)",
+     "label": null,
+     "caption": "Always going left: six nodes, height 5. It's a linked list using <code>left</code> as <code>next</code>. This is an <strong>unbalanced</strong> tree."
+    },
+    {
+     "type": "h",
+     "html": "Balanced insertion"
+    },
+    {
+     "type": "p",
+     "html": "A tree is <strong>balanced</strong> when, at every node, the heights of the left and right subtrees are within one of each other. To keep a tree balanced while inserting, look at the heights before choosing a side. There are four possibilities, and <code>insertBalanced</code> above handles them in order:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "<strong>The tree is empty.</strong> The new node is the root.",
+      "<strong>The node has no children.</strong> Insert as its left child. (Right would work too; what matters is staying consistent.)",
+      "<strong>The node has only a left child.</strong> Insert as its right child. Without this step you'd have the simple insert again.",
+      "<strong>The node has two children.</strong> Move down to the child whose subtree has the <strong>lower height</strong>, and repeat from there. If the heights are equal, pick <strong>left</strong>."
+     ]
+    },
+    {
+     "type": "p",
+     "html": "Inserting 1 to 7 this way, printing the tree after each insert:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "BalancedDemo.java",
+       "public class BalancedDemo {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = null;\n        for (int v = 1; v <= 7; v++) {\n            root = Inserts.insertBalanced(root, v);\n            System.out.println(TreeShow.shape(root));\n        }\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java BalancedDemo",
+      "stdout": "1\n1(2,)\n1(2,3)\n1(2(4,),3)\n1(2(4,),3(5,))\n1(2(4,6),3(5,))\n1(2(4(7,),6),3(5,))"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "1(2(4(7,),6),3(5,))",
+     "label": null,
+     "caption": "After inserting 1 to 7. Every node's two sides differ in height by at most 1, so the tree is balanced."
+    },
+    {
+     "type": "list",
+     "items": [
+      "4 arrives when both sides have height 0: a tie, so it goes left, under 2.",
+      "5 finds the left side taller (1 against 0), so it goes right, under 3.",
+      "6 and 7 both find a tie at the root (1 against 1) and go left. 7 meets another tie at 2 and goes left again, under 4."
+     ]
+    },
+    {
+     "type": "p",
+     "html": "Notice where 7 ended up: one level deeper than it needed to be, since 3 still had a free slot. The tree is still balanced, because the rule only promises that heights stay within one of each other, not that every level fills up first."
+    },
+    {
+     "type": "p",
+     "html": "In lecture this method lives inside <code>TreeNode</code> as <code>insert(element)</code>, calling <code>height()</code> on its own children. Here's that version, with <code>isLeaf</code>, <code>height</code> and <code>isBalanced</code> beside it. It builds the same tree:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n\n    public boolean isLeaf() {\n        return left == null && right == null;\n    }\n\n    // Height in edges: a leaf has height 0. A missing child counts as -1.\n    public int height() {\n        int leftHeight = (left == null) ? -1 : left.height();\n        int rightHeight = (right == null) ? -1 : right.height();\n        return 1 + Math.max(leftHeight, rightHeight);\n    }\n\n    // Balanced at every node: the two sides' heights differ by at most 1.\n    public boolean isBalanced() {\n        int leftHeight = (left == null) ? -1 : left.height();\n        int rightHeight = (right == null) ? -1 : right.height();\n        if (Math.abs(leftHeight - rightHeight) > 1) {\n            return false;\n        }\n        return (left == null || left.isBalanced()) && (right == null || right.isBalanced());\n    }\n\n    // Balanced insert: use a free child slot (left first); otherwise\n    // go down the side with the lower height, choosing left on a tie.\n    public void insert(T element) {\n        if (left == null) {\n            left = new TreeNode<T>(element);\n        } else if (right == null) {\n            right = new TreeNode<T>(element);\n        } else if (left.height() <= right.height()) {\n            left.insert(element);\n        } else {\n            right.insert(element);\n        }\n    }\n}\n"
+      ],
+      [
+       "LectureStyle.java",
+       "public class LectureStyle {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(1);\n        for (int v = 2; v <= 7; v++) {\n            root.insert(v);\n        }\n        System.out.println(TreeShow.shape(root));\n        System.out.println(\"height \" + root.height() + \", balanced \" + root.isBalanced());\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java LectureStyle",
+      "stdout": "1(2(4(7,),6),3(5,))\nheight 3, balanced true"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "note",
+     "label": "Pay attention to big O",
+     "html": "Each insert follows one short path down, but at every step it calls <code>height</code> on both children, and <code>height</code> visits every node below it. So this insert costs O(n), not O(log n). The balance it buys is what makes later searches fast."
+    },
+    {
+     "type": "h",
+     "html": "Complete trees: a stricter shape"
+    },
+    {
+     "type": "p",
+     "html": "A <strong>complete</strong> tree fills every level before starting the next, and fills the last level from the left. Every complete tree is balanced, but not every balanced tree is complete: the 7-node tree above is balanced and not complete. Inserting to keep a tree complete means always using the shallowest, leftmost free spot. <code>insertLevelOrder</code> finds that spot with a queue, visiting nodes level by level as the breadth-first search in unit 20 visited rooms:"
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "1(2(4,5),3(6,7))",
+     "label": null,
+     "caption": "1 to 7 inserted level by level: height 2, the smallest possible for seven nodes."
+    },
+    {
+     "type": "p",
+     "html": "Completeness is what heaps require (unit 25): similar to balancing, but insertions must happen left to right. Heaps keep their complete tree in an array, where the next free spot is simply the next index, so they don't need the queue."
+    },
+    {
+     "type": "h",
+     "html": "Practice"
+    },
+    {
+     "type": "trace",
+     "id": "tvl-balanced-trace",
+     "kind": "tree",
+     "prompt": "Insert 9, 4, 7, 2 and 8, in that order, with the balanced rule: a free slot first (left before right), otherwise the side with the lower height, left on a tie.",
+     "question": "Which drawing shows the tree?",
+     "files": [
+      [
+       "BalancedTrace.java",
+       "public class BalancedTrace {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = null;\n        for (int v : new int[] {9, 4, 7, 2, 8}) {\n            root = Inserts.insertBalanced(root, v);\n        }\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "9(4(2,8),7)",
+      "9(4(2,),7(8,))",
+      "9(4(2,),7(,8))",
+      "9(4,7(2,8))"
+     ],
+     "answer": 1,
+     "result": {
+      "kind": "ok",
+      "command": "java BalancedTrace",
+      "stdout": "9(4(2,),7(8,))"
+     },
+     "explain": "9 is the root; 4 goes left and 7 right. For 2, both sides have height 0, so it goes left, under 4. For 8, the left side now has height 1 and the right 0, so it goes right and becomes 7's left child. (Filling level by level would have put 8 under 4 instead.)"
+    },
+    {
+     "type": "trace",
+     "id": "tvl-next-spot",
+     "kind": "tree",
+     "prompt": "The tree <code>1(2(4,5),3)</code> gets one more node, 6, with the balanced rule.",
+     "question": "Where does 6 go?",
+     "files": [
+      [
+       "NextSpot.java",
+       "public class NextSpot {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(1);\n        root.setLeft(new TreeNode<>(2));\n        root.setRight(new TreeNode<>(3));\n        root.getLeft().setLeft(new TreeNode<>(4));\n        root.getLeft().setRight(new TreeNode<>(5));\n        root = Inserts.insertBalanced(root, 6);\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "1(2(4(6,),5),3)",
+      "1(2(4,5),3(6,))",
+      "1(2(4,5),3(,6))",
+      "1(2(4,5(6,)),3)"
+     ],
+     "answer": 1,
+     "result": {
+      "kind": "ok",
+      "command": "java NextSpot",
+      "stdout": "1(2(4,5),3(6,))"
+     },
+     "explain": "At the root, the left side has height 1 and the right side height 0, so go right. 3 has no children, so 6 becomes its left child."
+    },
+    {
+     "type": "trace",
+     "id": "tvl-tie-trace",
+     "kind": "tree",
+     "prompt": "Insert 50, 20, 80, 10, 60, 30 and 5 with the balanced rule. Watch the ties.",
+     "question": "Which drawing shows the tree?",
+     "files": [
+      [
+       "TieTrace.java",
+       "public class TieTrace {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = null;\n        for (int v : new int[] {50, 20, 80, 10, 60, 30, 5}) {\n            root = Inserts.insertBalanced(root, v);\n        }\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "50(20(10(5,),30),80(60,))",
+      "50(20(10,30),80(60,5))",
+      "50(20(10,30),80(60,))",
+      "50(20(10,30(5,)),80(60,))"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java TieTrace",
+      "stdout": "50(20(10(5,),30),80(60,))"
+     },
+     "explain": "10 goes under 20 (tie, left). 60 goes right (left is taller) and becomes 80's left child. 30: tie at the root, so left; 20 has only a left child, so 30 is its right child. 5: tie again, left; 20 has two children with equal heights, so left again; 10 has no children, so 5 is its left child."
+    },
+    {
+     "type": "trace",
+     "id": "tvl-level-trace",
+     "kind": "tree",
+     "prompt": "Now the complete rule: <code>insertLevelOrder</code> puts each value in the shallowest, leftmost free spot. Insert 9, 4, 7, 2 and 8.",
+     "question": "Which drawing shows the tree?",
+     "files": [
+      [
+       "LevelTrace.java",
+       "public class LevelTrace {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = null;\n        for (int v : new int[] {9, 4, 7, 2, 8}) {\n            root = Inserts.insertLevelOrder(root, v);\n        }\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "9(4(2,8),7)",
+      "9(4(2,),7(8,))",
+      "2(4(8,9),7)",
+      "9(4,7(2,8))"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java LevelTrace",
+      "stdout": "9(4(2,8),7)"
+     },
+     "explain": "9 is the root; 4 and 7 fill the next level; 2 and 8 go into the first free slots of the level below, which are both under 4."
+    },
+    {
+     "type": "quiz",
+     "id": "tvl-height",
+     "question": "About how tall must a binary tree with 1,000 nodes be, at the least?",
+     "choices": [
+      "About 10",
+      "About 500",
+      "About 999",
+      "About 100"
+     ],
+     "answer": 0,
+     "explain": "Each level doubles the room, so 1,000 nodes fit in about log\u2082 1000 \u2248 10 levels (height 9). A list of 1,000 has height 999."
+    },
+    {
+     "type": "h",
+     "html": "Write it yourself"
+    },
+    {
+     "type": "p",
+     "html": "Now write code with no blanks to fill in. Create each file in the editor, write the whole program, and press <strong>Run</strong>. Your code is compiled and run for real, and the task passes when the output and checks match."
+    },
+    {
+     "type": "write",
+     "id": "w-tvl-balanced",
+     "mode": "independent",
+     "title": "The balanced insert",
+     "goal": "Write <code>Bal</code> with <code>public static int height(TreeNode&lt;Integer&gt; node)</code> (edges; an empty tree is -1) and <code>public static TreeNode&lt;Integer&gt; insertBalanced(TreeNode&lt;Integer&gt; node, int value)</code>, which returns the root after inserting. The four cases: an empty tree returns a new node; a node with no left child gets the value on its left; a node with a left child but no right gets it on its right; otherwise recurse into the child with the lower height, going left on a tie. <code>main</code> inserts 10, 20, 30, 40, 50, 60 into an empty tree and prints <code>TreeShow.shape</code>. <code>TreeNode</code> and <code>TreeShow</code> are already in the editor.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "TreeShow.java",
+      "Bal.java"
+     ],
+     "starter": [
+      [
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckBal.java",
+       "public class CheckBal {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = null;\n        for (int v = 1; v <= 9; v++) {\n            root = Bal.insertBalanced(root, v);\n        }\n        System.out.println(TreeShow.shape(root) + \" \" + Bal.height(root));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckBal",
+     "hints": [
+      "Check for a free left slot, then a free right slot, before comparing heights: <code>height</code> of a missing child is -1, but the slides treat those as their own cases.",
+      "Use <code>&lt;=</code> so a tie goes left."
+     ],
+     "checks": [],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac CheckBal.java TreeNode.java TreeShow.java",
+      "text": "CheckBal.java:5: error: cannot find symbol\n            root = Bal.insertBalanced(root, v);\n                   ^\n  symbol:   variable Bal\n  location: class CheckBal\nCheckBal.java:7: error: cannot find symbol\n        System.out.println(TreeShow.shape(root) + \" \" + Bal.height(root));\n                                                        ^\n  symbol:   variable Bal\n  location: class CheckBal\n2 errors"
+     },
+     "run": "Bal",
+     "output": "10(20(40,60),30(50,))",
+     "testsOutput": "1(2(4(7,),6),3(5(9,),8)) 3",
+     "solution": [
+      [
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "Bal.java",
+       "public class Bal {\n    public static int height(TreeNode<Integer> node) {\n        if (node == null) {\n            return -1;\n        }\n        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));\n    }\n\n    public static TreeNode<Integer> insertBalanced(TreeNode<Integer> node, int value) {\n        if (node == null) {\n            return new TreeNode<>(value);\n        }\n        if (node.getLeft() == null) {\n            node.setLeft(new TreeNode<>(value));\n        } else if (node.getRight() == null) {\n            node.setRight(new TreeNode<>(value));\n        } else if (height(node.getLeft()) <= height(node.getRight())) {\n            insertBalanced(node.getLeft(), value);\n        } else {\n            insertBalanced(node.getRight(), value);\n        }\n        return node;\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = null;\n        for (int v = 10; v <= 60; v += 10) {\n            root = insertBalanced(root, v);\n        }\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-tvl-level",
+     "mode": "independent",
+     "title": "Fill a tree level by level",
+     "goal": "Write <code>Filler</code> with <code>public static TreeNode&lt;Integer&gt; insertLevelOrder(TreeNode&lt;Integer&gt; root, int value)</code>, which puts a new node in the shallowest, leftmost free child slot and returns the root (a new node if the tree was empty). Use a <code>Queue&lt;TreeNode&lt;Integer&gt;&gt;</code> to visit nodes level by level. <code>main</code> inserts 1 to 7 and prints <code>TreeShow.shape</code>. <code>TreeNode</code> and <code>TreeShow</code> are already in the editor.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "TreeShow.java",
+      "Filler.java"
+     ],
+     "starter": [
+      [
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckFiller.java",
+       "public class CheckFiller {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = null;\n        for (int v = 10; v <= 13; v++) {\n            root = Filler.insertLevelOrder(root, v);\n        }\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckFiller",
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac CheckFiller.java TreeNode.java TreeShow.java",
+      "text": "CheckFiller.java:5: error: cannot find symbol\n            root = Filler.insertLevelOrder(root, v);\n                   ^\n  symbol:   variable Filler\n  location: class CheckFiller\n1 error"
+     },
+     "run": "Filler",
+     "output": "1(2(4,5),3(6,7))",
+     "testsOutput": "10(11(13,),12)",
+     "solution": [
+      [
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "Filler.java",
+       "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class Filler {\n    public static TreeNode<Integer> insertLevelOrder(TreeNode<Integer> root, int value) {\n        TreeNode<Integer> node = new TreeNode<>(value);\n        if (root == null) {\n            return node;\n        }\n        Queue<TreeNode<Integer>> toVisit = new ArrayDeque<>();\n        toVisit.add(root);\n        while (!toVisit.isEmpty()) {\n            TreeNode<Integer> current = toVisit.remove();\n            if (current.getLeft() == null) {\n                current.setLeft(node);\n                return root;\n            }\n            if (current.getRight() == null) {\n                current.setRight(node);\n                return root;\n            }\n            toVisit.add(current.getLeft());\n            toVisit.add(current.getRight());\n        }\n        return root;\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = null;\n        for (int v = 1; v <= 7; v++) {\n            root = insertLevelOrder(root, v);\n        }\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-tvl-capacity",
+     "mode": "independent",
+     "title": "How many fit?",
+     "goal": "Write <code>Fit</code> with two methods: <code>public static long maxNodes(int height)</code>, the most nodes a binary tree of that height (in edges) can hold, 2&lt;sup&gt;height+1&lt;/sup&gt; \u2212 1, computed with a loop; and <code>public static int minHeight(long n)</code>, the smallest height that can hold <code>n</code> nodes (n \u2265 1): start at height 0 and go up until <code>maxNodes</code> is at least <code>n</code>. <code>main</code> prints <code>maxNodes(3)</code>, <code>minHeight(1000)</code> and <code>minHeight(1)</code> on one line.",
+     "requirements": [],
+     "files": [
+      "Fit.java"
+     ],
+     "starter": [],
+     "tests": [
+      [
+       "CheckFit.java",
+       "public class CheckFit {\n    public static void main(String[] args) {\n        System.out.println(Fit.maxNodes(0) + \" \" + Fit.minHeight(15) + \" \" + Fit.minHeight(16) + \" \" + Fit.minHeight(1000000));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckFit",
+     "hints": [],
+     "checks": [],
+     "run": "Fit",
+     "output": "15 9 0",
+     "testsOutput": "1 3 4 19",
+     "solution": [
+      [
+       "Fit.java",
+       "public class Fit {\n    public static long maxNodes(int height) {\n        long nodes = 1;\n        for (int level = 0; level <= height; level++) {\n            nodes *= 2;\n        }\n        return nodes - 1;\n    }\n\n    public static int minHeight(long n) {\n        int height = 0;\n        while (maxNodes(height) < n) {\n            height++;\n        }\n        return height;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(maxNodes(3) + \" \" + minHeight(1000) + \" \" + minHeight(1));\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "3.2 Binary Search Trees",
+     "url": "https://algs4.cs.princeton.edu/32bst/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": null
+    },
+    {
+     "title": "3.3 Balanced Search Trees",
+     "url": "https://algs4.cs.princeton.edu/33balanced/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": null
+    },
+    {
+     "title": "Binary Tree Traversals",
+     "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/BinaryTreeTraversal.html",
+     "org": "Virginia Tech, OpenDSA",
+     "note": null
+    },
+    {
+     "title": "The Queue Interface",
+     "url": "https://docs.oracle.com/javase/tutorial/collections/interfaces/queue.html",
+     "org": "Oracle, The Java Tutorials",
+     "note": null
+    }
+   ]
+  },
+  "tvl-bst": {
+   "id": "tvl-bst",
+   "section": "trees-vs-lists",
+   "title": "Binary search trees",
+   "summary": "A binary search tree keeps every smaller value to the left and every larger one to the right, so a search goes down a single path. It's fast when the tree is balanced, and as slow as a list when it isn't.",
+   "goals": [
+    "State the binary search tree property",
+    "Insert into a binary search tree and draw the result",
+    "Search a binary search tree recursively, and trace the path a search takes",
+    "Give the big O of search and insert for balanced and unbalanced trees"
+   ],
+   "cos225": "This follows the second half of the Trees organization slides: the binary search tree as the first real organization rule, insert by comparing with each node, and a recursive true-or-false search. The final exam guide asks how to insert into a binary search tree, and to interpret the big O of trees.",
+   "blocks": [
+    {
+     "type": "h",
+     "html": "The ordering rule"
+    },
+    {
+     "type": "p",
+     "html": "So far a new node could go anywhere there was room. A <strong>binary search tree</strong> (BST) adds organization: each left child is less than its parent, and each right child is greater than its parent. Applied all the way down, that means everything in a node's left subtree is smaller than the node, and everything in its right subtree is larger."
+    },
+    {
+     "type": "p",
+     "html": "The point is searching. Binary search on a sorted array is O(log n) because each comparison throws away half of what's left. A binary search tree builds that halving into its shape: compare with a node, and you know which whole subtree to ignore."
+    },
+    {
+     "type": "h",
+     "html": "Inserting"
+    },
+    {
+     "type": "p",
+     "html": "The value has to end up in the right place, which makes the job easier than a balanced insert: the comparisons tell you where to go. The possibilities:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "<strong>The tree is empty.</strong> The new node is the root.",
+      "<strong>The value is less than this node.</strong> Insert into the left subtree: if there's no left child, the new node becomes it; otherwise repeat from the left child.",
+      "<strong>The value is greater than this node.</strong> The same on the right."
+     ]
+    },
+    {
+     "type": "p",
+     "html": "New nodes are always added as leaves. Your slides set duplicates aside at first; in this course's code, a value that's already in the tree is simply not added again."
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "BST.java",
+       "public class BST {\n    // Insert value into the binary search tree rooted at node; returns the root.\n    public static TreeNode<Integer> insert(TreeNode<Integer> node, int value) {\n        if (node == null) {\n            return new TreeNode<>(value);\n        }\n        if (value < node.getElement()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else if (value > node.getElement()) {\n            node.setRight(insert(node.getRight(), value));\n        }\n        // An equal value is already in the tree: nothing to add.\n        return node;\n    }\n\n    // True if the target is met on the way down; false if we run out of descendants.\n    public static boolean contains(TreeNode<Integer> node, int target) {\n        if (node == null) {\n            return false;\n        }\n        if (target == node.getElement()) {\n            return true;\n        }\n        if (target < node.getElement()) {\n            return contains(node.getLeft(), target);\n        }\n        return contains(node.getRight(), target);\n    }\n\n    public static TreeNode<Integer> build(int... values) {\n        TreeNode<Integer> root = null;\n        for (int v : values) {\n            root = insert(root, v);\n        }\n        return root;\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "stdout": ""
+     },
+     "showResult": false,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "BSTDemo.java",
+       "public class BSTDemo {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = BST.build(8, 3, 10, 1, 6, 14, 4, 7, 13);\n        System.out.println(TreeShow.shape(root));\n        System.out.println(BST.contains(root, 7) + \" \" + BST.contains(root, 5));\n        root = BST.insert(root, 6);\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java BSTDemo",
+      "stdout": "8(3(1,6(4,7)),10(,14(13,)))\ntrue false\n8(3(1,6(4,7)),10(,14(13,)))"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "Inserting 6 a second time changes nothing: the last line is the same tree."
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "8(3(1,6(4,7)),10(,14(13,)))",
+     "label": null,
+     "caption": "The example tree from the Trees intro is a binary search tree: it's what you get inserting 8, 3, 10, 1, 6, 14, 4, 7, 13 in that order."
+    },
+    {
+     "type": "p",
+     "html": "<code>insert</code> returns the root of the subtree after inserting, so <code>node.setLeft(insert(node.getLeft(), value))</code> both finds the spot and links in the new leaf."
+    },
+    {
+     "type": "h",
+     "html": "Searching"
+    },
+    {
+     "type": "p",
+     "html": "A tree has no indexes, so a search just answers <code>true</code> or <code>false</code>: <code>true</code> if the target is met on the way down, <code>false</code> if there are no more descendants to look at. It's recursive, like everything else on trees, but it only ever goes down <strong>one</strong> side:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "A search for 7 visits 8, 3, 6, 7: found.",
+      "A search for 5 visits 8, 3, 6, 4 and then runs out of descendants on 4's right side: not found."
+     ]
+    },
+    {
+     "type": "p",
+     "html": "To avoid duplicates another way, call <code>contains</code> before inserting. And remember the pattern from the traversals lesson: an <strong>inorder</strong> traversal of a binary search tree lists its values in sorted order (here 1 3 4 6 7 8 10 13 14). That's a good way to check whether a tree really is a BST, and, as your slides say, great fodder for exam questions."
+    },
+    {
+     "type": "h",
+     "html": "Order of insertion decides the shape"
+    },
+    {
+     "type": "p",
+     "html": "The same values inserted in a different order give a different tree. Inserting them already sorted is the worst case: each new value is bigger than everything so far, so it always goes right, and the tree becomes a chain:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "SortedOrder.java",
+       "public class SortedOrder {\n    public static void main(String[] args) {\n        TreeNode<Integer> sorted = BST.build(1, 2, 3, 4, 5, 6, 7);\n        TreeNode<Integer> mixed = BST.build(4, 2, 6, 1, 3, 5, 7);\n        System.out.println(TreeShow.shape(sorted));\n        System.out.println(TreeShow.shape(mixed));\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java SortedOrder",
+      "stdout": "1(,2(,3(,4(,5(,6(,7))))))\n4(2(1,3),6(5,7))"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "1(,2(,3(,4(,5(,6(,7))))))",
+     "label": null,
+     "caption": "1 to 7 inserted in order: height 6, a list."
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "4(2(1,3),6(5,7))",
+     "label": null,
+     "caption": "The same values starting from the middle: height 2, perfectly balanced."
+    },
+    {
+     "type": "h",
+     "html": "Big O"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Search and insert follow one path from the root, so they're <strong>O(h)</strong>, where h is the height.",
+      "In a <strong>balanced</strong> BST, h is about log\u2082 n, so search and insert are <strong>O(log n)</strong>. This is the answer your slides give for searching a binary search tree.",
+      "In the <strong>worst case</strong> (a chain), h is n \u2212 1, so they're <strong>O(n)</strong>, no better than a linked list.",
+      "Balanced search trees, such as the red-black trees in Princeton's *Algorithms* (section 3.3), rearrange themselves on insert to stay balanced, guaranteeing O(log n). Unit 24 looks at balancing at a high level."
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Practice"
+    },
+    {
+     "type": "trace",
+     "id": "bst-trace",
+     "kind": "tree",
+     "prompt": "Insert 50, 30, 70, 40, 20, 60 and 35, in that order, into an empty BST.",
+     "question": "Which drawing shows the tree?",
+     "files": [
+      [
+       "BSTTrace.java",
+       "public class BSTTrace {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = BST.build(50, 30, 70, 40, 20, 60, 35);\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "50(30(20,40(35,)),70(60,))",
+      "50(30(20,35(,40)),70(60,))",
+      "50(30(20,40(,35)),70(60,))",
+      "50(30(20,40),70(60,35))"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java BSTTrace",
+      "stdout": "50(30(20,40(35,)),70(60,))"
+     },
+     "explain": "35 is less than 50 (go left), more than 30 (go right), less than 40 (go left): it becomes 40's left child."
+    },
+    {
+     "type": "answer",
+     "id": "bst-path",
+     "prompt": "In the example tree above (root 8), list the values a search for 7 visits, in order.",
+     "label": "Path",
+     "files": [],
+     "expected": "8 3 6 7",
+     "tokens": [
+      "8",
+      "3",
+      "6",
+      "7"
+     ],
+     "mistakes": [
+      {
+       "tokens": [
+        "8",
+        "10",
+        "14",
+        "13"
+       ],
+       "why": "7 is smaller than 8, so the search goes left, not right."
+      },
+      {
+       "tokens": [
+        "8",
+        "3",
+        "1"
+       ],
+       "why": "7 is bigger than 3, so the search goes right at 3."
+      }
+     ],
+     "result": null,
+     "explain": "7 &lt; 8, go left to 3; 7 &gt; 3, go right to 6; 7 &gt; 6, go right to 7: found."
+    },
+    {
+     "type": "blanks",
+     "id": "bst-blanks",
+     "title": "Recursive insert",
+     "prompt": "Fill in the blanks in <code>insert</code>.",
+     "files": [
+      [
+       "BST.java",
+       "public class BST {\n    // Insert value into the binary search tree rooted at node; returns the root.\n    public static TreeNode<Integer> insert(TreeNode<Integer> node, int value) {\n        if (node == null) {\n            return [[newnode]];\n        }\n        if ([[cmp]]) {\n            node.setLeft(insert([[leftchild]], value));\n        } else if (value > node.getElement()) {\n            node.setRight(insert(node.getRight(), value));\n        }\n        // An equal value is already in the tree: nothing to add.\n        return node;\n    }\n\n    // True if the target is met on the way down; false if we run out of descendants.\n    public static boolean contains(TreeNode<Integer> node, int target) {\n        if (node == null) {\n            return false;\n        }\n        if (target == node.getElement()) {\n            return true;\n        }\n        if (target < node.getElement()) {\n            return contains(node.getLeft(), target);\n        }\n        return contains(node.getRight(), target);\n    }\n\n    public static TreeNode<Integer> build(int... values) {\n        TreeNode<Integer> root = null;\n        for (int v : values) {\n            root = insert(root, v);\n        }\n        return root;\n    }\n}\n"
+      ],
+      [
+       "BSTTester.java",
+       "public class BSTTester {\n    public static void main(String[] args) {\n        System.out.println(TreeShow.shape(BST.build(5, 2, 8, 6)));\n    }\n}\n"
+      ]
+     ],
+     "run": "BSTTester",
+     "blanks": {
+      "newnode": {
+       "accept": [
+        "new TreeNode<>(value)"
+       ],
+       "solution": "new TreeNode<>(value)",
+       "hint": "An empty spot is where the new leaf goes.",
+       "exact": false,
+       "wrong": [
+        {
+         "answer": "null",
+         "shown": "null",
+         "why": "Then nothing is ever added: every insert returns an empty tree for the empty spot.",
+         "result": {
+          "kind": "ok",
+          "command": "java BSTTester",
+          "stdout": "empty"
+         }
+        }
+       ],
+       "width": 21
+      },
+      "cmp": {
+       "accept": [
+        "value<node.getElement()",
+        "node.getElement()>value"
+       ],
+       "solution": "value < node.getElement()",
+       "hint": "Smaller values go left.",
+       "exact": false,
+       "wrong": [
+        {
+         "answer": "value>node.getElement()",
+         "shown": "value > node.getElement()",
+         "why": "That sends larger values to the left, and a smaller value now matches neither test, so it's never added: 2 and 6 are missing.",
+         "result": {
+          "kind": "ok",
+          "command": "java BSTTester",
+          "stdout": "5(8,)"
+         }
+        }
+       ],
+       "width": 25
+      },
+      "leftchild": {
+       "accept": [
+        "node.getLeft()"
+       ],
+       "solution": "node.getLeft()",
+       "hint": "Insert into the left subtree.",
+       "exact": false,
+       "wrong": [
+        {
+         "answer": "node",
+         "shown": "node",
+         "why": "That calls <code>insert</code> on the same node again and again, until Java runs out of stack.",
+         "result": {
+          "kind": "runtime",
+          "command": "java BSTTester",
+          "stdout": "",
+          "text": "Exception in thread \"main\" java.lang.StackOverflowError\n\tat BST.insert(BST.java:8)\n\tat BST.insert(BST.java:8)\n\tat BST.insert(BST.java:8)\n\tat BST.insert(BST.java:8)\n\tat BST.insert(BST.java:8)\n\tat BST.insert(BST.java:8)\n\tat BST.insert(BST.java:8)\n\tat BST.insert(BST.java:8)\n\tat BST.insert(BST.java:8)\n\tat BST.insert(BST.java:8)\n\tat BST.insert(BST.java:8)\n\t... (1013 more lines not shown)"
+         }
+        }
+       ],
+       "width": 14
+      }
+     },
+     "result": {
+      "kind": "ok",
+      "command": "java BSTTester",
+      "stdout": "5(2,8(6,))"
+     },
+     "explain": "Empty spot: make the leaf. Otherwise recurse into the side the value belongs on, and link the result back in."
+    },
+    {
+     "type": "quiz",
+     "id": "bst-bigo",
+     "question": "You insert the values 1 to 1,000 into an empty BST in increasing order, then search for 1,000. How many nodes does the search visit?",
+     "choices": [
+      "About 10",
+      "About 500",
+      "1,000",
+      "1"
+     ],
+     "answer": 2,
+     "explain": "Sorted insertion makes a chain of height 999, so the search walks every node: O(n). A balanced tree would need about 10."
+    },
+    {
+     "type": "h",
+     "html": "Write it yourself"
+    },
+    {
+     "type": "p",
+     "html": "Now write code with no blanks to fill in. Create each file in the editor, write the whole program, and press <strong>Run</strong>. Your code is compiled and run for real, and the task passes when the output and checks match."
+    },
+    {
+     "type": "write",
+     "id": "w-bst-minmax",
+     "mode": "independent",
+     "title": "Smallest and largest",
+     "goal": "Write <code>Extremes</code> with <code>public static int min(TreeNode&lt;Integer&gt; root)</code> and <code>public static int max(TreeNode&lt;Integer&gt; root)</code> for a non-empty BST, using loops: the smallest value is as far left as you can go, the largest as far right. <code>main</code> builds <code>BST.build(8, 3, 10, 1, 6, 14, 4, 7, 13)</code> and prints both. <code>TreeNode</code>, <code>TreeShow</code> and the lesson's <code>BST</code> (with <code>insert</code>, <code>contains</code> and <code>build</code>) are already in the editor.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "TreeShow.java",
+      "BST.java",
+      "Extremes.java"
+     ],
+     "starter": [
+      [
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "BST.java",
+       "public class BST {\n    // Insert value into the binary search tree rooted at node; returns the root.\n    public static TreeNode<Integer> insert(TreeNode<Integer> node, int value) {\n        if (node == null) {\n            return new TreeNode<>(value);\n        }\n        if (value < node.getElement()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else if (value > node.getElement()) {\n            node.setRight(insert(node.getRight(), value));\n        }\n        // An equal value is already in the tree: nothing to add.\n        return node;\n    }\n\n    // True if the target is met on the way down; false if we run out of descendants.\n    public static boolean contains(TreeNode<Integer> node, int target) {\n        if (node == null) {\n            return false;\n        }\n        if (target == node.getElement()) {\n            return true;\n        }\n        if (target < node.getElement()) {\n            return contains(node.getLeft(), target);\n        }\n        return contains(node.getRight(), target);\n    }\n\n    public static TreeNode<Integer> build(int... values) {\n        TreeNode<Integer> root = null;\n        for (int v : values) {\n            root = insert(root, v);\n        }\n        return root;\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckExtremes.java",
+       "public class CheckExtremes {\n    public static void main(String[] args) {\n        System.out.println(Extremes.min(new TreeNode<>(5)) + \" \" + Extremes.max(BST.build(5, 9, 7)));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckExtremes",
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac BST.java CheckExtremes.java TreeNode.java TreeShow.java",
+      "text": "CheckExtremes.java:3: error: cannot find symbol\n        System.out.println(Extremes.min(new TreeNode<>(5)) + \" \" + Extremes.max(BST.build(5, 9, 7)));\n                           ^\n  symbol:   variable Extremes\n  location: class CheckExtremes\nCheckExtremes.java:3: error: cannot find symbol\n        System.out.println(Extremes.min(new TreeNode<>(5)) + \" \" + Extremes.max(BST.build(5, 9, 7)));\n                                                                   ^\n  symbol:   variable Extremes\n  location: class CheckExtremes\n2 errors"
+     },
+     "run": "Extremes",
+     "output": "1 14",
+     "testsOutput": "5 9",
+     "solution": [
+      [
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "BST.java",
+       "public class BST {\n    // Insert value into the binary search tree rooted at node; returns the root.\n    public static TreeNode<Integer> insert(TreeNode<Integer> node, int value) {\n        if (node == null) {\n            return new TreeNode<>(value);\n        }\n        if (value < node.getElement()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else if (value > node.getElement()) {\n            node.setRight(insert(node.getRight(), value));\n        }\n        // An equal value is already in the tree: nothing to add.\n        return node;\n    }\n\n    // True if the target is met on the way down; false if we run out of descendants.\n    public static boolean contains(TreeNode<Integer> node, int target) {\n        if (node == null) {\n            return false;\n        }\n        if (target == node.getElement()) {\n            return true;\n        }\n        if (target < node.getElement()) {\n            return contains(node.getLeft(), target);\n        }\n        return contains(node.getRight(), target);\n    }\n\n    public static TreeNode<Integer> build(int... values) {\n        TreeNode<Integer> root = null;\n        for (int v : values) {\n            root = insert(root, v);\n        }\n        return root;\n    }\n}\n"
+      ],
+      [
+       "Extremes.java",
+       "public class Extremes {\n    public static int min(TreeNode<Integer> root) {\n        TreeNode<Integer> current = root;\n        while (current.getLeft() != null) {\n            current = current.getLeft();\n        }\n        return current.getElement();\n    }\n\n    public static int max(TreeNode<Integer> root) {\n        TreeNode<Integer> current = root;\n        while (current.getRight() != null) {\n            current = current.getRight();\n        }\n        return current.getElement();\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = BST.build(8, 3, 10, 1, 6, 14, 4, 7, 13);\n        System.out.println(min(root) + \" \" + max(root));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-bst-count",
+     "mode": "independent",
+     "title": "Count the comparisons",
+     "goal": "Write <code>Steps</code> with <code>public static int comparisons(TreeNode&lt;Integer&gt; root, int target)</code>: search the BST with a loop and return how many nodes the search visits (whether or not it finds the target). <code>main</code> prints it for target 13 in <code>BST.build(8, 3, 10, 1, 6, 14, 4, 7, 13)</code> and in <code>BST.build(1, 3, 4, 6, 7, 8, 10, 13, 14)</code> (the same values, sorted). <code>TreeNode</code>, <code>TreeShow</code> and the lesson's <code>BST</code> (with <code>insert</code>, <code>contains</code> and <code>build</code>) are already in the editor.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "TreeShow.java",
+      "BST.java",
+      "Steps.java"
+     ],
+     "starter": [
+      [
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "BST.java",
+       "public class BST {\n    // Insert value into the binary search tree rooted at node; returns the root.\n    public static TreeNode<Integer> insert(TreeNode<Integer> node, int value) {\n        if (node == null) {\n            return new TreeNode<>(value);\n        }\n        if (value < node.getElement()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else if (value > node.getElement()) {\n            node.setRight(insert(node.getRight(), value));\n        }\n        // An equal value is already in the tree: nothing to add.\n        return node;\n    }\n\n    // True if the target is met on the way down; false if we run out of descendants.\n    public static boolean contains(TreeNode<Integer> node, int target) {\n        if (node == null) {\n            return false;\n        }\n        if (target == node.getElement()) {\n            return true;\n        }\n        if (target < node.getElement()) {\n            return contains(node.getLeft(), target);\n        }\n        return contains(node.getRight(), target);\n    }\n\n    public static TreeNode<Integer> build(int... values) {\n        TreeNode<Integer> root = null;\n        for (int v : values) {\n            root = insert(root, v);\n        }\n        return root;\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckSteps.java",
+       "public class CheckSteps {\n    public static void main(String[] args) {\n        System.out.println(Steps.comparisons(null, 1) + \" \" + Steps.comparisons(BST.build(5, 2), 3));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckSteps",
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac BST.java CheckSteps.java TreeNode.java TreeShow.java",
+      "text": "CheckSteps.java:3: error: cannot find symbol\n        System.out.println(Steps.comparisons(null, 1) + \" \" + Steps.comparisons(BST.build(5, 2), 3));\n                           ^\n  symbol:   variable Steps\n  location: class CheckSteps\nCheckSteps.java:3: error: cannot find symbol\n        System.out.println(Steps.comparisons(null, 1) + \" \" + Steps.comparisons(BST.build(5, 2), 3));\n                                                              ^\n  symbol:   variable Steps\n  location: class CheckSteps\n2 errors"
+     },
+     "run": "Steps",
+     "output": "4\n8",
+     "testsOutput": "0 2",
+     "solution": [
+      [
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "BST.java",
+       "public class BST {\n    // Insert value into the binary search tree rooted at node; returns the root.\n    public static TreeNode<Integer> insert(TreeNode<Integer> node, int value) {\n        if (node == null) {\n            return new TreeNode<>(value);\n        }\n        if (value < node.getElement()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else if (value > node.getElement()) {\n            node.setRight(insert(node.getRight(), value));\n        }\n        // An equal value is already in the tree: nothing to add.\n        return node;\n    }\n\n    // True if the target is met on the way down; false if we run out of descendants.\n    public static boolean contains(TreeNode<Integer> node, int target) {\n        if (node == null) {\n            return false;\n        }\n        if (target == node.getElement()) {\n            return true;\n        }\n        if (target < node.getElement()) {\n            return contains(node.getLeft(), target);\n        }\n        return contains(node.getRight(), target);\n    }\n\n    public static TreeNode<Integer> build(int... values) {\n        TreeNode<Integer> root = null;\n        for (int v : values) {\n            root = insert(root, v);\n        }\n        return root;\n    }\n}\n"
+      ],
+      [
+       "Steps.java",
+       "public class Steps {\n    public static int comparisons(TreeNode<Integer> root, int target) {\n        int visited = 0;\n        TreeNode<Integer> current = root;\n        while (current != null) {\n            visited++;\n            if (target == current.getElement()) {\n                return visited;\n            }\n            if (target < current.getElement()) {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n        }\n        return visited;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(comparisons(BST.build(8, 3, 10, 1, 6, 14, 4, 7, 13), 13));\n        System.out.println(comparisons(BST.build(1, 3, 4, 6, 7, 8, 10, 13, 14), 13));\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "3.2 Binary Search Trees",
+     "url": "https://algs4.cs.princeton.edu/32bst/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": null
+    },
+    {
+     "title": "3.3 Balanced Search Trees",
+     "url": "https://algs4.cs.princeton.edu/33balanced/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": null
+    },
+    {
+     "title": "Binary Tree Traversals",
+     "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/BinaryTreeTraversal.html",
+     "org": "Virginia Tech, OpenDSA",
+     "note": null
+    },
+    {
+     "title": "1.4 Analysis of Algorithms",
+     "url": "https://algs4.cs.princeton.edu/14analysis/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": null
+    }
+   ]
+  },
+  "ws-trees-vs-lists": {
+   "id": "ws-trees-vs-lists",
+   "section": "trees-vs-lists",
+   "title": "Workshop: search trees",
+   "summary": "Wrap a binary search tree in a class, measure how insertion order changes its height, and build balanced trees on purpose.",
+   "goals": [
+    "Keep a tree's root private inside a class, with public methods that hide the recursion",
+    "Explain how insertion order decides a BST's height, and so its big O",
+    "Build a balanced tree directly from sorted data"
+   ],
+   "cos225": null,
+   "blocks": [
+    {
+     "type": "h",
+     "html": "How this workshop works"
+    },
+    {
+     "type": "p",
+     "html": "Two guided tasks build a program one step at a time; a step is done when your output matches, and your code carries over to the next step. Then two independent tasks give you only the goal, the expected output and a test file. Create every file yourself with <strong>New file</strong>."
+    },
+    {
+     "type": "h",
+     "html": "Guided 1: A BST class"
+    },
+    {
+     "type": "write",
+     "id": "ws-u23-intbst",
+     "mode": "guided",
+     "title": "A BST class",
+     "goal": "Your slides' to-do list for a tree class: a private root with a getter, insert, size, isEmpty, contains. Put the tree inside a class, as <code>SimpleLinkedList</code> did for nodes. Public methods take only values; private helpers do the recursion on nodes.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "IntBST.java",
+      "BSTTester.java"
+     ],
+     "starter": [],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [],
+     "steps": [
+      {
+       "title": "Root, insert, size and isEmpty",
+       "text": "Create <code>TreeNode&lt;T&gt;</code>. Write <code>IntBST</code> with a private <code>root</code> (and a <code>getRoot()</code> getter) and a <code>count</code>. The public <code>insert(int)</code> calls a private recursive <code>insert(TreeNode&lt;Integer&gt;, int)</code> and stores the returned root. Add <code>size()</code> and <code>isEmpty()</code>.",
+       "hint": "Two methods can share a name if their parameters differ: that's overloading.",
+       "files": [
+        "TreeNode.java",
+        "IntBST.java",
+        "BSTTester.java"
+       ],
+       "run": "BSTTester",
+       "output": "true 0\nfalse 5 40",
+       "checks": [],
+       "solution": [
+        [
+         "TreeNode.java",
+         "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+        ],
+        [
+         "IntBST.java",
+         "public class IntBST {\n    private TreeNode<Integer> root;\n    private int count;\n\n    public TreeNode<Integer> getRoot() {\n        return root;\n    }\n\n    public void insert(int value) {\n        root = insert(root, value);\n        count++;\n    }\n\n    private TreeNode<Integer> insert(TreeNode<Integer> node, int value) {\n        if (node == null) {\n            return new TreeNode<>(value);\n        }\n        if (value < node.getElement()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else if (value > node.getElement()) {\n            node.setRight(insert(node.getRight(), value));\n        }\n        return node;\n    }\n\n    public int size() {\n        return count;\n    }\n\n    public boolean isEmpty() {\n        return root == null;\n    }\n}\n"
+        ],
+        [
+         "BSTTester.java",
+         "public class BSTTester {\n    public static void main(String[] args) {\n        IntBST tree = new IntBST();\n        System.out.println(tree.isEmpty() + \" \" + tree.size());\n        for (int v : new int[] {40, 20, 60, 10, 30}) {\n            tree.insert(v);\n        }\n        System.out.println(tree.isEmpty() + \" \" + tree.size() + \" \" + tree.getRoot().getElement());\n    }\n}\n"
+        ]
+       ]
+      },
+      {
+       "title": "Contains, and no duplicates",
+       "text": "Add <code>contains(int)</code> with a private recursive helper: <code>false</code> at an empty spot, <code>true</code> on a match, otherwise search only the side the target could be on. Then make <code>insert</code> return early when the value is already there, so duplicates are neither added nor counted. The tester inserts 20 and 40 twice.",
+       "hint": null,
+       "files": [
+        "TreeNode.java",
+        "IntBST.java",
+        "BSTTester.java"
+       ],
+       "run": "BSTTester",
+       "output": "5 true false",
+       "checks": [],
+       "solution": [
+        [
+         "TreeNode.java",
+         "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+        ],
+        [
+         "IntBST.java",
+         "public class IntBST {\n    private TreeNode<Integer> root;\n    private int count;\n\n    public TreeNode<Integer> getRoot() {\n        return root;\n    }\n\n    public void insert(int value) {\n        if (contains(value)) {\n            return;\n        }\n        root = insert(root, value);\n        count++;\n    }\n\n    public boolean contains(int target) {\n        return contains(root, target);\n    }\n\n    private boolean contains(TreeNode<Integer> node, int target) {\n        if (node == null) {\n            return false;\n        }\n        if (target == node.getElement()) {\n            return true;\n        }\n        if (target < node.getElement()) {\n            return contains(node.getLeft(), target);\n        }\n        return contains(node.getRight(), target);\n    }\n\n    private TreeNode<Integer> insert(TreeNode<Integer> node, int value) {\n        if (node == null) {\n            return new TreeNode<>(value);\n        }\n        if (value < node.getElement()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else if (value > node.getElement()) {\n            node.setRight(insert(node.getRight(), value));\n        }\n        return node;\n    }\n\n    public int size() {\n        return count;\n    }\n\n    public boolean isEmpty() {\n        return root == null;\n    }\n}\n"
+        ],
+        [
+         "BSTTester.java",
+         "public class BSTTester {\n    public static void main(String[] args) {\n        IntBST tree = new IntBST();\n        for (int v : new int[] {40, 20, 60, 10, 30, 20, 40}) {\n            tree.insert(v);\n        }\n        System.out.println(tree.size() + \" \" + tree.contains(30) + \" \" + tree.contains(35));\n    }\n}\n"
+        ]
+       ]
+      },
+      {
+       "title": "Height, and insertion order",
+       "text": "Add <code>height()</code> (with a private recursive helper). Insert 1 to 15 in order into one tree, and the same numbers middle-first into another, and compare their heights.",
+       "hint": "Height 14 means a search can visit all 15 nodes; height 3 means at most 4.",
+       "files": [
+        "TreeNode.java",
+        "IntBST.java",
+        "BSTTester.java"
+       ],
+       "run": "BSTTester",
+       "output": "sorted order: size 15, height 14\nmiddle first: size 15, height 3",
+       "checks": [],
+       "solution": [
+        [
+         "TreeNode.java",
+         "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+        ],
+        [
+         "IntBST.java",
+         "public class IntBST {\n    private TreeNode<Integer> root;\n    private int count;\n\n    public TreeNode<Integer> getRoot() {\n        return root;\n    }\n\n    public void insert(int value) {\n        if (contains(value)) {\n            return;\n        }\n        root = insert(root, value);\n        count++;\n    }\n\n    public boolean contains(int target) {\n        return contains(root, target);\n    }\n\n    private boolean contains(TreeNode<Integer> node, int target) {\n        if (node == null) {\n            return false;\n        }\n        if (target == node.getElement()) {\n            return true;\n        }\n        if (target < node.getElement()) {\n            return contains(node.getLeft(), target);\n        }\n        return contains(node.getRight(), target);\n    }\n\n    private TreeNode<Integer> insert(TreeNode<Integer> node, int value) {\n        if (node == null) {\n            return new TreeNode<>(value);\n        }\n        if (value < node.getElement()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else if (value > node.getElement()) {\n            node.setRight(insert(node.getRight(), value));\n        }\n        return node;\n    }\n\n    public int size() {\n        return count;\n    }\n\n    public int height() {\n        return height(root);\n    }\n\n    private int height(TreeNode<Integer> node) {\n        if (node == null) {\n            return -1;\n        }\n        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));\n    }\n\n    public boolean isEmpty() {\n        return root == null;\n    }\n}\n"
+        ],
+        [
+         "BSTTester.java",
+         "public class BSTTester {\n    public static void main(String[] args) {\n        IntBST sorted = new IntBST();\n        IntBST mixed = new IntBST();\n        int[] order = {8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15};\n        for (int i = 0; i < order.length; i++) {\n            sorted.insert(i + 1);\n            mixed.insert(order[i]);\n        }\n        System.out.println(\"sorted order: size \" + sorted.size() + \", height \" + sorted.height());\n        System.out.println(\"middle first: size \" + mixed.size() + \", height \" + mixed.height());\n    }\n}\n"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Guided 2: Build a balanced tree from sorted data"
+    },
+    {
+     "type": "write",
+     "id": "ws-u23-balance",
+     "mode": "guided",
+     "title": "Build a balanced tree from sorted data",
+     "goal": "If you already have the values sorted, you can build a perfectly balanced BST: the middle value is the root, the left half builds the left subtree, the right half the right.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "TreeShow.java",
+      "Balanced.java"
+     ],
+     "starter": [],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [],
+     "steps": [
+      {
+       "title": "The middle is the root",
+       "text": "In <code>Balanced</code>, write <code>build(int[] sorted, int low, int high)</code>, which returns the root of a tree holding <code>sorted[low..high]</code>: if <code>low &gt; high</code>, return <code>null</code>; otherwise make a node of the middle value and build its two subtrees recursively from the halves.",
+       "hint": null,
+       "files": [
+        "TreeNode.java",
+        "TreeShow.java",
+        "Balanced.java"
+       ],
+       "run": "Balanced",
+       "output": "4(2(1,3),6(5,7))",
+       "checks": [],
+       "solution": [
+        [
+         "TreeNode.java",
+         "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+        ],
+        [
+         "TreeShow.java",
+         "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+        ],
+        [
+         "Balanced.java",
+         "public class Balanced {\n    public static TreeNode<Integer> build(int[] sorted, int low, int high) {\n        if (low > high) {\n            return null;\n        }\n        int mid = (low + high) / 2;\n        TreeNode<Integer> node = new TreeNode<>(sorted[mid]);\n        node.setLeft(build(sorted, low, mid - 1));\n        node.setRight(build(sorted, mid + 1, high));\n        return node;\n    }\n\n    public static void main(String[] args) {\n        int[] values = {1, 2, 3, 4, 5, 6, 7};\n        System.out.println(TreeShow.shape(build(values, 0, values.length - 1)));\n    }\n}\n"
+        ]
+       ]
+      },
+      {
+       "title": "Any size",
+       "text": "Try 10 values. With an even count, <code>(low + high) / 2</code> picks the left of the two middles, and the tree is still balanced: subtree heights never differ by more than 1.",
+       "hint": null,
+       "files": [
+        "TreeNode.java",
+        "TreeShow.java",
+        "Balanced.java"
+       ],
+       "run": "Balanced",
+       "output": "5(2(1,3(,4)),8(6(,7),9(,10)))",
+       "checks": [],
+       "solution": [
+        [
+         "TreeNode.java",
+         "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+        ],
+        [
+         "TreeShow.java",
+         "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+        ],
+        [
+         "Balanced.java",
+         "public class Balanced {\n    public static TreeNode<Integer> build(int[] sorted, int low, int high) {\n        if (low > high) {\n            return null;\n        }\n        int mid = (low + high) / 2;\n        TreeNode<Integer> node = new TreeNode<>(sorted[mid]);\n        node.setLeft(build(sorted, low, mid - 1));\n        node.setRight(build(sorted, mid + 1, high));\n        return node;\n    }\n\n    public static void main(String[] args) {\n        int[] values = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};\n        System.out.println(TreeShow.shape(build(values, 0, values.length - 1)));\n    }\n}\n"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Independent 1: Is it a BST?"
+    },
+    {
+     "type": "write",
+     "id": "ws-u23-isbst",
+     "mode": "independent",
+     "title": "Is it a BST?",
+     "goal": "Checking each node against its own children isn't enough: every value in a left subtree must be smaller than the node, however deep. Write <code>Check</code> with <code>public static boolean isBST(TreeNode&lt;Integer&gt; node, long low, long high)</code>: <code>null</code> is fine; otherwise the node's value must be strictly between the bounds, <code>low &lt; value &lt; high</code>, its left subtree must fit between <code>low</code> and <code>value</code>, and its right subtree between <code>value</code> and <code>high</code>. <code>main</code> prints <code>isBST(root, Long.MIN_VALUE, Long.MAX_VALUE)</code> for <code>BST.build(8, 3, 10, 1, 6)</code>, then for that tree after changing its root's left child to a node holding 9 (by <code>setLeft(new TreeNode&lt;&gt;(9))</code>). <code>TreeNode</code>, <code>TreeShow</code> and <code>BST</code> are already in the editor.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "TreeShow.java",
+      "BST.java",
+      "Check.java"
+     ],
+     "starter": [
+      [
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "BST.java",
+       "public class BST {\n    // Insert value into the binary search tree rooted at node; returns the root.\n    public static TreeNode<Integer> insert(TreeNode<Integer> node, int value) {\n        if (node == null) {\n            return new TreeNode<>(value);\n        }\n        if (value < node.getElement()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else if (value > node.getElement()) {\n            node.setRight(insert(node.getRight(), value));\n        }\n        // An equal value is already in the tree: nothing to add.\n        return node;\n    }\n\n    // True if the target is met on the way down; false if we run out of descendants.\n    public static boolean contains(TreeNode<Integer> node, int target) {\n        if (node == null) {\n            return false;\n        }\n        if (target == node.getElement()) {\n            return true;\n        }\n        if (target < node.getElement()) {\n            return contains(node.getLeft(), target);\n        }\n        return contains(node.getRight(), target);\n    }\n\n    public static TreeNode<Integer> build(int... values) {\n        TreeNode<Integer> root = null;\n        for (int v : values) {\n            root = insert(root, v);\n        }\n        return root;\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckCheck.java",
+       "public class CheckCheck {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = BST.build(8, 3, 10);\n        root.getLeft().setRight(new TreeNode<>(12));\n        TreeNode<Integer> twin = new TreeNode<>(5);\n        twin.setLeft(new TreeNode<>(5));\n        System.out.println(Check.isBST(root, Long.MIN_VALUE, Long.MAX_VALUE) + \" \" + Check.isBST(null, 0, 1)\n                + \" \" + Check.isBST(twin, Long.MIN_VALUE, Long.MAX_VALUE));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckCheck",
+     "hints": [
+      "In the test, 12 is a valid right child of 3, but it's in 8's left subtree, so it must be less than 8.",
+      "A duplicate isn't allowed either: the bounds are strict on both sides."
+     ],
+     "checks": [],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac BST.java CheckCheck.java TreeNode.java TreeShow.java",
+      "text": "CheckCheck.java:7: error: cannot find symbol\n        System.out.println(Check.isBST(root, Long.MIN_VALUE, Long.MAX_VALUE) + \" \" + Check.isBST(null, 0, 1)\n                           ^\n  symbol:   variable Check\n  location: class CheckCheck\nCheckCheck.java:7: error: cannot find symbol\n        System.out.println(Check.isBST(root, Long.MIN_VALUE, Long.MAX_VALUE) + \" \" + Check.isBST(null, 0, 1)\n                                                                                     ^\n  symbol:   variable Check\n  location: class CheckCheck\nCheckCheck.java:8: error: cannot find symbol\n                + \" \" + Check.isBST(twin, Long.MIN_VALUE, Long.MAX_VALUE));\n                        ^\n  symbol:   variable Check\n  location: class CheckCheck\n3 errors"
+     },
+     "run": "Check",
+     "output": "true\nfalse",
+     "testsOutput": "false true false",
+     "solution": [
+      [
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "BST.java",
+       "public class BST {\n    // Insert value into the binary search tree rooted at node; returns the root.\n    public static TreeNode<Integer> insert(TreeNode<Integer> node, int value) {\n        if (node == null) {\n            return new TreeNode<>(value);\n        }\n        if (value < node.getElement()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else if (value > node.getElement()) {\n            node.setRight(insert(node.getRight(), value));\n        }\n        // An equal value is already in the tree: nothing to add.\n        return node;\n    }\n\n    // True if the target is met on the way down; false if we run out of descendants.\n    public static boolean contains(TreeNode<Integer> node, int target) {\n        if (node == null) {\n            return false;\n        }\n        if (target == node.getElement()) {\n            return true;\n        }\n        if (target < node.getElement()) {\n            return contains(node.getLeft(), target);\n        }\n        return contains(node.getRight(), target);\n    }\n\n    public static TreeNode<Integer> build(int... values) {\n        TreeNode<Integer> root = null;\n        for (int v : values) {\n            root = insert(root, v);\n        }\n        return root;\n    }\n}\n"
+      ],
+      [
+       "Check.java",
+       "public class Check {\n    public static boolean isBST(TreeNode<Integer> node, long low, long high) {\n        if (node == null) {\n            return true;\n        }\n        int value = node.getElement();\n        if (value <= low || value >= high) {\n            return false;\n        }\n        return isBST(node.getLeft(), low, value) && isBST(node.getRight(), value, high);\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = BST.build(8, 3, 10, 1, 6);\n        System.out.println(isBST(root, Long.MIN_VALUE, Long.MAX_VALUE));\n        root.setLeft(new TreeNode<>(9));\n        System.out.println(isBST(root, Long.MIN_VALUE, Long.MAX_VALUE));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Independent 2: Count values in a range"
+    },
+    {
+     "type": "write",
+     "id": "ws-u23-range",
+     "mode": "independent",
+     "title": "Count values in a range",
+     "goal": "Write <code>Range</code> with a recursive <code>public static int countBetween(TreeNode&lt;Integer&gt; node, int low, int high)</code>: how many values in the BST are between <code>low</code> and <code>high</code> inclusive. Use the BST rule to skip subtrees: if the node's value is below <code>low</code>, only the right subtree can have matches; if above <code>high</code>, only the left. <code>main</code> prints it for <code>BST.build(8, 3, 10, 1, 6, 14, 4, 7, 13)</code> with ranges 4\u201310 and 15\u201320. <code>TreeNode</code>, <code>TreeShow</code> and <code>BST</code> are already in the editor.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "TreeShow.java",
+      "BST.java",
+      "Range.java"
+     ],
+     "starter": [
+      [
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "BST.java",
+       "public class BST {\n    // Insert value into the binary search tree rooted at node; returns the root.\n    public static TreeNode<Integer> insert(TreeNode<Integer> node, int value) {\n        if (node == null) {\n            return new TreeNode<>(value);\n        }\n        if (value < node.getElement()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else if (value > node.getElement()) {\n            node.setRight(insert(node.getRight(), value));\n        }\n        // An equal value is already in the tree: nothing to add.\n        return node;\n    }\n\n    // True if the target is met on the way down; false if we run out of descendants.\n    public static boolean contains(TreeNode<Integer> node, int target) {\n        if (node == null) {\n            return false;\n        }\n        if (target == node.getElement()) {\n            return true;\n        }\n        if (target < node.getElement()) {\n            return contains(node.getLeft(), target);\n        }\n        return contains(node.getRight(), target);\n    }\n\n    public static TreeNode<Integer> build(int... values) {\n        TreeNode<Integer> root = null;\n        for (int v : values) {\n            root = insert(root, v);\n        }\n        return root;\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckRange.java",
+       "public class CheckRange {\n    public static void main(String[] args) {\n        System.out.println(Range.countBetween(BST.build(5, 3, 8, 5), 3, 5) + \" \" + Range.countBetween(null, 0, 9));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckRange",
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac BST.java CheckRange.java TreeNode.java TreeShow.java",
+      "text": "CheckRange.java:3: error: cannot find symbol\n        System.out.println(Range.countBetween(BST.build(5, 3, 8, 5), 3, 5) + \" \" + Range.countBetween(null, 0, 9));\n                           ^\n  symbol:   variable Range\n  location: class CheckRange\nCheckRange.java:3: error: cannot find symbol\n        System.out.println(Range.countBetween(BST.build(5, 3, 8, 5), 3, 5) + \" \" + Range.countBetween(null, 0, 9));\n                                                                                   ^\n  symbol:   variable Range\n  location: class CheckRange\n2 errors"
+     },
+     "run": "Range",
+     "output": "5\n0",
+     "testsOutput": "2 0",
+     "solution": [
+      [
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "BST.java",
+       "public class BST {\n    // Insert value into the binary search tree rooted at node; returns the root.\n    public static TreeNode<Integer> insert(TreeNode<Integer> node, int value) {\n        if (node == null) {\n            return new TreeNode<>(value);\n        }\n        if (value < node.getElement()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else if (value > node.getElement()) {\n            node.setRight(insert(node.getRight(), value));\n        }\n        // An equal value is already in the tree: nothing to add.\n        return node;\n    }\n\n    // True if the target is met on the way down; false if we run out of descendants.\n    public static boolean contains(TreeNode<Integer> node, int target) {\n        if (node == null) {\n            return false;\n        }\n        if (target == node.getElement()) {\n            return true;\n        }\n        if (target < node.getElement()) {\n            return contains(node.getLeft(), target);\n        }\n        return contains(node.getRight(), target);\n    }\n\n    public static TreeNode<Integer> build(int... values) {\n        TreeNode<Integer> root = null;\n        for (int v : values) {\n            root = insert(root, v);\n        }\n        return root;\n    }\n}\n"
+      ],
+      [
+       "Range.java",
+       "public class Range {\n    public static int countBetween(TreeNode<Integer> node, int low, int high) {\n        if (node == null) {\n            return 0;\n        }\n        int value = node.getElement();\n        if (value < low) {\n            return countBetween(node.getRight(), low, high);\n        }\n        if (value > high) {\n            return countBetween(node.getLeft(), low, high);\n        }\n        return 1 + countBetween(node.getLeft(), low, high) + countBetween(node.getRight(), low, high);\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = BST.build(8, 3, 10, 1, 6, 14, 4, 7, 13);\n        System.out.println(countBetween(root, 4, 10));\n        System.out.println(countBetween(root, 15, 20));\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "3.2 Binary Search Trees",
+     "url": "https://algs4.cs.princeton.edu/32bst/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": null
+    },
+    {
+     "title": "3.3 Balanced Search Trees",
+     "url": "https://algs4.cs.princeton.edu/33balanced/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": null
+    },
+    {
+     "title": "Binary Tree Traversals",
+     "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/BinaryTreeTraversal.html",
+     "org": "Virginia Tech, OpenDSA",
      "note": null
     }
    ]
@@ -33647,7 +35848,7 @@ window.COURSE = {
     "Describe, at a high level, strategies that keep a tree balanced",
     "Give the big O of common tree operations, and defend it"
    ],
-   "cos225": "The final exam guide asks what it means to balance a tree and which strategies work, with a high-level description rather than code, and how height is calculated. It also says to be ready to interpret the big O of all things trees, and that you may have to defend a big O answer.",
+   "cos225": "The definition, the <code>Math.abs(...) &lt;= 1</code> check and the two \"is it possible\" questions come from your Trees organization slides. The final exam guide asks what it means to balance a tree and which strategies work, with a high-level description instead of code, and how height is calculated. It also says to be ready to interpret the big O of all things trees, and that you may have to defend a big O answer.",
    "blocks": [
     {
      "type": "h",
@@ -33655,14 +35856,22 @@ window.COURSE = {
     },
     {
      "type": "p",
-     "html": "A binary tree is <strong>balanced</strong> when, at <strong>every</strong> node, the heights of the left and right subtrees differ by at most 1. Checking only the root isn't enough: a lopsided subtree anywhere makes the tree unbalanced. (An empty subtree has height \u22121, counting edges.)"
+     "html": "A <strong>balanced</strong> tree is one where the minimum and maximum heights of a node's descendants are within one of each other. A node whose two subtrees have heights 2 and 3 is fine, and so is 2 and 2, but not 2 and 4. In code, the check at one node is <code>Math.abs(leftHeight - rightHeight) &lt;= 1</code>."
+    },
+    {
+     "type": "p",
+     "html": "The check has to pass <strong>everywhere</strong>, not just at the root, because every node in a tree is the root of its own subtree. So the method is recursive: each node reports on its own children, and the answers percolate upwards. (An empty subtree has height \u22121.)"
+    },
+    {
+     "type": "p",
+     "html": "Why bother? Every hop to a new node is another access into memory, which takes time. A balanced tree keeps the number of hops small."
     },
     {
      "type": "code",
      "files": [
       [
        "Balance.java",
-       "public class Balance {\n    public static int height(TreeNode node) {\n        if (node == null) {\n            return -1;\n        }\n        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));\n    }\n\n    // Balanced: at every node, the two subtrees' heights differ by at most 1.\n    public static boolean isBalanced(TreeNode node) {\n        if (node == null) {\n            return true;\n        }\n        int difference = Math.abs(height(node.getLeft()) - height(node.getRight()));\n        return difference <= 1 && isBalanced(node.getLeft()) && isBalanced(node.getRight());\n    }\n}\n"
+       "public class Balance {\n    public static int height(TreeNode<Integer> node) {\n        if (node == null) {\n            return -1;\n        }\n        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));\n    }\n\n    // Balanced: at every node, the two subtrees' heights differ by at most 1.\n    public static boolean isBalanced(TreeNode<Integer> node) {\n        if (node == null) {\n            return true;\n        }\n        int difference = Math.abs(height(node.getLeft()) - height(node.getRight()));\n        return difference <= 1 && isBalanced(node.getLeft()) && isBalanced(node.getRight());\n    }\n}\n"
       ]
      ],
      "result": {
@@ -33679,7 +35888,7 @@ window.COURSE = {
      "files": [
       [
        "Examples.java",
-       "public class Examples {\n    public static void main(String[] args) {\n        TreeNode a = new TreeNode(5);\n        a.setLeft(new TreeNode(3));\n        a.setRight(new TreeNode(8));\n        a.getLeft().setLeft(new TreeNode(1));\n        TreeNode b = new TreeNode(5);\n        b.setLeft(new TreeNode(3));\n        b.setRight(new TreeNode(8));\n        b.getLeft().setLeft(new TreeNode(1));\n        b.getLeft().getLeft().setLeft(new TreeNode(0));\n        TreeNode c = new TreeNode(5);\n        c.setLeft(new TreeNode(3));\n        c.getLeft().setLeft(new TreeNode(1));\n        System.out.println(TreeShow.shape(a) + \" \" + Balance.isBalanced(a));\n        System.out.println(TreeShow.shape(b) + \" \" + Balance.isBalanced(b));\n        System.out.println(TreeShow.shape(c) + \" \" + Balance.isBalanced(c));\n    }\n}\n"
+       "public class Examples {\n    public static void main(String[] args) {\n        TreeNode<Integer> a = new TreeNode<>(5);\n        a.setLeft(new TreeNode<>(3));\n        a.setRight(new TreeNode<>(8));\n        a.getLeft().setLeft(new TreeNode<>(1));\n        TreeNode<Integer> b = new TreeNode<>(5);\n        b.setLeft(new TreeNode<>(3));\n        b.setRight(new TreeNode<>(8));\n        b.getLeft().setLeft(new TreeNode<>(1));\n        b.getLeft().getLeft().setLeft(new TreeNode<>(0));\n        TreeNode<Integer> c = new TreeNode<>(5);\n        c.setLeft(new TreeNode<>(3));\n        c.getLeft().setLeft(new TreeNode<>(1));\n        System.out.println(TreeShow.shape(a) + \" \" + Balance.isBalanced(a));\n        System.out.println(TreeShow.shape(b) + \" \" + Balance.isBalanced(b));\n        System.out.println(TreeShow.shape(c) + \" \" + Balance.isBalanced(c));\n    }\n}\n"
       ]
      ],
      "result": {
@@ -33712,7 +35921,7 @@ window.COURSE = {
     },
     {
      "type": "p",
-     "html": "Height is calculated bottom-up: an empty tree is \u22121 (so a leaf is 0), and every other node is 1 more than the taller of its two subtrees. That's the recursive <code>height</code> method from unit 22. Balance checks need the height of each subtree, which is why the two ideas always come together."
+     "html": "Height is calculated bottom-up: an empty tree is \u22121 (so a leaf is 0), and every other node is 1 more than the taller of its two subtrees. That's the recursive <code>height</code> method from unit 22, and the values match your slides: empty tree \u22121, single node 0. Balance checks need the height of each subtree, which is why the two ideas always come together."
     },
     {
      "type": "h",
@@ -33721,10 +35930,12 @@ window.COURSE = {
     {
      "type": "list",
      "items": [
-      "<strong>Fill it level by level.</strong> If the tree has no ordering rule, put each new node in the shallowest, leftmost free spot (unit 23). The tree stays complete, so it's always balanced. Heaps work this way.",
-      "<strong>Insert in a good order.</strong> For a binary search tree, inserting the middle value first, then the middles of each half, gives a balanced tree. Inserting sorted data gives the worst possible tree, a chain.",
-      "<strong>Rebuild it.</strong> Read the values out with an inorder traversal (they come out sorted), then build a new tree from the sorted list, middle first (unit 23's workshop). That costs O(n), so it's done occasionally, not after every insert.",
-      "<strong>Rebalance as you go.</strong> Self-balancing search trees (AVL trees, red-black trees) check the balance after each insert or removal and fix it with <strong>rotations</strong>: small rearrangements that lift one child up into its parent's place and move the parent down, keeping the BST order. Each fix touches only a few nodes along the insert path, so insert stays O(log n)."
+      "<strong>Insert on the lower side.</strong> This is your lecture's balanced insert (unit 23): use a free child slot if there is one; otherwise move down to the descendant with the lower height, choosing left on a tie. Each new node goes where it can't make one side much taller than the other.",
+      "<strong>Fill it level by level.</strong> Stricter still: put each new node in the shallowest, leftmost free spot. The tree stays <strong>complete</strong>, which is always balanced. Heaps work this way.",
+      "<strong>Remove with care.</strong> Taking out a node with children means promoting one of its descendants. Promoting from the taller side keeps the heights close (next lesson).",
+      "<strong>For a binary search tree, insert in a good order.</strong> A search tree can't put a value wherever it likes, so its shape depends on the order values arrive. The middle value first, then the middles of each half, gives a balanced tree. Sorted data gives the worst possible tree, a chain.",
+      "<strong>Rebuild it.</strong> Read a search tree's values out with an inorder traversal (they come out sorted), then build a new tree from the sorted list, middle first (unit 23's workshop). That costs O(n), so it's done occasionally, not after every insert.",
+      "<strong>Rebalance as you go.</strong> Beyond your slides: self-balancing search trees (AVL trees, red-black trees) check the balance after each insert or removal and fix it with <strong>rotations</strong>, small rearrangements that lift one child up into its parent's place and move the parent down, keeping the search-tree order."
      ]
     },
     {
@@ -33833,6 +36044,32 @@ window.COURSE = {
     },
     {
      "type": "quiz",
+     "id": "bal-sub1",
+     "question": "Your slides ask: is it possible to have a balanced tree with an unbalanced subtree?",
+     "choices": [
+      "Yes, as long as the root's two sides have similar heights",
+      "No: the height check has to pass at every node, so one unbalanced subtree makes the whole tree unbalanced",
+      "Yes, if the subtree is on the right",
+      "Only in a binary search tree"
+     ],
+     "answer": 1,
+     "explain": "Balance is checked recursively, at every node. If any subtree fails, the tree fails."
+    },
+    {
+     "type": "quiz",
+     "id": "bal-sub2",
+     "question": "And the reverse: can a tree be unbalanced even though both of the root's subtrees are balanced?",
+     "choices": [
+      "No: balanced subtrees always make a balanced tree",
+      "Yes: each subtree can be fine on its own while their heights differ by 2 or more at the root",
+      "Only if the tree has duplicates",
+      "Only if the tree is empty"
+     ],
+     "answer": 1,
+     "explain": "Take <code>5(3(1,),)</code>: the subtree at 3 is balanced and the empty right subtree is balanced, but at 5 the heights are 1 and \u22121."
+    },
+    {
+     "type": "quiz",
      "id": "bal-strategy",
      "question": "You must insert 1,000 sorted values into an empty binary search tree. Which plan keeps it balanced without any rotation code?",
      "choices": [
@@ -33857,7 +36094,7 @@ window.COURSE = {
      "id": "w-bal-check",
      "mode": "independent",
      "title": "Is it balanced?",
-     "goal": "Write <code>Balanced</code> with <code>public static int height(TreeNode node)</code> (edges; empty is -1) and <code>public static boolean isBalanced(TreeNode node)</code>: at every node, the two subtrees' heights differ by at most 1. <code>main</code> prints <code>isBalanced</code> for the example tree, then for the example tree after removing 8's left subtree (<code>root.setLeft(null)</code>). <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> (whose <code>build()</code> returns the example tree rooted at 8) are already in the editor.",
+     "goal": "Write <code>Balanced</code> with <code>public static int height(TreeNode&lt;Integer&gt; node)</code> (edges; empty is -1) and <code>public static boolean isBalanced(TreeNode&lt;Integer&gt; node)</code>: at every node, the two subtrees' heights differ by at most 1. <code>main</code> prints <code>isBalanced</code> for the example tree, then for the example tree after removing 8's left subtree (<code>root.setLeft(null)</code>). <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> (whose <code>build()</code> returns the example tree rooted at 8) are already in the editor.",
      "requirements": [],
      "files": [
       "TreeNode.java",
@@ -33868,21 +36105,21 @@ window.COURSE = {
      "starter": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "Sample.java",
-       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode<Integer> build() {\n        TreeNode<Integer> root = new TreeNode<>(8);\n        root.setLeft(new TreeNode<>(3));\n        root.setRight(new TreeNode<>(10));\n        root.getLeft().setLeft(new TreeNode<>(1));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getRight().setLeft(new TreeNode<>(4));\n        root.getLeft().getRight().setRight(new TreeNode<>(7));\n        root.getRight().setRight(new TreeNode<>(14));\n        root.getRight().getRight().setLeft(new TreeNode<>(13));\n        return root;\n    }\n}\n"
       ]
      ],
      "tests": [
       [
        "CheckBalanced.java",
-       "public class CheckBalanced {\n    public static void main(String[] args) {\n        TreeNode t = new TreeNode(2);\n        t.setLeft(new TreeNode(1));\n        t.setRight(new TreeNode(3));\n        System.out.println(Balanced.isBalanced(t) + \" \" + Balanced.isBalanced(null));\n        t.getLeft().setLeft(new TreeNode(0));\n        System.out.println(Balanced.isBalanced(t));\n        t.getLeft().getLeft().setLeft(new TreeNode(-1));\n        System.out.println(Balanced.isBalanced(t));\n    }\n}\n"
+       "public class CheckBalanced {\n    public static void main(String[] args) {\n        TreeNode<Integer> t = new TreeNode<>(2);\n        t.setLeft(new TreeNode<>(1));\n        t.setRight(new TreeNode<>(3));\n        System.out.println(Balanced.isBalanced(t) + \" \" + Balanced.isBalanced(null));\n        t.getLeft().setLeft(new TreeNode<>(0));\n        System.out.println(Balanced.isBalanced(t));\n        t.getLeft().getLeft().setLeft(new TreeNode<>(-1));\n        System.out.println(Balanced.isBalanced(t));\n    }\n}\n"
       ]
      ],
      "testsRun": "CheckBalanced",
@@ -33901,19 +36138,19 @@ window.COURSE = {
      "solution": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "Sample.java",
-       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode<Integer> build() {\n        TreeNode<Integer> root = new TreeNode<>(8);\n        root.setLeft(new TreeNode<>(3));\n        root.setRight(new TreeNode<>(10));\n        root.getLeft().setLeft(new TreeNode<>(1));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getRight().setLeft(new TreeNode<>(4));\n        root.getLeft().getRight().setRight(new TreeNode<>(7));\n        root.getRight().setRight(new TreeNode<>(14));\n        root.getRight().getRight().setLeft(new TreeNode<>(13));\n        return root;\n    }\n}\n"
       ],
       [
        "Balanced.java",
-       "public class Balanced {\n    public static int height(TreeNode node) {\n        if (node == null) {\n            return -1;\n        }\n        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));\n    }\n\n    public static boolean isBalanced(TreeNode node) {\n        if (node == null) {\n            return true;\n        }\n        int difference = Math.abs(height(node.getLeft()) - height(node.getRight()));\n        return difference <= 1 && isBalanced(node.getLeft()) && isBalanced(node.getRight());\n    }\n\n    public static void main(String[] args) {\n        TreeNode root = Sample.build();\n        System.out.println(isBalanced(root));\n        root.setLeft(null);\n        System.out.println(isBalanced(root));\n    }\n}\n"
+       "public class Balanced {\n    public static int height(TreeNode<Integer> node) {\n        if (node == null) {\n            return -1;\n        }\n        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));\n    }\n\n    public static boolean isBalanced(TreeNode<Integer> node) {\n        if (node == null) {\n            return true;\n        }\n        int difference = Math.abs(height(node.getLeft()) - height(node.getRight()));\n        return difference <= 1 && isBalanced(node.getLeft()) && isBalanced(node.getRight());\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = Sample.build();\n        System.out.println(isBalanced(root));\n        root.setLeft(null);\n        System.out.println(isBalanced(root));\n    }\n}\n"
       ]
      ]
     },
@@ -33922,7 +36159,7 @@ window.COURSE = {
      "id": "w-bal-rebuild",
      "mode": "independent",
      "title": "Rebuild a lopsided tree",
-     "goal": "Write <code>Rebuild</code> with <code>public static TreeNode rebuild(TreeNode root)</code> for a binary search tree: collect its values with an inorder traversal into an <code>ArrayList&lt;Integer&gt;</code> (they come out sorted), then build a new balanced tree from the list, middle first, with a recursive helper <code>build(ArrayList&lt;Integer&gt; values, int low, int high)</code>. <code>main</code> builds the chain <code>1(,2(,3(,4(,5))))</code> by hand and prints <code>TreeShow.shape(rebuild(root))</code>. <code>TreeNode</code> and <code>TreeShow</code> are already in the editor.",
+     "goal": "Write <code>Rebuild</code> with <code>public static TreeNode&lt;Integer&gt; rebuild(TreeNode&lt;Integer&gt; root)</code> for a binary search tree: collect its values with an inorder traversal into an <code>ArrayList&lt;Integer&gt;</code> (they come out sorted), then build a new balanced tree from the list, middle first, with a recursive helper <code>build(ArrayList&lt;Integer&gt; values, int low, int high)</code>. <code>main</code> builds the chain <code>1(,2(,3(,4(,5))))</code> by hand and prints <code>TreeShow.shape(rebuild(root))</code>. <code>TreeNode</code> and <code>TreeShow</code> are already in the editor.",
      "requirements": [],
      "files": [
       "TreeNode.java",
@@ -33932,17 +36169,17 @@ window.COURSE = {
      "starter": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ]
      ],
      "tests": [
       [
        "CheckRebuild.java",
-       "public class CheckRebuild {\n    public static void main(String[] args) {\n        System.out.println(TreeShow.shape(Rebuild.rebuild(null)) + \" \" + TreeShow.shape(Rebuild.rebuild(new TreeNode(7))));\n    }\n}\n"
+       "public class CheckRebuild {\n    public static void main(String[] args) {\n        System.out.println(TreeShow.shape(Rebuild.rebuild(null)) + \" \" + TreeShow.shape(Rebuild.rebuild(new TreeNode<>(7))));\n    }\n}\n"
       ]
      ],
      "testsRun": "CheckRebuild",
@@ -33951,7 +36188,7 @@ window.COURSE = {
      "starterResult": {
       "kind": "compile",
       "command": "javac CheckRebuild.java TreeNode.java TreeShow.java",
-      "text": "CheckRebuild.java:3: error: cannot find symbol\n        System.out.println(TreeShow.shape(Rebuild.rebuild(null)) + \" \" + TreeShow.shape(Rebuild.rebuild(new TreeNode(7))));\n                                          ^\n  symbol:   variable Rebuild\n  location: class CheckRebuild\nCheckRebuild.java:3: error: cannot find symbol\n        System.out.println(TreeShow.shape(Rebuild.rebuild(null)) + \" \" + TreeShow.shape(Rebuild.rebuild(new TreeNode(7))));\n                                                                                        ^\n  symbol:   variable Rebuild\n  location: class CheckRebuild\n2 errors"
+      "text": "CheckRebuild.java:3: error: cannot find symbol\n        System.out.println(TreeShow.shape(Rebuild.rebuild(null)) + \" \" + TreeShow.shape(Rebuild.rebuild(new TreeNode<>(7))));\n                                          ^\n  symbol:   variable Rebuild\n  location: class CheckRebuild\nCheckRebuild.java:3: error: cannot find symbol\n        System.out.println(TreeShow.shape(Rebuild.rebuild(null)) + \" \" + TreeShow.shape(Rebuild.rebuild(new TreeNode<>(7))));\n                                                                                        ^\n  symbol:   variable Rebuild\n  location: class CheckRebuild\n2 errors"
      },
      "run": "Rebuild",
      "output": "3(1(,2),4(,5))",
@@ -33959,15 +36196,15 @@ window.COURSE = {
      "solution": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "Rebuild.java",
-       "import java.util.ArrayList;\n\npublic class Rebuild {\n    private static void inorder(TreeNode node, ArrayList<Integer> out) {\n        if (node == null) {\n            return;\n        }\n        inorder(node.getLeft(), out);\n        out.add(node.getData());\n        inorder(node.getRight(), out);\n    }\n\n    private static TreeNode build(ArrayList<Integer> values, int low, int high) {\n        if (low > high) {\n            return null;\n        }\n        int mid = (low + high) / 2;\n        TreeNode node = new TreeNode(values.get(mid));\n        node.setLeft(build(values, low, mid - 1));\n        node.setRight(build(values, mid + 1, high));\n        return node;\n    }\n\n    public static TreeNode rebuild(TreeNode root) {\n        ArrayList<Integer> values = new ArrayList<>();\n        inorder(root, values);\n        return build(values, 0, values.size() - 1);\n    }\n\n    public static void main(String[] args) {\n        TreeNode root = new TreeNode(1);\n        TreeNode current = root;\n        for (int v = 2; v <= 5; v++) {\n            current.setRight(new TreeNode(v));\n            current = current.getRight();\n        }\n        System.out.println(TreeShow.shape(rebuild(root)));\n    }\n}\n"
+       "import java.util.ArrayList;\n\npublic class Rebuild {\n    private static void inorder(TreeNode<Integer> node, ArrayList<Integer> out) {\n        if (node == null) {\n            return;\n        }\n        inorder(node.getLeft(), out);\n        out.add(node.getElement());\n        inorder(node.getRight(), out);\n    }\n\n    private static TreeNode<Integer> build(ArrayList<Integer> values, int low, int high) {\n        if (low > high) {\n            return null;\n        }\n        int mid = (low + high) / 2;\n        TreeNode<Integer> node = new TreeNode<>(values.get(mid));\n        node.setLeft(build(values, low, mid - 1));\n        node.setRight(build(values, mid + 1, high));\n        return node;\n    }\n\n    public static TreeNode<Integer> rebuild(TreeNode<Integer> root) {\n        ArrayList<Integer> values = new ArrayList<>();\n        inorder(root, values);\n        return build(values, 0, values.size() - 1);\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(1);\n        TreeNode<Integer> current = root;\n        for (int v = 2; v <= 5; v++) {\n            current.setRight(new TreeNode<>(v));\n            current = current.getRight();\n        }\n        System.out.println(TreeShow.shape(rebuild(root)));\n    }\n}\n"
       ]
      ]
     }
@@ -33993,11 +36230,434 @@ window.COURSE = {
     }
    ]
   },
+  "tops-remove": {
+   "id": "tops-remove",
+   "section": "tree-ops",
+   "title": "Removing a node",
+   "summary": "Removing a leaf is easy. Removing any other node is much harder, because its descendants hang from it: one of them has to be promoted into its place.",
+   "goals": [
+    "Remove a leaf by unlinking it from its parent",
+    "Explain what a simple (lossy) removal loses",
+    "Choose which descendant to promote: the one with the greater height, the right one on a tie",
+    "Explain why removal is done from the node above"
+   ],
+   "cos225": "This follows the removal part of your Trees organization slides: removing a leaf is easy, merely deleting an inner node loses its descendants, and the fix is to promote the descendant with the higher height (the rightmost one if they're equal). The final exam guide says heap removal only happens at the root; this lesson is about ordinary binary trees.",
+   "blocks": [
+    {
+     "type": "h",
+     "html": "Removing a leaf"
+    },
+    {
+     "type": "p",
+     "html": "Here's the tree this lesson works on:"
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "60(35(20,45),80(70,90))",
+     "label": null,
+     "caption": null
+    },
+    {
+     "type": "p",
+     "html": "To remove 70, nothing below it needs saving, because there is nothing below it. Its parent, 80, sets its left link to <code>null</code>, and 70 is gone:"
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "60(35(20,45),80(,90))",
+     "label": null,
+     "caption": "After removing the leaf 70."
+    },
+    {
+     "type": "p",
+     "html": "Notice who does the work: not 70 itself but the node <strong>above</strong> it. A node can't unlink itself, because the link that has to change belongs to its parent. That's true of every removal, so the code is always written from the parent's point of view."
+    },
+    {
+     "type": "h",
+     "html": "The trouble with inner nodes"
+    },
+    {
+     "type": "p",
+     "html": "Now remove 80. If 60 just sets its right link to <code>null</code>, the tree loses more than 80: both 70 and 90 hung from it, and they go too. That's a simple, <strong>lossy</strong> removal:"
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "60(35(20,45),)",
+     "label": null,
+     "caption": "A lossy removal of 80: 70 and 90 are lost with it."
+    },
+    {
+     "type": "h",
+     "html": "Promoting a descendant"
+    },
+    {
+     "type": "p",
+     "html": "To keep the linkages, one of the removed node's descendants is <strong>promoted</strong> into its place. In a tree with no ordering rule, any descendant would do, but a careless choice is likely to unbalance the tree. A good candidate is one that won't let the height difference grow past 1, so check the heights of the removed node's two children:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Promote the child with the <strong>greater height</strong>.",
+      "If the heights are equal, promote the <strong>right</strong> one."
+     ]
+    },
+    {
+     "type": "p",
+     "html": "80's children, 70 and 90, both have height 0, so the right one, 90, is promoted. It takes 80's place under 60, and 70 becomes its left child:"
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "60(35(20,45),90(70,))",
+     "label": null,
+     "caption": "After removing 80 by promoting 90. Nothing else is lost."
+    },
+    {
+     "type": "p",
+     "html": "One good reason to pick the right child on a tie: it's the one that can take its sibling as a <strong>left</strong> child, which is also where a smaller value belongs if the tree is a binary search tree (70 is less than 90)."
+    },
+    {
+     "type": "h",
+     "html": "In code"
+    },
+    {
+     "type": "p",
+     "html": "Finding the node takes recursion, as everything on a tree does. <code>remove</code> returns the root of the subtree after the removal, and the node above re-links to whatever comes back. That's how the parent ends up establishing the new links:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Remover.java",
+       "public class Remover {\n    public static int height(TreeNode<Integer> node) {\n        if (node == null) {\n            return -1;\n        }\n        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));\n    }\n\n    // Lossy removal: the node is simply cut off, and everything below it goes too.\n    public static TreeNode<Integer> removeLossy(TreeNode<Integer> node, int target) {\n        if (node == null || node.getElement() == target) {\n            return null;\n        }\n        node.setLeft(removeLossy(node.getLeft(), target));\n        node.setRight(removeLossy(node.getRight(), target));\n        return node;\n    }\n\n    // Removes the node holding target and returns the root of what's left.\n    // The node above re-links to whatever comes back, so nothing else is lost.\n    public static TreeNode<Integer> remove(TreeNode<Integer> node, int target) {\n        if (node == null) {\n            return null;\n        }\n        if (node.getElement() == target) {\n            return promote(node);\n        }\n        node.setLeft(remove(node.getLeft(), target));\n        node.setRight(remove(node.getRight(), target));\n        return node;\n    }\n\n    // Chooses the descendant that takes the removed node's place.\n    private static TreeNode<Integer> promote(TreeNode<Integer> removed) {\n        TreeNode<Integer> left = removed.getLeft();\n        TreeNode<Integer> right = removed.getRight();\n        if (left == null) {\n            return right;                       // a leaf (nothing to promote) or only a right child\n        }\n        if (right == null) {\n            return left;                        // only a left child\n        }\n        if (height(left) > height(right)) {\n            // The left side is taller: promote it, and hang the right subtree\n            // on the first free right-hand slot below it.\n            TreeNode<Integer> spot = left;\n            while (spot.getRight() != null) {\n                spot = spot.getRight();\n            }\n            spot.setRight(right);\n            return left;\n        }\n        // The right side is taller, or it's a tie: promote the right child,\n        // and hang the left subtree on the first free left-hand slot below it.\n        TreeNode<Integer> spot = right;\n        while (spot.getLeft() != null) {\n            spot = spot.getLeft();\n        }\n        spot.setLeft(left);\n        return right;\n    }\n\n    // The tree used in this lesson.\n    public static TreeNode<Integer> sample() {\n        TreeNode<Integer> root = new TreeNode<>(60);\n        root.setLeft(new TreeNode<>(35));\n        root.setRight(new TreeNode<>(80));\n        root.getLeft().setLeft(new TreeNode<>(20));\n        root.getLeft().setRight(new TreeNode<>(45));\n        root.getRight().setLeft(new TreeNode<>(70));\n        root.getRight().setRight(new TreeNode<>(90));\n        return root;\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "stdout": ""
+     },
+     "showResult": false,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "RemoveDemo.java",
+       "public class RemoveDemo {\n    public static void main(String[] args) {\n        System.out.println(TreeShow.shape(Remover.sample()));\n        System.out.println(TreeShow.shape(Remover.remove(Remover.sample(), 70)));\n        System.out.println(TreeShow.shape(Remover.removeLossy(Remover.sample(), 80)));\n        System.out.println(TreeShow.shape(Remover.remove(Remover.sample(), 80)));\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java RemoveDemo",
+      "stdout": "60(35(20,45),80(70,90))\n60(35(20,45),80(,90))\n60(35(20,45),)\n60(35(20,45),90(70,))"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "The four lines are: the starting tree; without the leaf 70; a lossy removal of 80; and a removal of 80 with promotion."
+    },
+    {
+     "type": "note",
+     "label": "Where the other subtree goes",
+     "html": "Your slides show the case where the promoted node has a free slot for its sibling. When it doesn't, this site's code walks down from the promoted node to the first free slot on that side and hangs the other subtree there. The slides say there are many ways to tackle this, so if your class's code does it differently, follow your class."
+    },
+    {
+     "type": "h",
+     "html": "When one side is taller"
+    },
+    {
+     "type": "p",
+     "html": "Give 20 a child, 10, and then remove 35. Its children are 20 (height 1) and 45 (height 0), so the taller one, 20, is promoted, and 45 takes the free slot on its right:"
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "60(35(20(10,),45),80(70,90))",
+     "label": null,
+     "caption": "Before removing 35."
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "60(20(10,45),80(70,90))",
+     "label": null,
+     "caption": "After: 20 was promoted."
+    },
+    {
+     "type": "h",
+     "html": "Promotion isn't a guarantee"
+    },
+    {
+     "type": "p",
+     "html": "Promotion keeps every value, but it doesn't promise balance. Remove the root, 60, from the starting tree. It's a tie, so 80 is promoted, and the whole left subtree has to hang below 80's side:"
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "80(70(35(20,45),),90)",
+     "label": null,
+     "caption": "After removing the root. The tree went from height 2 to height 3, and it's no longer balanced: at 80, the left side has height 2 and the right side height 0."
+    },
+    {
+     "type": "p",
+     "html": "That's what the slides mean by removal being much, much harder than insertion. Keeping a tree balanced through removals takes extra work, such as rebuilding (last lesson)."
+    },
+    {
+     "type": "p",
+     "html": "As for cost: in a tree with no ordering rule, finding the node may mean looking everywhere, so removal is <strong>O(n)</strong>."
+    },
+    {
+     "type": "h",
+     "html": "Practice"
+    },
+    {
+     "type": "trace",
+     "id": "rem-tie",
+     "kind": "tree",
+     "prompt": "The tree <code>50(30(25,40),70)</code> has 30 removed with the promotion rule.",
+     "question": "Which drawing shows the tree afterwards?",
+     "files": [
+      [
+       "T1.java",
+       "public class T1 {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(50);\n        root.setLeft(new TreeNode<>(30));\n        root.setRight(new TreeNode<>(70));\n        root.getLeft().setLeft(new TreeNode<>(25));\n        root.getLeft().setRight(new TreeNode<>(40));\n        root = Remover.remove(root, 30);\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "50(40(25,),70)",
+      "50(25(,40),70)",
+      "50(,70)",
+      "50(25,70)"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java T1",
+      "stdout": "50(40(25,),70)"
+     },
+     "explain": "30's children, 25 and 40, have equal heights, so the right one, 40, is promoted, and 25 becomes its left child. Simply cutting 30 off would give <code>50(,70)</code> and lose both."
+    },
+    {
+     "type": "trace",
+     "id": "rem-taller",
+     "kind": "tree",
+     "prompt": "The tree <code>9(4(2(1,),6),15)</code> has 4 removed.",
+     "question": "Which drawing shows the tree afterwards?",
+     "files": [
+      [
+       "T2.java",
+       "public class T2 {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(9);\n        root.setLeft(new TreeNode<>(4));\n        root.setRight(new TreeNode<>(15));\n        root.getLeft().setLeft(new TreeNode<>(2));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getLeft().setLeft(new TreeNode<>(1));\n        root = Remover.remove(root, 4);\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "9(6(2(1,),),15)",
+      "9(2(1,6),15)",
+      "9(2(1,),15)",
+      "9(1(2,6),15)"
+     ],
+     "answer": 1,
+     "result": {
+      "kind": "ok",
+      "command": "java T2",
+      "stdout": "9(2(1,6),15)"
+     },
+     "explain": "4's children are 2 (height 1) and 6 (height 0). The taller one, 2, is promoted, and 6 takes its free right slot."
+    },
+    {
+     "type": "trace",
+     "id": "rem-two",
+     "kind": "tree",
+     "prompt": "Two removals in a row from <code>9(4,15(,20))</code>: first 15, then 4.",
+     "question": "Which drawing shows the tree at the end?",
+     "files": [
+      [
+       "T3.java",
+       "public class T3 {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(9);\n        root.setLeft(new TreeNode<>(4));\n        root.setRight(new TreeNode<>(15));\n        root.getRight().setRight(new TreeNode<>(20));\n        root = Remover.remove(root, 15);\n        root = Remover.remove(root, 4);\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "9(,20)",
+      "9(20,)",
+      "9(4,20)",
+      "20(9,)"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java T3",
+      "stdout": "9(,20)"
+     },
+     "explain": "15 has only a right child, so 20 moves up into its place: <code>9(4,20)</code>. Then 4 is a leaf, so 9's left link becomes <code>null</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "rem-why",
+     "question": "Why can't you remove an inner node just by setting its parent's link to <code>null</code>?",
+     "choices": [
+      "Because Java doesn't allow <code>null</code> links",
+      "Because all of the node's descendants would be lost along with it",
+      "Because the tree would become a list",
+      "Because the root would change"
+     ],
+     "answer": 1,
+     "explain": "Everything below the node is reached through it. Cut it off, and its whole subtree becomes unreachable."
+    },
+    {
+     "type": "quiz",
+     "id": "rem-which",
+     "question": "A node to be removed has a left child of height 2 and a right child of height 1. Which is promoted?",
+     "choices": [
+      "The right child, always",
+      "The left child, because it has the greater height",
+      "Whichever holds the larger value",
+      "Neither: the node can't be removed"
+     ],
+     "answer": 1,
+     "explain": "Promote the descendant with the greater height. The right one is only chosen when the heights are equal."
+    },
+    {
+     "type": "h",
+     "html": "Write it yourself"
+    },
+    {
+     "type": "p",
+     "html": "Now write code with no blanks to fill in. Create each file in the editor, write the whole program, and press <strong>Run</strong>. Your code is compiled and run for real, and the task passes when the output and checks match."
+    },
+    {
+     "type": "write",
+     "id": "w-rem-leaf",
+     "mode": "independent",
+     "title": "Remove a leaf",
+     "goal": "Write <code>Prune</code> with a recursive <code>public static TreeNode&lt;Integer&gt; removeLeaf(TreeNode&lt;Integer&gt; node, int target)</code>: if the node holding <code>target</code> is a <strong>leaf</strong>, remove it; if it has children, leave the tree alone. Return the root of the tree afterwards (an empty tree if the root itself was the leaf). The parent does the unlinking: <code>node.setLeft(removeLeaf(node.getLeft(), target))</code>, and the same on the right. <code>main</code> builds <code>8(3(1,),10)</code>, removes 1 and prints the tree, then tries to remove 8 and prints it again. <code>TreeNode</code> and <code>TreeShow</code> are already in the editor.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "TreeShow.java",
+      "Prune.java"
+     ],
+     "starter": [
+      [
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckPrune.java",
+       "public class CheckPrune {\n    public static void main(String[] args) {\n        TreeNode<Integer> one = new TreeNode<>(5);\n        System.out.println(TreeShow.shape(Prune.removeLeaf(one, 5)) + \" \" + TreeShow.shape(Prune.removeLeaf(null, 5)));\n        TreeNode<Integer> root = new TreeNode<>(2);\n        root.setRight(new TreeNode<>(7));\n        System.out.println(TreeShow.shape(Prune.removeLeaf(root, 7)));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckPrune",
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac CheckPrune.java TreeNode.java TreeShow.java",
+      "text": "CheckPrune.java:4: error: cannot find symbol\n        System.out.println(TreeShow.shape(Prune.removeLeaf(one, 5)) + \" \" + TreeShow.shape(Prune.removeLeaf(null, 5)));\n                                          ^\n  symbol:   variable Prune\n  location: class CheckPrune\nCheckPrune.java:4: error: cannot find symbol\n        System.out.println(TreeShow.shape(Prune.removeLeaf(one, 5)) + \" \" + TreeShow.shape(Prune.removeLeaf(null, 5)));\n                                                                                           ^\n  symbol:   variable Prune\n  location: class CheckPrune\nCheckPrune.java:7: error: cannot find symbol\n        System.out.println(TreeShow.shape(Prune.removeLeaf(root, 7)));\n                                          ^\n  symbol:   variable Prune\n  location: class CheckPrune\n3 errors"
+     },
+     "run": "Prune",
+     "output": "8(3,10)\n8(3,10)",
+     "testsOutput": "empty empty\n2",
+     "solution": [
+      [
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "Prune.java",
+       "public class Prune {\n    public static TreeNode<Integer> removeLeaf(TreeNode<Integer> node, int target) {\n        if (node == null) {\n            return null;\n        }\n        if (node.getElement() == target && node.getLeft() == null && node.getRight() == null) {\n            return null;\n        }\n        node.setLeft(removeLeaf(node.getLeft(), target));\n        node.setRight(removeLeaf(node.getRight(), target));\n        return node;\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(8);\n        root.setLeft(new TreeNode<>(3));\n        root.setRight(new TreeNode<>(10));\n        root.getLeft().setLeft(new TreeNode<>(1));\n        root = removeLeaf(root, 1);\n        System.out.println(TreeShow.shape(root));\n        root = removeLeaf(root, 8);\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-rem-choose",
+     "mode": "independent",
+     "title": "Which child gets promoted?",
+     "goal": "Write <code>Choose</code> with <code>public static int height(TreeNode&lt;Integer&gt; node)</code> (edges; empty is -1) and <code>public static String promoted(TreeNode&lt;Integer&gt; node)</code>, which says which child would take <code>node</code>'s place if it were removed: <code>&quot;none&quot;</code> for a leaf, <code>&quot;left&quot;</code> or <code>&quot;right&quot;</code> when there's only one child, otherwise the child with the greater height, and <code>&quot;right&quot;</code> on a tie. <code>main</code> builds <code>9(4(2(1,),6),15)</code> and prints <code>promoted</code> for the root, for 4, for 2 and for 6, on one line. <code>TreeNode</code> and <code>TreeShow</code> are already in the editor.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "TreeShow.java",
+      "Choose.java"
+     ],
+     "starter": [
+      [
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckChoose.java",
+       "public class CheckChoose {\n    public static void main(String[] args) {\n        TreeNode<Integer> tie = new TreeNode<>(5);\n        tie.setLeft(new TreeNode<>(3));\n        tie.setRight(new TreeNode<>(8));\n        TreeNode<Integer> rightOnly = new TreeNode<>(5);\n        rightOnly.setRight(new TreeNode<>(8));\n        System.out.println(Choose.promoted(tie) + \" \" + Choose.promoted(rightOnly));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckChoose",
+     "hints": [
+      "A missing child has height -1, so comparing heights also handles a node with one child: the child that exists is always taller."
+     ],
+     "checks": [],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac CheckChoose.java TreeNode.java TreeShow.java",
+      "text": "CheckChoose.java:8: error: cannot find symbol\n        System.out.println(Choose.promoted(tie) + \" \" + Choose.promoted(rightOnly));\n                           ^\n  symbol:   variable Choose\n  location: class CheckChoose\nCheckChoose.java:8: error: cannot find symbol\n        System.out.println(Choose.promoted(tie) + \" \" + Choose.promoted(rightOnly));\n                                                        ^\n  symbol:   variable Choose\n  location: class CheckChoose\n2 errors"
+     },
+     "run": "Choose",
+     "output": "left left left none",
+     "testsOutput": "right right",
+     "solution": [
+      [
+       "TreeNode.java",
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "Choose.java",
+       "public class Choose {\n    public static int height(TreeNode<Integer> node) {\n        if (node == null) {\n            return -1;\n        }\n        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));\n    }\n\n    public static String promoted(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"none\";\n        }\n        if (height(node.getLeft()) > height(node.getRight())) {\n            return \"left\";\n        }\n        return \"right\";\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(9);\n        root.setLeft(new TreeNode<>(4));\n        root.setRight(new TreeNode<>(15));\n        root.getLeft().setLeft(new TreeNode<>(2));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getLeft().setLeft(new TreeNode<>(1));\n        TreeNode<Integer> four = root.getLeft();\n        System.out.println(promoted(root) + \" \" + promoted(four) + \" \" + promoted(four.getLeft()) + \" \" + promoted(four.getRight()));\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "3.2 Binary Search Trees",
+     "url": "https://algs4.cs.princeton.edu/32bst/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": null
+    },
+    {
+     "title": "Binary Tree Traversals",
+     "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/BinaryTreeTraversal.html",
+     "org": "Virginia Tech, OpenDSA",
+     "note": null
+    }
+   ]
+  },
   "ws-tree-ops": {
    "id": "ws-tree-ops",
    "section": "tree-ops",
-   "title": "Workshop: traversals at work",
-   "summary": "Use traversals for real jobs: turn an expression tree into prefix, infix and postfix and evaluate it, add up folder sizes in a general tree, count nodes on a level and list every root-to-leaf path.",
+   "title": "Workshop: trees at work",
+   "summary": "Use trees and their traversals for real jobs: turn an expression tree into prefix, infix and postfix and evaluate it, add up folder sizes in a general tree, count nodes on a level and list every root-to-leaf path.",
    "goals": [
     "Choose the traversal order a job needs",
     "Combine results from subtrees in postorder",
@@ -34200,7 +36860,7 @@ window.COURSE = {
      "id": "ws-u24-level",
      "mode": "independent",
      "title": "Count the nodes on a level",
-     "goal": "Write <code>Level</code> with a recursive <code>public static int countAtDepth(TreeNode node, int depth)</code>: how many nodes are exactly <code>depth</code> edges below <code>node</code>. Base cases: an empty tree has none; depth 0 means just this node. Otherwise ask both children for <code>depth - 1</code>. <code>main</code> prints the counts for depths 0 to 4 of the example tree on one line. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> are already in the editor.",
+     "goal": "Write <code>Level</code> with a recursive <code>public static int countAtDepth(TreeNode&lt;Integer&gt; node, int depth)</code>: how many nodes are exactly <code>depth</code> edges below <code>node</code>. Base cases: an empty tree has none; depth 0 means just this node. Otherwise ask both children for <code>depth - 1</code>. <code>main</code> prints the counts for depths 0 to 4 of the example tree on one line. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> are already in the editor.",
      "requirements": [],
      "files": [
       "TreeNode.java",
@@ -34211,15 +36871,15 @@ window.COURSE = {
      "starter": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "Sample.java",
-       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode<Integer> build() {\n        TreeNode<Integer> root = new TreeNode<>(8);\n        root.setLeft(new TreeNode<>(3));\n        root.setRight(new TreeNode<>(10));\n        root.getLeft().setLeft(new TreeNode<>(1));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getRight().setLeft(new TreeNode<>(4));\n        root.getLeft().getRight().setRight(new TreeNode<>(7));\n        root.getRight().setRight(new TreeNode<>(14));\n        root.getRight().getRight().setLeft(new TreeNode<>(13));\n        return root;\n    }\n}\n"
       ]
      ],
      "tests": [],
@@ -34238,19 +36898,19 @@ window.COURSE = {
      "solution": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "Sample.java",
-       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode<Integer> build() {\n        TreeNode<Integer> root = new TreeNode<>(8);\n        root.setLeft(new TreeNode<>(3));\n        root.setRight(new TreeNode<>(10));\n        root.getLeft().setLeft(new TreeNode<>(1));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getRight().setLeft(new TreeNode<>(4));\n        root.getLeft().getRight().setRight(new TreeNode<>(7));\n        root.getRight().setRight(new TreeNode<>(14));\n        root.getRight().getRight().setLeft(new TreeNode<>(13));\n        return root;\n    }\n}\n"
       ],
       [
        "Level.java",
-       "public class Level {\n    public static int countAtDepth(TreeNode node, int depth) {\n        if (node == null) {\n            return 0;\n        }\n        if (depth == 0) {\n            return 1;\n        }\n        return countAtDepth(node.getLeft(), depth - 1) + countAtDepth(node.getRight(), depth - 1);\n    }\n\n    public static void main(String[] args) {\n        TreeNode root = Sample.build();\n        String out = \"\";\n        for (int d = 0; d <= 4; d++) {\n            out += countAtDepth(root, d) + \" \";\n        }\n        System.out.println(out.trim());\n    }\n}\n"
+       "public class Level {\n    public static int countAtDepth(TreeNode<Integer> node, int depth) {\n        if (node == null) {\n            return 0;\n        }\n        if (depth == 0) {\n            return 1;\n        }\n        return countAtDepth(node.getLeft(), depth - 1) + countAtDepth(node.getRight(), depth - 1);\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = Sample.build();\n        String out = \"\";\n        for (int d = 0; d <= 4; d++) {\n            out += countAtDepth(root, d) + \" \";\n        }\n        System.out.println(out.trim());\n    }\n}\n"
       ]
      ]
     },
@@ -34263,7 +36923,7 @@ window.COURSE = {
      "id": "ws-u24-paths",
      "mode": "independent",
      "title": "Every root-to-leaf path",
-     "goal": "Write <code>Paths</code> with a recursive <code>public static void printPaths(TreeNode node, String soFar)</code>: add the node's value to the path so far; at a leaf, print the path; otherwise continue into each non-empty child. The paths come out in preorder. <code>main</code> calls <code>printPaths(Sample.build(), &quot;&quot;)</code>. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> are already in the editor.",
+     "goal": "Write <code>Paths</code> with a recursive <code>public static void printPaths(TreeNode&lt;Integer&gt; node, String soFar)</code>: add the node's value to the path so far; at a leaf, print the path; otherwise continue into each non-empty child. The paths come out in preorder. <code>main</code> calls <code>printPaths(Sample.build(), &quot;&quot;)</code>. <code>TreeNode</code>, <code>TreeShow</code> and <code>Sample</code> are already in the editor.",
      "requirements": [],
      "files": [
       "TreeNode.java",
@@ -34274,15 +36934,15 @@ window.COURSE = {
      "starter": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "Sample.java",
-       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode<Integer> build() {\n        TreeNode<Integer> root = new TreeNode<>(8);\n        root.setLeft(new TreeNode<>(3));\n        root.setRight(new TreeNode<>(10));\n        root.getLeft().setLeft(new TreeNode<>(1));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getRight().setLeft(new TreeNode<>(4));\n        root.getLeft().getRight().setRight(new TreeNode<>(7));\n        root.getRight().setRight(new TreeNode<>(14));\n        root.getRight().getRight().setLeft(new TreeNode<>(13));\n        return root;\n    }\n}\n"
       ]
      ],
      "tests": [],
@@ -34303,19 +36963,19 @@ window.COURSE = {
      "solution": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "Sample.java",
-       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode build() {\n        TreeNode root = new TreeNode(8);\n        root.setLeft(new TreeNode(3));\n        root.setRight(new TreeNode(10));\n        root.getLeft().setLeft(new TreeNode(1));\n        root.getLeft().setRight(new TreeNode(6));\n        root.getLeft().getRight().setLeft(new TreeNode(4));\n        root.getLeft().getRight().setRight(new TreeNode(7));\n        root.getRight().setRight(new TreeNode(14));\n        root.getRight().getRight().setLeft(new TreeNode(13));\n        return root;\n    }\n}\n"
+       "public class Sample {\n    // The tree used in the examples: 8 at the root.\n    public static TreeNode<Integer> build() {\n        TreeNode<Integer> root = new TreeNode<>(8);\n        root.setLeft(new TreeNode<>(3));\n        root.setRight(new TreeNode<>(10));\n        root.getLeft().setLeft(new TreeNode<>(1));\n        root.getLeft().setRight(new TreeNode<>(6));\n        root.getLeft().getRight().setLeft(new TreeNode<>(4));\n        root.getLeft().getRight().setRight(new TreeNode<>(7));\n        root.getRight().setRight(new TreeNode<>(14));\n        root.getRight().getRight().setLeft(new TreeNode<>(13));\n        return root;\n    }\n}\n"
       ],
       [
        "Paths.java",
-       "public class Paths {\n    public static void printPaths(TreeNode node, String soFar) {\n        if (node == null) {\n            return;\n        }\n        String path = soFar + node.getData();\n        if (node.getLeft() == null && node.getRight() == null) {\n            System.out.println(path);\n            return;\n        }\n        printPaths(node.getLeft(), path + \" \");\n        printPaths(node.getRight(), path + \" \");\n    }\n\n    public static void main(String[] args) {\n        printPaths(Sample.build(), \"\");\n    }\n}\n"
+       "public class Paths {\n    public static void printPaths(TreeNode<Integer> node, String soFar) {\n        if (node == null) {\n            return;\n        }\n        String path = soFar + node.getElement();\n        if (node.getLeft() == null && node.getRight() == null) {\n            System.out.println(path);\n            return;\n        }\n        printPaths(node.getLeft(), path + \" \");\n        printPaths(node.getRight(), path + \" \");\n    }\n\n    public static void main(String[] args) {\n        printPaths(Sample.build(), \"\");\n    }\n}\n"
       ]
      ]
     }
@@ -34352,7 +37012,7 @@ window.COURSE = {
     "Explain how a heap is similar to a binary tree and how it differs from a binary search tree",
     "Say what a heap is good for"
    ],
-   "cos225": "The final exam guide: what a heap tree is in general, how it's similar to a binary tree and how it's different, and its two requirements: parents greater than descendants (a max heap) and a complete tree, where insertions must go left to right.",
+   "cos225": "This follows your Heaps slides. The final exam guide: what a heap tree is in general, how it's similar to a binary tree and how it's different, and its two requirements: parents greater than descendants (a max heap) and a complete tree, where insertions must go left to right.",
    "blocks": [
     {
      "type": "h",
@@ -34374,6 +37034,11 @@ window.COURSE = {
      "html": "A <strong>min heap</strong> is the mirror image: every parent is at most its children, and the smallest value is at the root. Java's <code>PriorityQueue</code> is a min heap. This course's heaps are max heaps unless a question says otherwise."
     },
     {
+     "type": "note",
+     "label": "In your slides",
+     "html": "The Heaps slides give the same two rules: a complete tree, where each node is greater than or equal to its children. In a couple of places they label that structure a \"min heap\". Go by the rule, which puts the largest value at the root: the final exam guide and most textbooks call that a <strong>max heap</strong>. If a question's wording leaves you unsure which is meant, ask."
+    },
+    {
      "type": "diagram",
      "kind": "heap",
      "state": "heap [90, 70, 80, 20, 60, 50, 10]",
@@ -34392,6 +37057,18 @@ window.COURSE = {
       "<strong>So you can't search a heap quickly.</strong> Looking for 50, you can't tell which side to go down. Finding an arbitrary value is O(n). What a heap does quickly is give you the largest value, and keep giving you the largest as values come and go.",
       "<strong>A heap is always balanced.</strong> Completeness keeps its height at \u230alog\u2082 n\u230b, the smallest possible, whatever order the values arrive in. A BST has no such guarantee."
      ]
+    },
+    {
+     "type": "h",
+     "html": "The height of a heap"
+    },
+    {
+     "type": "p",
+     "html": "Height is counted the same way as in units 22 to 24: an empty tree has height \u22121, a single node has height 0, and a root with one level of children has height 1. Because every level of a complete tree is full before the next one starts, the sizes of the levels are fixed: 1 node, then 2, then 4, doubling each time. Counting levels from 1, the kth level holds up to 2&lt;sup&gt;k\u22121&lt;/sup&gt; nodes."
+    },
+    {
+     "type": "p",
+     "html": "Doubling is why the height is so small: a heap of n nodes has height \u230alog\u2082 n\u230b. Seven nodes fill three levels exactly (height 2); the eighth starts a fourth level (height 3). A million nodes need a height of only 19."
     },
     {
      "type": "p",
@@ -34525,7 +37202,7 @@ window.COURSE = {
      "id": "w-heap-ordertree",
      "mode": "independent",
      "title": "Heap order on linked nodes",
-     "goal": "Write <code>Order</code> with a recursive <code>public static boolean heapOrder(TreeNode node)</code>: <code>true</code> if every node's value is at least each of its children's. An empty tree is <code>true</code>. Check this node against each non-null child, then both subtrees. <code>main</code> builds <code>90(70(20,60),80)</code> and prints the result, then changes 20 to a node holding 75 (<code>root.getLeft().setLeft(new TreeNode(75))</code>) and prints it again. <code>TreeNode</code> and <code>TreeShow</code> are already in the editor.",
+     "goal": "Write <code>Order</code> with a recursive <code>public static boolean heapOrder(TreeNode&lt;Integer&gt; node)</code>: <code>true</code> if every node's value is at least each of its children's. An empty tree is <code>true</code>. Check this node against each non-null child, then both subtrees. <code>main</code> builds <code>90(70(20,60),80)</code> and prints the result, then changes 20 to a node holding 75 (<code>root.getLeft().setLeft(new TreeNode&lt;&gt;(75))</code>) and prints it again. <code>TreeNode</code> and <code>TreeShow</code> are already in the editor.",
      "requirements": [],
      "files": [
       "TreeNode.java",
@@ -34535,17 +37212,17 @@ window.COURSE = {
      "starter": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ]
      ],
      "tests": [
       [
        "CheckOrder.java",
-       "public class CheckOrder {\n    public static void main(String[] args) {\n        TreeNode t = new TreeNode(5);\n        t.setRight(new TreeNode(5));\n        System.out.println(Order.heapOrder(null) + \" \" + Order.heapOrder(t));\n    }\n}\n"
+       "public class CheckOrder {\n    public static void main(String[] args) {\n        TreeNode<Integer> t = new TreeNode<>(5);\n        t.setRight(new TreeNode<>(5));\n        System.out.println(Order.heapOrder(null) + \" \" + Order.heapOrder(t));\n    }\n}\n"
       ]
      ],
      "testsRun": "CheckOrder",
@@ -34562,15 +37239,15 @@ window.COURSE = {
      "solution": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "Order.java",
-       "public class Order {\n    public static boolean heapOrder(TreeNode node) {\n        if (node == null) {\n            return true;\n        }\n        if (node.getLeft() != null && node.getLeft().getData() > node.getData()) {\n            return false;\n        }\n        if (node.getRight() != null && node.getRight().getData() > node.getData()) {\n            return false;\n        }\n        return heapOrder(node.getLeft()) && heapOrder(node.getRight());\n    }\n\n    public static void main(String[] args) {\n        TreeNode root = new TreeNode(90);\n        root.setLeft(new TreeNode(70));\n        root.setRight(new TreeNode(80));\n        root.getLeft().setLeft(new TreeNode(20));\n        root.getLeft().setRight(new TreeNode(60));\n        System.out.println(heapOrder(root));\n        root.getLeft().setLeft(new TreeNode(75));\n        System.out.println(heapOrder(root));\n    }\n}\n"
+       "public class Order {\n    public static boolean heapOrder(TreeNode<Integer> node) {\n        if (node == null) {\n            return true;\n        }\n        if (node.getLeft() != null && node.getLeft().getElement() > node.getElement()) {\n            return false;\n        }\n        if (node.getRight() != null && node.getRight().getElement() > node.getElement()) {\n            return false;\n        }\n        return heapOrder(node.getLeft()) && heapOrder(node.getRight());\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(90);\n        root.setLeft(new TreeNode<>(70));\n        root.setRight(new TreeNode<>(80));\n        root.getLeft().setLeft(new TreeNode<>(20));\n        root.getLeft().setRight(new TreeNode<>(60));\n        System.out.println(heapOrder(root));\n        root.getLeft().setLeft(new TreeNode<>(75));\n        System.out.println(heapOrder(root));\n    }\n}\n"
       ]
      ]
     },
@@ -34642,7 +37319,7 @@ window.COURSE = {
     "Use the index formulas: children at 2i + 1 and 2i + 2, parent at (i \u2212 1) / 2",
     "Check heap order with a loop over the array"
    ],
-   "cos225": "Heap diagrams on the exam may come as a tree or as an array. This lesson shows how to move between the two, which you'll need for insert and remove in the next unit.",
+   "cos225": "The index formulas and the three \"could we...\" questions in the practice come from your Heaps slides. Heap diagrams on the exam may come as a tree or as an array. This lesson shows how to move between the two, which you'll need for insert and remove in the next unit.",
    "blocks": [
     {
      "type": "h",
@@ -34693,6 +37370,15 @@ window.COURSE = {
      "collapsed": false,
      "caption": null,
      "after": null
+    },
+    {
+     "type": "p",
+     "html": "Your slides compare this with a hash function (unit 28): arithmetic turns a node into an array index. The difference is that here there are no collisions. It's a one-to-one mapping, because each position in a complete tree has exactly one index."
+    },
+    {
+     "type": "note",
+     "label": "In your slides",
+     "html": "One slide says the heap \"maps using inorder\". The formulas on the same slide (left <code>2i + 1</code>, right <code>2i + 2</code>, parent <code>(i \u2212 1) / 2</code>) are the level-by-level layout shown here: the root at 0, then each level left to right. An inorder traversal of this heap would start with 20, not 90."
     },
     {
      "type": "note",
@@ -34800,6 +37486,56 @@ window.COURSE = {
      "explain": "Compare each value with <code>a[(i - 1) / 2]</code>; one violation is enough to answer <code>false</code>."
     },
     {
+     "type": "predict",
+     "id": "harr-climb",
+     "prompt": "Three questions from your slides. First: if we keep following parents, where do we end up? This starts at index 6 and repeats <code>i = (i - 1) / 2</code>, collecting the values it passes.",
+     "files": [
+      [
+       "Climb.java",
+       "public class Climb {\n    public static void main(String[] args) {\n        int[] heap = {90, 70, 80, 20, 60, 50, 10};\n        int i = 6;\n        String path = \"\" + heap[i];\n        while (i > 0) {\n            i = (i - 1) / 2;\n            path += \" \" + heap[i];\n        }\n        System.out.println(path);\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "10 80 90",
+      "10 50 80 90",
+      "10 60 70 90",
+      "10 80"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java Climb",
+      "stdout": "10 80 90"
+     },
+     "explain": "Index 6's parent is (6 \u2212 1) / 2 = 2, and index 2's parent is (2 \u2212 1) / 2 = 0. Every path of parents ends at index 0, the root, and takes at most as many steps as the tree's height."
+    },
+    {
+     "type": "quiz",
+     "id": "harr-incomplete",
+     "question": "Second: could we store an <strong>incomplete</strong> tree in an array with the same formulas?",
+     "choices": [
+      "No: the formulas give wrong answers",
+      "The formulas still work, but every missing node leaves an unused slot, so the array has gaps and <code>size</code> no longer says where the next node goes",
+      "Yes, with no drawbacks",
+      "Only if the tree is a search tree"
+     ],
+     "answer": 1,
+     "explain": "Each position still has its own index, but missing nodes waste their slots. A chain of right children would need about 2\u207f slots for n nodes. Completeness is what makes the array compact."
+    },
+    {
+     "type": "quiz",
+     "id": "harr-three",
+     "question": "Third: could this work for a tree where every node has up to <strong>three</strong> children?",
+     "choices": [
+      "No: only binary trees can be stored in arrays",
+      "Yes: the children of <code>i</code> are at <code>3i + 1</code>, <code>3i + 2</code> and <code>3i + 3</code>, and the parent of <code>i</code> is at <code>(i \u2212 1) / 3</code>",
+      "Yes, with exactly the same formulas as before",
+      "Only if the tree has three levels"
+     ],
+     "answer": 1,
+     "explain": "The root's children are 1, 2 and 3; index 1's children are 4, 5 and 6; and so on. The 2 in the binary formulas is simply the number of children per node."
+    },
+    {
      "type": "quiz",
      "id": "harr-next",
      "question": "A heap stored in an array holds 10 values (indexes 0 to 9). At which index does the next value go, and which index is its parent?",
@@ -34825,7 +37561,7 @@ window.COURSE = {
      "id": "w-harr-totree",
      "mode": "independent",
      "title": "From array to tree",
-     "goal": "Write <code>ToTree</code> with a recursive <code>public static TreeNode build(int[] a, int i)</code>: the node for index <code>i</code>, with its left child built from index <code>2 * i + 1</code> and its right from <code>2 * i + 2</code>; an index past the end gives <code>null</code>. <code>main</code> prints <code>TreeShow.shape(build(a, 0))</code> for <code>{90, 70, 80, 20, 60, 50}</code>. <code>TreeNode</code> and <code>TreeShow</code> are already in the editor.",
+     "goal": "Write <code>ToTree</code> with a recursive <code>public static TreeNode&lt;Integer&gt; build(int[] a, int i)</code>: the node for index <code>i</code>, with its left child built from index <code>2 * i + 1</code> and its right from <code>2 * i + 2</code>; an index past the end gives <code>null</code>. <code>main</code> prints <code>TreeShow.shape(build(a, 0))</code> for <code>{90, 70, 80, 20, 60, 50}</code>. <code>TreeNode</code> and <code>TreeShow</code> are already in the editor.",
      "requirements": [],
      "files": [
       "TreeNode.java",
@@ -34835,11 +37571,11 @@ window.COURSE = {
      "starter": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ]
      ],
      "tests": [
@@ -34862,15 +37598,15 @@ window.COURSE = {
      "solution": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "ToTree.java",
-       "public class ToTree {\n    public static TreeNode build(int[] a, int i) {\n        if (i >= a.length) {\n            return null;\n        }\n        TreeNode node = new TreeNode(a[i]);\n        node.setLeft(build(a, 2 * i + 1));\n        node.setRight(build(a, 2 * i + 2));\n        return node;\n    }\n\n    public static void main(String[] args) {\n        int[] a = {90, 70, 80, 20, 60, 50};\n        System.out.println(TreeShow.shape(build(a, 0)));\n    }\n}\n"
+       "public class ToTree {\n    public static TreeNode<Integer> build(int[] a, int i) {\n        if (i >= a.length) {\n            return null;\n        }\n        TreeNode<Integer> node = new TreeNode<>(a[i]);\n        node.setLeft(build(a, 2 * i + 1));\n        node.setRight(build(a, 2 * i + 2));\n        return node;\n    }\n\n    public static void main(String[] args) {\n        int[] a = {90, 70, 80, 20, 60, 50};\n        System.out.println(TreeShow.shape(build(a, 0)));\n    }\n}\n"
       ]
      ]
     },
@@ -35038,7 +37774,7 @@ window.COURSE = {
      "steps": [
       {
        "title": "Heap order",
-       "text": "Write a recursive <code>heapOrder(TreeNode)</code>. Test it on two trees that both satisfy heap order, one of which has a gap.",
+       "text": "Write a recursive <code>heapOrder(TreeNode&lt;Integer&gt;)</code>. Test it on two trees that both satisfy heap order, one of which has a gap.",
        "hint": null,
        "files": [
         "TreeNode.java",
@@ -35050,17 +37786,17 @@ window.COURSE = {
        "solution": [
         [
          "TreeNode.java",
-         "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+         "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
         ],
         [
          "LinkedHeap.java",
-         "public class LinkedHeap {\n    public static boolean heapOrder(TreeNode node) {\n        if (node == null) {\n            return true;\n        }\n        if (node.getLeft() != null && node.getLeft().getData() > node.getData()) {\n            return false;\n        }\n        if (node.getRight() != null && node.getRight().getData() > node.getData()) {\n            return false;\n        }\n        return heapOrder(node.getLeft()) && heapOrder(node.getRight());\n    }\n\n    public static void main(String[] args) {\n        TreeNode good = new TreeNode(9);\n        good.setLeft(new TreeNode(5));\n        good.setRight(new TreeNode(8));\n        good.getLeft().setLeft(new TreeNode(3));\n        TreeNode gap = new TreeNode(9);\n        gap.setLeft(new TreeNode(5));\n        gap.setRight(new TreeNode(8));\n        gap.getRight().setLeft(new TreeNode(3));\n        System.out.println(heapOrder(good) + \" \" + heapOrder(gap));\n    }\n}\n"
+         "public class LinkedHeap {\n    public static boolean heapOrder(TreeNode<Integer> node) {\n        if (node == null) {\n            return true;\n        }\n        if (node.getLeft() != null && node.getLeft().getElement() > node.getElement()) {\n            return false;\n        }\n        if (node.getRight() != null && node.getRight().getElement() > node.getElement()) {\n            return false;\n        }\n        return heapOrder(node.getLeft()) && heapOrder(node.getRight());\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> good = new TreeNode<>(9);\n        good.setLeft(new TreeNode<>(5));\n        good.setRight(new TreeNode<>(8));\n        good.getLeft().setLeft(new TreeNode<>(3));\n        TreeNode<Integer> gap = new TreeNode<>(9);\n        gap.setLeft(new TreeNode<>(5));\n        gap.setRight(new TreeNode<>(8));\n        gap.getRight().setLeft(new TreeNode<>(3));\n        System.out.println(heapOrder(good) + \" \" + heapOrder(gap));\n    }\n}\n"
         ]
        ]
       },
       {
        "title": "Completeness",
-       "text": "Write <code>isComplete(TreeNode root)</code> with a level-order walk: go through each node's left and then right child slot; after the first empty slot, any further node means the tree isn't complete.",
+       "text": "Write <code>isComplete(TreeNode&lt;Integer&gt; root)</code> with a level-order walk: go through each node's left and then right child slot; after the first empty slot, any further node means the tree isn't complete.",
        "hint": null,
        "files": [
         "TreeNode.java",
@@ -35072,11 +37808,11 @@ window.COURSE = {
        "solution": [
         [
          "TreeNode.java",
-         "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+         "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
         ],
         [
          "LinkedHeap.java",
-         "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class LinkedHeap {\n    public static boolean heapOrder(TreeNode node) {\n        if (node == null) {\n            return true;\n        }\n        if (node.getLeft() != null && node.getLeft().getData() > node.getData()) {\n            return false;\n        }\n        if (node.getRight() != null && node.getRight().getData() > node.getData()) {\n            return false;\n        }\n        return heapOrder(node.getLeft()) && heapOrder(node.getRight());\n    }\n\n    // Level order: once an empty slot has been seen, no more nodes may follow.\n    public static boolean isComplete(TreeNode root) {\n        Queue<TreeNode> toVisit = new ArrayDeque<>();\n        toVisit.add(root);\n        boolean seenGap = false;\n        while (!toVisit.isEmpty()) {\n            TreeNode node = toVisit.remove();\n            TreeNode[] kids = {node.getLeft(), node.getRight()};\n            for (TreeNode kid : kids) {\n                if (kid == null) {\n                    seenGap = true;\n                } else {\n                    if (seenGap) {\n                        return false;\n                    }\n                    toVisit.add(kid);\n                }\n            }\n        }\n        return true;\n    }\n\n    public static void main(String[] args) {\n        TreeNode good = new TreeNode(9);\n        good.setLeft(new TreeNode(5));\n        good.setRight(new TreeNode(8));\n        good.getLeft().setLeft(new TreeNode(3));\n        TreeNode gap = new TreeNode(9);\n        gap.setLeft(new TreeNode(5));\n        gap.setRight(new TreeNode(8));\n        gap.getRight().setLeft(new TreeNode(3));\n        System.out.println(heapOrder(good) + \" \" + heapOrder(gap));\n        System.out.println(isComplete(good) + \" \" + isComplete(gap));\n    }\n}\n"
+         "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class LinkedHeap {\n    public static boolean heapOrder(TreeNode<Integer> node) {\n        if (node == null) {\n            return true;\n        }\n        if (node.getLeft() != null && node.getLeft().getElement() > node.getElement()) {\n            return false;\n        }\n        if (node.getRight() != null && node.getRight().getElement() > node.getElement()) {\n            return false;\n        }\n        return heapOrder(node.getLeft()) && heapOrder(node.getRight());\n    }\n\n    // Level order: once an empty slot has been seen, no more nodes may follow.\n    public static boolean isComplete(TreeNode<Integer> root) {\n        Queue<TreeNode<Integer>> toVisit = new ArrayDeque<>();\n        toVisit.add(root);\n        boolean seenGap = false;\n        while (!toVisit.isEmpty()) {\n            TreeNode<Integer> node = toVisit.remove();\n            // Look at the left slot, then the right slot.\n            for (int side = 0; side < 2; side++) {\n                TreeNode<Integer> kid = (side == 0) ? node.getLeft() : node.getRight();\n                if (kid == null) {\n                    seenGap = true;\n                } else {\n                    if (seenGap) {\n                        return false;\n                    }\n                    toVisit.add(kid);\n                }\n            }\n        }\n        return true;\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> good = new TreeNode<>(9);\n        good.setLeft(new TreeNode<>(5));\n        good.setRight(new TreeNode<>(8));\n        good.getLeft().setLeft(new TreeNode<>(3));\n        TreeNode<Integer> gap = new TreeNode<>(9);\n        gap.setLeft(new TreeNode<>(5));\n        gap.setRight(new TreeNode<>(8));\n        gap.getRight().setLeft(new TreeNode<>(3));\n        System.out.println(heapOrder(good) + \" \" + heapOrder(gap));\n        System.out.println(isComplete(good) + \" \" + isComplete(gap));\n    }\n}\n"
         ]
        ]
       },
@@ -35094,11 +37830,11 @@ window.COURSE = {
        "solution": [
         [
          "TreeNode.java",
-         "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+         "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
         ],
         [
          "LinkedHeap.java",
-         "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class LinkedHeap {\n    public static boolean heapOrder(TreeNode node) {\n        if (node == null) {\n            return true;\n        }\n        if (node.getLeft() != null && node.getLeft().getData() > node.getData()) {\n            return false;\n        }\n        if (node.getRight() != null && node.getRight().getData() > node.getData()) {\n            return false;\n        }\n        return heapOrder(node.getLeft()) && heapOrder(node.getRight());\n    }\n\n    // Level order: once an empty slot has been seen, no more nodes may follow.\n    public static boolean isComplete(TreeNode root) {\n        Queue<TreeNode> toVisit = new ArrayDeque<>();\n        toVisit.add(root);\n        boolean seenGap = false;\n        while (!toVisit.isEmpty()) {\n            TreeNode node = toVisit.remove();\n            TreeNode[] kids = {node.getLeft(), node.getRight()};\n            for (TreeNode kid : kids) {\n                if (kid == null) {\n                    seenGap = true;\n                } else {\n                    if (seenGap) {\n                        return false;\n                    }\n                    toVisit.add(kid);\n                }\n            }\n        }\n        return true;\n    }\n\n    public static boolean isHeap(TreeNode root) {\n        return root == null || (heapOrder(root) && isComplete(root));\n    }\n\n    public static void main(String[] args) {\n        TreeNode good = new TreeNode(9);\n        good.setLeft(new TreeNode(5));\n        good.setRight(new TreeNode(8));\n        good.getLeft().setLeft(new TreeNode(3));\n        TreeNode gap = new TreeNode(9);\n        gap.setLeft(new TreeNode(5));\n        gap.setRight(new TreeNode(8));\n        gap.getRight().setLeft(new TreeNode(3));\n        System.out.println(heapOrder(good) + \" \" + heapOrder(gap));\n        System.out.println(isComplete(good) + \" \" + isComplete(gap));\n        System.out.println(isHeap(good) + \" \" + isHeap(gap) + \" \" + isHeap(null));\n    }\n}\n"
+         "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class LinkedHeap {\n    public static boolean heapOrder(TreeNode<Integer> node) {\n        if (node == null) {\n            return true;\n        }\n        if (node.getLeft() != null && node.getLeft().getElement() > node.getElement()) {\n            return false;\n        }\n        if (node.getRight() != null && node.getRight().getElement() > node.getElement()) {\n            return false;\n        }\n        return heapOrder(node.getLeft()) && heapOrder(node.getRight());\n    }\n\n    // Level order: once an empty slot has been seen, no more nodes may follow.\n    public static boolean isComplete(TreeNode<Integer> root) {\n        Queue<TreeNode<Integer>> toVisit = new ArrayDeque<>();\n        toVisit.add(root);\n        boolean seenGap = false;\n        while (!toVisit.isEmpty()) {\n            TreeNode<Integer> node = toVisit.remove();\n            // Look at the left slot, then the right slot.\n            for (int side = 0; side < 2; side++) {\n                TreeNode<Integer> kid = (side == 0) ? node.getLeft() : node.getRight();\n                if (kid == null) {\n                    seenGap = true;\n                } else {\n                    if (seenGap) {\n                        return false;\n                    }\n                    toVisit.add(kid);\n                }\n            }\n        }\n        return true;\n    }\n\n    public static boolean isHeap(TreeNode<Integer> root) {\n        return root == null || (heapOrder(root) && isComplete(root));\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> good = new TreeNode<>(9);\n        good.setLeft(new TreeNode<>(5));\n        good.setRight(new TreeNode<>(8));\n        good.getLeft().setLeft(new TreeNode<>(3));\n        TreeNode<Integer> gap = new TreeNode<>(9);\n        gap.setLeft(new TreeNode<>(5));\n        gap.setRight(new TreeNode<>(8));\n        gap.getRight().setLeft(new TreeNode<>(3));\n        System.out.println(heapOrder(good) + \" \" + heapOrder(gap));\n        System.out.println(isComplete(good) + \" \" + isComplete(gap));\n        System.out.println(isHeap(good) + \" \" + isHeap(gap) + \" \" + isHeap(null));\n    }\n}\n"
         ]
        ]
       }
@@ -35591,7 +38327,7 @@ window.COURSE = {
      "showResult": true,
      "collapsed": false,
      "caption": null,
-     "after": "Inserting n values and then removing them all is a sorting algorithm, <strong>heap sort</strong>: O(n log n)."
+     "after": "Inserting n values and then removing them all is a sorting algorithm, <strong>heap sort</strong>. A max heap hands the values back largest first, so they come out in descending order. Each of the n inserts and n removals is O(log n), so the whole sort is O(n log n), the same growth rate as quick sort and merge sort."
     },
     {
      "type": "h",
@@ -36297,7 +39033,7 @@ window.COURSE = {
     "Read a character's code from a code tree (left is 0, right is 1)",
     "Decode a string of bits by walking the tree"
    ],
-   "cos225": "This is the course outline's \"tree organization\" unit: using a tree's shape to organise data. The final exam guide's tree questions (traversals, paths from the root, big O) all apply to code trees.",
+   "cos225": "In your slides, \"Trees organization\" means balancing and binary-search-tree ordering, which this site covers in units 23 and 24. The slides you've been given don't include Huffman codes, and the final exam guide doesn't list them, so treat this unit as extra practice on the outline's last tree topic: the guide's tree questions (traversals, paths from the root, big O) all apply to code trees.",
    "blocks": [
     {
      "type": "h",
@@ -37259,53 +39995,161 @@ window.COURSE = {
   "hash-idea": {
    "id": "hash-idea",
    "section": "hashing",
-   "title": "Hash functions",
-   "summary": "A hash table finds a value by computing where it should be, instead of searching. A hash function turns a key into a number, and the remainder after dividing by the table's size picks a slot: O(1) on average.",
+   "title": "Hash tables and hash functions",
+   "summary": "A hash table finds a value by computing where it should be, instead of searching. A hash function turns a key into an index of a modest-sized array, which makes lookups constant time when things go well.",
    "goals": [
-    "Explain how a hash table turns a key into an array index",
-    "Compute slots with <code>key % capacity</code>, and use <code>hashCode</code> for strings",
-    "Say what makes a good hash function",
-    "Override <code>hashCode</code> along with <code>equals</code>"
+    "Explain why using the key itself as an array index is fast but impractical",
+    "Compute a slot with the division technique, <code>key % SIZE</code>, and say why SIZE is usually prime",
+    "Hash a long key by folding",
+    "Say what makes a good hash function, and how Java's <code>hashCode</code> fits in"
    ],
-   "cos225": "Hashing ends the course outline. It ties together arrays (the table), linked lists (next lesson's chains) and big O: the point is that a lookup doesn't depend on how many values are stored.",
+   "cos225": "This follows your Hash tables slides: constant-time lookup as the goal, a key used directly as an index, then a smaller table with a hash function, the division technique with a prime table size, and folding. The slides use phone numbers; this page uses library card numbers. The last section, on Java's <code>hashCode</code>, goes a little past the slides.",
    "blocks": [
     {
      "type": "h",
-     "html": "Compute, don't search"
+     "html": "The goal: constant time"
     },
     {
      "type": "p",
-     "html": "Finding a value in an unsorted array is O(n); in a balanced search tree, O(log n). A <strong>hash table</strong> aims for O(1): it stores values in an array and uses the value itself to work out which slot it belongs in. To look a value up, compute the slot again and look there."
+     "html": "Finding a value in an unsorted array or a linked list is O(n). A balanced search tree gets that down to O(log n). A <strong>hash table</strong> aims for a search and retrieval time that doesn't depend on how much data is stored at all: O(1). That's the ideal, and it's rarely achieved perfectly, but hash tables get close enough to be one of the most used structures in programming. A Python dictionary is one."
+    },
+    {
+     "type": "h",
+     "html": "The key as an index"
     },
     {
      "type": "p",
-     "html": "For whole-number keys, the simplest hash function is the remainder after dividing by the table's capacity, <code>key % capacity</code>, which always gives a slot from 0 to capacity \u2212 1:"
+     "html": "Arrays already give constant-time access if you know the index. So here's the simplest idea: make the <strong>key</strong> the index. A library gives out seven-digit card numbers, so use an array with one slot for every possible number, from 0 to 9,999,999:"
     },
     {
      "type": "code",
      "files": [
       [
-       "Index.java",
-       "public class Index {\n    public static void main(String[] args) {\n        int capacity = 10;\n        for (int key : new int[] {42, 17, 93, 55, 8}) {\n            System.out.println(key + \" goes in slot \" + key % capacity);\n        }\n    }\n}\n"
+       "DirectTable.java",
+       "public class DirectTable {\n    public static void main(String[] args) {\n        // One slot for every possible 7-digit card number: 0 to 9,999,999.\n        String[] holders = new String[10_000_000];\n        holders[5551342] = \"Rosa\";\n        holders[2317673] = \"Sam\";\n        System.out.println(holders[5551342] + \" \" + holders[2317673] + \" \" + holders[4000000]);\n        System.out.println(holders.length + \" slots for 2 cards\");\n    }\n}\n"
       ]
      ],
      "result": {
       "kind": "ok",
-      "command": "java Index",
-      "stdout": "42 goes in slot 2\n17 goes in slot 7\n93 goes in slot 3\n55 goes in slot 5\n8 goes in slot 8"
+      "command": "java DirectTable",
+      "stdout": "Rosa Sam null\n10000000 slots for 2 cards"
      },
      "showResult": true,
      "collapsed": false,
      "caption": null,
-     "after": null
+     "after": "Looking up a card is a single array access, with no searching. But the library needed ten million slots to hold two cards. A real library might have a few hundred members, so almost all of the array would sit empty. This is fast, and impractical."
     },
     {
      "type": "h",
-     "html": "Hash codes"
+     "html": "A smaller table and a hash function"
     },
     {
      "type": "p",
-     "html": "Keys that aren't numbers need turning into one first. Every Java object has a <code>hashCode()</code> method for this. For a <code>String</code>, the documentation gives the formula: each character's code, combined as s[0]\u00b731&lt;sup&gt;n\u22121&lt;/sup&gt; + s[1]\u00b731&lt;sup&gt;n\u22122&lt;/sup&gt; + \u2026 + s[n\u22121]. That's the same as this loop:"
+     "html": "The fix is a much smaller array, say about 1,000 slots, and a <strong>hash function</strong>: a calculation that turns any key into an index of that array. To store a key, compute its index and put it there. To look it up, compute the index again and look there."
+    },
+    {
+     "type": "p",
+     "html": "What should the calculation be? A first attempt: use the first three digits of the card number, which is <code>key / 10000</code> in integer arithmetic. That gives an index from 0 to 999:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "FirstThree.java",
+       "public class FirstThree {\n    public static void main(String[] args) {\n        int[] cards = {5551342, 5550977, 5551203, 5550369, 2317673};\n        for (int card : cards) {\n            System.out.println(card + \" -> \" + card / 10000);\n        }\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java FirstThree",
+      "stdout": "5551342 -> 555\n5550977 -> 555\n5551203 -> 555\n5550369 -> 555\n2317673 -> 231"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "Four of the five cards get index 555. Card numbers are given out in blocks, so most of this library's cards start with the same three digits. Two keys wanting the same slot is called a <strong>collision</strong>, and this hash function causes them constantly."
+    },
+    {
+     "type": "h",
+     "html": "The division technique"
+    },
+    {
+     "type": "p",
+     "html": "A better calculation uses the remainder operator: <code>key % SIZE</code>, where SIZE is the size of the table. The remainder is always from 0 to SIZE \u2212 1, so it's always a valid index, and it depends on all of the key's digits, not just the first few. Here it is with a table of 1,009 slots:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Division.java",
+       "public class Division {\n    public static void main(String[] args) {\n        int size = 1009;\n        int[] cards = {5551342, 5550977, 5551203, 5550369, 2317673};\n        for (int card : cards) {\n            System.out.println(card + \" -> \" + card % size);\n        }\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Division",
+      "stdout": "5551342 -> 833\n5550977 -> 468\n5551203 -> 694\n5550369 -> 869\n2317673 -> 0"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "Five cards, five different slots, even though four of them start with 555."
+    },
+    {
+     "type": "p",
+     "html": "Why 1,009 and not a round 1,000? Because 1,009 is a <strong>prime</strong> number. Real keys aren't random: they often share a pattern, such as all ending in 000. A round table size can line up with the pattern and send many keys to the same slot. A prime size doesn't share factors with the pattern, so it spreads the same keys out:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "WhyPrime.java",
+       "public class WhyPrime {\n    public static void main(String[] args) {\n        int[] keys = {1000, 3000, 4000, 7000, 9000, 12000};\n        String round = \"\";\n        String prime = \"\";\n        for (int key : keys) {\n            round += key % 1000 + \" \";\n            prime += key % 1009 + \" \";\n        }\n        System.out.println(\"size 1000: \" + round.trim());\n        System.out.println(\"size 1009: \" + prime.trim());\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java WhyPrime",
+      "stdout": "size 1000: 0 0 0 0 0 0\nsize 1009: 1000 982 973 946 928 901"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "With 1,000 slots, every one of these keys collides in slot 0. With 1,009, each gets its own."
+    },
+    {
+     "type": "h",
+     "html": "Folding"
+    },
+    {
+     "type": "p",
+     "html": "Another technique for long keys is <strong>folding</strong>: break the key into pieces, add the pieces together, then use the division technique on the sum. For the nine-digit key 271-828-183, the pieces are 271, 828 and 183:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Folding.java",
+       "public class Folding {\n    // Breaks a 9-digit key into three 3-digit pieces and adds them.\n    public static int fold(int key) {\n        int first = key / 1000000;\n        int middle = key / 1000 % 1000;\n        int last = key % 1000;\n        return first + middle + last;\n    }\n\n    public static void main(String[] args) {\n        int key = 271828183;\n        int sum = fold(key);\n        System.out.println(sum + \" \" + sum % 1009);\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Folding",
+      "stdout": "1282 273"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "271 + 828 + 183 = 1282, and 1282 % 1009 = 273, so this key goes in slot 273. Every digit of the key took part."
+    },
+    {
+     "type": "h",
+     "html": "Keys that aren't numbers"
+    },
+    {
+     "type": "p",
+     "html": "Keys such as names need turning into a number first. Every Java object has a <code>hashCode()</code> method for this. For a <code>String</code>, the documentation gives the formula: each character's code, combined as s[0]\u00b731&lt;sup&gt;n\u22121&lt;/sup&gt; + s[1]\u00b731&lt;sup&gt;n\u22122&lt;/sup&gt; + \u2026 + s[n\u22121]. That's the same as this loop:"
     },
     {
      "type": "code",
@@ -37345,7 +40189,7 @@ window.COURSE = {
      "showResult": true,
      "collapsed": false,
      "caption": null,
-     "after": "<code>cat</code>, <code>act</code> and <code>tac</code> have the same letters but different hash codes, because each character is weighted by its position. Even so, different keys can land in the same slot: here <code>dog</code> and <code>tac</code> both get slot 6. That's a <strong>collision</strong>, and the next lesson deals with it."
+     "after": "<code>cat</code>, <code>act</code> and <code>tac</code> have the same letters but different hash codes, because each character is weighted by its position. Even so, different keys can land in the same slot: here <code>dog</code> and <code>tac</code> both get slot 6. Collisions can be made rare, but not impossible, and the next lesson deals with them."
     },
     {
      "type": "h",
@@ -37354,8 +40198,8 @@ window.COURSE = {
     {
      "type": "list",
      "items": [
-      "<strong>Consistent</strong>: the same key always gives the same hash code, or you'd look in the wrong slot.",
-      "<strong>Spread out</strong>: different keys should land in different slots as often as possible, so no slot gets crowded.",
+      "<strong>Consistent</strong>: the same key always gives the same index, or you'd look in the wrong slot.",
+      "<strong>Spread out</strong>: different keys should land in different slots as often as possible, even when the keys share a pattern.",
       "<strong>Fast</strong>: computing it must be cheap, or there's no point.",
       "<strong>Equal keys, equal codes</strong>: the <code>Object</code> documentation requires that if <code>a.equals(b)</code>, then <code>a.hashCode() == b.hashCode()</code>. If you override <code>equals</code>, override <code>hashCode</code> to match."
      ]
@@ -37389,7 +40233,7 @@ window.COURSE = {
     {
      "type": "answer",
      "id": "hash-slots",
-     "prompt": "A table has capacity 7. Using <code>key % 7</code>, which slot does each of the keys 24, 31, 9, 64 and 12 go to? Write the five slot numbers in order.",
+     "prompt": "A table has 7 slots (a prime). Using the division technique, <code>key % 7</code>, which slot does each of the keys 24, 31, 9, 64 and 12 go to? Write the five slot numbers in order.",
      "label": "Slots",
      "files": [],
      "expected": "3 3 2 1 5",
@@ -37403,6 +40247,34 @@ window.COURSE = {
      "mistakes": [],
      "result": null,
      "explain": "24 = 3 \u00d7 7 + 3; 31 = 4 \u00d7 7 + 3; 9 = 7 + 2; 64 = 9 \u00d7 7 + 1; 12 = 7 + 5. Note that 24 and 31 collide in slot 3."
+    },
+    {
+     "type": "answer",
+     "id": "hash-fold",
+     "prompt": "Fold the key 314-159-265 in three pieces, then use the division technique with a table of 101 slots. Write the sum of the pieces, then the slot.",
+     "label": "Sum, then slot",
+     "files": [],
+     "expected": "738 31",
+     "tokens": [
+      "738",
+      "31"
+     ],
+     "mistakes": [],
+     "result": null,
+     "explain": "314 + 159 + 265 = 738, and 738 = 7 \u00d7 101 + 31, so the slot is 31."
+    },
+    {
+     "type": "quiz",
+     "id": "hash-first3",
+     "question": "A table uses the first three digits of a seven-digit card number as its hash function. Why does that work badly for a library whose cards are numbered 5550000, 5550001, 5550002, and so on?",
+     "choices": [
+      "Because the result isn't a valid index",
+      "Because nearly every card starts with 555, so nearly every card collides in the same slot",
+      "Because division is too slow",
+      "Because card numbers are too long to divide"
+     ],
+     "answer": 1,
+     "explain": "The hash function only looks at the part of the key that the cards have in common. <code>key % SIZE</code> uses the digits that differ."
     },
     {
      "type": "quiz",
@@ -37437,6 +40309,39 @@ window.COURSE = {
     {
      "type": "p",
      "html": "Now write code with no blanks to fill in. Create each file in the editor, write the whole program, and press <strong>Run</strong>. Your code is compiled and run for real, and the task passes when the output and checks match."
+    },
+    {
+     "type": "write",
+     "id": "w-hash-divfold",
+     "mode": "independent",
+     "title": "Division and folding",
+     "goal": "Write <code>Hashes</code> with two static methods. <code>divide(int key, int size)</code> is the division technique: the remainder of <code>key</code> divided by <code>size</code>. <code>fold(int key, int size)</code> treats <code>key</code> as a nine-digit number, breaks it into three 3-digit pieces, adds them, and returns the sum's remainder when divided by <code>size</code>. <code>main</code> prints <code>divide(4821377, 1009)</code>, then <code>fold(602214076, 1009)</code>, each on its own line.",
+     "requirements": [],
+     "files": [
+      "Hashes.java"
+     ],
+     "starter": [],
+     "tests": [
+      [
+       "CheckHashes.java",
+       "public class CheckHashes {\n    public static void main(String[] args) {\n        System.out.println(Hashes.divide(2018, 1009) + \" \" + Hashes.divide(50, 7) + \" \" + Hashes.fold(999999999, 1009) + \" \" + Hashes.fold(1002003, 101));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckHashes",
+     "hints": [
+      "<code>key / 1000000</code> is the first three digits, <code>key % 1000</code> the last three, and <code>key / 1000 % 1000</code> the middle three.",
+      "602 + 214 + 76 = 892, which is already less than 1009."
+     ],
+     "checks": [],
+     "run": "Hashes",
+     "output": "375\n892",
+     "testsOutput": "0 1 979 6",
+     "solution": [
+      [
+       "Hashes.java",
+       "public class Hashes {\n    public static int divide(int key, int size) {\n        return key % size;\n    }\n\n    public static int fold(int key, int size) {\n        int sum = key / 1000000 + key / 1000 % 1000 + key % 1000;\n        return sum % size;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(divide(4821377, 1009));\n        System.out.println(fold(602214076, 1009));\n    }\n}\n"
+      ]
+     ]
     },
     {
      "type": "write",
@@ -37541,72 +40446,37 @@ window.COURSE = {
    "id": "hash-collisions",
    "section": "hashing",
    "title": "Collisions",
-   "summary": "When two keys hash to the same slot, the table needs a plan. Separate chaining keeps a linked list in each slot; linear probing moves on to the next free slot. Either way, the table stays fast only while it isn't too full.",
+   "summary": "When two keys hash to the same slot, the table needs a plan for where the second one goes and how to find it again. Open addressing moves on to another slot; chaining keeps a linked list in each slot. Either way, the table stays fast only while collisions are rare.",
    "goals": [
-    "Store colliding keys with separate chaining, using linked nodes",
-    "Store colliding keys with linear probing, and trace the table's array",
-    "Explain the load factor and why tables are resized",
-    "Give the average and worst-case big O of hash table operations"
+    "Resolve collisions with open addressing and linear probing, and trace the table's array",
+    "Say when a linear-probing search stops",
+    "Resolve collisions with chaining, using linked nodes",
+    "Name the three things a hash table's running time depends on"
    ],
-   "cos225": "Chaining is linked lists again: unit 16's nodes, with add-at-head and traversal with <code>getNext()</code>. Probing is circular-array arithmetic like unit 19's queues. Expect diagram questions on both.",
+   "cos225": "This follows the second half of your Hash tables slides: open addressing with linear probing (the table as a ring), clustering, chaining, and the three factors that decide the running time. Chaining is linked lists again (unit 16), and probing wraps around with <code>%</code> like unit 19's circular queue.",
    "blocks": [
     {
      "type": "h",
-     "html": "Separate chaining"
+     "html": "Two questions"
     },
     {
      "type": "p",
-     "html": "Make every slot the head of a <strong>linked list</strong>. A new key is added at the head of its slot's list (O(1), after checking the key isn't already there). To look a key up, compute its slot and walk that one list."
-    },
-    {
-     "type": "code",
-     "files": [
-      [
-       "ChainTable.java",
-       "public class ChainTable {\n    private Node[] table;\n    private int count;\n\n    public ChainTable(int capacity) {\n        table = new Node[capacity];\n        count = 0;\n    }\n\n    private int indexFor(int key) {\n        return Math.floorMod(key, table.length);\n    }\n\n    // Separate chaining: each slot holds a linked list. New keys go at the head of their slot's list.\n    public void add(int key) {\n        if (contains(key)) {\n            return;\n        }\n        int i = indexFor(key);\n        Node node = new Node(key);\n        node.setNext(table[i]);\n        table[i] = node;\n        count++;\n    }\n\n    public boolean contains(int key) {\n        for (Node current = table[indexFor(key)]; current != null; current = current.getNext()) {\n            if (current.getData() == key) {\n                return true;\n            }\n        }\n        return false;\n    }\n\n    public int size() {\n        return count;\n    }\n\n    @Override\n    public String toString() {\n        String result = \"\";\n        for (int i = 0; i < table.length; i++) {\n            result += i + \":\";\n            for (Node current = table[i]; current != null; current = current.getNext()) {\n                result += \" \" + current.getData();\n            }\n            result += \"\\n\";\n        }\n        return result.trim();\n    }\n}\n"
-      ]
-     ],
-     "result": {
-      "kind": "ok",
-      "stdout": ""
-     },
-     "showResult": false,
-     "collapsed": false,
-     "caption": null,
-     "after": null
-    },
-    {
-     "type": "code",
-     "files": [
-      [
-       "Chains.java",
-       "public class Chains {\n    public static void main(String[] args) {\n        ChainTable t = new ChainTable(5);\n        for (int key : new int[] {12, 7, 22, 3, 17, 40}) {\n            t.add(key);\n        }\n        System.out.println(t);\n        System.out.println(t.contains(22) + \" \" + t.contains(32) + \" \" + t.size());\n    }\n}\n"
-      ]
-     ],
-     "result": {
-      "kind": "ok",
-      "command": "java Chains",
-      "stdout": "0: 40\n1:\n2: 17 22 7 12\n3: 3\n4:\ntrue false 6"
-     },
-     "showResult": true,
-     "collapsed": false,
-     "caption": null,
-     "after": "12, 7, 22 and 17 all have remainder 2 when divided by 5, so they share slot 2's chain, newest first. Looking up 32 checks only slot 2's four nodes, not the whole table."
+     "html": "A good hash function makes collisions rare, but any table smaller than the set of possible keys will have some. So every hash table has to answer two questions about a key whose slot is already taken: <strong>where do we insert it</strong>, and <strong>how do we find it later</strong>?"
     },
     {
      "type": "h",
-     "html": "Linear probing"
+     "html": "Open addressing with linear probing"
     },
     {
      "type": "p",
-     "html": "Or keep one key per slot, and on a collision try the <strong>next</strong> slot, then the next, wrapping around the end with <code>%</code>, until a free one turns up. A lookup follows the same path, and stops at an empty slot: the key would have been put there if it existed."
+     "html": "In <strong>open addressing</strong>, every key lives in the array itself, one per slot. If a key's own slot is taken, it goes in another one. <strong>Linear probing</strong> is the simplest rule for which: try the <strong>next</strong> slot, then the next, until a free one turns up."
     },
     {
      "type": "code",
      "files": [
       [
        "ProbeTable.java",
-       "public class ProbeTable {\n    private Integer[] slots;\n    private int count;\n\n    public ProbeTable(int capacity) {\n        slots = new Integer[capacity];\n        count = 0;\n    }\n\n    // Linear probing: if the home slot is taken, try the next one, wrapping around.\n    // (This simple version doesn't grow, so it must not be filled completely.)\n    public void add(int key) {\n        int i = Math.floorMod(key, slots.length);\n        while (slots[i] != null) {\n            if (slots[i] == key) {\n                return;\n            }\n            i = (i + 1) % slots.length;\n        }\n        slots[i] = key;\n        count++;\n    }\n\n    public boolean contains(int key) {\n        int i = Math.floorMod(key, slots.length);\n        while (slots[i] != null) {\n            if (slots[i] == key) {\n                return true;\n            }\n            i = (i + 1) % slots.length;\n        }\n        return false;\n    }\n\n    public int size() {\n        return count;\n    }\n\n    // Every slot, for drawing it: _ is an empty slot.\n    public String arrayString() {\n        String result = \"[\";\n        for (int i = 0; i < slots.length; i++) {\n            result += (i > 0 ? \", \" : \"\") + (slots[i] == null ? \"_\" : slots[i]);\n        }\n        return result + \"]\";\n    }\n}\n"
+       "public class ProbeTable {\n    private Integer[] slots;\n    private int count;\n\n    public ProbeTable(int capacity) {\n        slots = new Integer[capacity];\n        count = 0;\n    }\n\n    // Linear probing: if the home slot is taken, try the next one, wrapping around\n    // from the last slot to slot 0, as if the table were a ring.\n    public void add(int key) {\n        int i = Math.floorMod(key, slots.length);\n        for (int tries = 0; tries < slots.length; tries++) {\n            if (slots[i] == null) {\n                slots[i] = key;                 // a free slot: the key goes here\n                count++;\n                return;\n            }\n            if (slots[i] == key) {\n                return;                         // already in the table\n            }\n            i = (i + 1) % slots.length;\n        }\n        throw new IllegalStateException(\"The table is full.\");\n    }\n\n    // A search follows the same path, and stops when it finds the key,\n    // reaches an empty slot, or has circled the entire table.\n    public boolean contains(int key) {\n        int i = Math.floorMod(key, slots.length);\n        for (int tries = 0; tries < slots.length; tries++) {\n            if (slots[i] == null) {\n                return false;\n            }\n            if (slots[i] == key) {\n                return true;\n            }\n            i = (i + 1) % slots.length;\n        }\n        return false;\n    }\n\n    public int size() {\n        return count;\n    }\n\n    // Every slot, for drawing it: _ is an empty slot.\n    public String arrayString() {\n        String result = \"[\";\n        for (int i = 0; i < slots.length; i++) {\n            result += (i > 0 ? \", \" : \"\") + (slots[i] == null ? \"_\" : slots[i]);\n        }\n        return result + \"]\";\n    }\n}\n"
       ]
      ],
      "result": {
@@ -37645,7 +40515,151 @@ window.COURSE = {
     },
     {
      "type": "p",
-     "html": "Probing causes <strong>clustering</strong>: keys pile up in runs, and every key that hashes into a run has to walk to its end. Removing keys is also awkward (an empty slot would cut a run short), which is why this simple table doesn't support it."
+     "html": "The last step shows the table being treated as a <strong>ring</strong>: the slot after the last one is slot 0. That's <code>(i + 1) % SIZE</code>, the same arithmetic as the circular queue in unit 19. A smaller example, with 8 slots: 15 goes in slot 7, and 23, which also hashes to 7, wraps around."
+    },
+    {
+     "type": "diagram",
+     "kind": "array",
+     "state": "[23, _, _, _, _, _, _, 15]",
+     "label": null,
+     "caption": "23 % 8 is 7, which is taken, so 23 goes in (7 + 1) % 8 = 0."
+    },
+    {
+     "type": "h",
+     "html": "Finding a key again"
+    },
+    {
+     "type": "p",
+     "html": "A search follows the same path the insertion took: start at the key's own slot and move forward one slot at a time. It stops when one of three things happens:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "it <strong>finds the key</strong>;",
+      "it reaches an <strong>empty slot</strong>: the key would have been put there, so it isn't in the table;",
+      "it has <strong>circled the entire table</strong> and is back where it started: the table is full, and the key isn't in it."
+     ]
+    },
+    {
+     "type": "snippet",
+     "code": "    public boolean contains(int key) {\n        int i = Math.floorMod(key, slots.length);\n        for (int tries = 0; tries < slots.length; tries++) {\n            if (slots[i] == null) {\n                return false;\n            }\n            if (slots[i] == key) {\n                return true;\n            }\n            i = (i + 1) % slots.length;\n        }\n        return false;\n    }",
+     "caption": null
+    },
+    {
+     "type": "p",
+     "html": "The third stop matters when the table is completely full. Without it, a search for a missing key would go round forever. Here a table of 4 is filled, searched for 12, and then asked to take a fifth key:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Full.java",
+       "public class Full {\n    public static void main(String[] args) {\n        ProbeTable t = new ProbeTable(4);\n        for (int key : new int[] {8, 5, 14, 3}) {\n            t.add(key);\n        }\n        System.out.println(t.arrayString());\n        System.out.println(t.contains(12));\n        t.add(12);\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "runtime",
+      "command": "java Full",
+      "stdout": "[8, 5, 14, 3]\nfalse",
+      "text": "Exception in thread \"main\" java.lang.IllegalStateException: The table is full.\n\tat ProbeTable.add(ProbeTable.java:25)\n\tat Full.main(Full.java:9)"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "The search looked at all four slots and gave up with <code>false</code>. The insert found no free slot anywhere, so <code>add</code> threw an exception. That exception isn't handled, so the program ended there."
+    },
+    {
+     "type": "h",
+     "html": "Clustering"
+    },
+    {
+     "type": "p",
+     "html": "Linear probing has a weakness. Keys that collide pile up next to each other in a run, a <strong>cluster</strong>, and every key that hashes anywhere into the cluster has to walk to its end, which makes the cluster one longer. The fuller the table, the longer the clusters, and the closer each search gets to O(n). (Removing keys is awkward too: emptying a slot would cut a run short and hide the keys after it, which is why this simple table doesn't support removal.)"
+    },
+    {
+     "type": "h",
+     "html": "Chaining"
+    },
+    {
+     "type": "p",
+     "html": "The other plan is <strong>chaining</strong>: the table is an array of <strong>linked lists</strong>. A key always goes in its own slot's list, so colliding keys simply share a list. To look a key up, compute its slot and walk that one list."
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "ChainTable.java",
+       "public class ChainTable {\n    private Node[] table;\n    private int count;\n\n    public ChainTable(int capacity) {\n        table = new Node[capacity];\n        count = 0;\n    }\n\n    private int indexFor(int key) {\n        return Math.floorMod(key, table.length);\n    }\n\n    // Separate chaining: each slot holds a linked list. New keys go at the head of their slot's list.\n    public void add(int key) {\n        if (contains(key)) {\n            return;\n        }\n        int i = indexFor(key);\n        Node node = new Node(key);\n        node.setNext(table[i]);\n        table[i] = node;\n        count++;\n    }\n\n    public boolean contains(int key) {\n        for (Node current = table[indexFor(key)]; current != null; current = current.getNext()) {\n            if (current.getData() == key) {\n                return true;\n            }\n        }\n        return false;\n    }\n\n    public int size() {\n        return count;\n    }\n\n    @Override\n    public String toString() {\n        String result = \"\";\n        for (int i = 0; i < table.length; i++) {\n            result += i + \":\";\n            for (Node current = table[i]; current != null; current = current.getNext()) {\n                result += \" \" + current.getData();\n            }\n            result += \"\\n\";\n        }\n        return result.trim();\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "stdout": ""
+     },
+     "showResult": false,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Chains.java",
+       "public class Chains {\n    public static void main(String[] args) {\n        ChainTable t = new ChainTable(5);\n        for (int key : new int[] {12, 7, 22, 3, 17, 40}) {\n            t.add(key);\n        }\n        System.out.println(t);\n        System.out.println(t.contains(22) + \" \" + t.contains(32) + \" \" + t.size());\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Chains",
+      "stdout": "0: 40\n1:\n2: 17 22 7 12\n3: 3\n4:\ntrue false 6"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "12, 7, 22 and 17 all have remainder 2 when divided by 5, so they share slot 2's chain, newest first. Looking up 32 checks only slot 2's four nodes, not the whole table."
+    },
+    {
+     "type": "p",
+     "html": "A chained table never fills up, and there's no clustering. But walking a chain is a sequential traversal, so chaining also costs the table its O(1) access when chains get long."
+    },
+    {
+     "type": "h",
+     "html": "What the running time depends on"
+    },
+    {
+     "type": "p",
+     "html": "Your slides name three factors:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "<strong>The quality of the hash function.</strong> Real data isn't random, and a function that sends patterned keys to the same few slots (last lesson's first three digits) makes collisions the normal case.",
+      "<strong>The collision resolution technique.</strong> Probing suffers from clustering; chaining from long chains.",
+      "<strong>The capacity of the table.</strong> The fewer the slots, the more keys have to share them."
+     ]
+    },
+    {
+     "type": "p",
+     "html": "To see why capacity matters, consider a hash table of size 1. Every key hashes to slot 0:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "SizeOne.java",
+       "public class SizeOne {\n    public static void main(String[] args) {\n        ChainTable t = new ChainTable(1);\n        for (int key : new int[] {12, 7, 22, 3}) {\n            t.add(key);\n        }\n        System.out.println(t);\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java SizeOne",
+      "stdout": "0: 3 22 7 12"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "The whole table is one linked list, and every lookup is a linear search: O(n). A hash table is only as fast as its chains (or its runs of probes) are short."
     },
     {
      "type": "h",
@@ -37653,7 +40667,7 @@ window.COURSE = {
     },
     {
      "type": "p",
-     "html": "The <strong>load factor</strong> is the number of keys divided by the number of slots. With chaining, it's the average chain length. A fixed table gets slower as it fills: 10 slots holding a million keys means chains about 100,000 long, and lookups are O(n) again. So hash tables <strong>resize</strong>: when the load factor passes a limit, they make a bigger array and re-insert every key, because each key's slot depends on the capacity. That one step is O(n), but like a growable array it happens rarely, so the average stays O(1). Probing tables must resize well before they're full; Princeton's *Algorithms* keeps them between 1/8 and 1/2 full."
+     "html": "A little past the slides: how crowded a table is gets measured by its <strong>load factor</strong>, the number of keys divided by the number of slots. With chaining, that's the average chain length. To keep it low, real hash tables <strong>resize</strong>: when the load factor passes a limit, they make a bigger array and re-insert every key, because each key's slot depends on the table's size. That one step is O(n), but like a growable array it happens rarely, so the average stays O(1). Probing tables must resize well before they're full; Princeton's *Algorithms* keeps its linear-probing table at most half full."
     },
     {
      "type": "h",
@@ -37730,6 +40744,32 @@ window.COURSE = {
       "stdout": "[_, 9, 17, 25, 4, 12, _, _]"
      },
      "explain": "9, 17 and 25 all hash to 1. 9 takes slot 1 and 17 slot 2. 4 takes its own slot 4. 25 tries 1, 2, then 3. 12 hashes to 4, which is taken, so it goes to 5."
+    },
+    {
+     "type": "quiz",
+     "id": "coll-stop",
+     "question": "A linear-probing search for a key starts at the key's own slot and moves forward. Which of these does <strong>not</strong> end the search?",
+     "choices": [
+      "Finding the key",
+      "Reaching an empty slot",
+      "Reaching a slot that holds a different key",
+      "Arriving back at the slot where it started"
+     ],
+     "answer": 2,
+     "explain": "A different key just means keep going: the key being searched for may have been pushed further along by a collision. The search ends at the target, at an empty slot, or after circling the whole table."
+    },
+    {
+     "type": "quiz",
+     "id": "coll-size1",
+     "question": "From your slides: consider a hash table of size 1 that uses chaining and holds n keys. What is the big O of looking up a key?",
+     "choices": [
+      "O(1), because it's a hash table",
+      "O(log n)",
+      "O(n): every key is in the same chain, so a lookup is a linear search of a linked list",
+      "O(n\u00b2)"
+     ],
+     "answer": 2,
+     "explain": "With one slot, every key collides. Capacity is one of the three factors that decide how fast a hash table is."
     },
     {
      "type": "answer",
@@ -37834,7 +40874,7 @@ window.COURSE = {
      "starter": [
       [
        "ProbeTable.java",
-       "public class ProbeTable {\n    private Integer[] slots;\n    private int count;\n\n    public ProbeTable(int capacity) {\n        slots = new Integer[capacity];\n        count = 0;\n    }\n\n    // Linear probing: if the home slot is taken, try the next one, wrapping around.\n    // (This simple version doesn't grow, so it must not be filled completely.)\n    public void add(int key) {\n        int i = Math.floorMod(key, slots.length);\n        while (slots[i] != null) {\n            if (slots[i] == key) {\n                return;\n            }\n            i = (i + 1) % slots.length;\n        }\n        slots[i] = key;\n        count++;\n    }\n\n    public boolean contains(int key) {\n        int i = Math.floorMod(key, slots.length);\n        while (slots[i] != null) {\n            if (slots[i] == key) {\n                return true;\n            }\n            i = (i + 1) % slots.length;\n        }\n        return false;\n    }\n\n    public int size() {\n        return count;\n    }\n\n    // Every slot, for drawing it: _ is an empty slot.\n    public String arrayString() {\n        String result = \"[\";\n        for (int i = 0; i < slots.length; i++) {\n            result += (i > 0 ? \", \" : \"\") + (slots[i] == null ? \"_\" : slots[i]);\n        }\n        return result + \"]\";\n    }\n}\n"
+       "public class ProbeTable {\n    private Integer[] slots;\n    private int count;\n\n    public ProbeTable(int capacity) {\n        slots = new Integer[capacity];\n        count = 0;\n    }\n\n    // Linear probing: if the home slot is taken, try the next one, wrapping around\n    // from the last slot to slot 0, as if the table were a ring.\n    public void add(int key) {\n        int i = Math.floorMod(key, slots.length);\n        for (int tries = 0; tries < slots.length; tries++) {\n            if (slots[i] == null) {\n                slots[i] = key;                 // a free slot: the key goes here\n                count++;\n                return;\n            }\n            if (slots[i] == key) {\n                return;                         // already in the table\n            }\n            i = (i + 1) % slots.length;\n        }\n        throw new IllegalStateException(\"The table is full.\");\n    }\n\n    // A search follows the same path, and stops when it finds the key,\n    // reaches an empty slot, or has circled the entire table.\n    public boolean contains(int key) {\n        int i = Math.floorMod(key, slots.length);\n        for (int tries = 0; tries < slots.length; tries++) {\n            if (slots[i] == null) {\n                return false;\n            }\n            if (slots[i] == key) {\n                return true;\n            }\n            i = (i + 1) % slots.length;\n        }\n        return false;\n    }\n\n    public int size() {\n        return count;\n    }\n\n    // Every slot, for drawing it: _ is an empty slot.\n    public String arrayString() {\n        String result = \"[\";\n        for (int i = 0; i < slots.length; i++) {\n            result += (i > 0 ? \", \" : \"\") + (slots[i] == null ? \"_\" : slots[i]);\n        }\n        return result + \"]\";\n    }\n}\n"
       ]
      ],
      "tests": [],
@@ -37855,7 +40895,7 @@ window.COURSE = {
      "solution": [
       [
        "ProbeTable.java",
-       "public class ProbeTable {\n    private Integer[] slots;\n    private int count;\n\n    public ProbeTable(int capacity) {\n        slots = new Integer[capacity];\n        count = 0;\n    }\n\n    // Linear probing: if the home slot is taken, try the next one, wrapping around.\n    // (This simple version doesn't grow, so it must not be filled completely.)\n    public void add(int key) {\n        int i = Math.floorMod(key, slots.length);\n        while (slots[i] != null) {\n            if (slots[i] == key) {\n                return;\n            }\n            i = (i + 1) % slots.length;\n        }\n        slots[i] = key;\n        count++;\n    }\n\n    public boolean contains(int key) {\n        int i = Math.floorMod(key, slots.length);\n        while (slots[i] != null) {\n            if (slots[i] == key) {\n                return true;\n            }\n            i = (i + 1) % slots.length;\n        }\n        return false;\n    }\n\n    public int probes(int key) {\n        int i = Math.floorMod(key, slots.length);\n        int looked = 1;\n        while (slots[i] != null && slots[i] != key) {\n            i = (i + 1) % slots.length;\n            looked++;\n        }\n        return looked;\n    }\n\n    public int size() {\n        return count;\n    }\n\n    // Every slot, for drawing it: _ is an empty slot.\n    public String arrayString() {\n        String result = \"[\";\n        for (int i = 0; i < slots.length; i++) {\n            result += (i > 0 ? \", \" : \"\") + (slots[i] == null ? \"_\" : slots[i]);\n        }\n        return result + \"]\";\n    }\n}\n"
+       "public class ProbeTable {\n    private Integer[] slots;\n    private int count;\n\n    public ProbeTable(int capacity) {\n        slots = new Integer[capacity];\n        count = 0;\n    }\n\n    // Linear probing: if the home slot is taken, try the next one, wrapping around\n    // from the last slot to slot 0, as if the table were a ring.\n    public void add(int key) {\n        int i = Math.floorMod(key, slots.length);\n        for (int tries = 0; tries < slots.length; tries++) {\n            if (slots[i] == null) {\n                slots[i] = key;                 // a free slot: the key goes here\n                count++;\n                return;\n            }\n            if (slots[i] == key) {\n                return;                         // already in the table\n            }\n            i = (i + 1) % slots.length;\n        }\n        throw new IllegalStateException(\"The table is full.\");\n    }\n\n    // A search follows the same path, and stops when it finds the key,\n    // reaches an empty slot, or has circled the entire table.\n    public boolean contains(int key) {\n        int i = Math.floorMod(key, slots.length);\n        for (int tries = 0; tries < slots.length; tries++) {\n            if (slots[i] == null) {\n                return false;\n            }\n            if (slots[i] == key) {\n                return true;\n            }\n            i = (i + 1) % slots.length;\n        }\n        return false;\n    }\n\n    public int probes(int key) {\n        int i = Math.floorMod(key, slots.length);\n        int looked = 1;\n        while (slots[i] != null && slots[i] != key) {\n            i = (i + 1) % slots.length;\n            looked++;\n        }\n        return looked;\n    }\n\n    public int size() {\n        return count;\n    }\n\n    // Every slot, for drawing it: _ is an empty slot.\n    public String arrayString() {\n        String result = \"[\";\n        for (int i = 0; i < slots.length; i++) {\n            result += (i > 0 ? \", \" : \"\") + (slots[i] == null ? \"_\" : slots[i]);\n        }\n        return result + \"]\";\n    }\n}\n"
       ],
       [
        "ProbeCount.java",
@@ -38221,370 +41261,6 @@ window.COURSE = {
     }
    ]
   },
-  "exceptions-review": {
-   "id": "exceptions-review",
-   "section": "exam-3",
-   "title": "Exceptions review",
-   "summary": "What an exception is, what happens when one isn't handled and when it is, and the four names the final exam guide asks about: try-catch, throws, EmptyCollectionException and NullPointerException.",
-   "goals": [
-    "Explain what an exception is, and what handled and unhandled exceptions do, and why",
-    "Tell an exception from a true crash",
-    "Describe try-catch(-finally) and the <code>throws</code> clause",
-    "Say what <code>EmptyCollectionException</code> and <code>NullPointerException</code> are for"
-   ],
-   "cos225": "The final exam guide asks general questions, without code, on exceptions: what one is, what unhandled and handled exceptions do and why, how an exception differs from a true crash, and try-catch, throws, EmptyCollectionException and NullPointerException. The code here is to make the answers concrete.",
-   "blocks": [
-    {
-     "type": "h",
-     "html": "What an exception is"
-    },
-    {
-     "type": "p",
-     "html": "An <strong>exception</strong> is an event that disrupts the normal flow of a program, such as reading past the end of an array or calling a method on <code>null</code>. When it happens, Java creates an exception <strong>object</strong> describing the problem (its type, a message and the stack trace) and <strong>throws</strong> it: normal execution stops at that line, and Java looks back down the call stack for code that will handle it."
-    },
-    {
-     "type": "h",
-     "html": "Unhandled: the program crashes"
-    },
-    {
-     "type": "p",
-     "html": "If no method on the call stack catches the exception, it reaches the top, and Java ends the program, printing the exception and its stack trace. <strong>Why</strong>: nothing told Java how to continue, and carrying on with a missing or wrong value could do worse damage, so it stops."
-    },
-    {
-     "type": "code",
-     "files": [
-      [
-       "Unhandled.java",
-       "public class Unhandled {\n    public static int third(int[] values) {\n        return values[2];\n    }\n\n    public static void main(String[] args) {\n        System.out.println(\"start\");\n        System.out.println(third(new int[] {4, 5}));\n        System.out.println(\"end\");\n    }\n}\n"
-      ]
-     ],
-     "result": {
-      "kind": "runtime",
-      "command": "java Unhandled",
-      "stdout": "start",
-      "text": "Exception in thread \"main\" java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat Unhandled.third(Unhandled.java:3)\n\tat Unhandled.main(Unhandled.java:8)"
-     },
-     "showResult": true,
-     "collapsed": false,
-     "caption": null,
-     "after": "<code>start</code> prints, then <code>third</code> throws, <code>main</code> doesn't catch it, and the program ends. <code>end</code> never prints."
-    },
-    {
-     "type": "h",
-     "html": "Handled: the program carries on"
-    },
-    {
-     "type": "p",
-     "html": "A <code>try</code> block marks code that might throw; a <code>catch</code> block for that exception type says what to do instead. If the exception is thrown, the rest of the <code>try</code> is skipped, the <code>catch</code> runs, and the program continues after it. <strong>Why</strong>: the exception was dealt with, so there's no reason to stop. A <code>finally</code> block runs either way, which makes it the place for clean-up."
-    },
-    {
-     "type": "code",
-     "files": [
-      [
-       "Handled.java",
-       "public class Handled {\n    public static int third(int[] values) {\n        return values[2];\n    }\n\n    public static void main(String[] args) {\n        System.out.println(\"start\");\n        try {\n            System.out.println(third(new int[] {4, 5}));\n            System.out.println(\"this line is skipped\");\n        } catch (ArrayIndexOutOfBoundsException e) {\n            System.out.println(\"caught: \" + e.getMessage());\n        } finally {\n            System.out.println(\"finally always runs\");\n        }\n        System.out.println(\"end\");\n    }\n}\n"
-      ]
-     ],
-     "result": {
-      "kind": "ok",
-      "command": "java Handled",
-      "stdout": "start\ncaught: Index 2 out of bounds for length 2\nfinally always runs\nend"
-     },
-     "showResult": true,
-     "collapsed": false,
-     "caption": null,
-     "after": null
-    },
-    {
-     "type": "h",
-     "html": "An exception isn't a true crash"
-    },
-    {
-     "type": "p",
-     "html": "When an unhandled exception ends a program, the problem was <strong>detected</strong>, described and reported: the crash is the result of nobody handling it, and the stack trace says exactly where it started. A true crash, such as the power failing or the process being killed, gives the program no chance to throw anything; it just stops. As the exam guide puts it: exceptions are detected, and a crash is the result."
-    },
-    {
-     "type": "h",
-     "html": "throws, and checked exceptions"
-    },
-    {
-     "type": "p",
-     "html": "Some exceptions are <strong>checked</strong>: the compiler insists that a method either catches them or declares them with <code>throws</code> in its header, passing the responsibility to its caller. Java's <code>Thread.sleep</code> can throw the checked <code>InterruptedException</code>:"
-    },
-    {
-     "type": "code",
-     "files": [
-      [
-       "Checked.java",
-       "public class Checked {\n    public static void pause() {\n        Thread.sleep(10);\n    }\n\n    public static void main(String[] args) {\n        pause();\n    }\n}\n"
-      ]
-     ],
-     "result": {
-      "kind": "compile",
-      "command": "javac Checked.java",
-      "text": "Checked.java:3: error: unreported exception InterruptedException; must be caught or declared to be thrown\n        Thread.sleep(10);\n                    ^\n1 error"
-     },
-     "showResult": true,
-     "collapsed": false,
-     "caption": null,
-     "after": null
-    },
-    {
-     "type": "code",
-     "files": [
-      [
-       "Checked.java",
-       "public class Checked {\n    public static void pause() throws InterruptedException {\n        Thread.sleep(10);\n    }\n\n    public static void main(String[] args) {\n        try {\n            pause();\n            System.out.println(\"rested\");\n        } catch (InterruptedException e) {\n            System.out.println(\"interrupted\");\n        }\n    }\n}\n"
-      ]
-     ],
-     "result": {
-      "kind": "ok",
-      "command": "java Checked",
-      "stdout": "rested"
-     },
-     "showResult": true,
-     "collapsed": false,
-     "caption": null,
-     "after": "<code>pause</code> declares <code>throws InterruptedException</code>, so its caller, <code>main</code>, must catch it (or declare it too)."
-    },
-    {
-     "type": "p",
-     "html": "Exceptions that extend <code>RuntimeException</code>, such as <code>NullPointerException</code>, <code>ArrayIndexOutOfBoundsException</code> and the course's <code>EmptyCollectionException</code>, are <strong>unchecked</strong>: no <code>throws</code> or <code>catch</code> is required, because they usually signal a programming mistake that should be fixed rather than expected."
-    },
-    {
-     "type": "h",
-     "html": "EmptyCollectionException"
-    },
-    {
-     "type": "p",
-     "html": "The course textbook's data structures throw an <code>EmptyCollectionException</code> whenever an operation needs an element and the structure is <strong>empty</strong>: popping or peeking an empty stack, dequeueing an empty queue, removing from an empty heap. It isn't part of Java; it's a small class of the textbook's own:"
-    },
-    {
-     "type": "code",
-     "files": [
-      [
-       "EmptyCollectionException.java",
-       "public class EmptyCollectionException extends RuntimeException {\n    public EmptyCollectionException(String collection) {\n        super(\"The \" + collection + \" is empty.\");\n    }\n}\n"
-      ]
-     ],
-     "result": {
-      "kind": "ok",
-      "stdout": ""
-     },
-     "showResult": false,
-     "collapsed": false,
-     "caption": null,
-     "after": null
-    },
-    {
-     "type": "code",
-     "files": [
-      [
-       "TinyStack.java",
-       "public class TinyStack {\n    private int[] values = new int[10];\n    private int top = 0;\n\n    public void push(int value) {\n        values[top] = value;\n        top++;\n    }\n\n    public int pop() {\n        if (top == 0) {\n            throw new EmptyCollectionException(\"stack\");\n        }\n        top--;\n        return values[top];\n    }\n}\n"
-      ],
-      [
-       "EmptyDemo.java",
-       "public class EmptyDemo {\n    public static void main(String[] args) {\n        TinyStack s = new TinyStack();\n        s.push(7);\n        try {\n            System.out.println(s.pop());\n            System.out.println(s.pop());\n        } catch (EmptyCollectionException e) {\n            System.out.println(e.getMessage());\n        }\n    }\n}\n"
-      ]
-     ],
-     "result": {
-      "kind": "ok",
-      "command": "java EmptyDemo",
-      "stdout": "7\nThe stack is empty."
-     },
-     "showResult": true,
-     "collapsed": false,
-     "caption": null,
-     "after": null
-    },
-    {
-     "type": "p",
-     "html": "Earlier units used Java's built-in equivalents for the same job (<code>EmptyStackException</code> for stacks, <code>NoSuchElementException</code> for queues). Any of them answers the same question: what should happen when someone asks an empty structure for an element?"
-    },
-    {
-     "type": "h",
-     "html": "NullPointerException"
-    },
-    {
-     "type": "p",
-     "html": "A <code>NullPointerException</code> is thrown when code uses a reference that is <code>null</code> as if it referred to an object: calling a method on it, reading a field, or taking its length. Linked lists and trees are full of <code>null</code>s (the end of a list, a missing child). You can guard against them with an <code>if (x == null)</code> check, or catch the exception, which handles <code>null</code> in a different way. The check is usually clearer; both work:"
-    },
-    {
-     "type": "code",
-     "files": [
-      [
-       "Nulls.java",
-       "public class Nulls {\n    public static int lengthOrZeroCheck(String s) {\n        if (s == null) {\n            return 0;\n        }\n        return s.length();\n    }\n\n    public static int lengthOrZeroCatch(String s) {\n        try {\n            return s.length();\n        } catch (NullPointerException e) {\n            return 0;\n        }\n    }\n\n    public static void main(String[] args) {\n        System.out.println(lengthOrZeroCheck(\"node\") + \" \" + lengthOrZeroCheck(null));\n        System.out.println(lengthOrZeroCatch(\"node\") + \" \" + lengthOrZeroCatch(null));\n    }\n}\n"
-      ]
-     ],
-     "result": {
-      "kind": "ok",
-      "command": "java Nulls",
-      "stdout": "4 0\n4 0"
-     },
-     "showResult": true,
-     "collapsed": false,
-     "caption": null,
-     "after": null
-    },
-    {
-     "type": "h",
-     "html": "Practice"
-    },
-    {
-     "type": "predict",
-     "id": "exc-flow",
-     "prompt": "The loop goes one index too far. What does it print?",
-     "files": [
-      [
-       "Flow.java",
-       "public class Flow {\n    public static void main(String[] args) {\n        int[] data = {1, 2, 3};\n        String out = \"\";\n        for (int i = 0; i <= 3; i++) {\n            try {\n                out += data[i] + \" \";\n            } catch (ArrayIndexOutOfBoundsException e) {\n                out += \"oops \";\n            }\n        }\n        System.out.println(out.trim());\n    }\n}\n"
-      ]
-     ],
-     "choices": [
-      "1 2 3 oops",
-      "1 2 3",
-      "oops",
-      "The program crashes after 1 2 3"
-     ],
-     "answer": 0,
-     "result": {
-      "kind": "ok",
-      "command": "java Flow",
-      "stdout": "1 2 3 oops"
-     },
-     "explain": "The <code>try</code> is inside the loop, so the bad index is caught, <code>oops</code> is added, and the loop (which was ending anyway) finishes normally."
-    },
-    {
-     "type": "predict",
-     "id": "exc-flow2",
-     "prompt": "What does this print?",
-     "files": [
-      [
-       "Flow2.java",
-       "public class Flow2 {\n    public static void main(String[] args) {\n        String s = null;\n        try {\n            System.out.println(\"a\");\n            System.out.println(s.length());\n            System.out.println(\"b\");\n        } catch (NullPointerException e) {\n            System.out.println(\"c\");\n        } finally {\n            System.out.println(\"d\");\n        }\n        System.out.println(\"e\");\n    }\n}\n"
-      ]
-     ],
-     "choices": [
-      "a\nc\nd\ne",
-      "a\nb\nd\ne",
-      "a\nc\ne",
-      "a\nc\nd"
-     ],
-     "answer": 0,
-     "result": {
-      "kind": "ok",
-      "command": "java Flow2",
-      "stdout": "a\nc\nd\ne"
-     },
-     "explain": "<code>a</code> prints; <code>s.length()</code> throws, so <code>b</code> is skipped; the catch prints <code>c</code>; <code>finally</code> prints <code>d</code>; then the program continues with <code>e</code>."
-    },
-    {
-     "type": "match",
-     "id": "exc-causes",
-     "prompt": "Match each situation with what Java throws.",
-     "options": [
-      "NullPointerException",
-      "ArrayIndexOutOfBoundsException",
-      "EmptyCollectionException",
-      "StackOverflowError",
-      "ArithmeticException"
-     ],
-     "items": [
-      {
-       "code": null,
-       "html": "Calling a method on a variable that holds <code>null</code>",
-       "answer": 0,
-       "why": null
-      },
-      {
-       "code": null,
-       "html": "Reading <code>values[5]</code> from an array of length 5",
-       "answer": 1,
-       "why": null
-      },
-      {
-       "code": null,
-       "html": "Popping a textbook-style stack that holds nothing",
-       "answer": 2,
-       "why": null
-      },
-      {
-       "code": null,
-       "html": "A recursive method with no base case",
-       "answer": 3,
-       "why": null
-      },
-      {
-       "code": null,
-       "html": "Dividing an <code>int</code> by zero",
-       "answer": 4,
-       "why": null
-      }
-     ],
-     "explain": null
-    },
-    {
-     "type": "quiz",
-     "id": "exc-unhandled",
-     "question": "What happens when an exception is thrown and no method on the call stack catches it?",
-     "choices": [
-      "Java skips the bad line and carries on",
-      "The program ends, printing the exception and its stack trace",
-      "The method returns 0",
-      "The compiler refuses to compile the program"
-     ],
-     "answer": 1,
-     "explain": "An unhandled exception travels up the call stack; if it reaches the top, the program stops and Java reports it."
-    },
-    {
-     "type": "quiz",
-     "id": "exc-throws",
-     "question": "What does <code>throws InterruptedException</code> in a method header mean?",
-     "choices": [
-      "The method always throws that exception",
-      "The method might throw it and doesn't handle it, so its callers must catch or declare it",
-      "The method catches that exception",
-      "The exception will be ignored"
-     ],
-     "answer": 1,
-     "explain": "<code>throws</code> declares a checked exception the method may pass on. Catching happens with <code>try</code>/<code>catch</code>."
-    }
-   ],
-   "sources": [
-    {
-     "title": "What Is an Exception?",
-     "url": "https://docs.oracle.com/javase/tutorial/essential/exceptions/definition.html",
-     "org": "Oracle, The Java Tutorials",
-     "note": null
-    },
-    {
-     "title": "Catching and Handling Exceptions",
-     "url": "https://docs.oracle.com/javase/tutorial/essential/exceptions/handling.html",
-     "org": "Oracle, The Java Tutorials",
-     "note": null
-    },
-    {
-     "title": "Specifying the Exceptions Thrown by a Method",
-     "url": "https://docs.oracle.com/javase/tutorial/essential/exceptions/declaring.html",
-     "org": "Oracle, The Java Tutorials",
-     "note": null
-    },
-    {
-     "title": "Unchecked Exceptions: The Controversy",
-     "url": "https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html",
-     "org": "Oracle, The Java Tutorials",
-     "note": null
-    },
-    {
-     "title": "NullPointerException",
-     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/NullPointerException.html",
-     "org": "Oracle, Java SE 21 API docs",
-     "note": null
-    }
-   ]
-  },
   "exam-practice-3": {
    "id": "exam-practice-3",
    "section": "exam-3",
@@ -38608,7 +41284,8 @@ window.COURSE = {
       "Do it in one sitting if you can, on paper first, without the lessons. Then check each answer here.",
       "Redo Exam practice 1 and 2 as well. The guide says questions will be ported forward from those exams; \"Study, your, old, tests!\"",
       "For big O answers, practise saying why: which loop, which path through the tree, what is visited.",
-      "Remember the linked list rules: no tail and no doubly linked lists unless a question provides them."
+      "Remember the linked list rules: no tail and no doubly linked lists unless a question provides them.",
+      "For exceptions and collections, reread unit 21. The guide asks general questions about both, without code."
      ]
     },
     {
@@ -38857,7 +41534,7 @@ window.COURSE = {
      "files": [
       [
        "B1.java",
-       "public class B1 {\n    public static TreeNode insert(TreeNode node, int value) {\n        if (node == null) {\n            return new TreeNode(value);\n        }\n        if (value < node.getData()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else {\n            node.setRight(insert(node.getRight(), value));\n        }\n        return node;\n    }\n\n    public static void main(String[] args) {\n        TreeNode root = null;\n        for (int v : new int[] {40, 25, 60, 30, 10, 70, 27}) {\n            root = insert(root, v);\n        }\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+       "public class B1 {\n    public static TreeNode<Integer> insert(TreeNode<Integer> node, int value) {\n        if (node == null) {\n            return new TreeNode<>(value);\n        }\n        if (value < node.getElement()) {\n            node.setLeft(insert(node.getLeft(), value));\n        } else if (value > node.getElement()) {\n            node.setRight(insert(node.getRight(), value));\n        }\n        return node;\n    }\n\n    public static void main(String[] args) {\n        TreeNode<Integer> root = null;\n        for (int v : new int[] {40, 25, 60, 30, 10, 70, 27}) {\n            root = insert(root, v);\n        }\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
       ]
      ],
      "choices": [
@@ -38873,6 +41550,58 @@ window.COURSE = {
       "stdout": "40(25(10,30(27,)),60(,70))"
      },
      "explain": "27 is less than 40, more than 25, less than 30: 30's left child."
+    },
+    {
+     "type": "trace",
+     "id": "ex3-a-balanced",
+     "kind": "tree",
+     "prompt": "A tree with no ordering rule uses your class's <strong>balanced insert</strong>: use a free child slot if there is one (left first); otherwise go down to the child with the lower height, choosing left on a tie. The root is 12, and then 5, 20, 9, 30, 2 and 17 are inserted.",
+     "question": "Which drawing shows the tree?",
+     "files": [
+      [
+       "B2.java",
+       "public class B2 {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(12);\n        for (int v : new int[] {5, 20, 9, 30, 2, 17}) {\n            root.insert(v);\n        }\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "12(5(9(17,),2),20(30,))",
+      "12(5(9,2),20(30,17))",
+      "12(5(2,9),20(17,30))",
+      "12(5(9,30),20(2,17))"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java B2",
+      "stdout": "12(5(9(17,),2),20(30,))"
+     },
+     "explain": "5 and 20 fill the root's slots. 9: a tie at the root, so left, into 5's left slot. 30: the right side is now lower, so under 20. 2: a tie again, left, into 5's right slot. 17: another tie, left to 5; its children tie too, so left to 9, and 17 becomes 9's left child. Filling 20's free slot instead would be level-by-level insertion; putting smaller values on the left would be a search tree."
+    },
+    {
+     "type": "trace",
+     "id": "ex3-a-remove",
+     "kind": "tree",
+     "prompt": "The node 20 is removed from the tree <code>40(20(10,30),60(50,))</code>. One of its descendants is promoted: the one with the greater height, or the right one on a tie.",
+     "question": "Which drawing shows the tree afterwards?",
+     "files": [
+      [
+       "B3.java",
+       "public class B3 {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(40);\n        root.setLeft(new TreeNode<>(20));\n        root.setRight(new TreeNode<>(60));\n        root.getLeft().setLeft(new TreeNode<>(10));\n        root.getLeft().setRight(new TreeNode<>(30));\n        root.getRight().setLeft(new TreeNode<>(50));\n        root = Remover.remove(root, 20);\n        System.out.println(TreeShow.shape(root));\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "40(30(10,),60(50,))",
+      "40(10(,30),60(50,))",
+      "40(,60(50,))",
+      "40(10,60(50,30))"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java B3",
+      "stdout": "40(30(10,),60(50,))"
+     },
+     "explain": "10 and 30 have the same height, so the right one, 30, is promoted into 20's place, and 10 becomes its left child. Just cutting 20 off would lose both of its children."
     },
     {
      "type": "trace",
@@ -39188,15 +41917,54 @@ window.COURSE = {
     {
      "type": "quiz",
      "id": "ex3-b-balance",
-     "question": "Which strategy keeps a binary search tree balanced?",
+     "question": "What does it mean for a binary tree to be balanced?",
      "choices": [
-      "Always insert values in sorted order",
-      "Rebuild it from its sorted (inorder) values, middle value first, or use a self-balancing tree that rotates nodes after inserts",
-      "Insert every new value as the root's left child",
-      "None of the above"
+      "Every node has exactly two children",
+      "At every node, the heights of the two subtrees are within one of each other",
+      "The left subtree holds smaller values than the right",
+      "The root's two subtrees hold the same number of nodes"
      ],
      "answer": 1,
-     "explain": "Sorted insertion is the worst case (a chain). Middle-first rebuilding and rotations both keep the height near log\u2082 n."
+     "explain": "The check <code>Math.abs(leftHeight - rightHeight) &lt;= 1</code> has to pass at every node, not just the root. Ordering by value is the search-tree rule, a different thing."
+    },
+    {
+     "type": "quiz",
+     "id": "ex3-b-strategy",
+     "question": "Which strategy keeps a tree balanced as values are inserted?",
+     "choices": [
+      "Insert every new value as the left child of the deepest node",
+      "Use a free child slot if there is one; otherwise go down the side with the lower height",
+      "Insert values into a search tree in sorted order",
+      "Insert every new value at the root"
+     ],
+     "answer": 1,
+     "explain": "Sending each new node to the lower side stops either side getting far ahead. Sorted insertion into a search tree is the worst case: a chain."
+    },
+    {
+     "type": "quiz",
+     "id": "ex3-b-height",
+     "question": "How is the height of a tree calculated, and what is the height of a tree with a single node?",
+     "choices": [
+      "Count the nodes; a single node has height 1",
+      "One more than the height of its taller subtree, with an empty tree counting as \u22121; a single node has height 0",
+      "Count the leaves; a single node has height 1",
+      "The number of levels times two; a single node has height 2"
+     ],
+     "answer": 1,
+     "explain": "Height counts the links on the longest path from the root down to a leaf. A single node has no links below it, so its height is 0, and an empty tree is \u22121."
+    },
+    {
+     "type": "quiz",
+     "id": "ex3-b-inorder",
+     "question": "What is special about the inorder traversal of a binary search tree?",
+     "choices": [
+      "It visits the root first",
+      "It visits the values in sorted order, smallest to largest",
+      "It visits the leaves first",
+      "It visits the values in the order they were inserted"
+     ],
+     "answer": 1,
+     "explain": "Inorder visits the left subtree (everything smaller), then the node, then the right subtree (everything larger), at every node."
     },
     {
      "type": "match",
@@ -39253,6 +42021,32 @@ window.COURSE = {
      ],
      "answer": 0,
      "explain": "Catching says what to do instead, so execution can go on. Without a catch, Java stops the program and prints the stack trace."
+    },
+    {
+     "type": "quiz",
+     "id": "ex3-b-crash",
+     "question": "How is an exception different from a true crash?",
+     "choices": [
+      "They're the same thing",
+      "An exception is a problem the program detected and reported, and it can be handled; a true crash stops the program with no chance to throw anything",
+      "A crash can be caught with try-catch, an exception can't",
+      "Exceptions only happen at compile time"
+     ],
+     "answer": 1,
+     "explain": "If a program truly crashes, it doesn't have time to throw an exception. An unhandled exception ends the program too, but in an orderly way, with a report of what went wrong and where."
+    },
+    {
+     "type": "quiz",
+     "id": "ex3-b-empty",
+     "question": "What is an <code>EmptyCollectionException</code> used for?",
+     "choices": [
+      "It's thrown when a collection is full",
+      "It's thrown when an operation needs an element and the structure (a stack, queue or heap) is empty",
+      "It's thrown when a list is created",
+      "It replaces every <code>NullPointerException</code> in Java"
+     ],
+     "answer": 1,
+     "explain": "Popping or peeking an empty stack, dequeueing an empty queue, removing from an empty heap: any structure that has nothing to give."
     },
     {
      "type": "h",
@@ -39456,19 +42250,19 @@ window.COURSE = {
      "starter": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "OneChild.java",
-       "public class OneChild {\n    // Returns how many nodes in the tree have exactly one child.\n    public static int count(TreeNode node) {\n        return 0;\n    }\n}\n"
+       "public class OneChild {\n    // Returns how many nodes in the tree have exactly one child.\n    public static int count(TreeNode<Integer> node) {\n        return 0;\n    }\n}\n"
       ],
       [
        "OneCheck.java",
-       "public class OneCheck {\n    public static void main(String[] args) {\n        TreeNode root = new TreeNode(6);\n        root.setLeft(new TreeNode(4));\n        root.setRight(new TreeNode(9));\n        root.getLeft().setLeft(new TreeNode(2));\n        root.getLeft().setRight(new TreeNode(5));\n        root.getLeft().getLeft().setRight(new TreeNode(3));\n        root.getRight().setLeft(new TreeNode(7));\n        root.getRight().getLeft().setRight(new TreeNode(8));\n        System.out.println(OneChild.count(root) + \" \" + OneChild.count(null));\n    }\n}\n"
+       "public class OneCheck {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(6);\n        root.setLeft(new TreeNode<>(4));\n        root.setRight(new TreeNode<>(9));\n        root.getLeft().setLeft(new TreeNode<>(2));\n        root.getLeft().setRight(new TreeNode<>(5));\n        root.getLeft().getLeft().setRight(new TreeNode<>(3));\n        root.getRight().setLeft(new TreeNode<>(7));\n        root.getRight().getLeft().setRight(new TreeNode<>(8));\n        System.out.println(OneChild.count(root) + \" \" + OneChild.count(null));\n    }\n}\n"
       ]
      ],
      "tests": [],
@@ -39488,19 +42282,19 @@ window.COURSE = {
      "solution": [
       [
        "TreeNode.java",
-       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+       "public class TreeNode<T> {\n    private T element;\n    private TreeNode<T> left;\n    private TreeNode<T> right;\n\n    public TreeNode(T element) {\n        this.element = element;\n        this.left = null;\n        this.right = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public void setElement(T element) {\n        this.element = element;\n    }\n\n    public TreeNode<T> getLeft() {\n        return left;\n    }\n\n    public TreeNode<T> getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode<T> left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode<T> right) {\n        this.right = right;\n    }\n}\n"
       ],
       [
        "TreeShow.java",
-       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode<Integer> node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode<Integer> node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getElement();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getElement() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
       ],
       [
        "OneChild.java",
-       "public class OneChild {\n    // Returns how many nodes in the tree have exactly one child.\n    public static int count(TreeNode node) {\n        if (node == null) {\n            return 0;\n        }\n        int here = 0;\n        if ((node.getLeft() == null) != (node.getRight() == null)) {\n            here = 1;\n        }\n        return here + count(node.getLeft()) + count(node.getRight());\n    }\n}\n"
+       "public class OneChild {\n    // Returns how many nodes in the tree have exactly one child.\n    public static int count(TreeNode<Integer> node) {\n        if (node == null) {\n            return 0;\n        }\n        int here = 0;\n        if ((node.getLeft() == null) != (node.getRight() == null)) {\n            here = 1;\n        }\n        return here + count(node.getLeft()) + count(node.getRight());\n    }\n}\n"
       ],
       [
        "OneCheck.java",
-       "public class OneCheck {\n    public static void main(String[] args) {\n        TreeNode root = new TreeNode(6);\n        root.setLeft(new TreeNode(4));\n        root.setRight(new TreeNode(9));\n        root.getLeft().setLeft(new TreeNode(2));\n        root.getLeft().setRight(new TreeNode(5));\n        root.getLeft().getLeft().setRight(new TreeNode(3));\n        root.getRight().setLeft(new TreeNode(7));\n        root.getRight().getLeft().setRight(new TreeNode(8));\n        System.out.println(OneChild.count(root) + \" \" + OneChild.count(null));\n    }\n}\n"
+       "public class OneCheck {\n    public static void main(String[] args) {\n        TreeNode<Integer> root = new TreeNode<>(6);\n        root.setLeft(new TreeNode<>(4));\n        root.setRight(new TreeNode<>(9));\n        root.getLeft().setLeft(new TreeNode<>(2));\n        root.getLeft().setRight(new TreeNode<>(5));\n        root.getLeft().getLeft().setRight(new TreeNode<>(3));\n        root.getRight().setLeft(new TreeNode<>(7));\n        root.getRight().getLeft().setRight(new TreeNode<>(8));\n        System.out.println(OneChild.count(root) + \" \" + OneChild.count(null));\n    }\n}\n"
       ]
      ]
     },

@@ -178,9 +178,9 @@ LESSON = {
          "output": "3\n0",
          "blanks": {
              "start": {"accept": ["head"], "hint": "Start at the first node.",
-                       "wrong": [{"answer": "head.getNext()", "why": "That skips the first node, and for an empty list it calls `getNext()` on `null` and crashes."}]},
+                       "wrong": [{"answer": "head.getNext()", "why": "That skips the first node, and for an empty list it calls `getNext()` on `null` and throws a `NullPointerException`."}]},
              "cond": {"accept": ["current != null", "null != current"], "hint": "Keep going while there's a node to look at.",
-                      "wrong": [{"answer": "current.getNext() != null", "why": "That stops on the last node without counting it (20 is missed), and crashes on an empty list."}]},
+                      "wrong": [{"answer": "current.getNext() != null", "why": "That stops on the last node without counting it (20 is missed), and throws a `NullPointerException` on an empty list."}]},
              "step": {"accept": ["current = current.getNext()"], "hint": "Move `current` to the next node. Just calling `current.getNext()` reads the next node without moving, and the loop never ends."},
          },
          "explain": "Start at the head, loop while `current != null`, and move with `current = current.getNext()`."},

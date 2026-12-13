@@ -1,79 +1,56 @@
 from sources import OPENDSA_TRAV, ALGS4_32, GENERICS_TUT
-from ds_code import (TREE_NODE, TREE_FILES, TREE_HIDE, LINEAR_NODE, NODE, main_class, lines)
+from ds_code import (TREE_NODE, TREE_FILES, TREE_HIDE, LINEAR_NODE, main_class, lines)
 
-GENERIC = """public class BinaryTreeNode<T> {
-    private T element;
-    private BinaryTreeNode<T> left;
-    private BinaryTreeNode<T> right;
-
-    public BinaryTreeNode(T element) {
-        this.element = element;
-    }
-
-    public T getElement() {
-        return element;
-    }
-
-    public BinaryTreeNode<T> getLeft() {
-        return left;
-    }
-
-    public BinaryTreeNode<T> getRight() {
-        return right;
-    }
-
-    public void setLeft(BinaryTreeNode<T> left) {
-        this.left = left;
-    }
-
-    public void setRight(BinaryTreeNode<T> right) {
-        this.right = right;
-    }
-}
-"""
+WORDS = main_class("Words", lines(
+    'TreeNode<String> root = new TreeNode<>("animal");',
+    'root.setLeft(new TreeNode<>("cat"));',
+    'root.setRight(new TreeNode<>("dog"));',
+    'root.getLeft().setElement("lion");',
+    'System.out.println(root.getElement() + ": " + root.getLeft().getElement() + ", " + root.getRight().getElement());',
+))
 BUILD = main_class("BuildTree", lines(
-    'TreeNode root = new TreeNode(50);',
-    'TreeNode a = new TreeNode(30);',
-    'TreeNode b = new TreeNode(70);',
+    'TreeNode<Integer> root = new TreeNode<>(50);',
+    'TreeNode<Integer> a = new TreeNode<>(30);',
+    'TreeNode<Integer> b = new TreeNode<>(70);',
     'root.setLeft(a);',
     'root.setRight(b);',
-    'a.setRight(new TreeNode(40));',
-    'b.setLeft(new TreeNode(60));',
-    'b.setRight(new TreeNode(80));',
+    'a.setRight(new TreeNode<>(40));',
+    'b.setLeft(new TreeNode<>(60));',
+    'b.setRight(new TreeNode<>(80));',
     'System.out.println(TreeShow.shape(root));',
 ))
 CHAIN = main_class("LeftChain", lines(
-    'TreeNode root = new TreeNode(1);',
-    'root.setLeft(new TreeNode(2));',
-    'root.getLeft().setLeft(new TreeNode(3));',
-    'root.getLeft().getLeft().setLeft(new TreeNode(4));',
+    'TreeNode<Integer> root = new TreeNode<>(1);',
+    'root.setLeft(new TreeNode<>(2));',
+    'root.getLeft().setLeft(new TreeNode<>(3));',
+    'root.getLeft().getLeft().setLeft(new TreeNode<>(4));',
     'System.out.println(TreeShow.shape(root));',
 ))
 T1 = main_class("TreeTrace", lines(
-    'TreeNode root = new TreeNode(6);',
-    'TreeNode x = new TreeNode(2);',
-    'TreeNode y = new TreeNode(9);',
+    'TreeNode<Integer> root = new TreeNode<>(6);',
+    'TreeNode<Integer> x = new TreeNode<>(2);',
+    'TreeNode<Integer> y = new TreeNode<>(9);',
     'root.setRight(x);',
     'x.setLeft(y);',
-    'y.setRight(new TreeNode(4));',
-    'root.setLeft(new TreeNode(5));',
+    'y.setRight(new TreeNode<>(4));',
+    'root.setLeft(new TreeNode<>(5));',
     'System.out.println(TreeShow.shape(root));',
 ))
 T2 = main_class("Rewire", lines(
-    'TreeNode root = new TreeNode(1);',
-    'root.setLeft(new TreeNode(2));',
-    'root.setRight(new TreeNode(3));',
-    'root.getLeft().setLeft(new TreeNode(4));',
-    'TreeNode moved = root.getLeft();',
+    'TreeNode<Integer> root = new TreeNode<>(1);',
+    'root.setLeft(new TreeNode<>(2));',
+    'root.setRight(new TreeNode<>(3));',
+    'root.getLeft().setLeft(new TreeNode<>(4));',
+    'TreeNode<Integer> moved = root.getLeft();',
     'root.setLeft(root.getRight());',
     'root.setRight(moved);',
     'System.out.println(TreeShow.shape(root));',
 ))
 BL = main_class("Fill", lines(
-    'TreeNode root = new TreeNode(10);',
-    'root.[[a]](new TreeNode(5));',
-    'root.[[b]](new TreeNode(20));',
-    'root.[[c]].setRight(new TreeNode(25));',
+    'TreeNode<Integer> root = new TreeNode<>(10);',
+    'root.[[a]](new TreeNode<>(5));',
+    'root.[[b]](new TreeNode<>(20));',
+    'root.[[c]].setRight(new TreeNode<>(25));',
     'System.out.println(TreeShow.shape(root));',
 ))
 
@@ -82,21 +59,22 @@ LESSON = {
     "title": "TreeNode: building a binary tree",
     "summary": "A binary tree node is a linked node with two links instead of one. You build a tree the same way you built a linked list: create nodes with `new`, then connect them.",
     "goals": [
-        "Write a `TreeNode` class with a data payload and left and right references",
+        "Write a generic `TreeNode<T>` class with an element and left and right references",
         "Tell a tree node from a linked-list node",
         "Build a tree by hand with `new`, `setLeft` and `setRight`",
         "Draw the tree a piece of code builds",
     ],
-    "cos225": "The final exam guide: \"Be prepared to create a TreeNode, and distinguish it from a LinkedList.\"",
+    "cos225": "In lecture, the TreeNode was made by modifying the linked node class, and that's how this lesson builds it: the same `getElement()` and `setElement()`, with `getLeft()`/`getRight()` in place of `getNext()`. The final exam guide: \"Be prepared to create a TreeNode, and distinguish it from a LinkedList.\"",
     "blocks": [
         {"type": "h", "text": "Two links instead of one"},
-        {"type": "p", "text": "Put a linked-list node and a binary tree node side by side. Both hold a data payload; the list node has one reference, `next`, and the tree node has two, `left` and `right`:"},
-        {"type": "code", "files": {"Node.java": NODE}, "show": False, "caption": "Unit 16's linked-list node"},
+        {"type": "p", "text": "Put a linked-list node and a binary tree node side by side. Both hold an element (the data payload) of any type `T`. The list node has one reference, `next`; the tree node has two, `left` and `right`. To turn one into the other, replace `next`, `getNext` and `setNext` with a left and a right version of each:"},
+        {"type": "code", "files": {"LinearNode.java": LINEAR_NODE}, "show": False, "caption": "Unit 17's linked-list node"},
         {"type": "code", "files": {"TreeNode.java": TREE_NODE}, "show": False, "caption": "A binary tree node"},
         {"type": "list", "items": [
-            "Like `Node`, `TreeNode` refers to its own class: a field of type `TreeNode` holds a reference to another node, not a whole node.",
+            "Like the list node, `TreeNode<T>` refers to its own class: a field of type `TreeNode<T>` holds a reference to another node, not a whole node.",
             "A new node starts with both children `null`: it's a leaf. On its own, it's already a complete tree of one node, just as a single node is a complete linked list.",
             "The tree is reached through a reference to its **root**, as a list is through its **head**.",
+            "Most examples in these units hold whole numbers, so their type is `TreeNode<Integer>`.",
         ]},
 
         {"type": "h", "text": "Building a tree by hand"},
@@ -107,8 +85,9 @@ LESSON = {
          "files": {**TREE_FILES, "BuildTree.java": BUILD}, "run": "BuildTree"},
 
         {"type": "h", "text": "Any payload"},
-        {"type": "p", "text": "The payload can be an object instead of an `int`. A generic node works for any type, just as `LinearNode<T>` did for lists:"},
-        {"type": "code", "files": {"BinaryTreeNode.java": GENERIC}, "show": False},
+        {"type": "p", "text": "Because the node is generic, the element can be any object. `setElement` replaces a node's element without touching its links:"},
+        {"type": "code", "files": {"TreeNode.java": TREE_NODE, "Words.java": WORDS}, "run": "Words", "hide": ["TreeNode.java"]},
+        {"type": "note", "label": "A class around the nodes", "text": "A linked queue kept its nodes private inside a `LinkedQueue` class. Trees usually get the same treatment: a wrapper class that holds the root and offers insert, remove, size, isEmpty, contains and toString. Unit 23's workshop builds one. Until then, like your lecture, these lessons work with the nodes directly."},
 
         {"type": "h", "text": "A tree or a list?"},
         {"type": "p", "text": "What makes a structure a tree is that every node except the root has exactly one parent, and there are no loops. If every node in a binary tree uses only its left link, the tree is a chain, which is really a linked list drawn sideways:"},
@@ -144,8 +123,8 @@ LESSON = {
          },
          "explain": "Children are attached to their parent with `setLeft` and `setRight`; to reach a deeper node, follow `getLeft()` and `getRight()` from the root."},
         {"type": "quiz", "id": "node-vs-list",
-         "question": "Which statement best tells a `TreeNode` from a linked-list `Node`?",
-         "choices": ["A `TreeNode` can't hold an `int`", "A `TreeNode` has two child references, left and right, where a `Node` has one `next`", "A `TreeNode` must always have two children", "A `Node` can't be created with `new`"],
+         "question": "Which statement best tells a `TreeNode` from a linked-list node?",
+         "choices": ["A `TreeNode` can't hold numbers", "A `TreeNode` has two child references, left and right, where a list node has one `next`", "A `TreeNode` must always have two children", "A list node can't be created with `new`"],
          "answer": 1,
          "explain": "Both hold a payload and are made with `new`. The difference is the number of links: one `next` versus a left and a right child, either of which may be `null`."},
     ],

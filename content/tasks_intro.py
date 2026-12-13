@@ -301,8 +301,8 @@ ERRORS = [
     }
 }
 """}},
-    {"type": "write", "id": "w-fix-crash", "mode": "independent", "title": "Fix the crash",
-     "goal": "`Steps.java` compiles, but crashes while running. Read the exception, find the line, and fix the loop so it prints every day's steps and then the total.",
+    {"type": "write", "id": "w-fix-crash", "mode": "independent", "title": "Fix the exception",
+     "goal": "`Steps.java` compiles, but ends with an exception while running. Read the exception, find the line, and fix the loop so it prints every day's steps and then the total.",
      "files": ["Steps.java"], "run": "Steps",
      "output": "Day 0: 4200\nDay 1: 6100\nDay 2: 3800\nTotal: 14100",
      "starter": {"Steps.java": """public class Steps {

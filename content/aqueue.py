@@ -72,6 +72,8 @@ LESSON = {
          "files": {**QUEUE_FILES, "ShiftDemo.java": SHIFT}, "run": "ShiftDemo", "line": 1,
          "caption": "After one dequeue, `b` and `c` have both moved left. With n values, a dequeue moves n − 1 of them: O(n)."},
 
+        {"type": "note", "label": "In your lecture code", "text": "Your class's `ArrayQueue` is built on an `ArrayList` instead of a bare array: `enqueue` is `aList.add(element)` and `dequeue` is `aList.remove(0)`. It behaves like the version above, because `remove(0)` makes the `ArrayList` shift every remaining element down one place. So the `O(n)?` comment on the lecture code's `dequeue` is right: it's O(n)."},
+
         {"type": "h", "text": "Let the front move"},
         {"type": "p", "text": "Instead of shifting, let `front` move too: `dequeue` takes `queue[front]` and adds 1 to `front`. Now both operations are O(1). The catch is that both indexes only ever move right, so the queue creeps toward the end of the array, leaving unused slots behind it at the start."},
         {"type": "p", "text": "The fix is to treat the array as a circle: after the last index comes index 0 again. The remainder operator `%` does the wrapping. `(i + 1) % length` counts 0, 1, 2, 3, 0, 1, …:"},

@@ -82,16 +82,22 @@ LESSON = {
         "Tell an interface, an abstract class and a concrete class apart, and say which can be instantiated",
         "Place `AbstractList` in the hierarchy and say what it's for",
     ],
-    "cos225": "The Exam 2 guide keeps collections to general questions: the hierarchy Collection → List → ArrayList/LinkedList, and the difference between an interface (Collection, List), an abstract class and a concrete class (ArrayList). Sets and Maps aren't on it, so they aren't here either. The final exam guide calls `List` \"an abstract class (though it is technically now an interface)\": in Java today `List` is an interface, and the abstract class under it is `AbstractList`. Answer with whichever your instructor asks for.",
+    "cos225": "This follows the first half of your Collections slides. The Exam 2 guide keeps collections to general questions: the hierarchy Collection → List → ArrayList/LinkedList, and the difference between an interface (Collection, List), an abstract class and a concrete class (ArrayList). Sets and Maps aren't on it, so they aren't here either. The final exam guide calls `List` \"an abstract class (though it is technically now an interface)\": in Java today `List` is an interface, and the abstract class under it is `AbstractList`. Answer with whichever your instructor asks for.",
     "blocks": [
         {"type": "h", "text": "One family of types"},
-        {"type": "p", "text": "Everything you've built in this half of the course (lists, stacks, queues) holds a group of values. Java's own versions are organised as the **Collections Framework**: a set of interfaces that say what each kind of collection can do, and classes that implement them."},
+        {"type": "p", "text": "Everything you've built in this half of the course (lists, stacks, queues) holds a group of values. Java's own versions are organised as the **Collections Framework**, in the `java.util` package: a set of interfaces that say what each kind of collection can do, and classes that implement them. It covers ArrayLists and other lists, stacks, queues, vectors, sets, maps and priority queues, along with helper methods for arrays. (Sets and maps aren't on your exams, so this unit leaves them out.)"},
         {"type": "list", "items": [
             "**`Collection<E>`** (interface): any group of elements. Methods such as `add`, `remove`, `contains`, `size`, `isEmpty`, and looping with for-each.",
             "**`List<E>`** (interface, extends `Collection`): an ordered collection with positions. Adds `get(i)`, `set(i, x)`, `add(i, x)`, `remove(i)`, `indexOf`.",
             "**`ArrayList<E>`** and **`LinkedList<E>`** (concrete classes): two implementations of `List`, one on a resizable array, one on linked nodes.",
         ]},
         {"type": "p", "text": "Between `List` and `ArrayList` sits **`AbstractList<E>`**, an abstract class. It implements most of `List` on top of a few methods it leaves abstract (`get` and `size`), so a concrete list class only has to fill those in. `ArrayList` extends it."},
+        {"type": "p", "text": "Your slides draw the framework in three columns. The parts of it this course uses:"},
+        {"type": "list", "items": [
+            "**Interfaces**: `Collection`, `List`, `Queue`, `Deque` (and `Set`).",
+            "**Abstract classes**: `AbstractCollection`, `AbstractList`, `AbstractSequentialList`, `AbstractQueue`.",
+            "**Concrete classes**: `ArrayList`, `LinkedList`, `Vector`, `Stack`, `PriorityQueue`.",
+        ]},
         {"type": "code", "files": {"Kinds.java": KINDS}, "run": "Kinds",
          "after": "An `ArrayList` **is a** `List` and **is a** `Collection`, because `List` extends `Collection`. Its superclass is `AbstractList`."},
 

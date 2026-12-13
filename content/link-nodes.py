@@ -87,6 +87,8 @@ LESSON = {
         {"type": "code", "files": {"Node.java": NODE}, "show": False},
         {"type": "p", "text": "Notice that `Node` has a field of type `Node`. That's allowed: the field doesn't hold a whole node inside it, only a reference to another node object."},
 
+        {"type": "note", "label": "In your lecture code", "text": "Your class's node is `LinkedNode<T>`. It's generic: instead of an `int`, it stores an `element` of any type `T`, with `getElement`, `setElement`, `getNext` and `setNext`. The linking works exactly as it does here. This site's generic node, `LinearNode<T>`, takes over from unit 17."},
+
         {"type": "h", "text": "Linking nodes together"},
         {"type": "p", "text": "Create nodes with `new`, then link each one to the next with `setNext`. A variable that refers to the first node is traditionally called **head**: from it, `getNext()` reaches every other node."},
         {"type": "code", "files": {**NODE_FILES, "ThreeNodes.java": THREE}, "run": "ThreeNodes", "hide": HIDE,

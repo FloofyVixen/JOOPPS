@@ -99,7 +99,7 @@ LESSON = {
         ]},
 
         {"type": "h", "text": "Refusing a bad index"},
-        {"type": "p", "text": "Slots beyond `size` exist in the array but hold no real values, so `get` must refuse them, even though the array itself wouldn't complain. `throw new IndexOutOfBoundsException(...)` stops the method and reports the problem, just as Java's `ArrayList` does. The message you pass becomes part of the crash report:"},
+        {"type": "p", "text": "Slots beyond `size` exist in the array but hold no real values, so `get` must refuse them, even though the array itself wouldn't complain. `throw new IndexOutOfBoundsException(...)` stops the method and reports the problem, just as Java's `ArrayList` does. The message you pass becomes part of the stack trace:"},
         {"type": "code", "files": {"IntList.java": INTLIST, "BadIndex.java": BAD}, "run": "BadIndex", "expect": "runtime",
          "after": "The array has 2 slots, so `data[1]` would have quietly returned 0, a value that was never added. The exception points at the real problem instead: the tester asked for index 1 in a list of size 1."},
 

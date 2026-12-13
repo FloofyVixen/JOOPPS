@@ -142,7 +142,7 @@ LESSON = {
         {"type": "list", "items": [
             "The first job holds the memo's text **as it was when submitted**. Java `String`s can't change, so later edits make a new string and the queued one stays the same.",
             "Two `undo` calls step back through two changes: the `replace`, then the second `append`.",
-            "The third `printNext` finds the queue empty and says so instead of crashing.",
+            "The third `printNext` finds the queue empty and says so instead of throwing an exception.",
         ]},
 
         {"type": "h", "text": "Practice"},

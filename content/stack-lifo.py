@@ -98,6 +98,8 @@ LESSON = {
             "The variable's type is the interface, `StackADT<String>`, and the object is an `ArrayStack`. Code that only uses the five operations works with any stack class.",
         ]},
 
+        {"type": "note", "label": "In your lecture code", "text": "Your class's lecture code calls this interface `Stack<T>`, with the same five methods: `push`, `pop`, `peek`, `isEmpty` and `size`. This site calls it `StackADT<T>` so that it can't be confused with Java's own `java.util.Stack` class."},
+
         {"type": "h", "text": "Drawing a stack"},
         {"type": "p", "text": "On the exam you'll draw stacks and answer questions about them. Draw a stack as a column with the top at the top. After the three pushes, the stack looks like this:"},
         {"type": "diagram", "kind": "stack", "state": "bottom [red, green, blue] top",
@@ -110,7 +112,7 @@ LESSON = {
         {"type": "p", "text": "Each diagram on this site is checked against what the real program prints, so they always match the code."},
 
         {"type": "h", "text": "Popping an empty stack"},
-        {"type": "p", "text": "An empty stack has no top, so `pop` and `peek` have nothing to return. `ArrayStack` throws Java's `EmptyStackException`, which crashes the program unless something catches it:"},
+        {"type": "p", "text": "An empty stack has no top, so `pop` and `peek` have nothing to return. `ArrayStack` throws Java's `EmptyStackException`, which ends the program unless something catches it:"},
         {"type": "code", "files": {**STACK_FILES, "EmptyPop.java": EMPTY}, "run": "EmptyPop", "expect": "runtime",
          "hide": ["StackADT.java", "ArrayStack.java"],
          "after": "The first `pop` returns 5 and leaves the stack empty. The second has nothing to pop. The trace shows it was thrown in `ArrayStack.pop`, called from line 6 of `EmptyPop`."},

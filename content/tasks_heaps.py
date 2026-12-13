@@ -7,37 +7,37 @@ T_NOTE = "`TreeNode` and `TreeShow` are already in the editor."
 
 WHAT = [
     given(task("w-heap-ordertree", "Heap order on linked nodes",
-         "Write `Order` with a recursive `public static boolean heapOrder(TreeNode node)`: `true` if every node's value is at least each of its children's. An empty tree is `true`. Check this node against each non-null child, then both subtrees. `main` builds `90(70(20,60),80)` and prints the result, then changes 20 to a node holding 75 (`root.getLeft().setLeft(new TreeNode(75))`) and prints it again. " + T_NOTE,
+         "Write `Order` with a recursive `public static boolean heapOrder(TreeNode<Integer> node)`: `true` if every node's value is at least each of its children's. An empty tree is `true`. Check this node against each non-null child, then both subtrees. `main` builds `90(70(20,60),80)` and prints the result, then changes 20 to a node holding 75 (`root.getLeft().setLeft(new TreeNode<>(75))`) and prints it again. " + T_NOTE,
          {"Order.java": """public class Order {
-    public static boolean heapOrder(TreeNode node) {
+    public static boolean heapOrder(TreeNode<Integer> node) {
         if (node == null) {
             return true;
         }
-        if (node.getLeft() != null && node.getLeft().getData() > node.getData()) {
+        if (node.getLeft() != null && node.getLeft().getElement() > node.getElement()) {
             return false;
         }
-        if (node.getRight() != null && node.getRight().getData() > node.getData()) {
+        if (node.getRight() != null && node.getRight().getElement() > node.getElement()) {
             return false;
         }
         return heapOrder(node.getLeft()) && heapOrder(node.getRight());
     }
 
     public static void main(String[] args) {
-        TreeNode root = new TreeNode(90);
-        root.setLeft(new TreeNode(70));
-        root.setRight(new TreeNode(80));
-        root.getLeft().setLeft(new TreeNode(20));
-        root.getLeft().setRight(new TreeNode(60));
+        TreeNode<Integer> root = new TreeNode<>(90);
+        root.setLeft(new TreeNode<>(70));
+        root.setRight(new TreeNode<>(80));
+        root.getLeft().setLeft(new TreeNode<>(20));
+        root.getLeft().setRight(new TreeNode<>(60));
         System.out.println(heapOrder(root));
-        root.getLeft().setLeft(new TreeNode(75));
+        root.getLeft().setLeft(new TreeNode<>(75));
         System.out.println(heapOrder(root));
     }
 }
 """}, "Order", "true\nfalse",
          tests={"CheckOrder.java": """public class CheckOrder {
     public static void main(String[] args) {
-        TreeNode t = new TreeNode(5);
-        t.setRight(new TreeNode(5));
+        TreeNode<Integer> t = new TreeNode<>(5);
+        t.setRight(new TreeNode<>(5));
         System.out.println(Order.heapOrder(null) + " " + Order.heapOrder(t));
     }
 }
@@ -71,13 +71,13 @@ WHAT = [
 
 ARRAY = [
     given(task("w-harr-totree", "From array to tree",
-         "Write `ToTree` with a recursive `public static TreeNode build(int[] a, int i)`: the node for index `i`, with its left child built from index `2 * i + 1` and its right from `2 * i + 2`; an index past the end gives `null`. `main` prints `TreeShow.shape(build(a, 0))` for `{90, 70, 80, 20, 60, 50}`. " + T_NOTE,
+         "Write `ToTree` with a recursive `public static TreeNode<Integer> build(int[] a, int i)`: the node for index `i`, with its left child built from index `2 * i + 1` and its right from `2 * i + 2`; an index past the end gives `null`. `main` prints `TreeShow.shape(build(a, 0))` for `{90, 70, 80, 20, 60, 50}`. " + T_NOTE,
          {"ToTree.java": """public class ToTree {
-    public static TreeNode build(int[] a, int i) {
+    public static TreeNode<Integer> build(int[] a, int i) {
         if (i >= a.length) {
             return null;
         }
-        TreeNode node = new TreeNode(a[i]);
+        TreeNode<Integer> node = new TreeNode<>(a[i]);
         node.setLeft(build(a, 2 * i + 1));
         node.setRight(build(a, 2 * i + 2));
         return node;

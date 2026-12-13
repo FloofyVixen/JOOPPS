@@ -4,7 +4,7 @@ from tasks_stacks import given
 from ds_code import TREE_NODE, TREE_FILES, NODE
 
 M1 = """public class Measure {
-    public static int size(TreeNode node) {
+    public static int size(TreeNode<Integer> node) {
         if (node == null) {
             return 0;
         }
@@ -12,17 +12,17 @@ M1 = """public class Measure {
     }
 
     public static void main(String[] args) {
-        TreeNode root = new TreeNode(1);
-        root.setLeft(new TreeNode(2));
-        root.setRight(new TreeNode(3));
-        root.getLeft().setLeft(new TreeNode(4));
-        root.getLeft().setRight(new TreeNode(5));
-        root.getLeft().getRight().setLeft(new TreeNode(6));
+        TreeNode<Integer> root = new TreeNode<>(1);
+        root.setLeft(new TreeNode<>(2));
+        root.setRight(new TreeNode<>(3));
+        root.getLeft().setLeft(new TreeNode<>(4));
+        root.getLeft().setRight(new TreeNode<>(5));
+        root.getLeft().getRight().setLeft(new TreeNode<>(6));
         System.out.println("size " + size(root));
     }
 }
 """
-M2 = M1.replace("""    public static void main""", """    public static int height(TreeNode node) {
+M2 = M1.replace("""    public static void main""", """    public static int height(TreeNode<Integer> node) {
         if (node == null) {
             return -1;
         }
@@ -31,7 +31,7 @@ M2 = M1.replace("""    public static void main""", """    public static int heig
 
     public static void main""").replace("""        System.out.println("size " + size(root));""", """        System.out.println("size " + size(root));
         System.out.println("height " + height(root) + ", left subtree " + height(root.getLeft()) + ", right subtree " + height(root.getRight()));""")
-M3 = M2.replace("""    public static void main""", """    public static int leaves(TreeNode node) {
+M3 = M2.replace("""    public static void main""", """    public static int leaves(TreeNode<Integer> node) {
         if (node == null) {
             return 0;
         }
@@ -115,13 +115,13 @@ LESSON = workshop(
              {"Node.java": NODE, "ListRec.java": R3}, "ListRec", "1 2 3\n3 2 1\ntrue false false"),
     ]),
     given(task("ws-u22-mirror", "Mirror a tree",
-         "Write `Mirror` with a recursive `public static void mirror(TreeNode node)` that swaps every node's left and right children, so the tree becomes its mirror image. Swap this node's children, then mirror each subtree. `main` builds `1(2(4,),3)`, mirrors it and prints `TreeShow.shape`. `TreeNode` and `TreeShow` are already in the editor.",
+         "Write `Mirror` with a recursive `public static void mirror(TreeNode<Integer> node)` that swaps every node's left and right children, so the tree becomes its mirror image. Swap this node's children, then mirror each subtree. `main` builds `1(2(4,),3)`, mirrors it and prints `TreeShow.shape`. `TreeNode` and `TreeShow` are already in the editor.",
          {"Mirror.java": """public class Mirror {
-    public static void mirror(TreeNode node) {
+    public static void mirror(TreeNode<Integer> node) {
         if (node == null) {
             return;
         }
-        TreeNode saved = node.getLeft();
+        TreeNode<Integer> saved = node.getLeft();
         node.setLeft(node.getRight());
         node.setRight(saved);
         mirror(node.getLeft());
@@ -129,10 +129,10 @@ LESSON = workshop(
     }
 
     public static void main(String[] args) {
-        TreeNode root = new TreeNode(1);
-        root.setLeft(new TreeNode(2));
-        root.setRight(new TreeNode(3));
-        root.getLeft().setLeft(new TreeNode(4));
+        TreeNode<Integer> root = new TreeNode<>(1);
+        root.setLeft(new TreeNode<>(2));
+        root.setRight(new TreeNode<>(3));
+        root.getLeft().setLeft(new TreeNode<>(4));
         mirror(root);
         System.out.println(TreeShow.shape(root));
     }
@@ -141,18 +141,18 @@ LESSON = workshop(
          tests={"CheckMirror.java": """public class CheckMirror {
     public static void main(String[] args) {
         Mirror.mirror(null);
-        TreeNode r = new TreeNode(5);
-        r.setRight(new TreeNode(6));
-        r.getRight().setRight(new TreeNode(7));
+        TreeNode<Integer> r = new TreeNode<>(5);
+        r.setRight(new TreeNode<>(6));
+        r.getRight().setRight(new TreeNode<>(7));
         Mirror.mirror(r);
         System.out.println(TreeShow.shape(r));
     }
 }
 """}, tests_run="CheckMirror", tests_output="5(6(7,),)"), TREE_FILES),
     given(task("ws-u22-sameshape", "Same shape?",
-         "Write `Shape` with a recursive `public static boolean sameShape(TreeNode a, TreeNode b)`: `true` if the two trees have the same structure, whatever their values. Both empty: true. Exactly one empty: false. Otherwise both left subtrees must match and both right subtrees must match. `main` prints it for `1(2,3)` versus `9(8,7)`, and `1(2,3)` versus `1(2(4,),3)`. `TreeNode` and `TreeShow` are already in the editor.",
+         "Write `Shape` with a recursive `public static boolean sameShape(TreeNode<Integer> a, TreeNode<Integer> b)`: `true` if the two trees have the same structure, whatever their values. Both empty: true. Exactly one empty: false. Otherwise both left subtrees must match and both right subtrees must match. `main` prints it for `1(2,3)` versus `9(8,7)`, and `1(2,3)` versus `1(2(4,),3)`. `TreeNode` and `TreeShow` are already in the editor.",
          {"Shape.java": """public class Shape {
-    public static boolean sameShape(TreeNode a, TreeNode b) {
+    public static boolean sameShape(TreeNode<Integer> a, TreeNode<Integer> b) {
         if (a == null && b == null) {
             return true;
         }
@@ -162,18 +162,18 @@ LESSON = workshop(
         return sameShape(a.getLeft(), b.getLeft()) && sameShape(a.getRight(), b.getRight());
     }
 
-    public static TreeNode three(int root, int left, int right) {
-        TreeNode n = new TreeNode(root);
-        n.setLeft(new TreeNode(left));
-        n.setRight(new TreeNode(right));
+    public static TreeNode<Integer> three(int root, int left, int right) {
+        TreeNode<Integer> n = new TreeNode<>(root);
+        n.setLeft(new TreeNode<>(left));
+        n.setRight(new TreeNode<>(right));
         return n;
     }
 
     public static void main(String[] args) {
-        TreeNode a = three(1, 2, 3);
-        TreeNode b = three(9, 8, 7);
-        TreeNode c = three(1, 2, 3);
-        c.getLeft().setLeft(new TreeNode(4));
+        TreeNode<Integer> a = three(1, 2, 3);
+        TreeNode<Integer> b = three(9, 8, 7);
+        TreeNode<Integer> c = three(1, 2, 3);
+        c.getLeft().setLeft(new TreeNode<>(4));
         System.out.println(sameShape(a, b));
         System.out.println(sameShape(a, c));
     }
@@ -181,7 +181,7 @@ LESSON = workshop(
 """}, "Shape", "true\nfalse",
          tests={"CheckShape.java": """public class CheckShape {
     public static void main(String[] args) {
-        System.out.println(Shape.sameShape(null, null) + " " + Shape.sameShape(new TreeNode(1), null));
+        System.out.println(Shape.sameShape(null, null) + " " + Shape.sameShape(new TreeNode<>(1), null));
     }
 }
 """}, tests_run="CheckShape", tests_output="true false"), TREE_FILES),

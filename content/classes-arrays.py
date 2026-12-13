@@ -156,8 +156,8 @@ LESSON = {
                   "            if (songs[i] != null) {\n                total = total + songs[i].getSeconds();\n            }\n"]]},
         {"type": "p", "text": "Two things in that message are worth knowing:"},
         {"type": "list", "items": [
-            "**Follow the `at` lines to your own code.** Read from the top: `totalSeconds` crashed on line 15 of `Playlist.java`. It was called by `toString` (line 28), which Java's own `println` called, which `main` called on line 8. Lines starting with `java.base/` are inside Java's library. Skip past them to the files you wrote.",
-            "**`<local2>` is the loop variable `i`.** By default, `javac` doesn't store the names of local variables in the `.class` file, so Java can only number them. Compile with `javac -g` to keep the names, and the same crash reads `this.songs[i]`:",
+            "**Follow the `at` lines to your own code.** Read from the top: `totalSeconds` threw the exception on line 15 of `Playlist.java`. It was called by `toString` (line 28), which Java's own `println` called, which `main` called on line 8. Lines starting with `java.base/` are inside Java's library. Skip past them to the files you wrote.",
+            "**`<local2>` is the loop variable `i`.** By default, `javac` doesn't store the names of local variables in the `.class` file, so Java can only number them. Compile with `javac -g` to keep the names, and the same exception reads `this.songs[i]`:",
         ]},
         {"type": "terminal", "files": {"Song.java": SONG, "Playlist.java": PLAYLIST_NO_CHECK, "PlaylistTester.java": PL_TESTER},
          "commands": ["javac -g Song.java Playlist.java PlaylistTester.java", "java PlaylistTester"],
@@ -192,7 +192,7 @@ LESSON = {
          "run": "FindTester", "output": "Low Tide by Mira Holt\nnull",
          "blanks": {
              "check": {"accept": ["!="], "hint": "Only look inside slots that hold a song.",
-                       "wrong": [{"answer": "==", "why": "This reverses the check. For the empty slot 1, `songs[1] == null` is true, so Java goes on to call `getTitle()` on `null` and crashes. (`<local2>` is the loop variable `i`, as explained above.)"}]},
+                       "wrong": [{"answer": "==", "why": "This reverses the check. For the empty slot 1, `songs[1] == null` is true, so Java goes on to call `getTitle()` on `null` and throws the exception. (`<local2>` is the loop variable `i`, as explained above.)"}]},
              "same": {"accept": ["equals"], "hint": "Strings are compared with a method, not with `==`.",
                       "wrong": [{"answer": "equal", "why": "The `String` method is `equals`, with an s."}]},
              "none": {"accept": ["null"], "hint": "What does \"no song\" look like?",

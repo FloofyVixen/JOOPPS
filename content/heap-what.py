@@ -15,19 +15,19 @@ C1 = heap_show("CandA", [50, 44, 45, 10, 42, 30])
 C2 = heap_show("CandB", [50, 40, 45, 41, 20, 30])
 C3 = heap_show("CandC", [50, 30, 45, 35, 10])
 BSTVS = main_class("NotABST", lines(
-    'TreeNode root = new TreeNode(90);',
-    'root.setLeft(new TreeNode(70));',
-    'root.setRight(new TreeNode(80));',
-    'root.getLeft().setLeft(new TreeNode(20));',
-    'root.getLeft().setRight(new TreeNode(60));',
-    'root.getRight().setLeft(new TreeNode(50));',
-    'root.getRight().setRight(new TreeNode(10));',
+    'TreeNode<Integer> root = new TreeNode<>(90);',
+    'root.setLeft(new TreeNode<>(70));',
+    'root.setRight(new TreeNode<>(80));',
+    'root.getLeft().setLeft(new TreeNode<>(20));',
+    'root.getLeft().setRight(new TreeNode<>(60));',
+    'root.getRight().setLeft(new TreeNode<>(50));',
+    'root.getRight().setRight(new TreeNode<>(10));',
     'System.out.println(TreeShow.shape(root));'))
 GAP = main_class("Gap", lines(
-    'TreeNode root = new TreeNode(9);',
-    'root.setLeft(new TreeNode(5));',
-    'root.setRight(new TreeNode(8));',
-    'root.getRight().setLeft(new TreeNode(3));',
+    'TreeNode<Integer> root = new TreeNode<>(9);',
+    'root.setLeft(new TreeNode<>(5));',
+    'root.setRight(new TreeNode<>(8));',
+    'root.getRight().setLeft(new TreeNode<>(3));',
     'System.out.println(TreeShow.shape(root));'))
 
 LESSON = {
@@ -40,7 +40,7 @@ LESSON = {
         "Explain how a heap is similar to a binary tree and how it differs from a binary search tree",
         "Say what a heap is good for",
     ],
-    "cos225": "The final exam guide: what a heap tree is in general, how it's similar to a binary tree and how it's different, and its two requirements: parents greater than descendants (a max heap) and a complete tree, where insertions must go left to right.",
+    "cos225": "This follows your Heaps slides. The final exam guide: what a heap tree is in general, how it's similar to a binary tree and how it's different, and its two requirements: parents greater than descendants (a max heap) and a complete tree, where insertions must go left to right.",
     "blocks": [
         {"type": "h", "text": "Two rules"},
         {"type": "p", "text": "A **max heap** is a binary tree that obeys two rules:"},
@@ -49,6 +49,7 @@ LESSON = {
             "**Completeness**: every level is full except possibly the last, and the last level is filled from the **left**. No gaps. (Unit 23 built complete trees by inserting level by level.)",
         ]},
         {"type": "p", "text": "A **min heap** is the mirror image: every parent is at most its children, and the smallest value is at the root. Java's `PriorityQueue` is a min heap. This course's heaps are max heaps unless a question says otherwise."},
+        {"type": "note", "label": "In your slides", "text": "The Heaps slides give the same two rules: a complete tree, where each node is greater than or equal to its children. In a couple of places they label that structure a \"min heap\". Go by the rule, which puts the largest value at the root: the final exam guide and most textbooks call that a **max heap**. If a question's wording leaves you unsure which is meant, ask."},
         {"type": "diagram", "kind": "heap", "state": "heap [90, 70, 80, 20, 60, 50, 10]", "files": {**EX}, "run": "Example", "line": 0,
          "caption": "A max heap, drawn as a tree with the array that stores it underneath (next lesson). 90 is the largest; each parent is bigger than its children."},
 
@@ -59,6 +60,10 @@ LESSON = {
             "**So you can't search a heap quickly.** Looking for 50, you can't tell which side to go down. Finding an arbitrary value is O(n). What a heap does quickly is give you the largest value, and keep giving you the largest as values come and go.",
             "**A heap is always balanced.** Completeness keeps its height at ⌊log₂ n⌋, the smallest possible, whatever order the values arrive in. A BST has no such guarantee.",
         ]},
+
+        {"type": "h", "text": "The height of a heap"},
+        {"type": "p", "text": "Height is counted the same way as in units 22 to 24: an empty tree has height −1, a single node has height 0, and a root with one level of children has height 1. Because every level of a complete tree is full before the next one starts, the sizes of the levels are fixed: 1 node, then 2, then 4, doubling each time. Counting levels from 1, the kth level holds up to 2<sup>k−1</sup> nodes."},
+        {"type": "p", "text": "Doubling is why the height is so small: a heap of n nodes has height ⌊log₂ n⌋. Seven nodes fill three levels exactly (height 2); the eighth starts a fourth level (height 3). A million nodes need a height of only 19."},
         {"type": "p", "text": "Read as a BST, the same tree fails at the root: everything in 90's right subtree (80, 50, 10) should be larger than 90, and all of it is smaller. A tree can be a valid heap without being a BST, and the reverse."},
         {"type": "diagram", "kind": "tree", "state": "90(70(20,60),80(50,10))", "files": {**TREE_FILES, "NotABST.java": BSTVS}, "run": "NotABST",
          "caption": "The heap above, drawn as a plain binary tree."},

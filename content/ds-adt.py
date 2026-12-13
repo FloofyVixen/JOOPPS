@@ -104,7 +104,7 @@ LESSON = {
         {"type": "h", "text": "The weakness of a fixed array"},
         {"type": "p", "text": "An array's size is fixed when it's created. This bag has room for 2, so a third `add` runs off the end:"},
         {"type": "code", "files": {"IntBag.java": BAG, "ArrayIntBag.java": ARRAYBAG, "Overflow.java": OVERFLOW}, "run": "Overflow", "expect": "runtime",
-         "after": "The crash happens inside `ArrayIntBag.add` (line 12), called from `Overflow.main` (line 6). The \"Resizing an array\" lesson fixes this by growing the array when it fills up."},
+         "after": "The exception is thrown inside `ArrayIntBag.add` (line 12), called from `Overflow.main` (line 6). The \"Resizing an array\" lesson fixes this by growing the array when it fills up."},
 
         {"type": "h", "text": "Lists: Java's ready-made answer"},
         {"type": "p", "text": "A **list** is an ADT: an ordered sequence you can add to, read by position, and remove from, and it grows as needed. Java provides one, `ArrayList`, in `java.util`. Inside, it's an array that grows itself, which is exactly what you'll build in this unit."},
