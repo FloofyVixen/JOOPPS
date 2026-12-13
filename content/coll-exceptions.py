@@ -8,7 +8,7 @@ UNHANDLED = """public class Unhandled {
 
     public static void main(String[] args) {
         System.out.println("start");
-        System.out.println(third(new int[] {4, 5}));  // the array has no index 2, so third throws, and nothing here catches it
+        System.out.println(third(new int[] {4, 5}));  // third throws; nothing here catches it
         System.out.println("end");
     }
 }
@@ -24,7 +24,7 @@ HANDLED = """public class Handled {
         try {
             System.out.println(third(new int[] {4, 5}));
             System.out.println("this line is skipped");
-        } catch (ArrayIndexOutOfBoundsException e) {  // catch: runs only if that exception is thrown inside the try
+        } catch (ArrayIndexOutOfBoundsException e) {  // catch: runs only if the try throws this
             System.out.println("caught: " + e.getMessage());
         } finally {  // finally: runs either way
             System.out.println("finally always runs");
@@ -44,7 +44,9 @@ STACK = """public class TinyStack {
 
     public int pop() {
         if (top == 0) {
-            // Nothing to pop. Throwing an exception that names the problem tells the caller exactly what went wrong.
+            // Nothing to pop. Throwing an exception that names the problem tells the
+            // caller
+            // exactly what went wrong.
             throw new EmptyCollectionException("stack");
         }
         top--;
@@ -71,7 +73,8 @@ NULLS = """public class Nulls {
     }
 
     public static int lengthOrZeroCatch(String s) {
-        // Way 2: go ahead, and catch the NullPointerException if s turns out to be null.
+        // Way 2: go ahead, and catch the NullPointerException if s turns out to be
+        // null.
         try {
             return s.length();
         } catch (NullPointerException e) {
@@ -96,7 +99,7 @@ CHECKED = """public class Checked {
 }
 """
 CHECKED_FIX = """public class Checked {
-    public static void pause() throws InterruptedException {  // throws: this method passes the exception on to its caller
+    public static void pause() throws InterruptedException {  // throws: passed on to the caller
         Thread.sleep(10);
     }
 

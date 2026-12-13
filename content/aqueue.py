@@ -1,5 +1,5 @@
 from sources import ALGS4_13, OPENDSA_QUEUE, NOSUCH_API, JLS_REM
-from ds_code import QUEUE_ADT, ARRAY_QUEUE, CIRCULAR_QUEUE, QUEUE_FILES, CQUEUE_FILES, main_class, lines
+from ds_code import QUEUE_ADT, ARRAY_QUEUE, CIRCULAR_QUEUE, QUEUE_FILES, CQUEUE_FILES, main_class, lines, doc
 
 AHIDE = ["QueueADT.java", "ArrayQueue.java"]
 CHIDE = ["QueueADT.java", "CircularArrayQueue.java"]
@@ -10,15 +10,22 @@ def prog(name, cls, *stmts, t="String"):
 
 
 SHIFT = prog("ShiftDemo", "ArrayQueue", 'q.enqueue("a");', 'q.enqueue("b");', 'q.enqueue("c");',
-             'System.out.println(q.arrayString());', 'q.dequeue();', 'System.out.println(q.arrayString());  // a leaves, and b and c shift left to fill the gap')
+             'System.out.println(q.arrayString());',
+             '// a leaves, and b and c shift left to fill the gap.',
+             'q.dequeue();', 'System.out.println(q.arrayString());')
 CIRC = prog("CircleDemo", "CircularArrayQueue", 'q.enqueue("a");', 'q.enqueue("b");', 'q.enqueue("c");',
-            '// The front moves forward instead of the values moving back, so slots 0 and 1 become free.',
-            'System.out.println(q.arrayString());', 'q.dequeue();', 'q.dequeue();', 'System.out.println(q.arrayString());',
+            'System.out.println(q.arrayString());',
+            '// The front moves forward instead of the values moving back, so slots 0 and 1',
+            '// become',
+            '// free.',
+            'q.dequeue();', 'q.dequeue();', 'System.out.println(q.arrayString());',
             '// d takes the last slot, and e wraps around to index 0.',
             'q.enqueue("d");', 'q.enqueue("e");', 'System.out.println(q.arrayString());', 'System.out.println(q);')
 GROW = prog("GrowDemo", "CircularArrayQueue", 'for (String s : new String[] {"a", "b", "c", "d"}) {', '    q.enqueue(s);', '}',
             'q.dequeue();', 'q.dequeue();', 'q.enqueue("e");', 'q.enqueue("f");', 'System.out.println(q.arrayString());',
-            '// The array is full, so it grows. The values are copied across in queue order, front first.',
+            '// The array is full, so it grows. The values are copied across in queue order,',
+            '// front',
+            '// first.',
             'q.enqueue("g");', 'System.out.println(q.arrayString());')
 T1 = prog("CircleTrace", "CircularArrayQueue", 'q.enqueue("p");', 'q.enqueue("q");', 'q.enqueue("r");', 'q.dequeue();',
           'q.enqueue("s");', 'q.enqueue("t");', 'q.dequeue();', 'System.out.println(q.arrayString());')
@@ -70,7 +77,7 @@ LESSON = {
     "blocks": [
         {"type": "h", "text": "Front fixed at index 0"},
         {"type": "p", "text": "The simplest array queue copies the array stack: values fill the array from index 0, and `rear` is the next free slot, so `enqueue` is O(1). But the front must also stay at index 0, so `dequeue` takes `queue[0]` and then shifts every remaining value one slot left:"},
-        {"type": "code", "files": QUEUE_FILES, "hide": ["QueueADT.java"], "show": False},
+        {"type": "code", "files": doc(QUEUE_FILES), "hide": ["QueueADT.java"], "show": False},
         {"type": "code", "files": {**QUEUE_FILES, "ShiftDemo.java": SHIFT}, "run": "ShiftDemo", "hide": AHIDE},
         {"type": "diagram", "kind": "array", "state": "[b, c, _, _] front=0 rear=2",
          "files": {**QUEUE_FILES, "ShiftDemo.java": SHIFT}, "run": "ShiftDemo", "line": 1,
@@ -85,7 +92,7 @@ LESSON = {
 
         {"type": "h", "text": "CircularArrayQueue"},
         {"type": "p", "text": "The circular queue keeps three ints: `front` (index of the front value), `rear` (index of the next free slot) and `count`. Both `enqueue` and `dequeue` move their index with `% queue.length`."},
-        {"type": "code", "files": CQUEUE_FILES, "hide": ["QueueADT.java"], "show": False},
+        {"type": "code", "files": doc(CQUEUE_FILES), "hide": ["QueueADT.java"], "show": False},
         {"type": "p", "text": "Here the queue fills up, empties from the front, and then wraps: `d` goes into the last slot and `e` wraps around into index 0."},
         {"type": "code", "files": {**CQUEUE_FILES, "CircleDemo.java": CIRC}, "run": "CircleDemo", "hide": CHIDE},
         {"type": "diagram", "kind": "array", "state": "[e, _, c, d] front=2 rear=1",

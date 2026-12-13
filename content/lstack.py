@@ -1,5 +1,5 @@
 from sources import ALGS4_13, OPENDSA_STACK, EMPTYSTACK_API
-from ds_code import STACK_ADT, LINEAR_NODE, LINKED_STACK, LSTACK_FILES, STACK_FILES, ARRAY_STACK, main_class, lines
+from ds_code import STACK_ADT, LINEAR_NODE, LINKED_STACK, LSTACK_FILES, STACK_FILES, ARRAY_STACK, main_class, lines, doc
 
 HIDE = ["StackADT.java", "LinearNode.java", "LinkedStack.java"]
 
@@ -10,7 +10,8 @@ DEMO = main_class("LinkedDemo", lines(
     's.push("green");',
     's.push("blue");',
     'System.out.println(s);',
-    'System.out.println(s.pop() + " " + s.peek() + " " + s.size());  // pop removes blue, green is the new top, and 2 are left',
+    '// pop removes blue, so green is the new top and 2 values are left.',
+    'System.out.println(s.pop() + " " + s.peek() + " " + s.size());',
     'System.out.println(s);',
 ))
 BOTH = main_class("BothStacks", lines(
@@ -20,7 +21,9 @@ BOTH = main_class("BothStacks", lines(
     '    a.push(i * 10);',
     '    b.push(i * 10);',
     '}',
-    '// The two stacks behave identically. Only the insides differ: an array in one, nodes in the other.',
+    '// The two stacks behave identically. Only the insides differ: an array in one,',
+    '// nodes in',
+    '// the other.',
     'System.out.println(a);',
     'System.out.println(b);',
     'System.out.println(a.pop() + " " + b.pop());',
@@ -67,7 +70,7 @@ LESSON = {
 
         {"type": "h", "text": "LinkedStack"},
         {"type": "p", "text": "It implements the same `StackADT<T>` as `ArrayStack`, so code using one can use the other. `top` is the head node, and `count` keeps `size()` O(1)."},
-        {"type": "code", "files": {"StackADT.java": STACK_ADT, "LinearNode.java": LINEAR_NODE, "LinkedStack.java": LINKED_STACK},
+        {"type": "code", "files": doc({"StackADT.java": STACK_ADT, "LinearNode.java": LINEAR_NODE, "LinkedStack.java": LINKED_STACK}),
          "hide": ["StackADT.java", "LinearNode.java"], "show": False},
         {"type": "list", "items": [
             "`push` is add-at-front: the new node points at the old top, then becomes the top.",

@@ -36,7 +36,8 @@ STEPS = """public class StepCount {
 TERMS = """public class Terms {
     public static void main(String[] args) {
         for (long n = 10; n <= 100000; n *= 10) {
-            // Suppose an algorithm takes 3n^2 + 5n + 2 steps. How much of that is the n^2 part?
+            // Suppose an algorithm takes 3n^2 + 5n + 2 steps. How much of that is the
+            // n^2 part?
             long total = 3 * n * n + 5 * n + 2;
             long biggest = 3 * n * n;
             System.out.println("n = " + n + ": total " + total + ", the 3n^2 term is "

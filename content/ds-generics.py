@@ -26,7 +26,9 @@ BOXT = """public class BoxTester {
         String text = note.get();
         System.out.println(text.length() + " characters: " + text);
 
-        // Here T is Integer, the object version of int. Java converts between int and Integer for you.
+        // Here T is Integer, the object version of int. Java converts between int and
+        // Integer
+        // for you.
         Box<Integer> count = new Box<>();
         count.put(42);
         int n = count.get();

@@ -13,7 +13,8 @@ THERMO = """public class Thermostat {
         return temperature;
     }
 
-    // Setter: the only way to change the value, so it can refuse values that make no sense.
+    // Setter: the only way to change the value, so it can refuse values that make no
+    // sense.
     public void setTemperature(int temperature) {
         if (temperature >= 50 && temperature <= 90) {
             this.temperature = temperature;
@@ -41,7 +42,7 @@ TESTER = """public class ThermostatTester {
 
 BAD_TESTER = """public class ThermostatTester {
     public static void main(String[] args) {
-        Thermostat hall = new Thermostat();  // the next line tries to use the private field from outside its class
+        Thermostat hall = new Thermostat();  // the next line reaches for a private field
         hall.temperature = 450;
     }
 }

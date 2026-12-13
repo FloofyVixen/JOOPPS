@@ -1,16 +1,19 @@
 from sources import ALGS4_34, ALGS4_13
-from ds_code import CHAIN_FILES, PROBE_FILES, NODE, CHAIN_TABLE, PROBE_TABLE, main_class, lines
+from ds_code import CHAIN_FILES, PROBE_FILES, NODE, CHAIN_TABLE, PROBE_TABLE, main_class, lines, doc
 
 CH = main_class("Chains", lines(
     'ChainTable t = new ChainTable(5);',
     'for (int key : new int[] {12, 7, 22, 3, 17, 40}) {',
     '    t.add(key);',
     '}',
+    '// One line per slot, showing that slot\'s chain from head to tail.',
     'System.out.println(t);',
     'System.out.println(t.contains(22) + " " + t.contains(32) + " " + t.size());'))
 PR = main_class("Probing", lines(
     'ProbeTable t = new ProbeTable(7);',
     'for (int key : new int[] {10, 3, 17, 24, 6}) {',
+    '    // The array is printed after each add. Every key here except 6 belongs in',
+    '    // slot 3.',
     '    t.add(key);',
     '    System.out.println(t.arrayString());',
     '}',
@@ -27,9 +30,10 @@ FULL = main_class("Full", lines(
     '    t.add(key);',
     '}',
     'System.out.println(t.arrayString());',
-    'System.out.println(t.contains(12));',
-    't.add(12);'))
+    'System.out.println(t.contains(12));  // checks every slot once, then gives up',
+    't.add(12);  // there is no free slot anywhere, so add throws'))
 ONE = main_class("SizeOne", lines(
+    '// Only one slot, so every key hashes to index 0.',
     'ChainTable t = new ChainTable(1);',
     'for (int key : new int[] {12, 7, 22, 3}) {',
     '    t.add(key);',
@@ -109,7 +113,7 @@ LESSON = {
 
         {"type": "h", "text": "Chaining"},
         {"type": "p", "text": "The other plan is **chaining**: the table is an array of **linked lists**. A key always goes in its own slot's list, so colliding keys simply share a list. To look a key up, compute its slot and walk that one list."},
-        {"type": "code", "files": CHAIN_FILES, "hide": ["Node.java"], "show": False},
+        {"type": "code", "files": doc(CHAIN_FILES), "hide": ["Node.java"], "show": False},
         {"type": "code", "files": {**CHAIN_FILES, "Chains.java": CH}, "run": "Chains", "hide": ["Node.java", "ChainTable.java"],
          "after": "12, 7, 22 and 17 all have remainder 2 when divided by 5, so they share slot 2's chain, newest first. Looking up 32 checks only slot 2's four nodes, not the whole table."},
         {"type": "p", "text": "A chained table never fills up, and there's no clustering. But walking a chain is a sequential traversal, so chaining also costs the table its O(1) access when chains get long."},
@@ -157,6 +161,36 @@ LESSON = {
          "label": "Slot 1", "show_output": False,
          "mistakes": [{"answer": "5 9 13", "why": "That's the order they were added. Each new key goes at the head, so the newest is first."}],
          "explain": "5, 9 and 13 all have remainder 1. Each new one goes in front: after 13 the chain is 13, 9, 5."},
+        {"type": "quiz", "id": "coll-next-slot",
+         "question": "With linear probing, a key hashes to slot 3 and slot 3 is taken. Which slot is tried next?",
+         "choices": ["Slot 0", "Slot 2", "Slot 4", "A random slot"],
+         "answer": 2,
+         "explain": "Linear probing moves forward one slot at a time until it finds a free one."},
+        {"type": "quiz", "id": "coll-wrap",
+         "question": "The table has 8 slots (indexes 0 to 7). A key hashes to slot 7, which is taken. Where does linear probing look next?",
+         "choices": ["Slot 8", "Slot 0: the table is treated as a ring", "Slot 6", "Nowhere: the key can't be stored"],
+         "answer": 1,
+         "explain": "(7 + 1) % 8 = 0. The slot after the last one is the first."},
+        {"type": "quiz", "id": "coll-cluster",
+         "question": "What is clustering?",
+         "choices": ["Sorting the table", "Storing several keys in one slot", "Resizing the table", "Colliding keys piling up in a run of neighbouring slots, so later searches and inserts have to walk past more and more of them"],
+         "answer": 3,
+         "explain": "Every key that hashes anywhere into the run lengthens it, which pushes the table from O(1) towards O(n)."},
+        {"type": "quiz", "id": "coll-chain-def",
+         "question": "How does chaining handle two keys that hash to the same slot?",
+         "choices": ["Both go into that slot's linked list", "The second key moves to the next slot", "The second key replaces the first", "The table is resized at once"],
+         "answer": 0,
+         "explain": "The table is an array of linked lists. A lookup hashes the key, then walks that one list."},
+        {"type": "quiz", "id": "coll-three",
+         "question": "According to your slides, which three things decide how fast a hash table is?",
+         "choices": ["The key type, the value type and the language", "The quality of the hash function, the collision resolution technique, and the capacity of the table", "The number of loops, the recursion depth and the stack size", "Whether it's sorted, complete and balanced"],
+         "answer": 1,
+         "explain": "A poor hash function, a crowded table, or a technique that copes badly with collisions each drag lookups towards O(n)."},
+        {"type": "quiz", "id": "coll-miss",
+         "question": "A chained table is searched for a key that isn't there. How much of the table is examined?",
+         "choices": ["Every slot", "Half the slots", "Only the chain in the slot the key hashes to", "Nothing"],
+         "answer": 2,
+         "explain": "If the key were in the table, it would be in that chain and no other, so the rest never needs looking at."},
     ],
     "sources": [ALGS4_34, ALGS4_13],
 }

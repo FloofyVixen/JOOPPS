@@ -51,7 +51,8 @@ TREEREC = """public class TreeRecursion {
         if (node == null) {
             return 0;
         }
-        // This node, plus everything in its left subtree, plus everything in its right subtree.
+        // This node, plus everything in its left subtree, plus everything in its right
+        // subtree.
         return 1 + size(node.getLeft()) + size(node.getRight());
     }
 
@@ -82,7 +83,7 @@ TREEREC = """public class TreeRecursion {
 NOBASE = """public class NoBase {
     // Meant to add n + (n - 1) + ... + 1, but nothing ever stops it.
     public static int sumTo(int n) {
-        return n + sumTo(n - 1);  // calls itself with 2, 1, 0, -1, -2 and so on, and never stops
+        return n + sumTo(n - 1);  // calls itself with 2, 1, 0, -1, ... and never stops
     }
 
     public static void main(String[] args) {
@@ -135,7 +136,8 @@ MYST = """public class Mystery {
 
 INSIDE = main_class("Inside", lines(
     'TreeNode<Integer> root = Sample.build();',
-    '// The lecture\'s style: a node works these out about itself, so the call is root.height(), not height(root).',
+    '// The lecture\'s style: a node works these out about itself, so the call is',
+    '// root.height(), not height(root).',
     'System.out.println(root.height() + " " + root.isLeaf());',
     'TreeNode<Integer> ten = root.getRight();',
     'System.out.println(ten.height() + " " + ten.getRight().getLeft().isLeaf());',

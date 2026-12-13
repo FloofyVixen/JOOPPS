@@ -4,7 +4,9 @@ IF_DEMO = """public class Grade {
     public static void main(String[] args) {
         int score = 84;
 
-        // Checked from the top. The first condition that is true runs its block; the rest are skipped.
+        // Checked from the top. The first condition that is true runs its block; the
+        // rest are
+        // skipped.
         if (score >= 90) {
             System.out.println("A");
         } else if (score >= 80) {
@@ -38,7 +40,7 @@ WHILE_DEMO = """public class Countdown {
         // The condition is checked before every lap. The loop ends when it is false.
         while (seconds > 0) {
             System.out.println(seconds + "...");
-            seconds = seconds - 1;  // without this change, the condition would stay true forever
+            seconds = seconds - 1;  // without this, the loop would never end
         }
         System.out.println("Go!");
     }

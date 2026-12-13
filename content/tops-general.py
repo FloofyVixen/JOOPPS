@@ -2,7 +2,9 @@ from sources import OPENDSA_TRAV, ARRAYLIST_API, INTROCS_REC, QUEUE_TUT
 from ds_code import GTREE_NODE, GTREE_FILES, GTREE_HIDE, main_class, lines
 
 BUILD = ['GTreeNode root = new GTreeNode("home");',
-         '// addChild makes a new node under this one and returns it, so it can be given children of its own.',
+         '// addChild makes a new node under this one and returns it, so it can be given',
+         '// children',
+         '// of its own.',
          'GTreeNode docs = root.addChild("docs");',
          'GTreeNode pics = root.addChild("pics");',
          'root.addChild("todo");',

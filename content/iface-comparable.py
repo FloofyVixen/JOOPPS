@@ -12,7 +12,8 @@ public class Song implements Comparable<Song> {
 
     @Override
     public int compareTo(Song other) {
-        // Negative if this song is shorter than the other, zero if equal, positive if longer.
+        // Negative if this song is shorter than the other, zero if equal, positive if
+        // longer.
         return Integer.compare(seconds, other.seconds);
     }
 
@@ -45,7 +46,7 @@ COMPARE = """public class CompareDemo {
         System.out.println(a.compareTo(b) < 0);  // negative: a is shorter, so a comes first
         System.out.println(b.compareTo(a) > 0);  // positive: b comes after a
         System.out.println(a.compareTo(a) == 0);  // zero: the same length
-        System.out.println("apple".compareTo("banana") < 0);  // String has compareTo too: alphabetical order
+        System.out.println("apple".compareTo("banana") < 0);  // Strings compare alphabetically
     }
 }
 """
@@ -77,7 +78,8 @@ LESSON = {
         {"type": "p", "text": "If the class doesn't implement `Comparable`, the code still compiles, because `Arrays.sort` accepts any array of objects. But at run time Java has no way to order them, and it throws an exception:"},
         {"type": "code", "files": {"Song.java": SONG.replace(" implements Comparable<Song>", "").replace("""    @Override
     public int compareTo(Song other) {
-        // Negative if this song is shorter than the other, zero if equal, positive if longer.
+        // Negative if this song is shorter than the other, zero if equal, positive if
+        // longer.
         return Integer.compare(seconds, other.seconds);
     }
 

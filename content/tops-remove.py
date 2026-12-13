@@ -25,9 +25,12 @@ ROOT = show("Root",
             'System.out.println("height " + Remover.height(root));')
 DEMO = main_class("RemoveDemo", lines(
     'System.out.println(TreeShow.shape(Remover.sample()));',
-    'System.out.println(TreeShow.shape(Remover.remove(Remover.sample(), 70)));  // a leaf: simply unlinked',
-    'System.out.println(TreeShow.shape(Remover.removeLossy(Remover.sample(), 80)));  // lossy: 70 and 90 are lost along with 80',
-    'System.out.println(TreeShow.shape(Remover.remove(Remover.sample(), 80)));  // promotion: 90 takes the place of 80',
+    '// Removing a leaf: it is simply unlinked.',
+    'System.out.println(TreeShow.shape(Remover.remove(Remover.sample(), 70)));',
+    '// A lossy removal of 80: 70 and 90 are lost along with it.',
+    'System.out.println(TreeShow.shape(Remover.removeLossy(Remover.sample(), 80)));',
+    '// Removing 80 with promotion: 90 takes its place.',
+    'System.out.println(TreeShow.shape(Remover.remove(Remover.sample(), 80)));',
 ))
 T1 = show("T1",
           'TreeNode<Integer> root = new TreeNode<>(50);',

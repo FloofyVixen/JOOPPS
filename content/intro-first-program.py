@@ -13,7 +13,8 @@ public class Hello {
 
 PRINT_VS_PRINTLN = """public class PrintDemo {
     public static void main(String[] args) {
-        // print leaves the cursor where it is, so the next output continues on the same line.
+        // print leaves the cursor where it is, so the next output continues on the same
+        // line.
         System.out.print("Same ");
         System.out.print("line. ");
         // println prints its text and then moves to a new line.

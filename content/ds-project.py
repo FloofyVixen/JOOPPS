@@ -78,7 +78,8 @@ OFFICE = """public class Office {
 
         memo.replace("12", "1");
         System.out.println(memo.getText());
-        // Two undos: the first reverses the replace, the second takes back the second append.
+        // Two undos: the first reverses the replace, the second takes back the second
+        // append.
         memo.undo();
         memo.undo();
         System.out.println(memo.getText());

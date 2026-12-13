@@ -10,23 +10,23 @@ toString() prints the state in the text format the site draws as a diagram:
 """
 
 STACK_ADT = """public interface StackADT<T> {
-    void push(T element);
+    void push(T element);  // add an element on top
 
-    T pop();
+    T pop();  // remove the top element and return it
 
-    T peek();
+    T peek();  // return the top element without removing it
 
     boolean isEmpty();
 
-    int size();
+    int size();  // how many elements are on the stack
 }
 """
 
 ARRAY_STACK = """import java.util.EmptyStackException;
 
 public class ArrayStack<T> implements StackADT<T> {
-    private Object[] stack;
-    private int top;
+    private Object[] stack;  // the values, with the bottom of the stack at index 0
+    private int top;  // the number of values, and the index of the next free slot
 
     public ArrayStack() {
         stack = new Object[4];
@@ -73,7 +73,7 @@ public class ArrayStack<T> implements StackADT<T> {
         return top;
     }
 
-    private void expandCapacity() {
+    private void expandCapacity() {  // twice as long, values copied in the same order
         Object[] bigger = new Object[stack.length * 2];
         for (int i = 0; i < top; i++) {
             bigger[i] = stack[i];
@@ -109,8 +109,8 @@ public class ArrayStack<T> implements StackADT<T> {
 
 # ---- unit 16: a node with an int payload ----
 NODE = """public class Node {
-    private int data;
-    private Node next;
+    private int data;  // the payload: the value this node stores
+    private Node next;  // the link: the next node, or null at the end of the chain
 
     public Node(int data) {
         this.data = data;
@@ -133,8 +133,8 @@ NODE = """public class Node {
 
 # ---- unit 17 onward: a generic node ----
 LINEAR_NODE = """public class LinearNode<T> {
-    private T element;
-    private LinearNode<T> next;
+    private T element;  // the payload, of whatever type T is
+    private LinearNode<T> next;  // the next node, or null at the end of the chain
 
     public LinearNode(T element) {
         this.element = element;
@@ -158,8 +158,8 @@ LINEAR_NODE = """public class LinearNode<T> {
 LINKED_STACK = """import java.util.EmptyStackException;
 
 public class LinkedStack<T> implements StackADT<T> {
-    private LinearNode<T> top;
-    private int count;
+    private LinearNode<T> top;  // the head of the chain is the top (null when empty)
+    private int count;  // kept up to date so that size() doesn't have to walk the chain
 
     public LinkedStack() {
         top = null;
@@ -218,15 +218,15 @@ public class LinkedStack<T> implements StackADT<T> {
 """
 
 QUEUE_ADT = """public interface QueueADT<T> {
-    void enqueue(T element);
+    void enqueue(T element);  // add an element at the rear
 
-    T dequeue();
+    T dequeue();  // remove the front element and return it
 
-    T getFront();
+    T getFront();  // return the front element without removing it
 
     boolean isEmpty();
 
-    int size();
+    int size();  // how many elements are in the queue
 }
 """
 
@@ -234,8 +234,8 @@ QUEUE_ADT = """public interface QueueADT<T> {
 ARRAY_QUEUE = """import java.util.NoSuchElementException;
 
 public class ArrayQueue<T> implements QueueADT<T> {
-    private Object[] queue;
-    private int rear;
+    private Object[] queue;  // the values, with the front of the queue always at index 0
+    private int rear;  // the number of values, and the index for the next one
 
     public ArrayQueue() {
         queue = new Object[4];
@@ -258,7 +258,7 @@ public class ArrayQueue<T> implements QueueADT<T> {
             throw new NoSuchElementException("queue is empty");
         }
         T result = (T) queue[0];
-        for (int i = 0; i < rear - 1; i++) {
+        for (int i = 0; i < rear - 1; i++) {  // shift the rest left: this makes dequeue O(n)
             queue[i] = queue[i + 1];
         }
         rear--;
@@ -324,9 +324,9 @@ CIRCULAR_QUEUE = """import java.util.NoSuchElementException;
 
 public class CircularArrayQueue<T> implements QueueADT<T> {
     private Object[] queue;
-    private int front;
-    private int rear;
-    private int count;
+    private int front;  // the index of the front value
+    private int rear;  // the index where the next value will go
+    private int count;  // how many values are stored
 
     public CircularArrayQueue() {
         queue = new Object[4];
@@ -416,8 +416,8 @@ public class CircularArrayQueue<T> implements QueueADT<T> {
 LINKED_QUEUE = """import java.util.NoSuchElementException;
 
 public class LinkedQueue<T> implements QueueADT<T> {
-    private LinearNode<T> front;
-    private LinearNode<T> rear;
+    private LinearNode<T> front;  // the head of the chain: where values leave
+    private LinearNode<T> rear;  // the last node: where values join
     private int count;
 
     public LinkedQueue() {
@@ -605,8 +605,8 @@ SHOW = """public class Show {
 NODE_FILES = {"Node.java": NODE, "Show.java": SHOW}
 
 SIMPLE_LIST = """public class SimpleLinkedList<T> {
-    private LinearNode<T> head;
-    private int count;
+    private LinearNode<T> head;  // the first node, or null for an empty list
+    private int count;  // the number of elements in the list
 
     public SimpleLinkedList() {
         head = null;
@@ -673,7 +673,7 @@ SIMPLE_LIST = """public class SimpleLinkedList<T> {
         return count == 0;
     }
 
-    private LinearNode<T> nodeAt(int index) {
+    private LinearNode<T> nodeAt(int index) {  // walks index steps from the head
         LinearNode<T> current = head;
         for (int i = 0; i < index; i++) {
             current = current.getNext();
@@ -681,7 +681,7 @@ SIMPLE_LIST = """public class SimpleLinkedList<T> {
         return current;
     }
 
-    private void checkIndex(int index) {
+    private void checkIndex(int index) {  // valid indexes run from 0 to count - 1
         if (index < 0 || index >= count) {
             throw new IndexOutOfBoundsException("Index " + index + ", size " + count);
         }
@@ -704,9 +704,9 @@ LIST_FILES = {"LinearNode.java": LINEAR_NODE, "SimpleLinkedList.java": SIMPLE_LI
 # ---- unit 22 onward: binary tree nodes ----
 # Generic, with getElement(), like the lecture's TreeNode<T> (a LinearNode with two links).
 TREE_NODE = """public class TreeNode<T> {
-    private T element;
-    private TreeNode<T> left;
-    private TreeNode<T> right;
+    private T element;  // the payload
+    private TreeNode<T> left;  // the left child, or null if there isn't one
+    private TreeNode<T> right;  // the right child, or null if there isn't one
 
     public TreeNode(T element) {
         this.element = element;
@@ -782,7 +782,9 @@ TREE_NODE_LECTURE = TREE_NODE.rstrip()[:-1].rstrip() + """
 
 TREE_SHOW = """public class TreeShow {
     // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).
-    // A node with children lists its left and right child in brackets; an empty slot is left blank.
+    // A node with children lists its left and right child in brackets; an empty slot is
+    // left
+    // blank.
     public static String shape(TreeNode<Integer> node) {
         if (node == null) {
             return "empty";
@@ -895,7 +897,7 @@ GTREE_NODE = """import java.util.ArrayList;
 
 public class GTreeNode {
     private String name;
-    private ArrayList<GTreeNode> children;
+    private ArrayList<GTreeNode> children;  // the children, in the order they were added
 
     public GTreeNode(String name) {
         this.name = name;
@@ -942,14 +944,14 @@ GTREE_HIDE = ["GTreeNode.java", "GShow.java"]
 # Lewis & Chase's textbook uses its own exception for empty collections.
 EMPTY_COLLECTION = """public class EmptyCollectionException extends RuntimeException {
     public EmptyCollectionException(String collection) {
-        super("The " + collection + " is empty.");
+        super("The " + collection + " is empty.");  // the exception's message
     }
 }
 """
 
 MAX_HEAP = """public class MaxHeap {
-    private int[] heap;
-    private int size;
+    private int[] heap;  // the complete tree, stored level by level
+    private int size;  // the number of values, and the index of the next free slot
 
     public MaxHeap() {
         heap = new int[8];
@@ -1012,7 +1014,7 @@ MAX_HEAP = """public class MaxHeap {
         }
     }
 
-    private void swap(int i, int j) {
+    private void swap(int i, int j) {  // exchange the values at two indexes
         int saved = heap[i];
         heap[i] = heap[j];
         heap[j] = saved;
@@ -1076,7 +1078,8 @@ HEAP_TOOLS = """public class HeapTools {
 """
 
 HUFF_NODE = """public class HuffNode implements Comparable<HuffNode> {
-    // Counts nodes as they're made, so ties in weight are broken the same way every time.
+    // Counts nodes as they're made, so ties in weight are broken the same way every
+    // time.
     private static int created = 0;
 
     private char symbol;
@@ -1158,7 +1161,9 @@ public class Huffman {
         return pq.poll();
     }
 
-    // Writes the tree as text, for drawing it: leaves are symbol:weight, inner nodes show their weight.
+    // Writes the tree as text, for drawing it: leaves are symbol:weight, inner nodes
+    // show their
+    // weight.
     public static String shape(HuffNode n) {
         if (n.isLeaf()) {
             return n.getSymbol() + ":" + n.getWeight();
@@ -1176,7 +1181,8 @@ public class Huffman {
         printCodes(n.getRight(), path + "1");
     }
 
-    // Follows the bits from the root; at each leaf, outputs its character and starts again.
+    // Follows the bits from the root; at each leaf, outputs its character and starts
+    // again.
     public static String decode(HuffNode root, String bits) {
         String result = "";
         HuffNode current = root;
@@ -1199,7 +1205,7 @@ HUFF_FILES = {"HuffNode.java": HUFF_NODE, "Huffman.java": HUFFMAN}
 HUFF_HIDE = list(HUFF_FILES)
 
 CHAIN_TABLE = """public class ChainTable {
-    private Node[] table;
+    private Node[] table;  // each slot is the head of a linked list (null for an empty slot)
     private int count;
 
     public ChainTable(int capacity) {
@@ -1207,11 +1213,13 @@ CHAIN_TABLE = """public class ChainTable {
         count = 0;
     }
 
-    private int indexFor(int key) {
+    private int indexFor(int key) {  // the hash function: the division technique
         return Math.floorMod(key, table.length);
     }
 
-    // Separate chaining: each slot holds a linked list. New keys go at the head of their slot's list.
+    // Separate chaining: each slot holds a linked list. New keys go at the head of
+    // their slot's
+    // list.
     public void add(int key) {
         if (contains(key)) {
             return;
@@ -1310,3 +1318,78 @@ PROBE_TABLE = """public class ProbeTable {
 """
 CHAIN_FILES = {"Node.java": NODE, "ChainTable.java": CHAIN_TABLE}
 PROBE_FILES = {"ProbeTable.java": PROBE_TABLE}
+
+
+# ---------------------------------------------------------------- documented versions
+# The classes above are reused in exercises, where their code is cut up and blanked out,
+# so they carry few comments. Where a lesson displays a whole class, it shows the version
+# below instead: the same code with explanatory comments added above the lines named here.
+def annotate(src, notes):
+    import textwrap
+    code = src.split("\n")
+    pos = 0
+    for anchor, comment in notes:
+        hit = next((k for k in range(pos, len(code)) if anchor in code[k]), None)
+        if hit is None:
+            raise ValueError("annotate: no line containing " + repr(anchor))
+        indent = code[hit][:len(code[hit]) - len(code[hit].lstrip())]
+        added = [indent + "// " + part for part in textwrap.wrap(comment, 85 - len(indent))]
+        code[hit:hit] = added
+        pos = hit + len(added) + 1
+    return "\n".join(code)
+
+
+DOCUMENTED = {
+    ARRAY_STACK: annotate(ARRAY_STACK, [
+        ("if (top == stack.length) {", "No free slot left: move everything to a bigger array first."),
+        ("stack[top] = element;", "top is the next free index. Store the value there, then move top up by one."),
+        ("top--;", "Step top back down to the last value, take it out, and clear the slot."),
+        ("return (T) stack[top - 1];", "The top value is in the slot just below top. peek leaves it where it is."),
+        ("Object[] bigger = new Object[stack.length * 2];", "Twice the room. Copy the values across in the same order, then switch to the new array."),
+        ('String result = "bottom [";', "Lists the values from the bottom of the stack to the top."),
+    ]),
+    LINKED_STACK: annotate(LINKED_STACK, [
+        ("LinearNode<T> node = new LinearNode<>(element);", "A new node goes in front of the current top and becomes the new top. Nothing else moves."),
+        ("T result = top.getElement();", "Take the top node's element, then make the node below it the new top."),
+        ("return top == null;", "No top node means no values."),
+    ]),
+    ARRAY_QUEUE: annotate(ARRAY_QUEUE, [
+        ("queue[rear] = element;", "rear is the next free index, so the new value joins at the end."),
+        ("T result = (T) queue[0];", "The front is always index 0. Taking it out leaves a gap there, so everything else shifts left."),
+        ("Object[] bigger = new Object[queue.length * 2];", "Full: move to an array twice as long."),
+    ]),
+    CIRCULAR_QUEUE: annotate(CIRCULAR_QUEUE, [
+        ("queue[rear] = element;", "Store at rear, then move rear on by one. % sends it back to index 0 after the last slot."),
+        ("T result = (T) queue[front];", "Take the value at front, clear the slot, and move front on by one. No values shift."),
+        ("return count == 0;", "front and rear can't tell an empty queue from a full one on their own, so the class counts its values."),
+        ("bigger[i] = queue[(front + i) % queue.length];", "Copy in queue order, starting at front and wrapping round, so the front lands at index 0 of the new array."),
+    ]),
+    LINKED_QUEUE: annotate(LINKED_QUEUE, [
+        ("LinearNode<T> node = new LinearNode<>(element);", "A new node always joins at the rear."),
+        ("front = node;", "Empty queue: the new node is the front as well as the rear."),
+        ("rear.setNext(node);", "Otherwise, link it on after the current last node."),
+        ("T result = front.getElement();", "Values leave from the front, which is the head of the chain."),
+        ("if (isEmpty()) {", "That was the last node: the queue is empty again, so rear has to let go of it too."),
+    ]),
+    SIMPLE_LIST: annotate(SIMPLE_LIST, [
+        ("if (index == 0) {", "Position 0 means a new head."),
+        ("LinearNode<T> before = nodeAt(index - 1);", "Otherwise, find the node just before the position and link the new node in after it."),
+        ("T result;", "Removing is the mirror image: re-point the head, or make the node before skip over the one being removed."),
+        ("for (int i = 0; i < index; i++) {", "Follow next index times, starting from the head."),
+    ]),
+    MAX_HEAP: annotate(MAX_HEAP, [
+        ("int parent = (index - 1) / 2;", "Compare with the parent. If the value is bigger, swap and carry on from the parent's position."),
+        ("int max = heap[0];", "The root is the largest value. The last value takes its place, then sinks to where it belongs."),
+        ("int largest = index;", "Find the largest of this value and its two children. If a child is larger, swap with it and carry on from there."),
+    ]),
+    CHAIN_TABLE: annotate(CHAIN_TABLE, [
+        ("if (contains(key)) {", "A key is stored only once."),
+        ("Node node = new Node(key);", "Add at the head of this slot's chain: one step, however long the chain is."),
+        ("for (Node current = table[indexFor(key)]", "Hash to find the slot, then walk only that slot's chain."),
+    ]),
+}
+
+
+def doc(files):
+    """The same files, with any shared class replaced by its documented version (for display)."""
+    return {name: DOCUMENTED.get(src, src) for name, src in files.items()}

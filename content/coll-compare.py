@@ -40,7 +40,9 @@ LAMBDA = """import java.util.Arrays;
 public class Shorthand {
     public static void main(String[] args) {
         String[] trees = {"pine", "fir", "hemlock", "oak", "spruce"};
-        // The comparator written in place. The result is negative when a is the longer word, so longer words come first.
+        // The comparator written in place. The result is negative when a is the longer
+        // word, so
+        // longer words come first.
         Arrays.sort(trees, (a, b) -> b.length() - a.length());
         System.out.println(Arrays.toString(trees));
     }
@@ -65,7 +67,8 @@ public class Toolbox {
         Collections.reverse(scores);
         System.out.println(scores);
 
-        // shuffle gives a random order, different on every run, so only the size is printed.
+        // shuffle gives a random order, different on every run, so only the size is
+        // printed.
         Collections.shuffle(scores);
         System.out.println(scores.size());
 
@@ -88,7 +91,8 @@ public class ListWords {
         Collections.sort(towns);
         System.out.println(towns + " " + Collections.max(towns));
 
-        // The same methods with a comparator: order by length instead of alphabetically.
+        // The same methods with a comparator: order by length instead of
+        // alphabetically.
         Collections.sort(towns, new ByLength());
         System.out.println(towns + " " + Collections.max(towns, new ByLength()));
     }

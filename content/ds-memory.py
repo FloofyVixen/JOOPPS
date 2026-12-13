@@ -24,10 +24,11 @@ public class ArrayTools {
         int[] b = {4, 8, 15};
         System.out.println(a);  // prints the array's type and a hash code, not its contents
         System.out.println(Arrays.toString(a));
-        System.out.println(a == b);  // false: == asks whether a and b are the same array object
+        System.out.println(a == b);  // false: they are two separate array objects
         System.out.println(Arrays.equals(a, b));  // true: same length and the same values
 
-        // copyOf makes a new array of length 5 and copies the values in. The extra slots are 0.
+        // copyOf makes a new array of length 5 and copies the values in. The extra
+        // slots are 0.
         int[] bigger = Arrays.copyOf(a, 5);
         System.out.println(Arrays.toString(bigger));
     }
@@ -41,7 +42,9 @@ public class Shift {
         int size = 4;
 
         int index = 1;
-        // Starting at the right-hand end, move each value one slot to the right. That opens a gap at index.
+        // Starting at the right-hand end, move each value one slot to the right. That
+        // opens a
+        // gap at index.
         for (int i = size; i > index; i--) {
             data[i] = data[i - 1];
         }

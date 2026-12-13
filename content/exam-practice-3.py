@@ -196,14 +196,16 @@ AS_CHECK = main_class("StackCheck", lines(
     '    System.out.println("empty");',
     '}'))
 REC_START = """public class Recursive {
-    // Returns the sum of the values in the list starting at head, using recursion (no loops).
+    // Returns the sum of the values in the list starting at head, using recursion (no
+    // loops).
     public static int sum(Node head) {
         return 0;
     }
 }
 """
 REC_SOL = """public class Recursive {
-    // Returns the sum of the values in the list starting at head, using recursion (no loops).
+    // Returns the sum of the values in the list starting at head, using recursion (no
+    // loops).
     public static int sum(Node head) {
         if (head == null) {
             return 0;
@@ -411,6 +413,39 @@ LESSON = {
          "question": "What is an `EmptyCollectionException` used for?",
          "choices": ["It's thrown when a collection is full", "It's thrown when an operation needs an element and the structure (a stack, queue or heap) is empty", "It's thrown when a list is created", "It replaces every `NullPointerException` in Java"], "answer": 1,
          "explain": "Popping or peeking an empty stack, dequeueing an empty queue, removing from an empty heap: any structure that has nothing to give."},
+
+        {"type": "quiz", "id": "ex3-mc-complete",
+         "question": "A heap must be a complete tree. What does that say about where insertions go?",
+         "choices": ["Anywhere there's a free child slot", "Always under the smallest value", "Always at the root", "Into the last level, filling it from left to right"], "answer": 3,
+         "explain": "Every level is full except possibly the last, and the last has no gaps on its left. In the array, that's simply the next index."},
+        {"type": "quiz", "id": "ex3-mc-insert-first",
+         "question": "\"Insert first. Heapify later.\" What happens in each half?",
+         "choices": ["The value is placed at the root, then the array is sorted", "The value is placed in the next free spot at the end, then swapped upwards with its parent while it's the bigger of the two", "The heap is rebuilt, then the value is added", "The value replaces the smallest leaf"], "answer": 1,
+         "explain": "Placing it at the end keeps the tree complete. Heapifying up repairs the order."},
+        {"type": "quiz", "id": "ex3-mc-bst-cost",
+         "question": "What is the big O of inserting into a binary search tree, when it's balanced and when it has become a chain?",
+         "choices": ["O(log n) and O(n)", "O(1) and O(n)", "O(n) and O(n²)", "O(log n) in both cases"], "answer": 0,
+         "explain": "An insert follows one path from the root. That path is about log₂ n long in a balanced tree and up to n long in a chain."},
+        {"type": "quiz", "id": "ex3-mc-treenode",
+         "question": "What tells a `TreeNode` apart from a linked-list node?",
+         "choices": ["A `TreeNode` has no data", "A list node has two links", "A `TreeNode` has two links, to a left and a right child, where a list node has a single `next`", "Nothing"], "answer": 2,
+         "explain": "Both carry a data payload. The second link is what lets the structure branch."},
+        {"type": "quiz", "id": "ex3-mc-descendants",
+         "question": "What are a node's immediate descendants?",
+         "choices": ["Every node below it", "Its children: the nodes it links to directly", "Its parent and its sibling", "The leaves of the tree"], "answer": 1,
+         "explain": "In a binary tree, that's at most a left child and a right child."},
+        {"type": "quiz", "id": "ex3-mc-trycatch",
+         "question": "What is a try-catch for?",
+         "choices": ["Making code run faster", "Declaring a variable", "Stopping the program at once", "Running code that might throw an exception, and saying what to do instead if it does, so the program can carry on"], "answer": 3,
+         "explain": "The `try` holds the normal code. The `catch` runs only if the named exception is thrown inside it."},
+        {"type": "quiz", "id": "ex3-mc-throws",
+         "question": "What does `throws` in a method header say?",
+         "choices": ["That the method may pass an exception on to its caller instead of handling it", "That the method catches every exception", "That the method never fails", "That the method ends the program"], "answer": 0,
+         "explain": "The caller then has to catch the exception or declare it in turn."},
+        {"type": "quiz", "id": "ex3-mc-npe",
+         "question": "When is a `NullPointerException` thrown?",
+         "choices": ["When an array is full", "When a loop runs too long", "When code calls a method on, or reads a field of, a reference that is `null`", "When a stack is empty"], "answer": 2,
+         "explain": "Linked lists and trees are full of `null`s: the end of a list, a missing child. Check for them, or catch the exception."},
 
         {"type": "h", "text": "Part C: code writing"},
         {"type": "p", "text": "Each task starts with the scaffolding in the editor. Write only what's missing, then run."},

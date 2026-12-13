@@ -100,7 +100,8 @@ FLEET = """public class Fleet {
         return false;
     }
 
-    // Asks every vehicle for its own price. Fleet never needs to know which kind each one is.
+    // Asks every vehicle for its own price. Fleet never needs to know which kind each
+    // one is.
     public void quote(int km) {
         for (Vehicle v : vehicles) {
             if (v != null) {
@@ -139,7 +140,9 @@ CHEAPEST = """
         // best is the cheapest vehicle seen so far. It starts as null: none seen yet.
         Vehicle best = null;
         for (Vehicle v : vehicles) {
-            // The first real vehicle becomes best. After that, a vehicle has to be cheaper to replace it.
+            // The first real vehicle becomes best. After that, a vehicle has to be
+            // cheaper to
+            // replace it.
             if (v != null && (best == null || v.costFor(km) < best.costFor(km))) {
                 best = v;
             }

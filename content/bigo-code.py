@@ -60,7 +60,9 @@ public class Hidden {
     public static int countShared(ArrayList<Integer> a, ArrayList<Integer> b) {
         int shared = 0;
         for (int value : a) {
-            // contains looks like one step, but it searches b from the start: a loop hidden inside the loop.
+            // contains looks like one step, but it searches b from the start: a loop
+            // hidden
+            // inside the loop.
             if (b.contains(value)) {
                 shared++;
             }
@@ -84,7 +86,8 @@ TRI = """public class Triangle {
         int n = 5;
         int steps = 0;
         for (int i = 0; i < n; i++) {
-            // The inner loop gets shorter each time: 4 + 3 + 2 + 1 + 0 steps when n is 5.
+            // The inner loop gets shorter each time: 4 + 3 + 2 + 1 + 0 steps when n is
+            // 5.
             for (int j = i + 1; j < n; j++) {
                 steps++;
             }

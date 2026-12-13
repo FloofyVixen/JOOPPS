@@ -11,12 +11,13 @@ public class Kinds {
         ArrayList<String> array = new ArrayList<>();
         LinkedList<String> linked = new LinkedList<>();
 
-        // instanceof works with interfaces and abstract classes as well as ordinary classes.
+        // instanceof works with interfaces and abstract classes as well as ordinary
+        // classes.
         System.out.println(array instanceof List);
         System.out.println(array instanceof Collection);
         System.out.println(linked instanceof List);
         System.out.println(array instanceof AbstractList);
-        System.out.println(array.getClass().getSuperclass());  // the class that ArrayList extends
+        System.out.println(array.getClass().getSuperclass());  // ArrayList's superclass
     }
 }
 """
@@ -41,7 +42,8 @@ import java.util.Collection;
 import java.util.LinkedList;
 
 public class AnyCollection {
-    // A Collection<String> parameter accepts an ArrayList, a LinkedList, or any other collection of Strings.
+    // A Collection<String> parameter accepts an ArrayList, a LinkedList, or any other
+    // collection of Strings.
     public static int countLonger(Collection<String> words, int length) {
         int count = 0;
         for (String w : words) {

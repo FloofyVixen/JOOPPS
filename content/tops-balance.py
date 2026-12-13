@@ -14,14 +14,17 @@ CHECK = """public class Balance {
         if (node == null) {
             return true;
         }
-        // The check at this node. The two recursive calls below then repeat it at every node underneath.
+        // The check at this node. The two recursive calls below then repeat it at every
+        // node
+        // underneath.
         int difference = Math.abs(height(node.getLeft()) - height(node.getRight()));
         return difference <= 1 && isBalanced(node.getLeft()) && isBalanced(node.getRight());
     }
 }
 """
 ROT = """public class Rotate {
-    // Lift the root's right child up to be the new root; the old root becomes its left child.
+    // Lift the root's right child up to be the new root; the old root becomes its left
+    // child.
     public static TreeNode<Integer> rotateLeft(TreeNode<Integer> root) {
         TreeNode<Integer> newRoot = root.getRight();
         root.setRight(newRoot.getLeft());

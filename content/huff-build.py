@@ -8,13 +8,16 @@ public class BuildSteps {
         String text = "mississippi";
         int[] counts = Huffman.count(text);
         PriorityQueue<HuffNode> pq = new PriorityQueue<>();
-        // One single-node tree for each letter that appears, weighted by how often it appears.
+        // One single-node tree for each letter that appears, weighted by how often it
+        // appears.
         for (char c = 0; c < 128; c++) {
             if (counts[c] > 0) {
                 pq.add(new HuffNode(c, counts[c]));
             }
         }
-        // Repeatedly take out the two lightest trees and join them under a new node whose weight is their total.
+        // Repeatedly take out the two lightest trees and join them under a new node
+        // whose
+        // weight is their total.
         while (pq.size() > 1) {
             HuffNode first = pq.poll();
             HuffNode second = pq.poll();

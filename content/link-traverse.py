@@ -21,11 +21,12 @@ def cls(name, methods, body):
 
 
 WALK = cls("Walk", """    public static void printAll(Node head) {
-        // current is a second reference that walks along the chain. head stays where it is.
+        // current is a second reference that walks along the chain. head stays where it
+        // is.
         Node current = head;
         while (current != null) {
             System.out.println(current.getData());
-            current = current.getNext();  // step to the next node; after the last node this is null, which ends the loop
+            current = current.getNext();  // the next node, or null after the last one
         }
     }
 
@@ -34,7 +35,8 @@ WALK = cls("Walk", """    public static void printAll(Node head) {
 """)
 SIZE_SUM = cls("Measure", """    public static int size(Node head) {
         int count = 0;
-        // The same traversal as a for loop: start at head, stop at null, step with getNext().
+        // The same traversal as a for loop: start at head, stop at null, step with
+        // getNext().
         for (Node current = head; current != null; current = current.getNext()) {
             count++;
         }
@@ -63,7 +65,7 @@ SIZE_SUM = cls("Measure", """    public static int size(Node head) {
 """, """        Node head = build(4, 8, 15, 16);
         System.out.println(size(head) + " " + sum(head));
         System.out.println(contains(head, 15) + " " + contains(head, 5));
-        System.out.println(size(null) + " " + sum(null));  // an empty list: the loops run zero times
+        System.out.println(size(null) + " " + sum(null));  // empty list: zero laps
 """)
 LAST = cls("LastNode", """    public static int lastValue(Node head) {
         Node current = head;
@@ -79,7 +81,8 @@ LAST = cls("LastNode", """    public static int lastValue(Node head) {
 """)
 GET = cls("GetAt", """    public static int get(Node head, int index) {
         Node current = head;
-        // There are no indexes to jump to: reaching index 3 means following next three times.
+        // There are no indexes to jump to: reaching index 3 means following next three
+        // times.
         for (int i = 0; i < index; i++) {
             current = current.getNext();
         }

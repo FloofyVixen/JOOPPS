@@ -10,7 +10,7 @@ STEPS = main_class("Steps", lines(
     'System.out.println(s);',
     's.push(s.pop() + 10);  // pop removes the 1, then 1 + 10 = 11 is pushed',
     'System.out.println(s);',
-    's.push(s.peek() * 2);  // peek reads the 11 without removing it, then 22 is pushed',
+    's.push(s.peek() * 2);  // peek reads 11 and leaves it; 22 is pushed',
     'System.out.println(s);',
 ))
 PICTURE = main_class("Picture", lines(

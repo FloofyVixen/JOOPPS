@@ -20,10 +20,12 @@ PERSON = """public class Person {
 """
 
 EMPLOYEE = """public class Employee extends Person {
-    // The one field Employee adds. name and age belong to the Person part of the object.
+    // The one field Employee adds. name and age belong to the Person part of the
+    // object.
     private double salary;
 
-    // Person's constructor sets name and age (through super). Employee sets only its own field.
+    // Person's constructor sets name and age (through super). Employee sets only its
+    // own field.
     public Employee(String name, int age, double salary) {
         super(name, age);
         this.salary = salary;

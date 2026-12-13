@@ -1,5 +1,5 @@
 from sources import ALGS4_13, ARRAYLIST_API, LIST_API, GENERICS_TUT
-from ds_code import LINEAR_NODE, SIMPLE_LIST, LIST_FILES, main_class, lines
+from ds_code import LINEAR_NODE, SIMPLE_LIST, LIST_FILES, main_class, lines, doc
 
 HIDE = ["LinearNode.java", "SimpleLinkedList.java"]
 
@@ -9,11 +9,13 @@ DEMO = main_class("ListDemo", lines(
     'names.add("Ben");',
     'names.add("Cy");',
     'System.out.println(names + " size " + names.size());',
-    '// Insert at index 1: Ben and Cy are now at indexes 2 and 3, and no values were copied.',
+    '// Insert at index 1: Ben and Cy are now at indexes 2 and 3, and no values were',
+    '// copied.',
     'names.add(1, "Dee");',
     'System.out.println(names);',
     'System.out.println(names.get(2));',
-    'System.out.println(names.remove(0) + " removed: " + names);  // remove returns the value it took out',
+    '// remove returns the value it took out.',
+    'System.out.println(names.remove(0) + " removed: " + names);',
 ))
 SAME = """import java.util.ArrayList;
 
@@ -26,7 +28,9 @@ public class SameCalls {
             array.add(w);
             linked.add(w);
         }
-        // The calls are identical. Inside, the ArrayList shifts values and the linked list changes links.
+        // The calls are identical. Inside, the ArrayList shifts values and the linked
+        // list
+        // changes links.
         array.add(0, "white");
         linked.add(0, "white");
         array.remove(2);
@@ -95,7 +99,7 @@ LESSON = {
 
         {"type": "h", "text": "SimpleLinkedList"},
         {"type": "p", "text": "Every method here uses something from unit 16. `nodeAt(index)` walks `index` steps from the head; `add(index, ...)` and `remove(index)` use it to find the node **before** the position and relink around it. Position 0 is the special case, because there the head itself changes."},
-        {"type": "code", "files": LIST_FILES, "hide": ["LinearNode.java"], "show": False},
+        {"type": "code", "files": doc(LIST_FILES), "hide": ["LinearNode.java"], "show": False},
         {"type": "code", "files": {**LIST_FILES, "ListDemo.java": DEMO}, "run": "ListDemo", "hide": HIDE},
         {"type": "list", "items": [
             "`count` is updated by every add and remove, so `size()` is O(1): it doesn't walk the list.",

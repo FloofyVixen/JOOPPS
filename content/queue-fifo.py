@@ -11,7 +11,7 @@ DEMO = main_class("QueueDemo", lines(
     'line.enqueue("Cy");',
     'System.out.println(line);',
     'System.out.println("front: " + line.getFront());',
-    'System.out.println("served: " + line.dequeue());  // Ana joined first, so she leaves first',
+    'System.out.println("served: " + line.dequeue());  // first in, first out',
     'System.out.println(line + " size " + line.size());',
 ))
 AFTER = main_class("AfterOps", lines(
@@ -33,7 +33,9 @@ VERSUS = main_class("Versus", lines(
     '}',
     'String fromStack = "";',
     'String fromQueue = "";',
-    '// The same four values went into both. The stack hands them back newest first; the queue, oldest first.',
+    '// The same four values went into both. The stack hands them back newest first;',
+    '// the',
+    '// queue, oldest first.',
     'while (!stack.isEmpty()) {',
     '    fromStack += stack.pop() + " ";',
     '    fromQueue += queue.dequeue() + " ";',

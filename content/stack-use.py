@@ -24,7 +24,7 @@ public class EmptyDeque {
     public static void main(String[] args) {
         Deque<String> stack = new ArrayDeque<>();
         System.out.println(stack.peek());  // peek on an empty ArrayDeque returns null
-        System.out.println(stack.pop());  // pop on an empty ArrayDeque throws NoSuchElementException
+        System.out.println(stack.pop());  // pop on an empty ArrayDeque throws
     }
 }
 """
@@ -66,7 +66,9 @@ public class Brackets {
                 if (open.isEmpty()) {
                     return false;
                 }
-                // The most recently opened bracket is on top. It has to be the partner of this closing bracket.
+                // The most recently opened bracket is on top. It has to be the partner
+                // of this
+                // closing bracket.
                 char last = open.pop();
                 if (c == ')' && last != '(') {
                     return false;
@@ -81,7 +83,7 @@ public class Brackets {
 
     public static void main(String[] args) {
         System.out.println(isBalanced("a[i] = (b + c) * d[(j)]"));
-        System.out.println(isBalanced("(a[0)]"));  // wrong order: ) arrives while [ is still on top
+        System.out.println(isBalanced("(a[0)]"));  // false: ) meets [ on top
         System.out.println(isBalanced("((x)"));  // one ( is never closed
         System.out.println(isBalanced("x)"));  // a ) with nothing open
     }
@@ -98,7 +100,7 @@ CALLS = """public class Calls {
 
     public static void second() {
         int[] numbers = new int[2];
-        numbers[5] = 1;  // index 5 doesn't exist: the exception is thrown here, three calls deep
+        numbers[5] = 1;  // no index 5: thrown here, three calls deep
     }
 }
 """

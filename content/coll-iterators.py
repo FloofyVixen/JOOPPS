@@ -25,7 +25,9 @@ SCAN = """import java.util.Scanner;
 
 public class Words {
     public static void main(String[] args) {
-        // A Scanner can read from a String as well as from the keyboard. Either way, it is an Iterator.
+        // A Scanner can read from a String as well as from the keyboard. Either way, it
+        // is an
+        // Iterator.
         Scanner scan = new Scanner("the tide comes in");
         int count = 0;
         while (scan.hasNext()) {
@@ -79,7 +81,9 @@ public class Filter {
 
         Iterator<Integer> it = marks.iterator();
         while (it.hasNext()) {
-            // next() hands out a mark. If it is below 50, remove() takes that same mark out of the list.
+            // next() hands out a mark. If it is below 50, remove() takes that same mark
+            // out of
+            // the list.
             if (it.next() < 50) {
                 it.remove();
             }

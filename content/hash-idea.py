@@ -15,18 +15,25 @@ DIRECT = """public class DirectTable {
 FIRST3 = main_class("FirstThree", lines(
     'int[] cards = {5551342, 5550977, 5551203, 5550369, 2317673};',
     'for (int card : cards) {',
+    '    // Integer division by 10000 chops off the last four digits, leaving the',
+    '    // first',
+    '    // three.',
     '    System.out.println(card + " -> " + card / 10000);',
     '}'))
 DIV = main_class("Division", lines(
     'int size = 1009;',
     'int[] cards = {5551342, 5550977, 5551203, 5550369, 2317673};',
     'for (int card : cards) {',
+    '    // The remainder after dividing by the table size is always from 0 to size -',
+    '    // 1, so',
+    '    // it is always a valid index.',
     '    System.out.println(card + " -> " + card % size);',
     '}'))
 PRIME = main_class("WhyPrime", lines(
     'int[] keys = {1000, 3000, 4000, 7000, 9000, 12000};',
     'String round = "";',
     'String prime = "";',
+    '// The same keys, hashed into a table of 1,000 slots and into a table of 1,009.',
     'for (int key : keys) {',
     '    round += key % 1000 + " ";',
     '    prime += key % 1009 + " ";',
@@ -60,6 +67,9 @@ FOLDQ = """public class FoldAnswer {
 STR = main_class("StringHash", lines(
     'int capacity = 11;',
     'for (String word : new String[] {"cat", "dog", "act", "tac"}) {',
+    '    // hashCode turns the String into an int. floorMod then turns that into a',
+    '    // slot from',
+    '    // 0 to 10.',
     '    int hash = word.hashCode();',
     '    System.out.println(word + " " + hash + " slot " + Math.floorMod(hash, capacity));',
     '}'))
@@ -67,6 +77,7 @@ BYHAND = main_class("ByHand", lines(
     'String s = "cat";',
     'int h = 0;',
     'for (int i = 0; i < s.length(); i++) {',
+    '    // Multiply what there is so far by 31, then add the next character\'s code.',
     '    h = 31 * h + s.charAt(i);',
     '}',
     'System.out.println(h + " " + s.hashCode());'))
@@ -98,6 +109,7 @@ POINT = """public class Point {
 PT = main_class("PointTester", lines(
     'Point a = new Point(2, 3);',
     'Point b = new Point(2, 3);',
+    '// Two different objects with equal values, and so with equal hash codes.',
     'System.out.println((a == b) + " " + a.equals(b) + " " + (a.hashCode() == b.hashCode()));'))
 SLOTS = main_class("Slots", lines(
     'int[] keys = {24, 31, 9, 64, 12};',
@@ -187,6 +199,31 @@ LESSON = {
          "choices": ["Because the table is sorted", "Because the key's slot is computed directly, so the time doesn't depend on how many keys are stored", "Because it uses a binary search", "Because it only stores one key"],
          "answer": 1,
          "explain": "Computing `hash % capacity` costs the same whether the table holds ten keys or a million, as long as few keys share each slot."},
+        {"type": "quiz", "id": "hash-direct",
+         "question": "Using a seven-digit key directly as an array index gives instant lookups. Why isn't it done that way?",
+         "choices": ["Arrays can't be that long", "The array needs a slot for every possible key, ten million of them, and almost all would sit empty", "Lookups would be O(n)", "Keys can't be numbers"],
+         "answer": 1,
+         "explain": "It trades an enormous amount of memory for speed. A hash function keeps the speed with a table sized for the keys you actually have."},
+        {"type": "quiz", "id": "hash-range",
+         "question": "A table has 1,009 slots. What indexes can `key % 1009` produce?",
+         "choices": ["1 to 1,009", "0 to 1,009", "0 to 1,008", "Any whole number"],
+         "answer": 2,
+         "explain": "A remainder is always less than what you divide by, and it can be 0. That's exactly the range of valid indexes."},
+        {"type": "quiz", "id": "hash-prime",
+         "question": "Why is a prime number usually chosen for the table size?",
+         "choices": ["Because real keys often share a pattern, and a prime size has no factors in common with it, so the keys spread out", "Prime numbers are faster to divide by", "Java requires it", "A prime table never has collisions"],
+         "answer": 0,
+         "explain": "With 1,000 slots, keys that all end in 000 all land in slot 0. With 1,009, they scatter. Collisions can still happen, just far less often."},
+        {"type": "quiz", "id": "hash-fold-small",
+         "question": "Fold the key 111-222-333 into three pieces and hash it into a table of 101 slots. Which slot?",
+         "choices": ["666", "6", "65", "60"],
+         "answer": 3,
+         "explain": "111 + 222 + 333 = 666, and 666 = 6 × 101 + 60, so the remainder is 60."},
+        {"type": "quiz", "id": "hash-collision-def",
+         "question": "What is a collision?",
+         "choices": ["Two different keys hashing to the same slot", "The same key being added twice", "A key that's too long to hash", "A table running out of memory"],
+         "answer": 0,
+         "explain": "Any table smaller than the set of possible keys must have some. A good hash function makes them rare; the next lesson deals with the ones that remain."},
     ],
     "sources": [ALGS4_34, STRING_API, OBJECT_API, JLS_REM],
 }

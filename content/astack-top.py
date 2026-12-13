@@ -17,7 +17,9 @@ public class FrontArrayStack<T> implements StackADT<T> {
         if (count == stack.length) {
             expandCapacity();
         }
-        // The top lives at index 0, so every value already here shifts one slot right to make room.
+        // The top lives at index 0, so every value already here shifts one slot right
+        // to make
+        // room.
         for (int i = count; i > 0; i--) {
             stack[i] = stack[i - 1];
         }
@@ -89,7 +91,9 @@ BOTH = main_class("BothEnds", lines(
     '    atEnd.push(value);',
     '    atFront.push(value);',
     '}',
-    '// The same three pushes, opposite layouts: the newest value is at the end in one, at the front in the other.',
+    '// The same three pushes, opposite layouts: the newest value is at the end in',
+    '// one, at',
+    '// the front in the other.',
     'System.out.println(atEnd.arrayString());',
     'System.out.println(atFront.arrayString());',
     'System.out.println(atEnd.pop() + " " + atFront.pop());',

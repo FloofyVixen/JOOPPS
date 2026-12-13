@@ -1,5 +1,5 @@
 from sources import ALGS4_13, OPENDSA_STACK, EMPTYSTACK_API, GENERICS_TUT
-from ds_code import STACK_ADT, ARRAY_STACK, STACK_FILES, main_class, lines
+from ds_code import STACK_ADT, ARRAY_STACK, STACK_FILES, main_class, lines, doc
 
 HIDE = ["StackADT.java", "ArrayStack.java"]
 
@@ -14,7 +14,8 @@ POPPED = prog("Popped", "s.push(5);", "s.push(8);", "System.out.println(s.pop())
 FULL = prog("Full", "for (int i = 1; i <= 5; i++) {", "    s.push(i * 10);", "}", "System.out.println(s.arrayString());")
 DEMO = main_class("StackTester", lines(
     'StackADT<String> s = new ArrayStack<>();',
-    '// Five pushes into an array that starts with four slots, so it has to grow once.',
+    '// Five pushes into an array that starts with four slots, so it has to grow',
+    '// once.',
     'for (String word : new String[] {"a", "b", "c", "d", "e"}) {',
     '    s.push(word);',
     '}',
@@ -78,7 +79,7 @@ LESSON = {
          "caption": "Five pushes into a stack that started with four slots."},
 
         {"type": "h", "text": "The whole class"},
-        {"type": "code", "files": {"StackADT.java": STACK_ADT, "ArrayStack.java": ARRAY_STACK, "StackTester.java": DEMO},
+        {"type": "code", "files": doc({"StackADT.java": STACK_ADT, "ArrayStack.java": ARRAY_STACK, "StackTester.java": DEMO}),
          "run": "StackTester", "hide": ["StackADT.java"]},
         {"type": "list", "items": [
             "`toString` and `arrayString` are only for printing. `toString` shows the stack (bottom to top); `arrayString` shows every slot of the array, which is what you draw on the exam.",

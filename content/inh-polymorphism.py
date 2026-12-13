@@ -51,7 +51,9 @@ SHELTER = """public class Shelter {
         animals[2] = new Animal("Hoppy");
 
         for (Animal a : animals) {
-            // One call, three behaviours: Java runs the speak() of the object that is really in the slot.
+            // One call, three behaviours: Java runs the speak() of the object that is
+            // really in
+            // the slot.
             a.speak();
         }
     }
@@ -63,7 +65,9 @@ CAST = """public class Walk {
         for (Animal a : animals) {
             // instanceof asks whether this object really is a Dog.
             if (a instanceof Dog) {
-                // The cast gives a Dog-typed variable for the same object, so fetch() can be called on it.
+                // The cast gives a Dog-typed variable for the same object, so fetch()
+                // can be
+                // called on it.
                 Dog d = (Dog) a;
                 d.fetch();
             }
@@ -118,7 +122,9 @@ PROGRAMMER = """public class ProgrammerCat extends CatInSweater {
 CHAIN_T = """public class CatTester {
     public static void main(String[] args) {
         ProgrammerCat byte1 = new ProgrammerCat("Byte", "green", "Java");
-        // No new objects here: these variables have different types but all refer to the same ProgrammerCat.
+        // No new objects here: these variables have different types but all refer to
+        // the same
+        // ProgrammerCat.
         CatInSweater asSweater = byte1;
         Cat asCat = byte1;
         Object asObject = byte1;

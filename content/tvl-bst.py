@@ -44,7 +44,8 @@ HIDE = TREE_HIDE + ["BST.java"]
 DEMO = main_class("BSTDemo", lines(
     'TreeNode<Integer> root = BST.build(8, 3, 10, 1, 6, 14, 4, 7, 13);',
     'System.out.println(TreeShow.shape(root));',
-    'System.out.println(BST.contains(root, 7) + " " + BST.contains(root, 5));  // 7 is found; the search for 5 runs out of tree',
+    '// 7 is found. The search for 5 runs out of tree.',
+    'System.out.println(BST.contains(root, 7) + " " + BST.contains(root, 5));',
     '// 6 is already in the tree, so this insert changes nothing.',
     'root = BST.insert(root, 6);',
     'System.out.println(TreeShow.shape(root));',

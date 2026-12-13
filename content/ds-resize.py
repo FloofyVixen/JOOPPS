@@ -1,7 +1,8 @@
 from sources import ALGS4_13, ARRAYS_API, ARRAYLIST_API, EXCEPTIONS_TUT
 
 INTLIST = """public class IntList {
-    // data.length is the capacity (slots available). size is how many of them hold real values.
+    // data.length is the capacity (slots available). size is how many of them hold real
+    // values.
     private int[] data;
     private int size;
 
@@ -29,7 +30,9 @@ INTLIST = """public class IntList {
     }
 
     public int get(int index) {
-        // index >= size) { || Slots from size onwards exist in the array but hold no real values, so they are refused too.
+        // index >= size) { || Slots from size onwards exist in the array but hold no
+        // real
+        // values, so they are refused too.
         if (index < 0 || index >= size) {
             throw new IndexOutOfBoundsException("Index " + index + ", size " + size);
         }
@@ -49,7 +52,8 @@ TESTER = """public class ListTester {
     public static void main(String[] args) {
         IntList list = new IntList();
         for (int i = 1; i <= 5; i++) {
-            // Watch the capacity: it doubles each time the array is full (2, then 4, then 8).
+            // Watch the capacity: it doubles each time the array is full (2, then 4,
+            // then 8).
             list.add(i * 10);
             System.out.println("size " + list.size() + ", capacity " + list.capacity());
         }

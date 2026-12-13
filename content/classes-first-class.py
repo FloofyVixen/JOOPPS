@@ -6,7 +6,8 @@ SONG = """public class Song {
     public String artist;
     public int seconds;
 
-    // A method: something every Song can do. It uses the fields of the Song it was called on.
+    // A method: something every Song can do. It uses the fields of the Song it was
+    // called on.
     public void play() {
         System.out.println("Now playing: " + title + " by " + artist);
     }
@@ -38,7 +39,8 @@ TESTER = """public class SongTester {
 
 DEFAULTS = """public class DefaultsTester {
     public static void main(String[] args) {
-        // Nothing is set on this Song, so its fields keep the values Java starts them with.
+        // Nothing is set on this Song, so its fields keep the values Java starts them
+        // with.
         Song empty = new Song();
         System.out.println(empty.title);
         System.out.println(empty.seconds);

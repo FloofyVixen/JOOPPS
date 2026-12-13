@@ -4,7 +4,9 @@ from ds_code import HUFF_FILES, HUFF_HIDE, main_class, lines
 DEMO = main_class("CodeTree", lines(
     'HuffNode root = Huffman.build("abracadabra");',
     'System.out.println(Huffman.shape(root));',
-    '// Each code is the path from the root to that letter\'s leaf: 0 for every left turn, 1 for every right turn.',
+    '// Each code is the path from the root to that letter\'s leaf: 0 for every left',
+    '// turn, 1',
+    '// for every right turn.',
     'Huffman.printCodes(root, "");'))
 BITS = main_class("Bits", lines(
     'String text = "abracadabra";',
@@ -13,7 +15,9 @@ BITS = main_class("Bits", lines(
     'System.out.println("fixed 8-bit: " + text.length() * 8 + " bits");',
     'System.out.println("fixed 3-bit: " + text.length() * 3 + " bits");',
     'System.out.println("Huffman:     " + encoded.length() + " bits");',
-    '// Decoding follows the bits down from the root. Each time a leaf is reached, its letter is written and the walk starts again.',
+    '// Decoding follows the bits down from the root. Each time a leaf is reached,',
+    '// its letter',
+    '// is written and the walk starts again.',
     'System.out.println(Huffman.decode(root, encoded));'))
 DEC = main_class("Decode", lines(
     'HuffNode root = Huffman.build("abracadabra");',

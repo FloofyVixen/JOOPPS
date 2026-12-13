@@ -76,7 +76,9 @@ DEMO = """public class EditDemo {
     public static void main(String[] args) {
         Node head = ListOps.build(10, 20, 30);
         System.out.println(Show.chain(head));
-        // Methods that can change the first node return the new head, so the result is stored back in head.
+        // Methods that can change the first node return the new head, so the result is
+        // stored
+        // back in head.
         head = ListOps.addFirst(head, 5);
         System.out.println(Show.chain(head));
         head = ListOps.addLast(head, 40);

@@ -5,9 +5,12 @@ SONG = """public class Song {
     public String artist;
     public int seconds;
 
-    // The constructor: same name as the class, no return type. It runs once for every new Song.
+    // The constructor: same name as the class, no return type. It runs once for every
+    // new Song.
     public Song(String title, String artist, int seconds) {
-        // this.title is the object's field; plain title is the parameter. Copy one into the other.
+        // this.title is the object's field; plain title is the parameter. Copy one into
+        // the
+        // other.
         this.title = title;
         this.artist = artist;
         this.seconds = seconds;

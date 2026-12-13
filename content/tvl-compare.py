@@ -5,7 +5,9 @@ CAPACITY = """public class Capacity {
     public static void main(String[] args) {
         for (int h = 0; h <= 20; h += 4) {
             long fullTree = 1;
-            // A full binary tree doubles at every level: 1 + 2 + 4 + ... nodes, which comes to 2^(h+1) - 1.
+            // A full binary tree doubles at every level: 1 + 2 + 4 + ... nodes, which
+            // comes to
+            // 2^(h+1) - 1.
             for (int level = 0; level <= h; level++) {
                 fullTree *= 2;
             }
@@ -19,7 +21,9 @@ INSERTS = """import java.util.ArrayDeque;
 import java.util.Queue;
 
 public class Inserts {
-    // Simple insert: doesn't look at the tree's shape. Always goes left until there's a free spot.
+    // Simple insert: doesn't look at the tree's shape. Always goes left until there's a
+    // free
+    // spot.
     public static TreeNode<Integer> insertSimple(TreeNode<Integer> root, int value) {
         TreeNode<Integer> node = new TreeNode<>(value);
         if (root == null) {
@@ -96,7 +100,9 @@ SIMPLE = main_class("SimpleDemo", lines(
 BAL = main_class("BalancedDemo", lines(
     'TreeNode<Integer> root = null;',
     'for (int v = 1; v <= 7; v++) {',
-    '    // The tree is printed after each insert, to show where the rule sends each new value.',
+    '    // The tree is printed after each insert, to show where the rule sends each',
+    '    // new',
+    '    // value.',
     '    root = Inserts.insertBalanced(root, v);',
     '    System.out.println(TreeShow.shape(root));',
     '}',
@@ -104,7 +110,8 @@ BAL = main_class("BalancedDemo", lines(
 LECTURE = main_class("LectureStyle", lines(
     'TreeNode<Integer> root = new TreeNode<>(1);',
     'for (int v = 2; v <= 7; v++) {',
-    '    // The same rule as an instance method: the root node does the inserting itself.',
+    '    // The same rule as an instance method: the root node does the inserting',
+    '    // itself.',
     '    root.insert(v);',
     '}',
     'System.out.println(TreeShow.shape(root));',

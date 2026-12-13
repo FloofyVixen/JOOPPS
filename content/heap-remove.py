@@ -13,7 +13,9 @@ STEPS = """public class RemoveSteps {
     public static void main(String[] args) {
         int[] heap = {90, 85, 80, 70, 60, 50, 10, 20};
         int size = 8;
-        // The root is the value to remove. The last value takes its place, and the heap gets one shorter.
+        // The root is the value to remove. The last value takes its place, and the heap
+        // gets
+        // one shorter.
         int max = heap[0];
         size--;
         heap[0] = heap[size];
@@ -51,15 +53,17 @@ DRAIN = main_class("Drain", lines(
     '}',
     'String out = "";',
     'while (!h.isEmpty()) {',
-    '    out += h.removeMax() + " ";  // each call removes the largest value that is left',
+    '    out += h.removeMax() + " ";  // removes the largest value left',
     '}',
     'System.out.println(out.trim());',
-    'h.removeMax();  // the heap is empty now, so this throws EmptyCollectionException'))
+    'h.removeMax();  // empty now, so this throws'))
 PQ = """import java.util.PriorityQueue;
 
 public class JavaHeap {
     public static void main(String[] args) {
-        // Java's PriorityQueue is a min heap: peek and poll give the smallest value, not the largest.
+        // Java's PriorityQueue is a min heap: peek and poll give the smallest value,
+        // not the
+        // largest.
         PriorityQueue<Integer> pq = new PriorityQueue<>();
         for (int v : new int[] {40, 70, 20, 90, 60}) {
             pq.add(v);

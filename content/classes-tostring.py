@@ -17,7 +17,9 @@ public class Song {
 TESTER = """public class SongTester {
     public static void main(String[] args) {
         Song first = new Song("Blue Hour", "The Lanterns", 214);
-        // Printing an object calls its toString. Song has none of its own yet, so Java's built-in one runs.
+        // Printing an object calls its toString. Song has none of its own yet, so
+        // Java's built-
+        // in one runs.
         System.out.println(first);
     }
 }

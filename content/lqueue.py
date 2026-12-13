@@ -1,5 +1,5 @@
 from sources import ALGS4_13, OPENDSA_QUEUE, NOSUCH_API, LINKEDLIST_API
-from ds_code import QUEUE_ADT, LINEAR_NODE, LINKED_QUEUE, LQUEUE_FILES, main_class, lines
+from ds_code import QUEUE_ADT, LINEAR_NODE, LINKED_QUEUE, LQUEUE_FILES, main_class, lines, doc
 
 HIDE = ["QueueADT.java", "LinearNode.java", "LinkedQueue.java"]
 
@@ -19,7 +19,9 @@ DEMO = main_class("LinkedQueueDemo", lines(
 EMPTYING = main_class("Emptying", lines(
     'LinkedQueue<Integer> q = new LinkedQueue<>();',
     'q.enqueue(1);',
-    '// The only node leaves, so front and rear both go back to null, ready for the next enqueue.',
+    '// The only node leaves, so front and rear both go back to null, ready for the',
+    '// next',
+    '// enqueue.',
     'q.dequeue();',
     'q.enqueue(2);',
     'q.enqueue(3);',
@@ -93,7 +95,7 @@ LESSON = {
         {"type": "h", "text": "Two ends, two references"},
         {"type": "p", "text": "A linked stack only needs its head. A queue works at both ends, so a linked queue keeps a reference to each: `front`, the head of the chain, and `rear`, the last node. Values join after `rear` and leave from `front`."},
         {"type": "note", "label": "Isn't that a tail?", "text": "Yes: `rear` is a reference to the last node. The exam guide says not to assume a tail for plain linked lists. A linked queue is the standard case where one is part of the design, and it's what makes `enqueue` O(1)."},
-        {"type": "code", "files": {"QueueADT.java": QUEUE_ADT, "LinearNode.java": LINEAR_NODE, "LinkedQueue.java": LINKED_QUEUE},
+        {"type": "code", "files": doc({"QueueADT.java": QUEUE_ADT, "LinearNode.java": LINEAR_NODE, "LinkedQueue.java": LINKED_QUEUE}),
          "hide": ["QueueADT.java", "LinearNode.java"], "show": False},
         {"type": "list", "items": [
             "`enqueue` makes a node. If the queue is empty, it's also the front; otherwise the old rear links to it. Either way it becomes the new `rear`.",

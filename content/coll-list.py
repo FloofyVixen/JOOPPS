@@ -5,7 +5,8 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class Swap {
-    // Written against the List interface, so it works on whichever kind of list it is given.
+    // Written against the List interface, so it works on whichever kind of list it is
+    // given.
     public static void fill(List<String> list) {
         list.add("b");
         list.add("c");
@@ -29,7 +30,7 @@ import java.util.Collection;
 
 public class NoGet {
     public static void main(String[] args) {
-        Collection<String> words = new ArrayList<>();  // declared as a Collection, which has no positions
+        Collection<String> words = new ArrayList<>();  // a Collection has no positions
         words.add("only");
         System.out.println(words.get(0));
     }
@@ -65,7 +66,9 @@ public class Loops {
             System.out.print(s + " ");
         }
         System.out.println();
-        // get(i) on a LinkedList walks from the start each time, so on a long list this loop is O(n^2).
+        // get(i) on a LinkedList walks from the start each time, so on a long list this
+        // loop is
+        // O(n^2).
         for (int i = 0; i < list.size(); i++) {
             System.out.print(list.get(i) + " ");
         }

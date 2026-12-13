@@ -28,7 +28,8 @@ SONG = """public class Song {
 
 INT_ARRAY = """public class Laps {
     public static void main(String[] args) {
-        // An array of 3 ints. Its slots are numbered 0, 1 and 2, and each one starts at 0.
+        // An array of 3 ints. Its slots are numbered 0, 1 and 2, and each one starts at
+        // 0.
         int[] laps = new int[3];
         laps[0] = 62;
         laps[1] = 58;
@@ -44,10 +45,12 @@ INT_ARRAY = """public class Laps {
 
 ARRAY_DEMO = """public class ArrayDemo {
     public static void main(String[] args) {
-        // This makes 3 slots that can refer to Songs. It makes no Song objects: every slot starts as null.
+        // This makes 3 slots that can refer to Songs. It makes no Song objects: every
+        // slot
+        // starts as null.
         Song[] songs = new Song[3];
         songs[0] = new Song("Blue Hour", "The Lanterns", 214);
-        songs[2] = new Song("Low Tide", "Mira Holt", 187);  // slot 1 is skipped, so it stays null
+        songs[2] = new Song("Low Tide", "Mira Holt", 187);  // slot 1 is skipped and stays null
 
         for (int i = 0; i < songs.length; i++) {
             System.out.println(i + ": " + songs[i]);

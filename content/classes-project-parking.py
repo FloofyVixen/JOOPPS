@@ -74,7 +74,8 @@ HEAD_BLANKS = """public class ParkingLot {
 """
 
 PARK = """
-    // Puts the car in the first empty spot and reports which one. -1 means the lot is full.
+    // Puts the car in the first empty spot and reports which one. -1 means the lot is
+    // full.
     public int park(Car car) {
         for (int i = 0; i < spots.length; i++) {
             if (spots[i] == null) {
@@ -104,7 +105,8 @@ LEAVE = """
         if (spot < 0 || spot >= spots.length) {
             return null;
         }
-        // Remember the car before the spot is cleared, or there would be nothing to return.
+        // Remember the car before the spot is cleared, or there would be nothing to
+        // return.
         Car gone = spots[spot];
         spots[spot] = null;
         return gone;
@@ -214,7 +216,9 @@ FINAL_TESTER = """public class ParkingLotTester {
 LOT_WITH_FIND = LOT_FINAL.replace("""
     @Override
     public String toString() {""", """
-    // Searches every spot. The null check comes first, so getPlate() is never called on an empty spot.
+    // Searches every spot. The null check comes first, so getPlate() is never called on
+    // an
+    // empty spot.
     public int findPlate(String plate) {
         for (int i = 0; i < spots.length; i++) {
             if (spots[i] != null && spots[i].getPlate().equals(plate)) {

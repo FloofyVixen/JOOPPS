@@ -24,7 +24,8 @@ INDEXED = """public class IndexLoop {
         }
 
         long total = 0;
-        // Every get(head, i) starts again at the head: 0 + 1 + 2 + ... + 999 hops in total.
+        // Every get(head, i) starts again at the head: 0 + 1 + 2 + ... + 999 hops in
+        // total.
         for (int i = 0; i < n; i++) {
             total += get(head, i);
         }

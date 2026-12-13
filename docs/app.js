@@ -66,7 +66,19 @@
     if (window.Prism && window.Prism.languages && window.Prism.languages.java) {
       try { return window.Prism.highlight(code, window.Prism.languages.java, "java"); } catch (e) { /* fall back */ }
     }
-    return esc(code);
+    // Without Prism (for example, when the CDN is blocked), still set comments apart.
+    return code.split("\n").map(function (line) {
+      var inString = false;
+      for (var i = 0; i < line.length - 1; i++) {
+        var ch = line.charAt(i);
+        if (ch === "\\" && inString) { i++; continue; }
+        if (ch === '"') inString = !inString;
+        if (!inString && ch === "/" && line.charAt(i + 1) === "/") {
+          return esc(line.slice(0, i)) + '<span class="token comment">' + esc(line.slice(i)) + "</span>";
+        }
+      }
+      return esc(line);
+    }).join("\n");
   }
 
   function linesHtml(html) {

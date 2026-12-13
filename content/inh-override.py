@@ -78,7 +78,8 @@ SALE = """public class SaleProduct extends Product {
     // Reuse Product's description and add to it, instead of writing it all out again.
     @Override
     public String toString() {
-        // super.toString() runs Product's version. This method adds the discount to the end.
+        // super.toString() runs Product's version. This method adds the discount to the
+        // end.
         return super.toString() + " (" + percentOff + "% off)";
     }
 }
@@ -87,7 +88,8 @@ SALE = """public class SaleProduct extends Product {
 SALE_T = """public class StoreTester {
     public static void main(String[] args) {
         System.out.println(new Product("Lamp", 30.0));
-        // Printing calls toString: Product's version for the Lamp, SaleProduct's for the Rug.
+        // Printing calls toString: Product's version for the Lamp, SaleProduct's for
+        // the Rug.
         System.out.println(new SaleProduct("Rug", 80.0, 25));
     }
 }

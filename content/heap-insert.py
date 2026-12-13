@@ -1,5 +1,5 @@
 from sources import ALGS4_24, OPENDSA_HEAPS
-from ds_code import HEAP_FILES, HEAP_HIDE, MAX_HEAP, EMPTY_COLLECTION, main_class, lines
+from ds_code import HEAP_FILES, HEAP_HIDE, MAX_HEAP, EMPTY_COLLECTION, main_class, lines, doc
 
 STEPS = """public class InsertSteps {
     // Shows each step of one insertion: place the value at the end, then swap it up.
@@ -8,7 +8,9 @@ STEPS = """public class InsertSteps {
         int i = size;
         size++;
         System.out.println(show(heap, size));
-        // Keep swapping with the parent while the new value is bigger. Stop on reaching the root (i == 0).
+        // Keep swapping with the parent while the new value is bigger. Stop on reaching
+        // the
+        // root (i == 0).
         while (i > 0 && heap[i] > heap[(i - 1) / 2]) {
             int parent = (i - 1) / 2;
             int saved = heap[i];
@@ -40,7 +42,9 @@ STEPS = """public class InsertSteps {
 SEQ = main_class("Inserts", lines(
     'MaxHeap h = new MaxHeap();',
     'for (int v : new int[] {40, 70, 20, 90, 60}) {',
-    '    // The heap is printed after each insert. Whatever order the values arrive in, the largest so far is at index 0.',
+    '    // The heap is printed after each insert. Whatever order the values arrive',
+    '    // in, the',
+    '    // largest so far is at index 0.',
     '    h.insert(v);',
     '    System.out.println(h);',
     '}'))
@@ -91,7 +95,7 @@ LESSON = {
 
         {"type": "h", "text": "The MaxHeap class"},
         {"type": "p", "text": "Here's a whole max heap of `int`s, which the next lesson finishes explaining. `insert` grows the array if needed, places the value, and calls `heapifyUp`. When the heap is empty, `removeMax` and `getMax` throw `EmptyCollectionException`, the textbook-style exception for an empty structure."},
-        {"type": "code", "files": HEAP_FILES, "show": False},
+        {"type": "code", "files": doc(HEAP_FILES), "show": False},
         {"type": "code", "files": {**HEAP_FILES, "Inserts.java": SEQ}, "run": "Inserts", "hide": HEAP_HIDE},
 
         {"type": "h", "text": "Big O"},

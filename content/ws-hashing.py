@@ -56,7 +56,8 @@ S2 = S1.replace("""    public int size() {""", """    public int capacity() {
         }
     }
 
-    // Twice the slots; every key is re-inserted, since its slot depends on the capacity.
+    // Twice the slots; every key is re-inserted, since its slot depends on the
+    // capacity.
     @SuppressWarnings("unchecked")
     private void resize() {
         LinearNode<String>[] old = table;

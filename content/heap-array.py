@@ -3,7 +3,9 @@ from ds_code import HEAP_TOOLS, main_class, lines
 
 HT = {"HeapTools.java": HEAP_TOOLS}
 FAMILY = """public class Family {
-    // The three index formulas. Integer division rounds down, so both children of a node get the same parent.
+    // The three index formulas. Integer division rounds down, so both children of a
+    // node get
+    // the same parent.
     public static int parent(int i) {
         return (i - 1) / 2;
     }

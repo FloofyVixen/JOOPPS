@@ -50,7 +50,8 @@ CAR = """public class ElectricCar implements Chargeable {
 }
 """
 STATION = """public class ChargingStation {
-    // The parameter's type is the interface, so this works on any mix of Chargeable things.
+    // The parameter's type is the interface, so this works on any mix of Chargeable
+    // things.
     public static void chargeAll(Chargeable[] items, int minutes) {
         for (Chargeable c : items) {
             c.charge(minutes);
@@ -58,7 +59,9 @@ STATION = """public class ChargingStation {
     }
 
     public static void main(String[] args) {
-        // Phones and cars are unrelated classes, but both are Chargeable, so they fit in one array.
+        // Phones and cars are unrelated classes, but both are Chargeable, so they fit
+        // in one
+        // array.
         Chargeable[] plugged = {new Phone(40), new ElectricCar(10), new Phone(95)};
         chargeAll(plugged, 30);
         for (Chargeable c : plugged) {

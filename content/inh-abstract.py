@@ -12,10 +12,14 @@ public abstract class Shape {
         return name;
     }
 
-    // No body: every kind of shape works out its area differently, so each subclass must write this method.
+    // No body: every kind of shape works out its area differently, so each subclass
+    // must write
+    // this method.
     public abstract double area();
 
-    // An ordinary method. It can call area() because every real shape is guaranteed to have one.
+    // An ordinary method. It can call area() because every real shape is guaranteed to
+    // have
+    // one.
     public void describe() {
         System.out.println(name + " with area " + area());
     }

@@ -12,7 +12,8 @@ METHODS = """public class Methods {
     }
 
     public static void main(String[] args) {
-        // A call runs the method. The value in the brackets is copied into the parameter.
+        // A call runs the method. The value in the brackets is copied into the
+        // parameter.
         greet("Sam");
         greet("Ana");
 

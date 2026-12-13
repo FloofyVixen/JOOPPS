@@ -30,7 +30,7 @@ INDEX = """public class Scores {
     public static void main(String[] args) {
         int[] scores = {90, 85, 77};
         System.out.println("First: " + scores[0]);
-        System.out.println("Fourth: " + scores[3]);  // an array of 3 values has indexes 0, 1 and 2: there is no index 3
+        System.out.println("Fourth: " + scores[3]);  // valid indexes are 0, 1 and 2
         System.out.println("Done");
     }
 }

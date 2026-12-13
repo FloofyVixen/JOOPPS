@@ -42,7 +42,9 @@ ARRAYBAG = """public class ArrayIntBag implements IntBag {
 """
 BAGT = """public class BagTester {
     public static void main(String[] args) {
-        // The variable's type is the ADT (IntBag). The object is one particular data structure (ArrayIntBag).
+        // The variable's type is the ADT (IntBag). The object is one particular data
+        // structure
+        // (ArrayIntBag).
         IntBag bag = new ArrayIntBag(5);
         bag.add(7);
         bag.add(3);

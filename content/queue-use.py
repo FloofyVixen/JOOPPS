@@ -5,7 +5,9 @@ import java.util.Queue;
 
 public class JavaQueue {
     public static void main(String[] args) {
-        // Java's Queue: add (or offer) joins at the rear, remove (or poll) takes from the front, peek looks at the front.
+        // Java's Queue: add (or offer) joins at the rear, remove (or poll) takes from
+        // the
+        // front, peek looks at the front.
         Queue<String> q = new ArrayDeque<>();
         q.add("first");
         q.add("second");

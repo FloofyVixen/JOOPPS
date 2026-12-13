@@ -1,8 +1,9 @@
 from sources import ALGS4_13, OPENDSA_STACK, EMPTYSTACK_API, IFACE_TUT
-from ds_code import STACK_ADT, ARRAY_STACK, STACK_FILES, main_class, lines
+from ds_code import STACK_ADT, ARRAY_STACK, STACK_FILES, main_class, lines, doc
 
 DEMO = main_class("StackDemo", lines(
-    '// push adds on top, pop removes from the top, and peek looks at the top without removing it.',
+    '// push adds on top, pop removes from the top, and peek looks at the top without',
+    '// removing it.',
     'StackADT<String> plates = new ArrayStack<>();',
     'plates.push("red");',
     'plates.push("green");',
@@ -92,7 +93,7 @@ LESSON = {
         {"type": "p", "text": "`ArrayStack` implements this interface. You'll write it yourself in the next unit; for now it's given, and you only use it. Its `toString()` lists the values from the bottom to the top."},
         {"type": "code", "files": {**STACK_FILES, "StackDemo.java": DEMO}, "run": "StackDemo",
          "hide": ["StackADT.java", "ArrayStack.java"]},
-        {"type": "code", "files": {"StackADT.java": STACK_ADT, "ArrayStack.java": ARRAY_STACK}, "hide": ["StackADT.java"],
+        {"type": "code", "files": doc({"StackADT.java": STACK_ADT, "ArrayStack.java": ARRAY_STACK}), "hide": ["StackADT.java"],
          "collapsed": True, "show": False, "caption": "Show ArrayStack.java (you'll write it in the next unit)"},
         {"type": "list", "items": [
             "`blue` was pushed last, so it's on top: `peek` returns it and `pop` removes it.",

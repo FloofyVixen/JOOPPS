@@ -9,7 +9,8 @@ KIDS = main_class("Children", lines(
     'TreeNode<Integer> three = root.getLeft();',
     'System.out.println("root: " + root.getElement());',
     'System.out.println("children of 3: " + three.getLeft().getElement() + " and " + three.getRight().getElement());',
-    'System.out.println("left child of 10: " + root.getRight().getLeft());  // 10 has no left child, so this prints null',
+    '// 10 has no left child, so the next line prints null.',
+    'System.out.println("left child of 10: " + root.getRight().getLeft());',
     'System.out.println("right child of 10: " + root.getRight().getRight().getElement());',
 ))
 LEAVES = """public class Leaves {
