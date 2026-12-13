@@ -9875,7 +9875,7 @@ window.COURSE = {
      "note": null
     },
     {
-     "title": "Object (hashCode and equals)",
+     "title": "java.lang.Object",
      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html",
      "org": "Oracle, Java SE 21 API docs",
      "note": null
@@ -37253,6 +37253,971 @@ window.COURSE = {
      "url": "https://algs4.cs.princeton.edu/24pq/",
      "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
      "note": "Binary heaps: complete trees stored in arrays, swim and sink."
+    }
+   ]
+  },
+  "hash-idea": {
+   "id": "hash-idea",
+   "section": "hashing",
+   "title": "Hash functions",
+   "summary": "A hash table finds a value by computing where it should be, instead of searching. A hash function turns a key into a number, and the remainder after dividing by the table's size picks a slot: O(1) on average.",
+   "goals": [
+    "Explain how a hash table turns a key into an array index",
+    "Compute slots with <code>key % capacity</code>, and use <code>hashCode</code> for strings",
+    "Say what makes a good hash function",
+    "Override <code>hashCode</code> along with <code>equals</code>"
+   ],
+   "cos225": "Hashing ends the course outline. It ties together arrays (the table), linked lists (next lesson's chains) and big O: the point is that a lookup doesn't depend on how many values are stored.",
+   "blocks": [
+    {
+     "type": "h",
+     "html": "Compute, don't search"
+    },
+    {
+     "type": "p",
+     "html": "Finding a value in an unsorted array is O(n); in a balanced search tree, O(log n). A <strong>hash table</strong> aims for O(1): it stores values in an array and uses the value itself to work out which slot it belongs in. To look a value up, compute the slot again and look there."
+    },
+    {
+     "type": "p",
+     "html": "For whole-number keys, the simplest hash function is the remainder after dividing by the table's capacity, <code>key % capacity</code>, which always gives a slot from 0 to capacity \u2212 1:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Index.java",
+       "public class Index {\n    public static void main(String[] args) {\n        int capacity = 10;\n        for (int key : new int[] {42, 17, 93, 55, 8}) {\n            System.out.println(key + \" goes in slot \" + key % capacity);\n        }\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Index",
+      "stdout": "42 goes in slot 2\n17 goes in slot 7\n93 goes in slot 3\n55 goes in slot 5\n8 goes in slot 8"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "h",
+     "html": "Hash codes"
+    },
+    {
+     "type": "p",
+     "html": "Keys that aren't numbers need turning into one first. Every Java object has a <code>hashCode()</code> method for this. For a <code>String</code>, the documentation gives the formula: each character's code, combined as s[0]\u00b731&lt;sup&gt;n\u22121&lt;/sup&gt; + s[1]\u00b731&lt;sup&gt;n\u22122&lt;/sup&gt; + \u2026 + s[n\u22121]. That's the same as this loop:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "ByHand.java",
+       "public class ByHand {\n    public static void main(String[] args) {\n        String s = \"cat\";\n        int h = 0;\n        for (int i = 0; i < s.length(); i++) {\n            h = 31 * h + s.charAt(i);\n        }\n        System.out.println(h + \" \" + s.hashCode());\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java ByHand",
+      "stdout": "98262 98262"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "p",
+     "html": "Hash codes can be negative (and large ones overflow <code>int</code>), so <code>Math.floorMod(hash, capacity)</code> is safer than <code>%</code>, whose result takes the sign of the left operand:"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "StringHash.java",
+       "public class StringHash {\n    public static void main(String[] args) {\n        int capacity = 11;\n        for (String word : new String[] {\"cat\", \"dog\", \"act\", \"tac\"}) {\n            int hash = word.hashCode();\n            System.out.println(word + \" \" + hash + \" slot \" + Math.floorMod(hash, capacity));\n        }\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java StringHash",
+      "stdout": "cat 98262 slot 10\ndog 99644 slot 6\nact 96402 slot 9\ntac 114582 slot 6"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "<code>cat</code>, <code>act</code> and <code>tac</code> have the same letters but different hash codes, because each character is weighted by its position. Even so, different keys can land in the same slot: here <code>dog</code> and <code>tac</code> both get slot 6. That's a <strong>collision</strong>, and the next lesson deals with it."
+    },
+    {
+     "type": "h",
+     "html": "What makes a good hash function"
+    },
+    {
+     "type": "list",
+     "items": [
+      "<strong>Consistent</strong>: the same key always gives the same hash code, or you'd look in the wrong slot.",
+      "<strong>Spread out</strong>: different keys should land in different slots as often as possible, so no slot gets crowded.",
+      "<strong>Fast</strong>: computing it must be cheap, or there's no point.",
+      "<strong>Equal keys, equal codes</strong>: the <code>Object</code> documentation requires that if <code>a.equals(b)</code>, then <code>a.hashCode() == b.hashCode()</code>. If you override <code>equals</code>, override <code>hashCode</code> to match."
+     ]
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Point.java",
+       "public class Point {\n    private int x;\n    private int y;\n\n    public Point(int x, int y) {\n        this.x = x;\n        this.y = y;\n    }\n\n    @Override\n    public boolean equals(Object other) {\n        if (!(other instanceof Point)) {\n            return false;\n        }\n        Point p = (Point) other;\n        return x == p.x && y == p.y;\n    }\n\n    // Equal points must have equal hash codes.\n    @Override\n    public int hashCode() {\n        return 31 * x + y;\n    }\n}\n"
+      ],
+      [
+       "PointTester.java",
+       "public class PointTester {\n    public static void main(String[] args) {\n        Point a = new Point(2, 3);\n        Point b = new Point(2, 3);\n        System.out.println((a == b) + \" \" + a.equals(b) + \" \" + (a.hashCode() == b.hashCode()));\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java PointTester",
+      "stdout": "false true true"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "<code>a</code> and <code>b</code> are different objects (<code>==</code> is false) but equal by value, and their hash codes match, so a hash table would treat them as the same key."
+    },
+    {
+     "type": "h",
+     "html": "Practice"
+    },
+    {
+     "type": "answer",
+     "id": "hash-slots",
+     "prompt": "A table has capacity 7. Using <code>key % 7</code>, which slot does each of the keys 24, 31, 9, 64 and 12 go to? Write the five slot numbers in order.",
+     "label": "Slots",
+     "files": [],
+     "expected": "3 3 2 1 5",
+     "tokens": [
+      "3",
+      "3",
+      "2",
+      "1",
+      "5"
+     ],
+     "mistakes": [],
+     "result": null,
+     "explain": "24 = 3 \u00d7 7 + 3; 31 = 4 \u00d7 7 + 3; 9 = 7 + 2; 64 = 9 \u00d7 7 + 1; 12 = 7 + 5. Note that 24 and 31 collide in slot 3."
+    },
+    {
+     "type": "quiz",
+     "id": "hash-equals",
+     "question": "A class overrides <code>equals</code> so two objects with the same id are equal, but doesn't override <code>hashCode</code>. What can go wrong in a hash table?",
+     "choices": [
+      "Nothing: <code>equals</code> is all a hash table uses",
+      "Two equal objects can get different hash codes, land in different slots, and the table won't find one by looking up the other",
+      "The class won't compile",
+      "Every object lands in slot 0"
+     ],
+     "answer": 1,
+     "explain": "The table first uses the hash code to pick a slot, and only then compares with <code>equals</code>. If equal objects hash differently, the search looks in the wrong slot."
+    },
+    {
+     "type": "quiz",
+     "id": "hash-why",
+     "question": "Why is looking up a key in a hash table O(1) on average?",
+     "choices": [
+      "Because the table is sorted",
+      "Because the key's slot is computed directly, so the time doesn't depend on how many keys are stored",
+      "Because it uses a binary search",
+      "Because it only stores one key"
+     ],
+     "answer": 1,
+     "explain": "Computing <code>hash % capacity</code> costs the same whether the table holds ten keys or a million, as long as few keys share each slot."
+    },
+    {
+     "type": "h",
+     "html": "Write it yourself"
+    },
+    {
+     "type": "p",
+     "html": "Now write code with no blanks to fill in. Create each file in the editor, write the whole program, and press <strong>Run</strong>. Your code is compiled and run for real, and the task passes when the output and checks match."
+    },
+    {
+     "type": "write",
+     "id": "w-hash-string",
+     "mode": "independent",
+     "title": "A string hash by hand",
+     "goal": "Write <code>MyHash</code> with <code>public static int hash(String s)</code>: start at 0, and for each character do <code>h = 31 * h + s.charAt(i)</code>, letting <code>int</code> overflow as Java's own <code>hashCode</code> does. Add <code>public static int slot(String s, int capacity)</code>, using <code>Math.floorMod</code>. <code>main</code> prints, for <code>&quot;hash&quot;</code> and <code>&quot;table&quot;</code>, whether <code>hash(s) == s.hashCode()</code> and the slot in a table of 13, on one line each.",
+     "requirements": [],
+     "files": [
+      "MyHash.java"
+     ],
+     "starter": [],
+     "tests": [
+      [
+       "CheckMyHash.java",
+       "public class CheckMyHash {\n    public static void main(String[] args) {\n        String big = \"a much longer string that overflows\";\n        System.out.println((MyHash.hash(big) == big.hashCode()) + \" \" + MyHash.hash(\"\") + \" \" + (MyHash.slot(big, 10) >= 0));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckMyHash",
+     "hints": [],
+     "checks": [],
+     "run": "MyHash",
+     "output": "true 10\ntrue 5",
+     "testsOutput": "true 0 true",
+     "solution": [
+      [
+       "MyHash.java",
+       "public class MyHash {\n    public static int hash(String s) {\n        int h = 0;\n        for (int i = 0; i < s.length(); i++) {\n            h = 31 * h + s.charAt(i);\n        }\n        return h;\n    }\n\n    public static int slot(String s, int capacity) {\n        return Math.floorMod(hash(s), capacity);\n    }\n\n    public static void main(String[] args) {\n        for (String s : new String[] {\"hash\", \"table\"}) {\n            System.out.println((hash(s) == s.hashCode()) + \" \" + slot(s, 13));\n        }\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-hash-book",
+     "mode": "independent",
+     "title": "equals and hashCode together",
+     "goal": "Write <code>Book</code> with a private <code>String isbn</code> and <code>String title</code>. Two books are equal when their ISBNs are equal (<code>equals(Object)</code>, checking <code>instanceof Book</code> first), and <code>hashCode()</code> returns <code>isbn.hashCode()</code>, so equal books have equal codes. <code>BookTester</code> makes two <code>Book</code>s with ISBN <code>978-0</code> but different titles and prints <code>equals</code> and whether the hash codes match, then a third book with ISBN <code>978-1</code> and prints <code>equals</code> against the first.",
+     "requirements": [],
+     "files": [
+      "Book.java",
+      "BookTester.java"
+     ],
+     "starter": [],
+     "tests": [
+      [
+       "CheckBook.java",
+       "public class CheckBook {\n    public static void main(String[] args) {\n        System.out.println(new Book(\"1\", \"x\").equals(\"1\") + \" \" + new Book(\"1\", \"x\").equals(null));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckBook",
+     "hints": [],
+     "checks": [
+      {
+       "pattern": "public\\s+int\\s+hashCode\\s*\\(",
+       "message": "Override <code>hashCode</code> too.",
+       "file": null
+      }
+     ],
+     "run": "BookTester",
+     "output": "true true\nfalse",
+     "testsOutput": "false false",
+     "solution": [
+      [
+       "Book.java",
+       "public class Book {\n    private String isbn;\n    private String title;\n\n    public Book(String isbn, String title) {\n        this.isbn = isbn;\n        this.title = title;\n    }\n\n    @Override\n    public boolean equals(Object other) {\n        if (!(other instanceof Book)) {\n            return false;\n        }\n        return isbn.equals(((Book) other).isbn);\n    }\n\n    @Override\n    public int hashCode() {\n        return isbn.hashCode();\n    }\n}\n"
+      ],
+      [
+       "BookTester.java",
+       "public class BookTester {\n    public static void main(String[] args) {\n        Book a = new Book(\"978-0\", \"Java\");\n        Book b = new Book(\"978-0\", \"Java, 2nd printing\");\n        Book c = new Book(\"978-1\", \"Java\");\n        System.out.println(a.equals(b) + \" \" + (a.hashCode() == b.hashCode()));\n        System.out.println(a.equals(c));\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "3.4 Hash Tables",
+     "url": "https://algs4.cs.princeton.edu/34hash/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": null
+    },
+    {
+     "title": "String",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html",
+     "org": "Oracle, Java SE 21 API docs",
+     "note": "\"Strings are constant; their values cannot be changed after they are created.\""
+    },
+    {
+     "title": "java.lang.Object",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html",
+     "org": "Oracle, Java SE 21 API docs",
+     "note": null
+    },
+    {
+     "title": "15.17.3 Remainder Operator %",
+     "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.17.3",
+     "org": "Oracle, Java Language Specification (Java SE 21)",
+     "note": null
+    }
+   ]
+  },
+  "hash-collisions": {
+   "id": "hash-collisions",
+   "section": "hashing",
+   "title": "Collisions",
+   "summary": "When two keys hash to the same slot, the table needs a plan. Separate chaining keeps a linked list in each slot; linear probing moves on to the next free slot. Either way, the table stays fast only while it isn't too full.",
+   "goals": [
+    "Store colliding keys with separate chaining, using linked nodes",
+    "Store colliding keys with linear probing, and trace the table's array",
+    "Explain the load factor and why tables are resized",
+    "Give the average and worst-case big O of hash table operations"
+   ],
+   "cos225": "Chaining is linked lists again: unit 16's nodes, with add-at-head and traversal with <code>getNext()</code>. Probing is circular-array arithmetic like unit 19's queues. Expect diagram questions on both.",
+   "blocks": [
+    {
+     "type": "h",
+     "html": "Separate chaining"
+    },
+    {
+     "type": "p",
+     "html": "Make every slot the head of a <strong>linked list</strong>. A new key is added at the head of its slot's list (O(1), after checking the key isn't already there). To look a key up, compute its slot and walk that one list."
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "ChainTable.java",
+       "public class ChainTable {\n    private Node[] table;\n    private int count;\n\n    public ChainTable(int capacity) {\n        table = new Node[capacity];\n        count = 0;\n    }\n\n    private int indexFor(int key) {\n        return Math.floorMod(key, table.length);\n    }\n\n    // Separate chaining: each slot holds a linked list. New keys go at the head of their slot's list.\n    public void add(int key) {\n        if (contains(key)) {\n            return;\n        }\n        int i = indexFor(key);\n        Node node = new Node(key);\n        node.setNext(table[i]);\n        table[i] = node;\n        count++;\n    }\n\n    public boolean contains(int key) {\n        for (Node current = table[indexFor(key)]; current != null; current = current.getNext()) {\n            if (current.getData() == key) {\n                return true;\n            }\n        }\n        return false;\n    }\n\n    public int size() {\n        return count;\n    }\n\n    @Override\n    public String toString() {\n        String result = \"\";\n        for (int i = 0; i < table.length; i++) {\n            result += i + \":\";\n            for (Node current = table[i]; current != null; current = current.getNext()) {\n                result += \" \" + current.getData();\n            }\n            result += \"\\n\";\n        }\n        return result.trim();\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "stdout": ""
+     },
+     "showResult": false,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Chains.java",
+       "public class Chains {\n    public static void main(String[] args) {\n        ChainTable t = new ChainTable(5);\n        for (int key : new int[] {12, 7, 22, 3, 17, 40}) {\n            t.add(key);\n        }\n        System.out.println(t);\n        System.out.println(t.contains(22) + \" \" + t.contains(32) + \" \" + t.size());\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Chains",
+      "stdout": "0: 40\n1:\n2: 17 22 7 12\n3: 3\n4:\ntrue false 6"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "12, 7, 22 and 17 all have remainder 2 when divided by 5, so they share slot 2's chain, newest first. Looking up 32 checks only slot 2's four nodes, not the whole table."
+    },
+    {
+     "type": "h",
+     "html": "Linear probing"
+    },
+    {
+     "type": "p",
+     "html": "Or keep one key per slot, and on a collision try the <strong>next</strong> slot, then the next, wrapping around the end with <code>%</code>, until a free one turns up. A lookup follows the same path, and stops at an empty slot: the key would have been put there if it existed."
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "ProbeTable.java",
+       "public class ProbeTable {\n    private Integer[] slots;\n    private int count;\n\n    public ProbeTable(int capacity) {\n        slots = new Integer[capacity];\n        count = 0;\n    }\n\n    // Linear probing: if the home slot is taken, try the next one, wrapping around.\n    // (This simple version doesn't grow, so it must not be filled completely.)\n    public void add(int key) {\n        int i = Math.floorMod(key, slots.length);\n        while (slots[i] != null) {\n            if (slots[i] == key) {\n                return;\n            }\n            i = (i + 1) % slots.length;\n        }\n        slots[i] = key;\n        count++;\n    }\n\n    public boolean contains(int key) {\n        int i = Math.floorMod(key, slots.length);\n        while (slots[i] != null) {\n            if (slots[i] == key) {\n                return true;\n            }\n            i = (i + 1) % slots.length;\n        }\n        return false;\n    }\n\n    public int size() {\n        return count;\n    }\n\n    // Every slot, for drawing it: _ is an empty slot.\n    public String arrayString() {\n        String result = \"[\";\n        for (int i = 0; i < slots.length; i++) {\n            result += (i > 0 ? \", \" : \"\") + (slots[i] == null ? \"_\" : slots[i]);\n        }\n        return result + \"]\";\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "stdout": ""
+     },
+     "showResult": false,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Probing.java",
+       "public class Probing {\n    public static void main(String[] args) {\n        ProbeTable t = new ProbeTable(7);\n        for (int key : new int[] {10, 3, 17, 24, 6}) {\n            t.add(key);\n            System.out.println(t.arrayString());\n        }\n        System.out.println(t.contains(24) + \" \" + t.contains(31));\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Probing",
+      "stdout": "[_, _, _, 10, _, _, _]\n[_, _, _, 10, 3, _, _]\n[_, _, _, 10, 3, 17, _]\n[_, _, _, 10, 3, 17, 24]\n[6, _, _, 10, 3, 17, 24]\ntrue false"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "diagram",
+     "kind": "array",
+     "state": "[6, _, _, 10, 3, 17, 24]",
+     "label": null,
+     "caption": "10, 3, 17 and 24 all belong in slot 3, so each takes the next free slot after it, ending with 24 in slot 6. Then 6 finds its own slot, 6, taken, and wraps around to slot 0."
+    },
+    {
+     "type": "p",
+     "html": "Probing causes <strong>clustering</strong>: keys pile up in runs, and every key that hashes into a run has to walk to its end. Removing keys is also awkward (an empty slot would cut a run short), which is why this simple table doesn't support it."
+    },
+    {
+     "type": "h",
+     "html": "Load factor and resizing"
+    },
+    {
+     "type": "p",
+     "html": "The <strong>load factor</strong> is the number of keys divided by the number of slots. With chaining, it's the average chain length. A fixed table gets slower as it fills: 10 slots holding a million keys means chains about 100,000 long, and lookups are O(n) again. So hash tables <strong>resize</strong>: when the load factor passes a limit, they make a bigger array and re-insert every key, because each key's slot depends on the capacity. That one step is O(n), but like a growable array it happens rarely, so the average stays O(1). Probing tables must resize well before they're full; Princeton's *Algorithms* keeps them between 1/8 and 1/2 full."
+    },
+    {
+     "type": "h",
+     "html": "Big O"
+    },
+    {
+     "type": "match",
+     "id": "coll-bigo",
+     "prompt": "Match each operation with its big O.",
+     "options": [
+      "O(1)",
+      "O(n)"
+     ],
+     "items": [
+      {
+       "code": null,
+       "html": "Looking up a key in a hash table with few keys per slot",
+       "answer": 0,
+       "why": "Compute the slot, then check a short chain or a few probes."
+      },
+      {
+       "code": null,
+       "html": "Looking up a key when every key has landed in the same slot",
+       "answer": 1,
+       "why": "The table has become one long linked list (or one long run of probes)."
+      },
+      {
+       "code": null,
+       "html": "Adding a key at the head of its slot's chain (after checking it isn't there)",
+       "answer": 0,
+       "why": "On average; the duplicate check walks one short chain."
+      },
+      {
+       "code": null,
+       "html": "Resizing the table and re-inserting every key",
+       "answer": 1,
+       "why": "Every key is hashed again into the new array."
+      },
+      {
+       "code": null,
+       "html": "Finding the smallest key in a hash table",
+       "answer": 1,
+       "why": "Hashing scatters keys with no order, so you must look at all of them."
+      }
+     ],
+     "explain": "Hash tables are O(1) on average when keys are spread out and the load factor is kept low, and O(n) in the worst case. They give up any ordering of the keys."
+    },
+    {
+     "type": "h",
+     "html": "Practice"
+    },
+    {
+     "type": "trace",
+     "id": "coll-probe-trace",
+     "kind": "array",
+     "prompt": "A <code>ProbeTable</code> with 8 slots, using <code>key % 8</code> and linear probing. Add 9, 17, 4, 25 and 12.",
+     "question": "Which drawing shows the table's array at the end?",
+     "files": [
+      [
+       "ProbeTrace.java",
+       "public class ProbeTrace {\n    public static void main(String[] args) {\n        ProbeTable t = new ProbeTable(8);\n        for (int key : new int[] {9, 17, 4, 25, 12}) {\n            t.add(key);\n        }\n        System.out.println(t.arrayString());\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "[_, 9, 17, 25, 4, 12, _, _]",
+      "[_, 9, 17, 4, 25, 12, _, _]",
+      "[_, 9, _, _, 4, 12, _, 17]",
+      "[25, 9, 17, _, 4, 12, _, _]"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java ProbeTrace",
+      "stdout": "[_, 9, 17, 25, 4, 12, _, _]"
+     },
+     "explain": "9, 17 and 25 all hash to 1. 9 takes slot 1 and 17 slot 2. 4 takes its own slot 4. 25 tries 1, 2, then 3. 12 hashes to 4, which is taken, so it goes to 5."
+    },
+    {
+     "type": "answer",
+     "id": "coll-chain-answer",
+     "prompt": "A <code>ChainTable</code> with 4 slots gets 5, 9, 2, 13 and 6, in that order. New keys go at the <strong>head</strong> of their slot's chain. Write the keys in slot 1's chain, from head to tail.",
+     "label": "Slot 1",
+     "files": [],
+     "expected": "13 9 5",
+     "tokens": [
+      "13",
+      "9",
+      "5"
+     ],
+     "mistakes": [
+      {
+       "tokens": [
+        "5",
+        "9",
+        "13"
+       ],
+       "why": "That's the order they were added. Each new key goes at the head, so the newest is first."
+      }
+     ],
+     "result": null,
+     "explain": "5, 9 and 13 all have remainder 1. Each new one goes in front: after 13 the chain is 13, 9, 5."
+    },
+    {
+     "type": "h",
+     "html": "Write it yourself"
+    },
+    {
+     "type": "p",
+     "html": "Now write code with no blanks to fill in. Create each file in the editor, write the whole program, and press <strong>Run</strong>. Your code is compiled and run for real, and the task passes when the output and checks match."
+    },
+    {
+     "type": "write",
+     "id": "w-hash-longest",
+     "mode": "independent",
+     "title": "The longest chain",
+     "goal": "Add <code>public int longestChain()</code> to <code>ChainTable</code> (already in the editor with <code>Node</code>): the length of the longest list in any slot. <code>LongTester</code> adds the keys 0 to 19 and then 100, 200 and 300 to a table of 10 slots and prints <code>longestChain()</code>.",
+     "requirements": [],
+     "files": [
+      "Node.java",
+      "ChainTable.java",
+      "LongTester.java"
+     ],
+     "starter": [
+      [
+       "Node.java",
+       "public class Node {\n    private int data;\n    private Node next;\n\n    public Node(int data) {\n        this.data = data;\n        this.next = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public Node getNext() {\n        return next;\n    }\n\n    public void setNext(Node next) {\n        this.next = next;\n    }\n}\n"
+      ],
+      [
+       "ChainTable.java",
+       "public class ChainTable {\n    private Node[] table;\n    private int count;\n\n    public ChainTable(int capacity) {\n        table = new Node[capacity];\n        count = 0;\n    }\n\n    private int indexFor(int key) {\n        return Math.floorMod(key, table.length);\n    }\n\n    // Separate chaining: each slot holds a linked list. New keys go at the head of their slot's list.\n    public void add(int key) {\n        if (contains(key)) {\n            return;\n        }\n        int i = indexFor(key);\n        Node node = new Node(key);\n        node.setNext(table[i]);\n        table[i] = node;\n        count++;\n    }\n\n    public boolean contains(int key) {\n        for (Node current = table[indexFor(key)]; current != null; current = current.getNext()) {\n            if (current.getData() == key) {\n                return true;\n            }\n        }\n        return false;\n    }\n\n    public int size() {\n        return count;\n    }\n\n    @Override\n    public String toString() {\n        String result = \"\";\n        for (int i = 0; i < table.length; i++) {\n            result += i + \":\";\n            for (Node current = table[i]; current != null; current = current.getNext()) {\n                result += \" \" + current.getData();\n            }\n            result += \"\\n\";\n        }\n        return result.trim();\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckLongest.java",
+       "public class CheckLongest {\n    public static void main(String[] args) {\n        System.out.println(new ChainTable(3).longestChain());\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckLongest",
+     "hints": [
+      "Slot 0 gets 0, 10, 100, 200 and 300."
+     ],
+     "checks": [],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac ChainTable.java CheckLongest.java Node.java",
+      "text": "CheckLongest.java:3: error: cannot find symbol\n        System.out.println(new ChainTable(3).longestChain());\n                                            ^\n  symbol:   method longestChain()\n  location: class ChainTable\n1 error"
+     },
+     "run": "LongTester",
+     "output": "5",
+     "testsOutput": "0",
+     "solution": [
+      [
+       "Node.java",
+       "public class Node {\n    private int data;\n    private Node next;\n\n    public Node(int data) {\n        this.data = data;\n        this.next = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public Node getNext() {\n        return next;\n    }\n\n    public void setNext(Node next) {\n        this.next = next;\n    }\n}\n"
+      ],
+      [
+       "ChainTable.java",
+       "public class ChainTable {\n    private Node[] table;\n    private int count;\n\n    public ChainTable(int capacity) {\n        table = new Node[capacity];\n        count = 0;\n    }\n\n    private int indexFor(int key) {\n        return Math.floorMod(key, table.length);\n    }\n\n    // Separate chaining: each slot holds a linked list. New keys go at the head of their slot's list.\n    public void add(int key) {\n        if (contains(key)) {\n            return;\n        }\n        int i = indexFor(key);\n        Node node = new Node(key);\n        node.setNext(table[i]);\n        table[i] = node;\n        count++;\n    }\n\n    public boolean contains(int key) {\n        for (Node current = table[indexFor(key)]; current != null; current = current.getNext()) {\n            if (current.getData() == key) {\n                return true;\n            }\n        }\n        return false;\n    }\n\n    public int longestChain() {\n        int longest = 0;\n        for (Node head : table) {\n            int length = 0;\n            for (Node current = head; current != null; current = current.getNext()) {\n                length++;\n            }\n            longest = Math.max(longest, length);\n        }\n        return longest;\n    }\n\n    public int size() {\n        return count;\n    }\n\n    @Override\n    public String toString() {\n        String result = \"\";\n        for (int i = 0; i < table.length; i++) {\n            result += i + \":\";\n            for (Node current = table[i]; current != null; current = current.getNext()) {\n                result += \" \" + current.getData();\n            }\n            result += \"\\n\";\n        }\n        return result.trim();\n    }\n}\n"
+      ],
+      [
+       "LongTester.java",
+       "public class LongTester {\n    public static void main(String[] args) {\n        ChainTable t = new ChainTable(10);\n        for (int key = 0; key < 20; key++) {\n            t.add(key);\n        }\n        t.add(100);\n        t.add(200);\n        t.add(300);\n        System.out.println(t.longestChain());\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-hash-probes",
+     "mode": "independent",
+     "title": "Count the probes",
+     "goal": "Add <code>public int probes(int key)</code> to <code>ProbeTable</code> (already in the editor): how many slots a search for <code>key</code> looks at, including the one where it stops (the key, or an empty slot). <code>ProbeCount</code> adds 10, 3, 17 and 24 to a table of 7, then prints <code>probes</code> for 10, 24 and 31 on one line.",
+     "requirements": [],
+     "files": [
+      "ProbeTable.java",
+      "ProbeCount.java"
+     ],
+     "starter": [
+      [
+       "ProbeTable.java",
+       "public class ProbeTable {\n    private Integer[] slots;\n    private int count;\n\n    public ProbeTable(int capacity) {\n        slots = new Integer[capacity];\n        count = 0;\n    }\n\n    // Linear probing: if the home slot is taken, try the next one, wrapping around.\n    // (This simple version doesn't grow, so it must not be filled completely.)\n    public void add(int key) {\n        int i = Math.floorMod(key, slots.length);\n        while (slots[i] != null) {\n            if (slots[i] == key) {\n                return;\n            }\n            i = (i + 1) % slots.length;\n        }\n        slots[i] = key;\n        count++;\n    }\n\n    public boolean contains(int key) {\n        int i = Math.floorMod(key, slots.length);\n        while (slots[i] != null) {\n            if (slots[i] == key) {\n                return true;\n            }\n            i = (i + 1) % slots.length;\n        }\n        return false;\n    }\n\n    public int size() {\n        return count;\n    }\n\n    // Every slot, for drawing it: _ is an empty slot.\n    public String arrayString() {\n        String result = \"[\";\n        for (int i = 0; i < slots.length; i++) {\n            result += (i > 0 ? \", \" : \"\") + (slots[i] == null ? \"_\" : slots[i]);\n        }\n        return result + \"]\";\n    }\n}\n"
+      ]
+     ],
+     "tests": [],
+     "testsRun": null,
+     "hints": [
+      "31 also hashes to slot 3, and walks past 10, 3, 17 and 24 before reaching an empty slot."
+     ],
+     "checks": [],
+     "starterResult": {
+      "kind": "runtime",
+      "command": "java ProbeCount",
+      "stdout": "",
+      "text": "Error: Could not find or load main class ProbeCount\nCaused by: java.lang.ClassNotFoundException: ProbeCount"
+     },
+     "run": "ProbeCount",
+     "output": "1 4 5",
+     "testsOutput": null,
+     "solution": [
+      [
+       "ProbeTable.java",
+       "public class ProbeTable {\n    private Integer[] slots;\n    private int count;\n\n    public ProbeTable(int capacity) {\n        slots = new Integer[capacity];\n        count = 0;\n    }\n\n    // Linear probing: if the home slot is taken, try the next one, wrapping around.\n    // (This simple version doesn't grow, so it must not be filled completely.)\n    public void add(int key) {\n        int i = Math.floorMod(key, slots.length);\n        while (slots[i] != null) {\n            if (slots[i] == key) {\n                return;\n            }\n            i = (i + 1) % slots.length;\n        }\n        slots[i] = key;\n        count++;\n    }\n\n    public boolean contains(int key) {\n        int i = Math.floorMod(key, slots.length);\n        while (slots[i] != null) {\n            if (slots[i] == key) {\n                return true;\n            }\n            i = (i + 1) % slots.length;\n        }\n        return false;\n    }\n\n    public int probes(int key) {\n        int i = Math.floorMod(key, slots.length);\n        int looked = 1;\n        while (slots[i] != null && slots[i] != key) {\n            i = (i + 1) % slots.length;\n            looked++;\n        }\n        return looked;\n    }\n\n    public int size() {\n        return count;\n    }\n\n    // Every slot, for drawing it: _ is an empty slot.\n    public String arrayString() {\n        String result = \"[\";\n        for (int i = 0; i < slots.length; i++) {\n            result += (i > 0 ? \", \" : \"\") + (slots[i] == null ? \"_\" : slots[i]);\n        }\n        return result + \"]\";\n    }\n}\n"
+      ],
+      [
+       "ProbeCount.java",
+       "public class ProbeCount {\n    public static void main(String[] args) {\n        ProbeTable t = new ProbeTable(7);\n        for (int key : new int[] {10, 3, 17, 24}) {\n            t.add(key);\n        }\n        System.out.println(t.probes(10) + \" \" + t.probes(24) + \" \" + t.probes(31));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-hash-load",
+     "mode": "independent",
+     "title": "Load factor",
+     "goal": "Add <code>public double loadFactor()</code> to <code>ChainTable</code> (already in the editor with <code>Node</code>): the number of keys divided by the number of slots, as a <code>double</code>. <code>LoadTester</code> makes a table of 8 slots, prints the load factor, adds 1 to 6, and prints it again.",
+     "requirements": [],
+     "files": [
+      "Node.java",
+      "ChainTable.java",
+      "LoadTester.java"
+     ],
+     "starter": [
+      [
+       "Node.java",
+       "public class Node {\n    private int data;\n    private Node next;\n\n    public Node(int data) {\n        this.data = data;\n        this.next = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public Node getNext() {\n        return next;\n    }\n\n    public void setNext(Node next) {\n        this.next = next;\n    }\n}\n"
+      ],
+      [
+       "ChainTable.java",
+       "public class ChainTable {\n    private Node[] table;\n    private int count;\n\n    public ChainTable(int capacity) {\n        table = new Node[capacity];\n        count = 0;\n    }\n\n    private int indexFor(int key) {\n        return Math.floorMod(key, table.length);\n    }\n\n    // Separate chaining: each slot holds a linked list. New keys go at the head of their slot's list.\n    public void add(int key) {\n        if (contains(key)) {\n            return;\n        }\n        int i = indexFor(key);\n        Node node = new Node(key);\n        node.setNext(table[i]);\n        table[i] = node;\n        count++;\n    }\n\n    public boolean contains(int key) {\n        for (Node current = table[indexFor(key)]; current != null; current = current.getNext()) {\n            if (current.getData() == key) {\n                return true;\n            }\n        }\n        return false;\n    }\n\n    public int size() {\n        return count;\n    }\n\n    @Override\n    public String toString() {\n        String result = \"\";\n        for (int i = 0; i < table.length; i++) {\n            result += i + \":\";\n            for (Node current = table[i]; current != null; current = current.getNext()) {\n                result += \" \" + current.getData();\n            }\n            result += \"\\n\";\n        }\n        return result.trim();\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckLoad.java",
+       "public class CheckLoad {\n    public static void main(String[] args) {\n        ChainTable t = new ChainTable(2);\n        t.add(1);\n        t.add(1);\n        t.add(3);\n        t.add(5);\n        System.out.println(t.loadFactor());\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckLoad",
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac ChainTable.java CheckLoad.java Node.java",
+      "text": "CheckLoad.java:8: error: cannot find symbol\n        System.out.println(t.loadFactor());\n                            ^\n  symbol:   method loadFactor()\n  location: variable t of type ChainTable\n1 error"
+     },
+     "run": "LoadTester",
+     "output": "0.0\n0.75",
+     "testsOutput": "1.5",
+     "solution": [
+      [
+       "Node.java",
+       "public class Node {\n    private int data;\n    private Node next;\n\n    public Node(int data) {\n        this.data = data;\n        this.next = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public Node getNext() {\n        return next;\n    }\n\n    public void setNext(Node next) {\n        this.next = next;\n    }\n}\n"
+      ],
+      [
+       "ChainTable.java",
+       "public class ChainTable {\n    private Node[] table;\n    private int count;\n\n    public ChainTable(int capacity) {\n        table = new Node[capacity];\n        count = 0;\n    }\n\n    private int indexFor(int key) {\n        return Math.floorMod(key, table.length);\n    }\n\n    // Separate chaining: each slot holds a linked list. New keys go at the head of their slot's list.\n    public void add(int key) {\n        if (contains(key)) {\n            return;\n        }\n        int i = indexFor(key);\n        Node node = new Node(key);\n        node.setNext(table[i]);\n        table[i] = node;\n        count++;\n    }\n\n    public boolean contains(int key) {\n        for (Node current = table[indexFor(key)]; current != null; current = current.getNext()) {\n            if (current.getData() == key) {\n                return true;\n            }\n        }\n        return false;\n    }\n\n    public double loadFactor() {\n        return (double) count / table.length;\n    }\n\n    public int size() {\n        return count;\n    }\n\n    @Override\n    public String toString() {\n        String result = \"\";\n        for (int i = 0; i < table.length; i++) {\n            result += i + \":\";\n            for (Node current = table[i]; current != null; current = current.getNext()) {\n                result += \" \" + current.getData();\n            }\n            result += \"\\n\";\n        }\n        return result.trim();\n    }\n}\n"
+      ],
+      [
+       "LoadTester.java",
+       "public class LoadTester {\n    public static void main(String[] args) {\n        ChainTable t = new ChainTable(8);\n        System.out.println(t.loadFactor());\n        for (int key = 1; key <= 6; key++) {\n            t.add(key);\n        }\n        System.out.println(t.loadFactor());\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "3.4 Hash Tables",
+     "url": "https://algs4.cs.princeton.edu/34hash/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": null
+    },
+    {
+     "title": "1.3 Bags, Queues, and Stacks",
+     "url": "https://algs4.cs.princeton.edu/13stacks/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": null
+    }
+   ]
+  },
+  "ws-hashing": {
+   "id": "ws-hashing",
+   "section": "hashing",
+   "title": "Workshop: hash tables",
+   "summary": "Build a set of strings on a chained hash table that grows as it fills, use it to find repeats in O(n), and solve two classic problems with hashing.",
+   "goals": [
+    "Implement separate chaining with <code>LinearNode</code>",
+    "Resize a table and re-insert every key",
+    "Replace an O(n\u00b2) pairwise check with an O(n) pass using a hash table"
+   ],
+   "cos225": null,
+   "blocks": [
+    {
+     "type": "h",
+     "html": "How this workshop works"
+    },
+    {
+     "type": "p",
+     "html": "Two guided tasks build a program one step at a time; a step is done when your output matches, and your code carries over to the next step. Then two independent tasks give you only the goal, the expected output and a test file. Create every file yourself with <strong>New file</strong>."
+    },
+    {
+     "type": "h",
+     "html": "Guided 1: A set of strings"
+    },
+    {
+     "type": "write",
+     "id": "ws-u28-set",
+     "mode": "guided",
+     "title": "A set of strings",
+     "goal": "A set stores each key once. Build it on an array of linked chains. Create <code>LinearNode&lt;T&gt;</code> too.",
+     "requirements": [],
+     "files": [
+      "LinearNode.java",
+      "StringSet.java",
+      "SetTester.java"
+     ],
+     "starter": [],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [],
+     "steps": [
+      {
+       "title": "Add and contains",
+       "text": "Write <code>StringSet</code> with an array of <code>LinearNode&lt;String&gt;</code> chains (Java can't create a generic array directly, so create a <code>LinearNode[]</code> and cast, as the code shows) and a <code>count</code>. <code>slot(key)</code> is <code>Math.floorMod(key.hashCode(), table.length)</code>. <code>contains</code> walks one chain comparing with <code>equals</code>; <code>add</code> does nothing if the key is there, otherwise adds a node at the head of its chain.",
+       "hint": "<code>the</code> and <code>and</code> appear more than once, but a set keeps one of each: the, cat, and, hat, bat.",
+       "files": [
+        "LinearNode.java",
+        "StringSet.java",
+        "SetTester.java"
+       ],
+       "run": "SetTester",
+       "output": "5 true false",
+       "checks": [],
+       "solution": [
+        [
+         "LinearNode.java",
+         "public class LinearNode<T> {\n    private T element;\n    private LinearNode<T> next;\n\n    public LinearNode(T element) {\n        this.element = element;\n        this.next = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public LinearNode<T> getNext() {\n        return next;\n    }\n\n    public void setNext(LinearNode<T> next) {\n        this.next = next;\n    }\n}\n"
+        ],
+        [
+         "StringSet.java",
+         "public class StringSet {\n    private LinearNode<String>[] table;\n    private int count;\n\n    @SuppressWarnings(\"unchecked\")\n    public StringSet(int capacity) {\n        table = (LinearNode<String>[]) new LinearNode[capacity];\n    }\n\n    private int slot(String key) {\n        return Math.floorMod(key.hashCode(), table.length);\n    }\n\n    public boolean contains(String key) {\n        for (LinearNode<String> n = table[slot(key)]; n != null; n = n.getNext()) {\n            if (n.getElement().equals(key)) {\n                return true;\n            }\n        }\n        return false;\n    }\n\n    public void add(String key) {\n        if (contains(key)) {\n            return;\n        }\n        LinearNode<String> node = new LinearNode<>(key);\n        node.setNext(table[slot(key)]);\n        table[slot(key)] = node;\n        count++;\n    }\n\n    public int size() {\n        return count;\n    }\n}\n"
+        ],
+        [
+         "SetTester.java",
+         "public class SetTester {\n    public static void main(String[] args) {\n        StringSet set = new StringSet(4);\n        for (String w : \"the cat and the hat and the bat\".split(\" \")) {\n            set.add(w);\n        }\n        System.out.println(set.size() + \" \" + set.contains(\"hat\") + \" \" + set.contains(\"rat\"));\n    }\n}\n"
+        ]
+       ]
+      },
+      {
+       "title": "Grow when crowded",
+       "text": "After adding, if the load factor (keys \u00f7 slots) is over 0.75, call <code>resize()</code>: make an array twice as big and re-insert every key from every old chain into its <strong>new</strong> slot. Add <code>capacity()</code> to watch it grow.",
+       "hint": "4 keys in 4 slots is a load factor of 1.0, over 0.75, so the table doubles to 8.",
+       "files": [
+        "LinearNode.java",
+        "StringSet.java",
+        "SetTester.java"
+       ],
+       "run": "SetTester",
+       "output": "1 keys, 4 slots\n2 keys, 4 slots\n3 keys, 4 slots\n4 keys, 8 slots\n5 keys, 8 slots\n6 keys, 8 slots\n7 keys, 16 slots\n8 keys, 16 slots\n9 keys, 16 slots\n10 keys, 16 slots\ntrue",
+       "checks": [],
+       "solution": [
+        [
+         "LinearNode.java",
+         "public class LinearNode<T> {\n    private T element;\n    private LinearNode<T> next;\n\n    public LinearNode(T element) {\n        this.element = element;\n        this.next = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public LinearNode<T> getNext() {\n        return next;\n    }\n\n    public void setNext(LinearNode<T> next) {\n        this.next = next;\n    }\n}\n"
+        ],
+        [
+         "StringSet.java",
+         "public class StringSet {\n    private LinearNode<String>[] table;\n    private int count;\n\n    @SuppressWarnings(\"unchecked\")\n    public StringSet(int capacity) {\n        table = (LinearNode<String>[]) new LinearNode[capacity];\n    }\n\n    private int slot(String key) {\n        return Math.floorMod(key.hashCode(), table.length);\n    }\n\n    public boolean contains(String key) {\n        for (LinearNode<String> n = table[slot(key)]; n != null; n = n.getNext()) {\n            if (n.getElement().equals(key)) {\n                return true;\n            }\n        }\n        return false;\n    }\n\n    public void add(String key) {\n        if (contains(key)) {\n            return;\n        }\n        LinearNode<String> node = new LinearNode<>(key);\n        node.setNext(table[slot(key)]);\n        table[slot(key)] = node;\n        count++;\n        if ((double) count / table.length > 0.75) {\n            resize();\n        }\n    }\n\n    // Twice the slots; every key is re-inserted, since its slot depends on the capacity.\n    @SuppressWarnings(\"unchecked\")\n    private void resize() {\n        LinearNode<String>[] old = table;\n        table = (LinearNode<String>[]) new LinearNode[old.length * 2];\n        for (LinearNode<String> head : old) {\n            for (LinearNode<String> n = head; n != null; n = n.getNext()) {\n                LinearNode<String> moved = new LinearNode<>(n.getElement());\n                moved.setNext(table[slot(n.getElement())]);\n                table[slot(n.getElement())] = moved;\n            }\n        }\n    }\n\n    public int capacity() {\n        return table.length;\n    }\n\n    public int size() {\n        return count;\n    }\n}\n"
+        ],
+        [
+         "SetTester.java",
+         "public class SetTester {\n    public static void main(String[] args) {\n        StringSet set = new StringSet(4);\n        String[] words = \"one two three four five six seven eight nine ten\".split(\" \");\n        for (String w : words) {\n            set.add(w);\n            System.out.println(set.size() + \" keys, \" + set.capacity() + \" slots\");\n        }\n        boolean all = true;\n        for (String w : words) {\n            all = all && set.contains(w);\n        }\n        System.out.println(all);\n    }\n}\n"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Guided 2: Finding repeats in O(n)"
+    },
+    {
+     "type": "write",
+     "id": "ws-u28-repeats",
+     "mode": "guided",
+     "title": "Finding repeats in O(n)",
+     "goal": "Checking every pair of words for a repeat is O(n\u00b2). With a set, each word is checked once: O(n) on average.",
+     "requirements": [],
+     "files": [
+      "LinearNode.java",
+      "StringSet.java",
+      "Repeats.java"
+     ],
+     "starter": [],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [],
+     "steps": [
+      {
+       "title": "The first repeated word",
+       "text": "In <code>Repeats</code>, write <code>firstRepeat(String[] words)</code>: go through the words, returning the first one already in a <code>StringSet</code> of words seen so far, or <code>none</code>.",
+       "hint": null,
+       "files": [
+        "LinearNode.java",
+        "StringSet.java",
+        "Repeats.java"
+       ],
+       "run": "Repeats",
+       "output": "it\nnone",
+       "checks": [],
+       "solution": [
+        [
+         "LinearNode.java",
+         "public class LinearNode<T> {\n    private T element;\n    private LinearNode<T> next;\n\n    public LinearNode(T element) {\n        this.element = element;\n        this.next = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public LinearNode<T> getNext() {\n        return next;\n    }\n\n    public void setNext(LinearNode<T> next) {\n        this.next = next;\n    }\n}\n"
+        ],
+        [
+         "StringSet.java",
+         "public class StringSet {\n    private LinearNode<String>[] table;\n    private int count;\n\n    @SuppressWarnings(\"unchecked\")\n    public StringSet(int capacity) {\n        table = (LinearNode<String>[]) new LinearNode[capacity];\n    }\n\n    private int slot(String key) {\n        return Math.floorMod(key.hashCode(), table.length);\n    }\n\n    public boolean contains(String key) {\n        for (LinearNode<String> n = table[slot(key)]; n != null; n = n.getNext()) {\n            if (n.getElement().equals(key)) {\n                return true;\n            }\n        }\n        return false;\n    }\n\n    public void add(String key) {\n        if (contains(key)) {\n            return;\n        }\n        LinearNode<String> node = new LinearNode<>(key);\n        node.setNext(table[slot(key)]);\n        table[slot(key)] = node;\n        count++;\n        if ((double) count / table.length > 0.75) {\n            resize();\n        }\n    }\n\n    // Twice the slots; every key is re-inserted, since its slot depends on the capacity.\n    @SuppressWarnings(\"unchecked\")\n    private void resize() {\n        LinearNode<String>[] old = table;\n        table = (LinearNode<String>[]) new LinearNode[old.length * 2];\n        for (LinearNode<String> head : old) {\n            for (LinearNode<String> n = head; n != null; n = n.getNext()) {\n                LinearNode<String> moved = new LinearNode<>(n.getElement());\n                moved.setNext(table[slot(n.getElement())]);\n                table[slot(n.getElement())] = moved;\n            }\n        }\n    }\n\n    public int capacity() {\n        return table.length;\n    }\n\n    public int size() {\n        return count;\n    }\n}\n"
+        ],
+        [
+         "Repeats.java",
+         "public class Repeats {\n    public static String firstRepeat(String[] words) {\n        StringSet seen = new StringSet(16);\n        for (String w : words) {\n            if (seen.contains(w)) {\n                return w;\n            }\n            seen.add(w);\n        }\n        return \"none\";\n    }\n\n    public static void main(String[] args) {\n        System.out.println(firstRepeat(\"it was the best of times it was\".split(\" \")));\n        System.out.println(firstRepeat(\"no repeats here\".split(\" \")));\n    }\n}\n"
+        ]
+       ]
+      },
+      {
+       "title": "Distinct words",
+       "text": "Write <code>distinct(String[] words)</code>: add every word to a set and return its size.",
+       "hint": null,
+       "files": [
+        "LinearNode.java",
+        "StringSet.java",
+        "Repeats.java"
+       ],
+       "run": "Repeats",
+       "output": "it\nnone\n8",
+       "checks": [],
+       "solution": [
+        [
+         "LinearNode.java",
+         "public class LinearNode<T> {\n    private T element;\n    private LinearNode<T> next;\n\n    public LinearNode(T element) {\n        this.element = element;\n        this.next = null;\n    }\n\n    public T getElement() {\n        return element;\n    }\n\n    public LinearNode<T> getNext() {\n        return next;\n    }\n\n    public void setNext(LinearNode<T> next) {\n        this.next = next;\n    }\n}\n"
+        ],
+        [
+         "StringSet.java",
+         "public class StringSet {\n    private LinearNode<String>[] table;\n    private int count;\n\n    @SuppressWarnings(\"unchecked\")\n    public StringSet(int capacity) {\n        table = (LinearNode<String>[]) new LinearNode[capacity];\n    }\n\n    private int slot(String key) {\n        return Math.floorMod(key.hashCode(), table.length);\n    }\n\n    public boolean contains(String key) {\n        for (LinearNode<String> n = table[slot(key)]; n != null; n = n.getNext()) {\n            if (n.getElement().equals(key)) {\n                return true;\n            }\n        }\n        return false;\n    }\n\n    public void add(String key) {\n        if (contains(key)) {\n            return;\n        }\n        LinearNode<String> node = new LinearNode<>(key);\n        node.setNext(table[slot(key)]);\n        table[slot(key)] = node;\n        count++;\n        if ((double) count / table.length > 0.75) {\n            resize();\n        }\n    }\n\n    // Twice the slots; every key is re-inserted, since its slot depends on the capacity.\n    @SuppressWarnings(\"unchecked\")\n    private void resize() {\n        LinearNode<String>[] old = table;\n        table = (LinearNode<String>[]) new LinearNode[old.length * 2];\n        for (LinearNode<String> head : old) {\n            for (LinearNode<String> n = head; n != null; n = n.getNext()) {\n                LinearNode<String> moved = new LinearNode<>(n.getElement());\n                moved.setNext(table[slot(n.getElement())]);\n                table[slot(n.getElement())] = moved;\n            }\n        }\n    }\n\n    public int capacity() {\n        return table.length;\n    }\n\n    public int size() {\n        return count;\n    }\n}\n"
+        ],
+        [
+         "Repeats.java",
+         "public class Repeats {\n    public static String firstRepeat(String[] words) {\n        StringSet seen = new StringSet(16);\n        for (String w : words) {\n            if (seen.contains(w)) {\n                return w;\n            }\n            seen.add(w);\n        }\n        return \"none\";\n    }\n\n    public static int distinct(String[] words) {\n        StringSet seen = new StringSet(16);\n        for (String w : words) {\n            seen.add(w);\n        }\n        return seen.size();\n    }\n\n    public static void main(String[] args) {\n        System.out.println(firstRepeat(\"it was the best of times it was\".split(\" \")));\n        System.out.println(firstRepeat(\"no repeats here\".split(\" \")));\n        System.out.println(distinct(\"to be or not to be that is the question\".split(\" \")));\n    }\n}\n"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Independent 1: Two numbers that add up"
+    },
+    {
+     "type": "write",
+     "id": "ws-u28-twosum",
+     "mode": "independent",
+     "title": "Two numbers that add up",
+     "goal": "Write <code>TwoSum</code> with <code>public static boolean hasPair(int[] values, int target)</code> in O(n) on average: go through the values once, keeping a hash table of the values seen so far; for each <code>v</code>, if <code>target - v</code> has been seen, return <code>true</code>, then add <code>v</code>. Use a <code>ChainTable</code> of 16 slots (write it as in the lesson, with <code>Node</code>, <code>add</code> and <code>contains</code>). <code>main</code> prints <code>hasPair({8, 3, 11, 5}, 16)</code> and <code>hasPair({8, 3, 11, 5}, 15)</code>.",
+     "requirements": [],
+     "files": [
+      "Node.java",
+      "ChainTable.java",
+      "TwoSum.java"
+     ],
+     "starter": [],
+     "tests": [
+      [
+       "CheckTwoSum.java",
+       "public class CheckTwoSum {\n    public static void main(String[] args) {\n        System.out.println(TwoSum.hasPair(new int[] {4}, 8) + \" \" + TwoSum.hasPair(new int[] {4, 4}, 8) + \" \" + TwoSum.hasPair(new int[] {-2, 7}, 5));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckTwoSum",
+     "hints": [
+      "Check before adding, so a value isn't paired with itself: <code>{4}</code> with target 8 must be <code>false</code>."
+     ],
+     "checks": [],
+     "run": "TwoSum",
+     "output": "true\nfalse",
+     "testsOutput": "false true true",
+     "solution": [
+      [
+       "Node.java",
+       "public class Node {\n    private int data;\n    private Node next;\n\n    public Node(int data) {\n        this.data = data;\n        this.next = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public Node getNext() {\n        return next;\n    }\n\n    public void setNext(Node next) {\n        this.next = next;\n    }\n}\n"
+      ],
+      [
+       "ChainTable.java",
+       "public class ChainTable {\n    private Node[] table;\n    private int count;\n\n    public ChainTable(int capacity) {\n        table = new Node[capacity];\n        count = 0;\n    }\n\n    private int indexFor(int key) {\n        return Math.floorMod(key, table.length);\n    }\n\n    // Separate chaining: each slot holds a linked list. New keys go at the head of their slot's list.\n    public void add(int key) {\n        if (contains(key)) {\n            return;\n        }\n        int i = indexFor(key);\n        Node node = new Node(key);\n        node.setNext(table[i]);\n        table[i] = node;\n        count++;\n    }\n\n    public boolean contains(int key) {\n        for (Node current = table[indexFor(key)]; current != null; current = current.getNext()) {\n            if (current.getData() == key) {\n                return true;\n            }\n        }\n        return false;\n    }\n\n    public int size() {\n        return count;\n    }\n\n    @Override\n    public String toString() {\n        String result = \"\";\n        for (int i = 0; i < table.length; i++) {\n            result += i + \":\";\n            for (Node current = table[i]; current != null; current = current.getNext()) {\n                result += \" \" + current.getData();\n            }\n            result += \"\\n\";\n        }\n        return result.trim();\n    }\n}\n"
+      ],
+      [
+       "TwoSum.java",
+       "public class TwoSum {\n    public static boolean hasPair(int[] values, int target) {\n        ChainTable seen = new ChainTable(16);\n        for (int v : values) {\n            if (seen.contains(target - v)) {\n                return true;\n            }\n            seen.add(v);\n        }\n        return false;\n    }\n\n    public static void main(String[] args) {\n        int[] values = {8, 3, 11, 5};\n        System.out.println(hasPair(values, 16));\n        System.out.println(hasPair(values, 15));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Independent 2: Remove from a chained table"
+    },
+    {
+     "type": "write",
+     "id": "ws-u28-remove",
+     "mode": "independent",
+     "title": "Remove from a chained table",
+     "goal": "Write <code>RemovableTable</code>, a chained table of <code>int</code> keys like <code>ChainTable</code> (with <code>Node</code>), plus <code>public boolean remove(int key)</code>: find the key's chain and unlink the node holding it (the head is a special case, as in unit 16), returning <code>true</code>, or <code>false</code> if it isn't there. Keep <code>count</code> right. <code>RemoveTester</code> adds 1, 6, 11 and 2 to a table of 5, removes 6 and 7, and prints the two results, <code>contains(11)</code>, <code>contains(6)</code> and <code>size()</code> on one line.",
+     "requirements": [],
+     "files": [
+      "Node.java",
+      "RemovableTable.java",
+      "RemoveTester.java"
+     ],
+     "starter": [],
+     "tests": [
+      [
+       "CheckRemove.java",
+       "public class CheckRemove {\n    public static void main(String[] args) {\n        RemovableTable t = new RemovableTable(5);\n        t.add(1);\n        t.add(6);\n        System.out.println(t.remove(1) + \" \" + t.contains(6) + \" \" + t.remove(6) + \" \" + t.size());\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckRemove",
+     "hints": [],
+     "checks": [],
+     "run": "RemoveTester",
+     "output": "true false true false 3",
+     "testsOutput": "true true true 0",
+     "solution": [
+      [
+       "Node.java",
+       "public class Node {\n    private int data;\n    private Node next;\n\n    public Node(int data) {\n        this.data = data;\n        this.next = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public Node getNext() {\n        return next;\n    }\n\n    public void setNext(Node next) {\n        this.next = next;\n    }\n}\n"
+      ],
+      [
+       "RemovableTable.java",
+       "public class RemovableTable {\n    private Node[] table;\n    private int count;\n\n    public RemovableTable(int capacity) {\n        table = new Node[capacity];\n    }\n\n    private int indexFor(int key) {\n        return Math.floorMod(key, table.length);\n    }\n\n    public boolean contains(int key) {\n        for (Node n = table[indexFor(key)]; n != null; n = n.getNext()) {\n            if (n.getData() == key) {\n                return true;\n            }\n        }\n        return false;\n    }\n\n    public void add(int key) {\n        if (contains(key)) {\n            return;\n        }\n        Node node = new Node(key);\n        node.setNext(table[indexFor(key)]);\n        table[indexFor(key)] = node;\n        count++;\n    }\n\n    public boolean remove(int key) {\n        int i = indexFor(key);\n        Node head = table[i];\n        if (head == null) {\n            return false;\n        }\n        if (head.getData() == key) {\n            table[i] = head.getNext();\n            count--;\n            return true;\n        }\n        for (Node n = head; n.getNext() != null; n = n.getNext()) {\n            if (n.getNext().getData() == key) {\n                n.setNext(n.getNext().getNext());\n                count--;\n                return true;\n            }\n        }\n        return false;\n    }\n\n    public int size() {\n        return count;\n    }\n}\n"
+      ],
+      [
+       "RemoveTester.java",
+       "public class RemoveTester {\n    public static void main(String[] args) {\n        RemovableTable t = new RemovableTable(5);\n        for (int key : new int[] {1, 6, 11, 2}) {\n            t.add(key);\n        }\n        System.out.println(t.remove(6) + \" \" + t.remove(7) + \" \" + t.contains(11) + \" \" + t.contains(6) + \" \" + t.size());\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "3.4 Hash Tables",
+     "url": "https://algs4.cs.princeton.edu/34hash/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": null
+    },
+    {
+     "title": "String",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html",
+     "org": "Oracle, Java SE 21 API docs",
+     "note": "\"Strings are constant; their values cannot be changed after they are created.\""
+    },
+    {
+     "title": "java.lang.Object",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html",
+     "org": "Oracle, Java SE 21 API docs",
+     "note": null
     }
    ]
   }

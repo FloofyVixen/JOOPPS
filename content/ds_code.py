@@ -1075,3 +1075,107 @@ public class Huffman {
 """
 HUFF_FILES = {"HuffNode.java": HUFF_NODE, "Huffman.java": HUFFMAN}
 HUFF_HIDE = list(HUFF_FILES)
+
+CHAIN_TABLE = """public class ChainTable {
+    private Node[] table;
+    private int count;
+
+    public ChainTable(int capacity) {
+        table = new Node[capacity];
+        count = 0;
+    }
+
+    private int indexFor(int key) {
+        return Math.floorMod(key, table.length);
+    }
+
+    // Separate chaining: each slot holds a linked list. New keys go at the head of their slot's list.
+    public void add(int key) {
+        if (contains(key)) {
+            return;
+        }
+        int i = indexFor(key);
+        Node node = new Node(key);
+        node.setNext(table[i]);
+        table[i] = node;
+        count++;
+    }
+
+    public boolean contains(int key) {
+        for (Node current = table[indexFor(key)]; current != null; current = current.getNext()) {
+            if (current.getData() == key) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public int size() {
+        return count;
+    }
+
+    @Override
+    public String toString() {
+        String result = "";
+        for (int i = 0; i < table.length; i++) {
+            result += i + ":";
+            for (Node current = table[i]; current != null; current = current.getNext()) {
+                result += " " + current.getData();
+            }
+            result += "\\n";
+        }
+        return result.trim();
+    }
+}
+"""
+
+PROBE_TABLE = """public class ProbeTable {
+    private Integer[] slots;
+    private int count;
+
+    public ProbeTable(int capacity) {
+        slots = new Integer[capacity];
+        count = 0;
+    }
+
+    // Linear probing: if the home slot is taken, try the next one, wrapping around.
+    // (This simple version doesn't grow, so it must not be filled completely.)
+    public void add(int key) {
+        int i = Math.floorMod(key, slots.length);
+        while (slots[i] != null) {
+            if (slots[i] == key) {
+                return;
+            }
+            i = (i + 1) % slots.length;
+        }
+        slots[i] = key;
+        count++;
+    }
+
+    public boolean contains(int key) {
+        int i = Math.floorMod(key, slots.length);
+        while (slots[i] != null) {
+            if (slots[i] == key) {
+                return true;
+            }
+            i = (i + 1) % slots.length;
+        }
+        return false;
+    }
+
+    public int size() {
+        return count;
+    }
+
+    // Every slot, for drawing it: _ is an empty slot.
+    public String arrayString() {
+        String result = "[";
+        for (int i = 0; i < slots.length; i++) {
+            result += (i > 0 ? ", " : "") + (slots[i] == null ? "_" : slots[i]);
+        }
+        return result + "]";
+    }
+}
+"""
+CHAIN_FILES = {"Node.java": NODE, "ChainTable.java": CHAIN_TABLE}
+PROBE_FILES = {"ProbeTable.java": PROBE_TABLE}

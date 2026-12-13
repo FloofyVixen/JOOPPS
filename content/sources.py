@@ -199,7 +199,6 @@ OPENDSA_TRAV = s("Binary Tree Traversals", "https://opendsa-server.cs.vt.edu/ODS
 OPENDSA_HEAPS = s("Heaps (course notes)", "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3notes/html/Heaps.html",
                   "Virginia Tech, OpenDSA")
 PQ_API = s("PriorityQueue<E>", "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html", API)
-OBJECT_API = s("Object (hashCode and equals)", "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html", API)
 CATCH_TUT = s("Catching and Handling Exceptions", "https://docs.oracle.com/javase/tutorial/essential/exceptions/handling.html", ORACLE)
 THROWS_TUT = s("Specifying the Exceptions Thrown by a Method", "https://docs.oracle.com/javase/tutorial/essential/exceptions/declaring.html", ORACLE)
 UNCHECKED_TUT = s("Unchecked Exceptions: The Controversy", "https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html", ORACLE)
