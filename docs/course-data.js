@@ -34340,6 +34340,861 @@ window.COURSE = {
      "note": null
     }
    ]
+  },
+  "heap-what": {
+   "id": "heap-what",
+   "section": "heaps",
+   "title": "What a heap is",
+   "summary": "A max heap is a binary tree with two rules: every parent is at least as large as its children, and the tree is complete. Together they put the largest value at the root and keep the tree as short as possible.",
+   "goals": [
+    "State the two requirements of a max heap: heap order and completeness",
+    "Decide whether a drawing is a valid max heap",
+    "Explain how a heap is similar to a binary tree and how it differs from a binary search tree",
+    "Say what a heap is good for"
+   ],
+   "cos225": "The final exam guide: what a heap tree is in general, how it's similar to a binary tree and how it's different, and its two requirements: parents greater than descendants (a max heap) and a complete tree, where insertions must go left to right.",
+   "blocks": [
+    {
+     "type": "h",
+     "html": "Two rules"
+    },
+    {
+     "type": "p",
+     "html": "A <strong>max heap</strong> is a binary tree that obeys two rules:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "<strong>Heap order</strong>: every node's value is greater than or equal to its children's values. Following any path down, the values never go up, so every node is at least as large as all its descendants, and the <strong>largest value is at the root</strong>.",
+      "<strong>Completeness</strong>: every level is full except possibly the last, and the last level is filled from the <strong>left</strong>. No gaps. (Unit 23 built complete trees by inserting level by level.)"
+     ]
+    },
+    {
+     "type": "p",
+     "html": "A <strong>min heap</strong> is the mirror image: every parent is at most its children, and the smallest value is at the root. Java's <code>PriorityQueue</code> is a min heap. This course's heaps are max heaps unless a question says otherwise."
+    },
+    {
+     "type": "diagram",
+     "kind": "heap",
+     "state": "heap [90, 70, 80, 20, 60, 50, 10]",
+     "label": null,
+     "caption": "A max heap, drawn as a tree with the array that stores it underneath (next lesson). 90 is the largest; each parent is bigger than its children."
+    },
+    {
+     "type": "h",
+     "html": "Like a binary tree, but not a search tree"
+    },
+    {
+     "type": "list",
+     "items": [
+      "<strong>Similar to a binary tree</strong>: it *is* one. Every node has at most two children, and everything about traversals and height still applies.",
+      "<strong>Different from a binary search tree</strong>: a BST orders values <strong>left to right</strong> (smaller on the left). A heap orders them <strong>top to bottom</strong> (parent at least its children) and says nothing about left versus right: 70 is on the left and 80 on the right here, but they could be swapped.",
+      "<strong>So you can't search a heap quickly.</strong> Looking for 50, you can't tell which side to go down. Finding an arbitrary value is O(n). What a heap does quickly is give you the largest value, and keep giving you the largest as values come and go.",
+      "<strong>A heap is always balanced.</strong> Completeness keeps its height at \u230alog\u2082 n\u230b, the smallest possible, whatever order the values arrive in. A BST has no such guarantee."
+     ]
+    },
+    {
+     "type": "p",
+     "html": "Read as a BST, the same tree fails at the root: everything in 90's right subtree (80, 50, 10) should be larger than 90, and all of it is smaller. A tree can be a valid heap without being a BST, and the reverse."
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "90(70(20,60),80(50,10))",
+     "label": null,
+     "caption": "The heap above, drawn as a plain binary tree."
+    },
+    {
+     "type": "h",
+     "html": "What heaps are for"
+    },
+    {
+     "type": "p",
+     "html": "A heap is the usual way to build a <strong>priority queue</strong>: a queue where whatever has the highest priority comes out first, not whatever arrived first. Emergency rooms, job schedulers, and the Huffman coding algorithm in unit 27 all use one. Removing the top and adding a new value both take O(log n), as unit 26 shows."
+    },
+    {
+     "type": "h",
+     "html": "Practice"
+    },
+    {
+     "type": "p",
+     "html": "Three candidates, each drawn from its array. Check both rules at every node."
+    },
+    {
+     "type": "diagram",
+     "kind": "heap",
+     "state": "heap [50, 44, 45, 10, 42, 30]",
+     "label": "Candidate A",
+     "caption": "Candidate A"
+    },
+    {
+     "type": "diagram",
+     "kind": "heap",
+     "state": "heap [50, 40, 45, 41, 20, 30]",
+     "label": "Candidate B",
+     "caption": "Candidate B"
+    },
+    {
+     "type": "diagram",
+     "kind": "heap",
+     "state": "heap [50, 30, 45, 35, 10]",
+     "label": "Candidate C",
+     "caption": "Candidate C"
+    },
+    {
+     "type": "predict",
+     "id": "heap-valid-a",
+     "prompt": "<code>isMaxHeap</code> checks every value against its parent. Is candidate A a valid max heap?",
+     "files": [],
+     "choices": [
+      "heap [50, 44, 45, 10, 42, 30]\ntrue",
+      "heap [50, 44, 45, 10, 42, 30]\nfalse"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java CandA",
+      "stdout": "heap [50, 44, 45, 10, 42, 30]\ntrue"
+     },
+     "explain": "50 \u2265 44 and 45; 44 \u2265 10 and 42; 45 \u2265 30. Every parent is at least its children, and the tree is complete."
+    },
+    {
+     "type": "predict",
+     "id": "heap-valid-b",
+     "prompt": "Is candidate B a valid max heap?",
+     "files": [],
+     "choices": [
+      "heap [50, 40, 45, 41, 20, 30]\ntrue",
+      "heap [50, 40, 45, 41, 20, 30]\nfalse"
+     ],
+     "answer": 1,
+     "result": {
+      "kind": "ok",
+      "command": "java CandB",
+      "stdout": "heap [50, 40, 45, 41, 20, 30]\nfalse"
+     },
+     "explain": "41 is a child of 40 but bigger than it. Heap order fails at 40."
+    },
+    {
+     "type": "predict",
+     "id": "heap-valid-c",
+     "prompt": "Is candidate C a valid max heap?",
+     "files": [],
+     "choices": [
+      "heap [50, 30, 45, 35, 10]\ntrue",
+      "heap [50, 30, 45, 35, 10]\nfalse"
+     ],
+     "answer": 1,
+     "result": {
+      "kind": "ok",
+      "command": "java CandC",
+      "stdout": "heap [50, 30, 45, 35, 10]\nfalse"
+     },
+     "explain": "35 is a child of 30 and bigger than it. 45 being bigger than its sibling 30 is fine, but a child can't beat its own parent."
+    },
+    {
+     "type": "quiz",
+     "id": "heap-gap",
+     "question": "The tree <code>9(5,8(3,))</code> (9 at the root, 5 and 8 below, and 3 as 8's left child) has every parent larger than its children. Why isn't it a heap?",
+     "choices": [
+      "Because 5 is smaller than 8",
+      "Because it isn't complete: the last level has a gap on the left, under 5",
+      "Because a heap needs an even number of nodes",
+      "It is a valid heap"
+     ],
+     "answer": 1,
+     "explain": "The last level must fill from the left. 3 should be 5's left child, the first free spot; under 8 leaves a gap."
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "9(5,8(3,))",
+     "label": null,
+     "caption": "Heap order holds, but there's a gap."
+    },
+    {
+     "type": "h",
+     "html": "Write it yourself"
+    },
+    {
+     "type": "p",
+     "html": "Now write code with no blanks to fill in. Create each file in the editor, write the whole program, and press <strong>Run</strong>. Your code is compiled and run for real, and the task passes when the output and checks match."
+    },
+    {
+     "type": "write",
+     "id": "w-heap-ordertree",
+     "mode": "independent",
+     "title": "Heap order on linked nodes",
+     "goal": "Write <code>Order</code> with a recursive <code>public static boolean heapOrder(TreeNode node)</code>: <code>true</code> if every node's value is at least each of its children's. An empty tree is <code>true</code>. Check this node against each non-null child, then both subtrees. <code>main</code> builds <code>90(70(20,60),80)</code> and prints the result, then changes 20 to a node holding 75 (<code>root.getLeft().setLeft(new TreeNode(75))</code>) and prints it again. <code>TreeNode</code> and <code>TreeShow</code> are already in the editor.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "TreeShow.java",
+      "Order.java"
+     ],
+     "starter": [
+      [
+       "TreeNode.java",
+       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckOrder.java",
+       "public class CheckOrder {\n    public static void main(String[] args) {\n        TreeNode t = new TreeNode(5);\n        t.setRight(new TreeNode(5));\n        System.out.println(Order.heapOrder(null) + \" \" + Order.heapOrder(t));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckOrder",
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac CheckOrder.java TreeNode.java TreeShow.java",
+      "text": "CheckOrder.java:5: error: cannot find symbol\n        System.out.println(Order.heapOrder(null) + \" \" + Order.heapOrder(t));\n                           ^\n  symbol:   variable Order\n  location: class CheckOrder\nCheckOrder.java:5: error: cannot find symbol\n        System.out.println(Order.heapOrder(null) + \" \" + Order.heapOrder(t));\n                                                         ^\n  symbol:   variable Order\n  location: class CheckOrder\n2 errors"
+     },
+     "run": "Order",
+     "output": "true\nfalse",
+     "testsOutput": "true true",
+     "solution": [
+      [
+       "TreeNode.java",
+       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "Order.java",
+       "public class Order {\n    public static boolean heapOrder(TreeNode node) {\n        if (node == null) {\n            return true;\n        }\n        if (node.getLeft() != null && node.getLeft().getData() > node.getData()) {\n            return false;\n        }\n        if (node.getRight() != null && node.getRight().getData() > node.getData()) {\n            return false;\n        }\n        return heapOrder(node.getLeft()) && heapOrder(node.getRight());\n    }\n\n    public static void main(String[] args) {\n        TreeNode root = new TreeNode(90);\n        root.setLeft(new TreeNode(70));\n        root.setRight(new TreeNode(80));\n        root.getLeft().setLeft(new TreeNode(20));\n        root.getLeft().setRight(new TreeNode(60));\n        System.out.println(heapOrder(root));\n        root.getLeft().setLeft(new TreeNode(75));\n        System.out.println(heapOrder(root));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-heap-isminheap",
+     "mode": "independent",
+     "title": "A min heap check",
+     "goal": "In a <strong>min heap</strong>, every value is at least its parent's, so the smallest is at the root. Write <code>MinCheck</code> with <code>public static boolean isMinHeap(int[] a)</code>, comparing each <code>a[i]</code> (from index 1) with its parent <code>a[(i - 1) / 2]</code>. <code>main</code> prints it for <code>{1, 3, 2, 7, 4}</code> and <code>{1, 3, 2, 0}</code>.",
+     "requirements": [],
+     "files": [
+      "MinCheck.java"
+     ],
+     "starter": [],
+     "tests": [
+      [
+       "CheckMin.java",
+       "public class CheckMin {\n    public static void main(String[] args) {\n        System.out.println(MinCheck.isMinHeap(new int[] {}) + \" \" + MinCheck.isMinHeap(new int[] {4, 4, 5, 9, 4}));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckMin",
+     "hints": [],
+     "checks": [],
+     "run": "MinCheck",
+     "output": "true\nfalse",
+     "testsOutput": "true true",
+     "solution": [
+      [
+       "MinCheck.java",
+       "public class MinCheck {\n    public static boolean isMinHeap(int[] a) {\n        for (int i = 1; i < a.length; i++) {\n            if (a[i] < a[(i - 1) / 2]) {\n                return false;\n            }\n        }\n        return true;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(isMinHeap(new int[] {1, 3, 2, 7, 4}));\n        System.out.println(isMinHeap(new int[] {1, 3, 2, 0}));\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "2.4 Priority Queues",
+     "url": "https://algs4.cs.princeton.edu/24pq/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": "Binary heaps: complete trees stored in arrays, swim and sink."
+    },
+    {
+     "title": "Heaps (course notes)",
+     "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3notes/html/Heaps.html",
+     "org": "Virginia Tech, OpenDSA",
+     "note": null
+    },
+    {
+     "title": "PriorityQueue<E>",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html",
+     "org": "Oracle, Java SE 21 API docs",
+     "note": null
+    },
+    {
+     "title": "3.2 Binary Search Trees",
+     "url": "https://algs4.cs.princeton.edu/32bst/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": null
+    }
+   ]
+  },
+  "heap-array": {
+   "id": "heap-array",
+   "section": "heaps",
+   "title": "Storing a heap in an array",
+   "summary": "Because a heap is complete, its nodes can be stored in an array level by level with no gaps. A node's parent and children are then found by arithmetic on its index, with no references at all.",
+   "goals": [
+    "Write a complete tree into an array level by level, and draw the tree for an array",
+    "Use the index formulas: children at 2i + 1 and 2i + 2, parent at (i \u2212 1) / 2",
+    "Check heap order with a loop over the array"
+   ],
+   "cos225": "Heap diagrams on the exam may come as a tree or as an array. This lesson shows how to move between the two, which you'll need for insert and remove in the next unit.",
+   "blocks": [
+    {
+     "type": "h",
+     "html": "Level by level"
+    },
+    {
+     "type": "p",
+     "html": "List a complete tree's nodes level by level, left to right (a level-order traversal), and put them in an array in that order. The root goes in index 0, its children in 1 and 2, their children in 3 to 6, and so on. Completeness guarantees there are no gaps, so every index up to <code>size - 1</code> holds a node."
+    },
+    {
+     "type": "diagram",
+     "kind": "heap",
+     "state": "heap [90, 70, 80, 20, 60, 50, 10]",
+     "label": null,
+     "caption": null
+    },
+    {
+     "type": "h",
+     "html": "Finding parents and children"
+    },
+    {
+     "type": "p",
+     "html": "With that layout, family relationships are arithmetic. For the node at index <code>i</code>:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "its <strong>left child</strong> is at <code>2 * i + 1</code>,",
+      "its <strong>right child</strong> is at <code>2 * i + 2</code>,",
+      "its <strong>parent</strong> is at <code>(i - 1) / 2</code> (integer division rounds down).",
+      "A child index of <code>size</code> or more means that child doesn't exist."
+     ]
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Family.java",
+       "public class Family {\n    public static int parent(int i) {\n        return (i - 1) / 2;\n    }\n\n    public static int left(int i) {\n        return 2 * i + 1;\n    }\n\n    public static int right(int i) {\n        return 2 * i + 2;\n    }\n\n    public static void main(String[] args) {\n        int[] heap = {90, 70, 80, 20, 60, 50, 10};\n        System.out.println(HeapTools.show(heap));\n        for (int i = 0; i < heap.length; i++) {\n            String line = \"index \" + i + \" (\" + heap[i] + \"):\";\n            if (i > 0) {\n                line += \" parent \" + heap[parent(i)];\n            }\n            if (left(i) < heap.length) {\n                line += \" left \" + heap[left(i)];\n            }\n            if (right(i) < heap.length) {\n                line += \" right \" + heap[right(i)];\n            }\n            System.out.println(line);\n        }\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Family",
+      "stdout": "heap [90, 70, 80, 20, 60, 50, 10]\nindex 0 (90): left 70 right 80\nindex 1 (70): parent 90 left 20 right 60\nindex 2 (80): parent 90 left 50 right 10\nindex 3 (20): parent 70\nindex 4 (60): parent 70\nindex 5 (50): parent 80\nindex 6 (10): parent 80"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "note",
+     "label": "Starting at 1",
+     "html": "Some books (including Princeton's *Algorithms*) leave index 0 empty and put the root at 1. Then the children of <code>k</code> are <code>2k</code> and <code>2k + 1</code>, and its parent is <code>k / 2</code>. Same idea, shifted by one. Check which version a question uses."
+    },
+    {
+     "type": "p",
+     "html": "Storing the heap this way saves the two child references per node, and it makes the next free spot easy to find: it's simply index <code>size</code>. That's what makes heap insertion O(log n) instead of the O(n) queue search unit 23 needed for linked complete trees."
+    },
+    {
+     "type": "h",
+     "html": "Checking heap order"
+    },
+    {
+     "type": "p",
+     "html": "Every node except the root has a parent, so a heap check is one loop: compare each <code>a[i]</code> with <code>a[(i - 1) / 2]</code>. That's O(n)."
+    },
+    {
+     "type": "h",
+     "html": "Practice"
+    },
+    {
+     "type": "predict",
+     "id": "harr-kids",
+     "prompt": "The array is a max heap. What does this print?",
+     "files": [
+      [
+       "Kids.java",
+       "public class Kids {\n    public static void main(String[] args) {\n        int[] heap = {95, 81, 77, 63, 70, 40, 12, 9, 50, 33};\n        int i = 3;\n        System.out.println(heap[2 * i + 1] + \" \" + heap[2 * i + 2]);\n        System.out.println(heap[(i - 1) / 2]);\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "9 50\n81",
+      "70 40\n95",
+      "9 50\n77",
+      "50 33\n81"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java Kids",
+      "stdout": "9 50\n81"
+     },
+     "explain": "Index 3 holds 63. Its children are at 7 and 8 (9 and 50), and its parent is at (3 \u2212 1) / 2 = 1, which holds 81."
+    },
+    {
+     "type": "diagram",
+     "kind": "heap",
+     "state": "heap [95, 81, 77, 63, 70, 40, 12, 9, 50, 33]",
+     "label": null,
+     "caption": "The same array drawn as a tree, to check your answer."
+    },
+    {
+     "type": "blanks",
+     "id": "harr-check",
+     "title": "Check heap order",
+     "prompt": "Fill in the blanks so <code>isMaxHeap</code> returns <code>false</code> as soon as a value is bigger than its parent.",
+     "files": [
+      [
+       "Check.java",
+       "public class Check {\n    public static boolean isMaxHeap(int[] a) {\n        for (int i = 1; i < a.length; i++) {\n            if (a[i] > a[[[parent]]]) {\n                return [[result]];\n            }\n        }\n        return true;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(isMaxHeap(new int[] {9, 7, 8, 3, 6, 5}));\n        System.out.println(isMaxHeap(new int[] {9, 7, 8, 3, 6, 9}));\n        System.out.println(isMaxHeap(new int[] {9, 5, 8, 6}));\n    }\n}\n"
+      ]
+     ],
+     "run": "Check",
+     "blanks": {
+      "parent": {
+       "accept": [
+        "(i-1)/2",
+        "(i-1)/2"
+       ],
+       "solution": "(i - 1) / 2",
+       "hint": "The parent of index <code>i</code>.",
+       "exact": false,
+       "wrong": [
+        {
+         "answer": "i/2",
+         "shown": "i / 2",
+         "why": "That's the parent formula when the root is at index 1. With the root at 0, index 2's parent would come out as 1 instead of 0, and the first heap is wrongly rejected.",
+         "result": {
+          "kind": "ok",
+          "command": "java Check",
+          "stdout": "false\nfalse\nfalse"
+         }
+        }
+       ],
+       "width": 11
+      },
+      "result": {
+       "accept": [
+        "false"
+       ],
+       "solution": "false",
+       "hint": "A child bigger than its parent breaks heap order.",
+       "exact": false,
+       "wrong": [],
+       "width": 5
+      }
+     },
+     "result": {
+      "kind": "ok",
+      "command": "java Check",
+      "stdout": "true\nfalse\nfalse"
+     },
+     "explain": "Compare each value with <code>a[(i - 1) / 2]</code>; one violation is enough to answer <code>false</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "harr-next",
+     "question": "A heap stored in an array holds 10 values (indexes 0 to 9). At which index does the next value go, and which index is its parent?",
+     "choices": [
+      "Index 10; parent at index 4",
+      "Index 9; parent at index 4",
+      "Index 10; parent at index 5",
+      "Index 0; it becomes the new root"
+     ],
+     "answer": 0,
+     "explain": "The next free spot is index <code>size</code>, 10. Its parent is (10 \u2212 1) / 2 = 4."
+    },
+    {
+     "type": "h",
+     "html": "Write it yourself"
+    },
+    {
+     "type": "p",
+     "html": "Now write code with no blanks to fill in. Create each file in the editor, write the whole program, and press <strong>Run</strong>. Your code is compiled and run for real, and the task passes when the output and checks match."
+    },
+    {
+     "type": "write",
+     "id": "w-harr-totree",
+     "mode": "independent",
+     "title": "From array to tree",
+     "goal": "Write <code>ToTree</code> with a recursive <code>public static TreeNode build(int[] a, int i)</code>: the node for index <code>i</code>, with its left child built from index <code>2 * i + 1</code> and its right from <code>2 * i + 2</code>; an index past the end gives <code>null</code>. <code>main</code> prints <code>TreeShow.shape(build(a, 0))</code> for <code>{90, 70, 80, 20, 60, 50}</code>. <code>TreeNode</code> and <code>TreeShow</code> are already in the editor.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "TreeShow.java",
+      "ToTree.java"
+     ],
+     "starter": [
+      [
+       "TreeNode.java",
+       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckToTree.java",
+       "public class CheckToTree {\n    public static void main(String[] args) {\n        System.out.println(TreeShow.shape(ToTree.build(new int[] {}, 0)) + \" \" + TreeShow.shape(ToTree.build(new int[] {3, 1}, 0)));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckToTree",
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac CheckToTree.java TreeNode.java TreeShow.java",
+      "text": "CheckToTree.java:3: error: cannot find symbol\n        System.out.println(TreeShow.shape(ToTree.build(new int[] {}, 0)) + \" \" + TreeShow.shape(ToTree.build(new int[] {3, 1}, 0)));\n                                          ^\n  symbol:   variable ToTree\n  location: class CheckToTree\nCheckToTree.java:3: error: cannot find symbol\n        System.out.println(TreeShow.shape(ToTree.build(new int[] {}, 0)) + \" \" + TreeShow.shape(ToTree.build(new int[] {3, 1}, 0)));\n                                                                                                ^\n  symbol:   variable ToTree\n  location: class CheckToTree\n2 errors"
+     },
+     "run": "ToTree",
+     "output": "90(70(20,60),80(50,))",
+     "testsOutput": "empty 3(1,)",
+     "solution": [
+      [
+       "TreeNode.java",
+       "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+      ],
+      [
+       "TreeShow.java",
+       "public class TreeShow {\n    // Writes a tree as text, for drawing it: 8(3(1,6),10(,14)).\n    // A node with children lists its left and right child in brackets; an empty slot is left blank.\n    public static String shape(TreeNode node) {\n        if (node == null) {\n            return \"empty\";\n        }\n        return text(node);\n    }\n\n    private static String text(TreeNode node) {\n        if (node.getLeft() == null && node.getRight() == null) {\n            return \"\" + node.getData();\n        }\n        String left = node.getLeft() == null ? \"\" : text(node.getLeft());\n        String right = node.getRight() == null ? \"\" : text(node.getRight());\n        return node.getData() + \"(\" + left + \",\" + right + \")\";\n    }\n}\n"
+      ],
+      [
+       "ToTree.java",
+       "public class ToTree {\n    public static TreeNode build(int[] a, int i) {\n        if (i >= a.length) {\n            return null;\n        }\n        TreeNode node = new TreeNode(a[i]);\n        node.setLeft(build(a, 2 * i + 1));\n        node.setRight(build(a, 2 * i + 2));\n        return node;\n    }\n\n    public static void main(String[] args) {\n        int[] a = {90, 70, 80, 20, 60, 50};\n        System.out.println(TreeShow.shape(build(a, 0)));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-harr-leaves",
+     "mode": "independent",
+     "title": "Which indexes are leaves?",
+     "goal": "In a heap array of <code>size</code> values, index <code>i</code> is a leaf when it has no left child: <code>2 * i + 1 &gt;= size</code>. Write <code>HeapLeaves</code> with <code>public static int firstLeaf(int size)</code>, the smallest leaf index (loop up from 0 until you find one), and <code>public static String leaves(int[] a)</code>, the leaf values separated by spaces. <code>main</code> prints <code>firstLeaf(10)</code> and <code>leaves</code> of <code>{95, 81, 77, 63, 70, 40, 12, 9, 50, 33}</code>.",
+     "requirements": [],
+     "files": [
+      "HeapLeaves.java"
+     ],
+     "starter": [],
+     "tests": [
+      [
+       "CheckLeaves.java",
+       "public class CheckLeaves {\n    public static void main(String[] args) {\n        System.out.println(HeapLeaves.firstLeaf(1) + \" \" + HeapLeaves.firstLeaf(7) + \" [\" + HeapLeaves.leaves(new int[] {8, 3}) + \"]\");\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckLeaves",
+     "hints": [
+      "The leaves are always the second half of the array, from index <code>size / 2</code> on."
+     ],
+     "checks": [],
+     "run": "HeapLeaves",
+     "output": "5\n40 12 9 50 33",
+     "testsOutput": "0 3 [3]",
+     "solution": [
+      [
+       "HeapLeaves.java",
+       "public class HeapLeaves {\n    public static int firstLeaf(int size) {\n        int i = 0;\n        while (2 * i + 1 < size) {\n            i++;\n        }\n        return i;\n    }\n\n    public static String leaves(int[] a) {\n        String result = \"\";\n        for (int i = firstLeaf(a.length); i < a.length; i++) {\n            result += a[i] + \" \";\n        }\n        return result.trim();\n    }\n\n    public static void main(String[] args) {\n        System.out.println(firstLeaf(10));\n        System.out.println(leaves(new int[] {95, 81, 77, 63, 70, 40, 12, 9, 50, 33}));\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "2.4 Priority Queues",
+     "url": "https://algs4.cs.princeton.edu/24pq/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": "Binary heaps: complete trees stored in arrays, swim and sink."
+    },
+    {
+     "title": "Heaps (course notes)",
+     "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3notes/html/Heaps.html",
+     "org": "Virginia Tech, OpenDSA",
+     "note": null
+    }
+   ]
+  },
+  "ws-heaps": {
+   "id": "ws-heaps",
+   "section": "heaps",
+   "title": "Workshop: heap structure",
+   "summary": "Explore a heap stored in an array with the index formulas, then check whether a linked tree is a heap by testing both rules.",
+   "goals": [
+    "Move between a heap's array and its tree with the index formulas",
+    "Check heap order recursively and completeness with a queue",
+    "Explain why a heap's height is about log\u2082 n"
+   ],
+   "cos225": null,
+   "blocks": [
+    {
+     "type": "h",
+     "html": "How this workshop works"
+    },
+    {
+     "type": "p",
+     "html": "Two guided tasks build a program one step at a time; a step is done when your output matches, and your code carries over to the next step. Then two independent tasks give you only the goal, the expected output and a test file. Create every file yourself with <strong>New file</strong>."
+    },
+    {
+     "type": "h",
+     "html": "Guided 1: A heap viewer"
+    },
+    {
+     "type": "write",
+     "id": "ws-u25-viewer",
+     "mode": "guided",
+     "title": "A heap viewer",
+     "goal": "Answer questions about a heap array using only arithmetic on indexes.",
+     "requirements": [],
+     "files": [
+      "Viewer.java"
+     ],
+     "starter": [],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [],
+     "steps": [
+      {
+       "title": "Children",
+       "text": "In <code>Viewer</code>, write <code>describe(int[] heap, int i)</code>: print the value and index, then its left and right children if they exist, or <code>leaf</code> if it has none.",
+       "hint": null,
+       "files": [
+        "Viewer.java"
+       ],
+       "run": "Viewer",
+       "output": "88 at 0: left 72 right 60\n41 at 3: left 30\n5 at 6: leaf",
+       "checks": [],
+       "solution": [
+        [
+         "Viewer.java",
+         "public class Viewer {\n    public static void describe(int[] heap, int i) {\n        String line = heap[i] + \" at \" + i + \":\";\n        int left = 2 * i + 1;\n        int right = 2 * i + 2;\n        if (left < heap.length) {\n            line += \" left \" + heap[left];\n        }\n        if (right < heap.length) {\n            line += \" right \" + heap[right];\n        }\n        if (left >= heap.length) {\n            line += \" leaf\";\n        }\n        System.out.println(line);\n    }\n\n    public static void main(String[] args) {\n        int[] heap = {88, 72, 60, 41, 70, 13, 5, 30};\n        describe(heap, 0);\n        describe(heap, 3);\n        describe(heap, 6);\n    }\n}\n"
+        ]
+       ]
+      },
+      {
+       "title": "Path to the root",
+       "text": "Write <code>pathUp(int[] heap, int i)</code>: the values from index <code>i</code> up to the root, following <code>(i - 1) / 2</code>. In a max heap these never decrease.",
+       "hint": null,
+       "files": [
+        "Viewer.java"
+       ],
+       "run": "Viewer",
+       "output": "88 at 0: left 72 right 60\n41 at 3: left 30\n5 at 6: leaf\n30 41 72 88",
+       "checks": [],
+       "solution": [
+        [
+         "Viewer.java",
+         "public class Viewer {\n    public static void describe(int[] heap, int i) {\n        String line = heap[i] + \" at \" + i + \":\";\n        int left = 2 * i + 1;\n        int right = 2 * i + 2;\n        if (left < heap.length) {\n            line += \" left \" + heap[left];\n        }\n        if (right < heap.length) {\n            line += \" right \" + heap[right];\n        }\n        if (left >= heap.length) {\n            line += \" leaf\";\n        }\n        System.out.println(line);\n    }\n\n    public static String pathUp(int[] heap, int i) {\n        String path = \"\" + heap[i];\n        while (i > 0) {\n            i = (i - 1) / 2;\n            path += \" \" + heap[i];\n        }\n        return path;\n    }\n\n    public static void main(String[] args) {\n        int[] heap = {88, 72, 60, 41, 70, 13, 5, 30};\n        describe(heap, 0);\n        describe(heap, 3);\n        describe(heap, 6);\n        System.out.println(pathUp(heap, 7));\n    }\n}\n"
+        ]
+       ]
+      },
+      {
+       "title": "Height",
+       "text": "Write <code>depth(int i)</code>, counting the steps up to the root. The last index is always on the deepest level, so its depth is the heap's height: about log\u2082 n.",
+       "hint": "8 values: indexes 0 (depth 0), 1\u20132 (depth 1), 3\u20136 (depth 2), 7 (depth 3).",
+       "files": [
+        "Viewer.java"
+       ],
+       "run": "Viewer",
+       "output": "88 at 0: left 72 right 60\n41 at 3: left 30\n5 at 6: leaf\n30 41 72 88\nheight 3",
+       "checks": [],
+       "solution": [
+        [
+         "Viewer.java",
+         "public class Viewer {\n    public static void describe(int[] heap, int i) {\n        String line = heap[i] + \" at \" + i + \":\";\n        int left = 2 * i + 1;\n        int right = 2 * i + 2;\n        if (left < heap.length) {\n            line += \" left \" + heap[left];\n        }\n        if (right < heap.length) {\n            line += \" right \" + heap[right];\n        }\n        if (left >= heap.length) {\n            line += \" leaf\";\n        }\n        System.out.println(line);\n    }\n\n    public static String pathUp(int[] heap, int i) {\n        String path = \"\" + heap[i];\n        while (i > 0) {\n            i = (i - 1) / 2;\n            path += \" \" + heap[i];\n        }\n        return path;\n    }\n\n    public static int depth(int i) {\n        int d = 0;\n        while (i > 0) {\n            i = (i - 1) / 2;\n            d++;\n        }\n        return d;\n    }\n\n    public static void main(String[] args) {\n        int[] heap = {88, 72, 60, 41, 70, 13, 5, 30};\n        describe(heap, 0);\n        describe(heap, 3);\n        describe(heap, 6);\n        System.out.println(pathUp(heap, 7));\n        System.out.println(\"height \" + depth(heap.length - 1));\n    }\n}\n"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Guided 2: Is this linked tree a heap?"
+    },
+    {
+     "type": "write",
+     "id": "ws-u25-isheap",
+     "mode": "guided",
+     "title": "Is this linked tree a heap?",
+     "goal": "Check both requirements separately, then together. Create <code>TreeNode</code> too.",
+     "requirements": [],
+     "files": [
+      "TreeNode.java",
+      "LinkedHeap.java"
+     ],
+     "starter": [],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [],
+     "steps": [
+      {
+       "title": "Heap order",
+       "text": "Write a recursive <code>heapOrder(TreeNode)</code>. Test it on two trees that both satisfy heap order, one of which has a gap.",
+       "hint": null,
+       "files": [
+        "TreeNode.java",
+        "LinkedHeap.java"
+       ],
+       "run": "LinkedHeap",
+       "output": "true true",
+       "checks": [],
+       "solution": [
+        [
+         "TreeNode.java",
+         "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+        ],
+        [
+         "LinkedHeap.java",
+         "public class LinkedHeap {\n    public static boolean heapOrder(TreeNode node) {\n        if (node == null) {\n            return true;\n        }\n        if (node.getLeft() != null && node.getLeft().getData() > node.getData()) {\n            return false;\n        }\n        if (node.getRight() != null && node.getRight().getData() > node.getData()) {\n            return false;\n        }\n        return heapOrder(node.getLeft()) && heapOrder(node.getRight());\n    }\n\n    public static void main(String[] args) {\n        TreeNode good = new TreeNode(9);\n        good.setLeft(new TreeNode(5));\n        good.setRight(new TreeNode(8));\n        good.getLeft().setLeft(new TreeNode(3));\n        TreeNode gap = new TreeNode(9);\n        gap.setLeft(new TreeNode(5));\n        gap.setRight(new TreeNode(8));\n        gap.getRight().setLeft(new TreeNode(3));\n        System.out.println(heapOrder(good) + \" \" + heapOrder(gap));\n    }\n}\n"
+        ]
+       ]
+      },
+      {
+       "title": "Completeness",
+       "text": "Write <code>isComplete(TreeNode root)</code> with a level-order walk: go through each node's left and then right child slot; after the first empty slot, any further node means the tree isn't complete.",
+       "hint": null,
+       "files": [
+        "TreeNode.java",
+        "LinkedHeap.java"
+       ],
+       "run": "LinkedHeap",
+       "output": "true true\ntrue false",
+       "checks": [],
+       "solution": [
+        [
+         "TreeNode.java",
+         "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+        ],
+        [
+         "LinkedHeap.java",
+         "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class LinkedHeap {\n    public static boolean heapOrder(TreeNode node) {\n        if (node == null) {\n            return true;\n        }\n        if (node.getLeft() != null && node.getLeft().getData() > node.getData()) {\n            return false;\n        }\n        if (node.getRight() != null && node.getRight().getData() > node.getData()) {\n            return false;\n        }\n        return heapOrder(node.getLeft()) && heapOrder(node.getRight());\n    }\n\n    // Level order: once an empty slot has been seen, no more nodes may follow.\n    public static boolean isComplete(TreeNode root) {\n        Queue<TreeNode> toVisit = new ArrayDeque<>();\n        toVisit.add(root);\n        boolean seenGap = false;\n        while (!toVisit.isEmpty()) {\n            TreeNode node = toVisit.remove();\n            TreeNode[] kids = {node.getLeft(), node.getRight()};\n            for (TreeNode kid : kids) {\n                if (kid == null) {\n                    seenGap = true;\n                } else {\n                    if (seenGap) {\n                        return false;\n                    }\n                    toVisit.add(kid);\n                }\n            }\n        }\n        return true;\n    }\n\n    public static void main(String[] args) {\n        TreeNode good = new TreeNode(9);\n        good.setLeft(new TreeNode(5));\n        good.setRight(new TreeNode(8));\n        good.getLeft().setLeft(new TreeNode(3));\n        TreeNode gap = new TreeNode(9);\n        gap.setLeft(new TreeNode(5));\n        gap.setRight(new TreeNode(8));\n        gap.getRight().setLeft(new TreeNode(3));\n        System.out.println(heapOrder(good) + \" \" + heapOrder(gap));\n        System.out.println(isComplete(good) + \" \" + isComplete(gap));\n    }\n}\n"
+        ]
+       ]
+      },
+      {
+       "title": "Both rules",
+       "text": "Write <code>isHeap</code>: an empty tree counts as a heap; otherwise both checks must pass.",
+       "hint": null,
+       "files": [
+        "TreeNode.java",
+        "LinkedHeap.java"
+       ],
+       "run": "LinkedHeap",
+       "output": "true true\ntrue false\ntrue false true",
+       "checks": [],
+       "solution": [
+        [
+         "TreeNode.java",
+         "public class TreeNode {\n    private int data;\n    private TreeNode left;\n    private TreeNode right;\n\n    public TreeNode(int data) {\n        this.data = data;\n        this.left = null;\n        this.right = null;\n    }\n\n    public int getData() {\n        return data;\n    }\n\n    public TreeNode getLeft() {\n        return left;\n    }\n\n    public TreeNode getRight() {\n        return right;\n    }\n\n    public void setLeft(TreeNode left) {\n        this.left = left;\n    }\n\n    public void setRight(TreeNode right) {\n        this.right = right;\n    }\n}\n"
+        ],
+        [
+         "LinkedHeap.java",
+         "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class LinkedHeap {\n    public static boolean heapOrder(TreeNode node) {\n        if (node == null) {\n            return true;\n        }\n        if (node.getLeft() != null && node.getLeft().getData() > node.getData()) {\n            return false;\n        }\n        if (node.getRight() != null && node.getRight().getData() > node.getData()) {\n            return false;\n        }\n        return heapOrder(node.getLeft()) && heapOrder(node.getRight());\n    }\n\n    // Level order: once an empty slot has been seen, no more nodes may follow.\n    public static boolean isComplete(TreeNode root) {\n        Queue<TreeNode> toVisit = new ArrayDeque<>();\n        toVisit.add(root);\n        boolean seenGap = false;\n        while (!toVisit.isEmpty()) {\n            TreeNode node = toVisit.remove();\n            TreeNode[] kids = {node.getLeft(), node.getRight()};\n            for (TreeNode kid : kids) {\n                if (kid == null) {\n                    seenGap = true;\n                } else {\n                    if (seenGap) {\n                        return false;\n                    }\n                    toVisit.add(kid);\n                }\n            }\n        }\n        return true;\n    }\n\n    public static boolean isHeap(TreeNode root) {\n        return root == null || (heapOrder(root) && isComplete(root));\n    }\n\n    public static void main(String[] args) {\n        TreeNode good = new TreeNode(9);\n        good.setLeft(new TreeNode(5));\n        good.setRight(new TreeNode(8));\n        good.getLeft().setLeft(new TreeNode(3));\n        TreeNode gap = new TreeNode(9);\n        gap.setLeft(new TreeNode(5));\n        gap.setRight(new TreeNode(8));\n        gap.getRight().setLeft(new TreeNode(3));\n        System.out.println(heapOrder(good) + \" \" + heapOrder(gap));\n        System.out.println(isComplete(good) + \" \" + isComplete(gap));\n        System.out.println(isHeap(good) + \" \" + isHeap(gap) + \" \" + isHeap(null));\n    }\n}\n"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Independent 1: One level of a heap"
+    },
+    {
+     "type": "write",
+     "id": "ws-u25-level",
+     "mode": "independent",
+     "title": "One level of a heap",
+     "goal": "Level <code>k</code> of a heap array holds indexes 2&lt;sup&gt;k&lt;/sup&gt; \u2212 1 up to 2&lt;sup&gt;k+1&lt;/sup&gt; \u2212 2 (or the end of the array). Write <code>HeapLevel</code> with <code>public static String level(int[] heap, int k)</code>: the values on that level separated by spaces, or an empty string if the level doesn't exist. Compute 2&lt;sup&gt;k&lt;/sup&gt; with a loop. <code>main</code> prints levels 0 to 3 of <code>{88, 72, 60, 41, 70, 13, 5, 30}</code>, each in brackets.",
+     "requirements": [],
+     "files": [
+      "HeapLevel.java"
+     ],
+     "starter": [],
+     "tests": [
+      [
+       "CheckLevel.java",
+       "public class CheckLevel {\n    public static void main(String[] args) {\n        System.out.println(\"[\" + HeapLevel.level(new int[] {1, 2}, 2) + \"]\");\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckLevel",
+     "hints": [
+      "The last index on level k is 2&lt;sup&gt;k+1&lt;/sup&gt; \u2212 2, which is twice the first index."
+     ],
+     "checks": [],
+     "run": "HeapLevel",
+     "output": "[88]\n[72 60]\n[41 70 13 5]\n[30]",
+     "testsOutput": "[]",
+     "solution": [
+      [
+       "HeapLevel.java",
+       "public class HeapLevel {\n    public static String level(int[] heap, int k) {\n        int first = 1;\n        for (int i = 0; i < k; i++) {\n            first *= 2;\n        }\n        first = first - 1;\n        String result = \"\";\n        for (int i = first; i < heap.length && i <= 2 * first; i++) {\n            result += heap[i] + \" \";\n        }\n        return result.trim();\n    }\n\n    public static void main(String[] args) {\n        int[] heap = {88, 72, 60, 41, 70, 13, 5, 30};\n        for (int k = 0; k <= 3; k++) {\n            System.out.println(\"[\" + level(heap, k) + \"]\");\n        }\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Independent 2: The bigger child"
+    },
+    {
+     "type": "write",
+     "id": "ws-u25-biggerchild",
+     "mode": "independent",
+     "title": "The bigger child",
+     "goal": "Removing from a heap (next unit) needs a node's <strong>larger</strong> child. Write <code>Bigger</code> with <code>public static int biggerChild(int[] heap, int size, int i)</code>: the index of <code>i</code>'s larger child, or -1 if it has none. Only the first <code>size</code> slots count. If only the left child exists, it's the answer. <code>main</code> prints it for indexes 0, 3 and 4 of <code>{88, 72, 60, 41, 70, 13, 5, 30}</code> with size 8.",
+     "requirements": [],
+     "files": [
+      "Bigger.java"
+     ],
+     "starter": [],
+     "tests": [
+      [
+       "CheckBigger.java",
+       "public class CheckBigger {\n    public static void main(String[] args) {\n        int[] h = {9, 4, 7, 1, 2};\n        System.out.println(Bigger.biggerChild(h, 5, 0) + \" \" + Bigger.biggerChild(h, 3, 0) + \" \" + Bigger.biggerChild(h, 2, 0));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckBigger",
+     "hints": [],
+     "checks": [],
+     "run": "Bigger",
+     "output": "1 7 -1",
+     "testsOutput": "2 2 1",
+     "solution": [
+      [
+       "Bigger.java",
+       "public class Bigger {\n    public static int biggerChild(int[] heap, int size, int i) {\n        int left = 2 * i + 1;\n        int right = 2 * i + 2;\n        if (left >= size) {\n            return -1;\n        }\n        if (right < size && heap[right] > heap[left]) {\n            return right;\n        }\n        return left;\n    }\n\n    public static void main(String[] args) {\n        int[] heap = {88, 72, 60, 41, 70, 13, 5, 30};\n        System.out.println(biggerChild(heap, 8, 0) + \" \" + biggerChild(heap, 8, 3) + \" \" + biggerChild(heap, 8, 4));\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "2.4 Priority Queues",
+     "url": "https://algs4.cs.princeton.edu/24pq/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": "Binary heaps: complete trees stored in arrays, swim and sink."
+    },
+    {
+     "title": "Heaps (course notes)",
+     "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3notes/html/Heaps.html",
+     "org": "Virginia Tech, OpenDSA",
+     "note": null
+    },
+    {
+     "title": "The Queue Interface",
+     "url": "https://docs.oracle.com/javase/tutorial/collections/interfaces/queue.html",
+     "org": "Oracle, The Java Tutorials",
+     "note": null
+    }
+   ]
   }
  }
 };

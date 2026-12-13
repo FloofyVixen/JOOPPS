@@ -816,3 +816,139 @@ GSHOW = """public class GShow {
 """
 GTREE_FILES = {"GTreeNode.java": GTREE_NODE, "GShow.java": GSHOW}
 GTREE_HIDE = ["GTreeNode.java", "GShow.java"]
+
+# Lewis & Chase's textbook uses its own exception for empty collections.
+EMPTY_COLLECTION = """public class EmptyCollectionException extends RuntimeException {
+    public EmptyCollectionException(String collection) {
+        super("The " + collection + " is empty.");
+    }
+}
+"""
+
+MAX_HEAP = """public class MaxHeap {
+    private int[] heap;
+    private int size;
+
+    public MaxHeap() {
+        heap = new int[8];
+        size = 0;
+    }
+
+    // Insert first (at the next free spot, keeping the tree complete), then heapify up.
+    public void insert(int value) {
+        if (size == heap.length) {
+            int[] bigger = new int[heap.length * 2];
+            for (int i = 0; i < size; i++) {
+                bigger[i] = heap[i];
+            }
+            heap = bigger;
+        }
+        heap[size] = value;
+        size++;
+        heapifyUp(size - 1);
+    }
+
+    private void heapifyUp(int index) {
+        while (index > 0) {
+            int parent = (index - 1) / 2;
+            if (heap[index] <= heap[parent]) {
+                return;
+            }
+            swap(index, parent);
+            index = parent;
+        }
+    }
+
+    // Remove the root: move the last value to the root, then heapify down.
+    public int removeMax() {
+        if (size == 0) {
+            throw new EmptyCollectionException("heap");
+        }
+        int max = heap[0];
+        size--;
+        heap[0] = heap[size];
+        heapifyDown(0);
+        return max;
+    }
+
+    private void heapifyDown(int index) {
+        while (true) {
+            int left = 2 * index + 1;
+            int right = 2 * index + 2;
+            int largest = index;
+            if (left < size && heap[left] > heap[largest]) {
+                largest = left;
+            }
+            if (right < size && heap[right] > heap[largest]) {
+                largest = right;
+            }
+            if (largest == index) {
+                return;
+            }
+            swap(index, largest);
+            index = largest;
+        }
+    }
+
+    private void swap(int i, int j) {
+        int saved = heap[i];
+        heap[i] = heap[j];
+        heap[j] = saved;
+    }
+
+    public int getMax() {
+        if (size == 0) {
+            throw new EmptyCollectionException("heap");
+        }
+        return heap[0];
+    }
+
+    public int size() {
+        return size;
+    }
+
+    public boolean isEmpty() {
+        return size == 0;
+    }
+
+    // The array in index order, for drawing: heap [9, 5, 8, 1, 3]
+    @Override
+    public String toString() {
+        String result = "heap [";
+        for (int i = 0; i < size; i++) {
+            if (i > 0) {
+                result += ", ";
+            }
+            result += heap[i];
+        }
+        return result + "]";
+    }
+}
+"""
+HEAP_FILES = {"EmptyCollectionException.java": EMPTY_COLLECTION, "MaxHeap.java": MAX_HEAP}
+HEAP_HIDE = list(HEAP_FILES)
+
+HEAP_TOOLS = """public class HeapTools {
+    // Prints an int array in the heap format the site draws: heap [9, 5, 8]
+    public static String show(int[] a) {
+        String result = "heap [";
+        for (int i = 0; i < a.length; i++) {
+            if (i > 0) {
+                result += ", ";
+            }
+            result += a[i];
+        }
+        return result + "]";
+    }
+
+    // A max heap: every value is no bigger than its parent's.
+    public static boolean isMaxHeap(int[] a) {
+        for (int i = 1; i < a.length; i++) {
+            if (a[i] > a[(i - 1) / 2]) {
+                return false;
+            }
+        }
+        return true;
+    }
+}
+"""
