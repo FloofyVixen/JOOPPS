@@ -952,3 +952,126 @@ HEAP_TOOLS = """public class HeapTools {
     }
 }
 """
+
+HUFF_NODE = """public class HuffNode implements Comparable<HuffNode> {
+    // Counts nodes as they're made, so ties in weight are broken the same way every time.
+    private static int created = 0;
+
+    private char symbol;
+    private int weight;
+    private HuffNode left;
+    private HuffNode right;
+    private int order;
+
+    // A leaf: one character and how often it appears.
+    public HuffNode(char symbol, int weight) {
+        this.symbol = symbol;
+        this.weight = weight;
+        this.order = created++;
+    }
+
+    // An internal node joining two smaller trees.
+    public HuffNode(HuffNode left, HuffNode right) {
+        this.left = left;
+        this.right = right;
+        this.weight = left.weight + right.weight;
+        this.order = created++;
+    }
+
+    public boolean isLeaf() {
+        return left == null && right == null;
+    }
+
+    public char getSymbol() {
+        return symbol;
+    }
+
+    public int getWeight() {
+        return weight;
+    }
+
+    public HuffNode getLeft() {
+        return left;
+    }
+
+    public HuffNode getRight() {
+        return right;
+    }
+
+    // Lighter trees first; for equal weights, the one made earlier first.
+    @Override
+    public int compareTo(HuffNode other) {
+        if (weight != other.weight) {
+            return weight - other.weight;
+        }
+        return order - other.order;
+    }
+}
+"""
+HUFFMAN = """import java.util.PriorityQueue;
+
+public class Huffman {
+    public static int[] count(String text) {
+        int[] counts = new int[128];
+        for (int i = 0; i < text.length(); i++) {
+            counts[text.charAt(i)]++;
+        }
+        return counts;
+    }
+
+    // Repeatedly join the two lightest trees until one is left.
+    public static HuffNode build(String text) {
+        int[] counts = count(text);
+        PriorityQueue<HuffNode> pq = new PriorityQueue<>();
+        for (char c = 0; c < 128; c++) {
+            if (counts[c] > 0) {
+                pq.add(new HuffNode(c, counts[c]));
+            }
+        }
+        while (pq.size() > 1) {
+            HuffNode first = pq.poll();
+            HuffNode second = pq.poll();
+            pq.add(new HuffNode(first, second));
+        }
+        return pq.poll();
+    }
+
+    // Writes the tree as text, for drawing it: leaves are symbol:weight, inner nodes show their weight.
+    public static String shape(HuffNode n) {
+        if (n.isLeaf()) {
+            return n.getSymbol() + ":" + n.getWeight();
+        }
+        return n.getWeight() + "(" + shape(n.getLeft()) + "," + shape(n.getRight()) + ")";
+    }
+
+    // Prints each character's code: the path from the root, 0 for left and 1 for right.
+    public static void printCodes(HuffNode n, String path) {
+        if (n.isLeaf()) {
+            System.out.println(n.getSymbol() + " " + path);
+            return;
+        }
+        printCodes(n.getLeft(), path + "0");
+        printCodes(n.getRight(), path + "1");
+    }
+
+    // Follows the bits from the root; at each leaf, outputs its character and starts again.
+    public static String decode(HuffNode root, String bits) {
+        String result = "";
+        HuffNode current = root;
+        for (int i = 0; i < bits.length(); i++) {
+            if (bits.charAt(i) == '0') {
+                current = current.getLeft();
+            } else {
+                current = current.getRight();
+            }
+            if (current.isLeaf()) {
+                result += current.getSymbol();
+                current = root;
+            }
+        }
+        return result;
+    }
+}
+"""
+HUFF_FILES = {"HuffNode.java": HUFF_NODE, "Huffman.java": HUFFMAN}
+HUFF_HIDE = list(HUFF_FILES)

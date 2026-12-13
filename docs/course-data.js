@@ -36285,6 +36285,976 @@ window.COURSE = {
      "note": null
     }
    ]
+  },
+  "huff-idea": {
+   "id": "huff-idea",
+   "section": "huffman",
+   "title": "Codes from a tree",
+   "summary": "Text is normally stored with the same number of bits for every character. Giving common characters shorter codes saves space, and a binary tree with the characters at its leaves gives codes that can always be decoded without confusion.",
+   "goals": [
+    "Compare fixed-length and variable-length codes",
+    "Explain the prefix rule, and why codes at a tree's leaves follow it",
+    "Read a character's code from a code tree (left is 0, right is 1)",
+    "Decode a string of bits by walking the tree"
+   ],
+   "cos225": "This is the course outline's \"tree organization\" unit: using a tree's shape to organise data. The final exam guide's tree questions (traversals, paths from the root, big O) all apply to code trees.",
+   "blocks": [
+    {
+     "type": "h",
+     "html": "Fixed-length codes"
+    },
+    {
+     "type": "p",
+     "html": "Computers store text as numbers. In ASCII, every character takes 8 bits, so <code>abracadabra</code> (11 characters) takes 88 bits. If you only need the five letters a, b, c, d and r, 3 bits each is enough (3 bits give 8 different codes), for 33 bits. Either way, every character costs the same."
+    },
+    {
+     "type": "h",
+     "html": "Variable-length codes"
+    },
+    {
+     "type": "p",
+     "html": "But <code>a</code> appears 5 times and <code>c</code> only once. If common characters got short codes and rare ones longer codes, the total could shrink. The danger is ambiguity: with codes a = 0, b = 01 and c = 1, the bits <code>01</code> could mean <code>a</code> followed by <code>c</code>, or a single <code>b</code>. You can't tell where one code ends."
+    },
+    {
+     "type": "p",
+     "html": "The fix is the <strong>prefix rule</strong>: no code may be the start (prefix) of another code. Then, reading the bits from the left, as soon as you've read a whole code you know it's a code, because no longer code starts the same way."
+    },
+    {
+     "type": "h",
+     "html": "A code tree"
+    },
+    {
+     "type": "p",
+     "html": "A binary tree gives prefix codes automatically. Put each character at a <strong>leaf</strong>. A character's code is the path from the root to its leaf, writing <strong>0 for each left</strong> step and <strong>1 for each right</strong> step. Since characters sit only at leaves, no character's path continues on to another character, so no code is a prefix of another."
+    },
+    {
+     "type": "p",
+     "html": "Here's a code tree for <code>abracadabra</code>. Each leaf shows its character and how many times it appears; each internal node shows the total below it. (The next lesson builds this tree; this one is about using it.)"
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "11(a:5,6(2(c:1,d:1),4(b:2,r:2)))",
+     "label": null,
+     "caption": null
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "CodeTree.java",
+       "public class CodeTree {\n    public static void main(String[] args) {\n        HuffNode root = Huffman.build(\"abracadabra\");\n        System.out.println(Huffman.shape(root));\n        Huffman.printCodes(root, \"\");\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java CodeTree",
+      "stdout": "11(a:5,6(2(c:1,d:1),4(b:2,r:2)))\na 0\nc 100\nd 101\nb 110\nr 111"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "<code>a</code> is one step left: code <code>0</code>. <code>c</code> is right, left, left: <code>100</code>. The most common letter has the shortest code."
+    },
+    {
+     "type": "h",
+     "html": "Encoding and decoding"
+    },
+    {
+     "type": "p",
+     "html": "To <strong>encode</strong>, replace each character with its code. To <strong>decode</strong>, start at the root and follow the bits: 0 goes left, 1 goes right. When you reach a leaf, output its character and go back to the root."
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "Bits.java",
+       "public class Bits {\n    public static void main(String[] args) {\n        String text = \"abracadabra\";\n        HuffNode root = Huffman.build(text);\n        String encoded = \"01101110100010101101110\";\n        System.out.println(\"fixed 8-bit: \" + text.length() * 8 + \" bits\");\n        System.out.println(\"fixed 3-bit: \" + text.length() * 3 + \" bits\");\n        System.out.println(\"Huffman:     \" + encoded.length() + \" bits\");\n        System.out.println(Huffman.decode(root, encoded));\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java Bits",
+      "stdout": "fixed 8-bit: 88 bits\nfixed 3-bit: 33 bits\nHuffman:     23 bits\nabracadabra"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "The encoded <code>abracadabra</code> is a 0, b 110, r 111, a 0, c 100, a 0, d 101, a 0, b 110, r 111, a 0: 23 bits instead of 33 or 88."
+    },
+    {
+     "type": "h",
+     "html": "Practice"
+    },
+    {
+     "type": "answer",
+     "id": "huff-dec1",
+     "prompt": "Using the code tree above, decode <code>1101111000</code>.",
+     "label": "Text",
+     "files": [],
+     "expected": "brca",
+     "tokens": [
+      "brca"
+     ],
+     "mistakes": [],
+     "result": null,
+     "explain": "110 is b, 111 is r, 100 is c, 0 is a: <code>brca</code>."
+    },
+    {
+     "type": "answer",
+     "id": "huff-dec2",
+     "prompt": "Decode <code>1010111110</code> with the same tree.",
+     "label": "Text",
+     "files": [],
+     "expected": "darb",
+     "tokens": [
+      "darb"
+     ],
+     "mistakes": [],
+     "result": null,
+     "explain": "101 is d, 0 is a, 111 is r, 110 is b: <code>darb</code>."
+    },
+    {
+     "type": "quiz",
+     "id": "huff-prefix",
+     "question": "Which set of codes follows the prefix rule?",
+     "choices": [
+      "x = 0, y = 01, z = 11",
+      "x = 1, y = 10, z = 00",
+      "x = 0, y = 10, z = 11",
+      "x = 01, y = 0, z = 1"
+     ],
+     "answer": 2,
+     "explain": "In the third set, no code starts another: 0, 10 and 11. In the others, one code begins another: 0 starts 01, 1 starts 10, and 0 starts 01."
+    },
+    {
+     "type": "quiz",
+     "id": "huff-length",
+     "question": "In a code tree, what decides how long a character's code is?",
+     "choices": [
+      "Its position in the alphabet",
+      "The depth of its leaf",
+      "Its ASCII value",
+      "The number of leaves in the tree"
+     ],
+     "answer": 1,
+     "explain": "The code is the path from the root, one bit per edge, so its length is the leaf's depth. Common characters should be shallow."
+    },
+    {
+     "type": "h",
+     "html": "Write it yourself"
+    },
+    {
+     "type": "p",
+     "html": "Now write code with no blanks to fill in. Create each file in the editor, write the whole program, and press <strong>Run</strong>. Your code is compiled and run for real, and the task passes when the output and checks match."
+    },
+    {
+     "type": "write",
+     "id": "w-huff-decode",
+     "mode": "independent",
+     "title": "Decode bits",
+     "goal": "<code>Decoder</code> is in the editor with its <code>main</code> already written: it builds the code tree for a = 0, b = 10, c = 11 by hand and decodes <code>0101100</code>. Write the body of <code>decode(HuffNode root, String bits)</code>: start at the root; for each bit go left on <code>&#x27;0&#x27;</code> and right on <code>&#x27;1&#x27;</code>; whenever you reach a leaf, add its symbol to the result and go back to the root. <code>HuffNode</code> from the lessons is already in the editor.",
+     "requirements": [],
+     "files": [
+      "HuffNode.java",
+      "Decoder.java"
+     ],
+     "starter": [
+      [
+       "HuffNode.java",
+       "public class HuffNode implements Comparable<HuffNode> {\n    // Counts nodes as they're made, so ties in weight are broken the same way every time.\n    private static int created = 0;\n\n    private char symbol;\n    private int weight;\n    private HuffNode left;\n    private HuffNode right;\n    private int order;\n\n    // A leaf: one character and how often it appears.\n    public HuffNode(char symbol, int weight) {\n        this.symbol = symbol;\n        this.weight = weight;\n        this.order = created++;\n    }\n\n    // An internal node joining two smaller trees.\n    public HuffNode(HuffNode left, HuffNode right) {\n        this.left = left;\n        this.right = right;\n        this.weight = left.weight + right.weight;\n        this.order = created++;\n    }\n\n    public boolean isLeaf() {\n        return left == null && right == null;\n    }\n\n    public char getSymbol() {\n        return symbol;\n    }\n\n    public int getWeight() {\n        return weight;\n    }\n\n    public HuffNode getLeft() {\n        return left;\n    }\n\n    public HuffNode getRight() {\n        return right;\n    }\n\n    // Lighter trees first; for equal weights, the one made earlier first.\n    @Override\n    public int compareTo(HuffNode other) {\n        if (weight != other.weight) {\n            return weight - other.weight;\n        }\n        return order - other.order;\n    }\n}\n"
+      ],
+      [
+       "Decoder.java",
+       "public class Decoder {\n    public static String decode(HuffNode root, String bits) {\n        String result = \"\";\n        // walk the tree here\n        return result;\n    }\n\n    public static void main(String[] args) {\n        // a = 0, b = 10, c = 11\n        HuffNode root = new HuffNode(new HuffNode('a', 3), new HuffNode(new HuffNode('b', 1), new HuffNode('c', 1)));\n        System.out.println(decode(root, \"0101100\"));\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckDecoder.java",
+       "public class CheckDecoder {\n    public static void main(String[] args) {\n        HuffNode root = new HuffNode(new HuffNode('x', 1), new HuffNode('y', 1));\n        System.out.println(\"[\" + Decoder.decode(root, \"\") + \"] \" + Decoder.decode(root, \"1101\"));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckDecoder",
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "ok",
+      "command": "java Decoder",
+      "stdout": ""
+     },
+     "run": "Decoder",
+     "output": "abcaa",
+     "testsOutput": "[] yyxy",
+     "solution": [
+      [
+       "HuffNode.java",
+       "public class HuffNode implements Comparable<HuffNode> {\n    // Counts nodes as they're made, so ties in weight are broken the same way every time.\n    private static int created = 0;\n\n    private char symbol;\n    private int weight;\n    private HuffNode left;\n    private HuffNode right;\n    private int order;\n\n    // A leaf: one character and how often it appears.\n    public HuffNode(char symbol, int weight) {\n        this.symbol = symbol;\n        this.weight = weight;\n        this.order = created++;\n    }\n\n    // An internal node joining two smaller trees.\n    public HuffNode(HuffNode left, HuffNode right) {\n        this.left = left;\n        this.right = right;\n        this.weight = left.weight + right.weight;\n        this.order = created++;\n    }\n\n    public boolean isLeaf() {\n        return left == null && right == null;\n    }\n\n    public char getSymbol() {\n        return symbol;\n    }\n\n    public int getWeight() {\n        return weight;\n    }\n\n    public HuffNode getLeft() {\n        return left;\n    }\n\n    public HuffNode getRight() {\n        return right;\n    }\n\n    // Lighter trees first; for equal weights, the one made earlier first.\n    @Override\n    public int compareTo(HuffNode other) {\n        if (weight != other.weight) {\n            return weight - other.weight;\n        }\n        return order - other.order;\n    }\n}\n"
+      ],
+      [
+       "Decoder.java",
+       "public class Decoder {\n    public static String decode(HuffNode root, String bits) {\n        String result = \"\";\n        HuffNode current = root;\n        for (int i = 0; i < bits.length(); i++) {\n            if (bits.charAt(i) == '0') {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n            if (current.isLeaf()) {\n                result += current.getSymbol();\n                current = root;\n            }\n        }\n        return result;\n    }\n\n    public static void main(String[] args) {\n        // a = 0, b = 10, c = 11\n        HuffNode root = new HuffNode(new HuffNode('a', 3), new HuffNode(new HuffNode('b', 1), new HuffNode('c', 1)));\n        System.out.println(decode(root, \"0101100\"));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-huff-prefixfree",
+     "mode": "independent",
+     "title": "Check the prefix rule",
+     "goal": "Write <code>Prefix</code> with <code>public static boolean isPrefixFree(String[] codes)</code>: <code>false</code> if any code is the start of a <strong>different</strong> code (use <code>startsWith</code>, and skip comparing a code with itself), otherwise <code>true</code>. Compare every pair, O(n\u00b2). <code>main</code> prints it for <code>{&quot;0&quot;, &quot;10&quot;, &quot;11&quot;}</code> and <code>{&quot;0&quot;, &quot;01&quot;, &quot;11&quot;}</code>.",
+     "requirements": [],
+     "files": [
+      "Prefix.java"
+     ],
+     "starter": [],
+     "tests": [
+      [
+       "CheckPrefix.java",
+       "public class CheckPrefix {\n    public static void main(String[] args) {\n        System.out.println(Prefix.isPrefixFree(new String[] {\"110\", \"11\"}) + \" \" + Prefix.isPrefixFree(new String[] {\"1\"}));\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckPrefix",
+     "hints": [
+      "Check both directions: in the test, the longer code comes first."
+     ],
+     "checks": [],
+     "run": "Prefix",
+     "output": "true\nfalse",
+     "testsOutput": "false true",
+     "solution": [
+      [
+       "Prefix.java",
+       "public class Prefix {\n    public static boolean isPrefixFree(String[] codes) {\n        for (int i = 0; i < codes.length; i++) {\n            for (int j = 0; j < codes.length; j++) {\n                if (i != j && codes[j].startsWith(codes[i])) {\n                    return false;\n                }\n            }\n        }\n        return true;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(isPrefixFree(new String[] {\"0\", \"10\", \"11\"}));\n        System.out.println(isPrefixFree(new String[] {\"0\", \"01\", \"11\"}));\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "5.5 Data Compression",
+     "url": "https://algs4.cs.princeton.edu/55compression/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": "Includes Huffman compression."
+    },
+    {
+     "title": "Binary Tree Traversals",
+     "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/BinaryTreeTraversal.html",
+     "org": "Virginia Tech, OpenDSA",
+     "note": null
+    },
+    {
+     "title": "PriorityQueue<E>",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html",
+     "org": "Oracle, Java SE 21 API docs",
+     "note": null
+    }
+   ]
+  },
+  "huff-build": {
+   "id": "huff-build",
+   "section": "huffman",
+   "title": "Building a Huffman tree",
+   "summary": "Huffman's algorithm builds the best code tree for a text from the bottom up: count each character, then keep joining the two lightest trees until only one is left. A priority queue (a heap) hands out the lightest trees.",
+   "goals": [
+    "Count character frequencies",
+    "Build a Huffman tree by repeatedly joining the two lightest trees",
+    "Read off the codes and work out the encoded length",
+    "Give the big O of building the tree"
+   ],
+   "cos225": "The course outline closes its tree section with Huffman codes. Building the tree uses a heap-based priority queue from units 25 and 26, and the codes are root-to-leaf paths, so expect questions that combine them.",
+   "blocks": [
+    {
+     "type": "h",
+     "html": "The algorithm"
+    },
+    {
+     "type": "list",
+     "items": [
+      "<strong>Count</strong> how many times each character appears. Each character becomes a one-node tree (a leaf) whose weight is its count.",
+      "Put all the trees in a <strong>min priority queue</strong>, ordered by weight.",
+      "<strong>Repeat</strong> until one tree is left: remove the two lightest trees, make a new internal node with the first as its left child and the second as its right, give it the sum of their weights, and add it back to the queue.",
+      "The last tree is the <strong>Huffman tree</strong>. Read the codes off as root-to-leaf paths: 0 for left, 1 for right."
+     ]
+    },
+    {
+     "type": "p",
+     "html": "Light (rare) characters get joined early, so they end up deep in the tree with long codes; heavy (common) ones are joined late and stay near the root with short codes."
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "HuffNode.java",
+       "public class HuffNode implements Comparable<HuffNode> {\n    // Counts nodes as they're made, so ties in weight are broken the same way every time.\n    private static int created = 0;\n\n    private char symbol;\n    private int weight;\n    private HuffNode left;\n    private HuffNode right;\n    private int order;\n\n    // A leaf: one character and how often it appears.\n    public HuffNode(char symbol, int weight) {\n        this.symbol = symbol;\n        this.weight = weight;\n        this.order = created++;\n    }\n\n    // An internal node joining two smaller trees.\n    public HuffNode(HuffNode left, HuffNode right) {\n        this.left = left;\n        this.right = right;\n        this.weight = left.weight + right.weight;\n        this.order = created++;\n    }\n\n    public boolean isLeaf() {\n        return left == null && right == null;\n    }\n\n    public char getSymbol() {\n        return symbol;\n    }\n\n    public int getWeight() {\n        return weight;\n    }\n\n    public HuffNode getLeft() {\n        return left;\n    }\n\n    public HuffNode getRight() {\n        return right;\n    }\n\n    // Lighter trees first; for equal weights, the one made earlier first.\n    @Override\n    public int compareTo(HuffNode other) {\n        if (weight != other.weight) {\n            return weight - other.weight;\n        }\n        return order - other.order;\n    }\n}\n"
+      ],
+      [
+       "Huffman.java",
+       "import java.util.PriorityQueue;\n\npublic class Huffman {\n    public static int[] count(String text) {\n        int[] counts = new int[128];\n        for (int i = 0; i < text.length(); i++) {\n            counts[text.charAt(i)]++;\n        }\n        return counts;\n    }\n\n    // Repeatedly join the two lightest trees until one is left.\n    public static HuffNode build(String text) {\n        int[] counts = count(text);\n        PriorityQueue<HuffNode> pq = new PriorityQueue<>();\n        for (char c = 0; c < 128; c++) {\n            if (counts[c] > 0) {\n                pq.add(new HuffNode(c, counts[c]));\n            }\n        }\n        while (pq.size() > 1) {\n            HuffNode first = pq.poll();\n            HuffNode second = pq.poll();\n            pq.add(new HuffNode(first, second));\n        }\n        return pq.poll();\n    }\n\n    // Writes the tree as text, for drawing it: leaves are symbol:weight, inner nodes show their weight.\n    public static String shape(HuffNode n) {\n        if (n.isLeaf()) {\n            return n.getSymbol() + \":\" + n.getWeight();\n        }\n        return n.getWeight() + \"(\" + shape(n.getLeft()) + \",\" + shape(n.getRight()) + \")\";\n    }\n\n    // Prints each character's code: the path from the root, 0 for left and 1 for right.\n    public static void printCodes(HuffNode n, String path) {\n        if (n.isLeaf()) {\n            System.out.println(n.getSymbol() + \" \" + path);\n            return;\n        }\n        printCodes(n.getLeft(), path + \"0\");\n        printCodes(n.getRight(), path + \"1\");\n    }\n\n    // Follows the bits from the root; at each leaf, outputs its character and starts again.\n    public static String decode(HuffNode root, String bits) {\n        String result = \"\";\n        HuffNode current = root;\n        for (int i = 0; i < bits.length(); i++) {\n            if (bits.charAt(i) == '0') {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n            if (current.isLeaf()) {\n                result += current.getSymbol();\n                current = root;\n            }\n        }\n        return result;\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "stdout": ""
+     },
+     "showResult": false,
+     "collapsed": false,
+     "caption": null,
+     "after": null
+    },
+    {
+     "type": "note",
+     "label": "Ties",
+     "html": "When two trees weigh the same, some rule has to choose. In this course's code, the tree created <strong>earlier</strong> comes out first, and the leaves are created in alphabetical order (by character code). Other rules give different trees, but every Huffman tree for a text gives the same, smallest possible, total number of bits. On an exam, use the tie rule the question gives."
+    },
+    {
+     "type": "h",
+     "html": "Step by step"
+    },
+    {
+     "type": "code",
+     "files": [
+      [
+       "BuildSteps.java",
+       "import java.util.PriorityQueue;\n\npublic class BuildSteps {\n    public static void main(String[] args) {\n        String text = \"mississippi\";\n        int[] counts = Huffman.count(text);\n        PriorityQueue<HuffNode> pq = new PriorityQueue<>();\n        for (char c = 0; c < 128; c++) {\n            if (counts[c] > 0) {\n                pq.add(new HuffNode(c, counts[c]));\n            }\n        }\n        while (pq.size() > 1) {\n            HuffNode first = pq.poll();\n            HuffNode second = pq.poll();\n            HuffNode joined = new HuffNode(first, second);\n            System.out.println(\"join \" + Huffman.shape(first) + \" and \" + Huffman.shape(second) + \" into \" + joined.getWeight());\n            pq.add(joined);\n        }\n        HuffNode root = pq.poll();\n        System.out.println(Huffman.shape(root));\n        Huffman.printCodes(root, \"\");\n    }\n}\n"
+      ]
+     ],
+     "result": {
+      "kind": "ok",
+      "command": "java BuildSteps",
+      "stdout": "join m:1 and p:2 into 3\njoin 3(m:1,p:2) and i:4 into 7\njoin s:4 and 7(3(m:1,p:2),i:4) into 11\n11(s:4,7(3(m:1,p:2),i:4))\ns 0\nm 100\np 101\ni 11"
+     },
+     "showResult": true,
+     "collapsed": false,
+     "caption": null,
+     "after": "<code>mississippi</code> has i \u00d74, m \u00d71, p \u00d72, s \u00d74. First m and p (the two lightest) join into 3. Next the lightest are 3 and 4, and of the two 4s, <code>i</code> was made first. Finally <code>s:4</code> and the 7 join into the root."
+    },
+    {
+     "type": "diagram",
+     "kind": "tree",
+     "state": "11(s:4,7(3(m:1,p:2),i:4))",
+     "label": null,
+     "caption": null
+    },
+    {
+     "type": "p",
+     "html": "The encoded length is each character's count times its code length: s 4 \u00d7 1, i 4 \u00d7 2, m 1 \u00d7 3, p 2 \u00d7 3, for 21 bits, against 22 bits with a fixed 2-bit code (4 letters) or 88 in ASCII."
+    },
+    {
+     "type": "h",
+     "html": "Big O"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Counting the characters of a text of length n: <strong>O(n)</strong>.",
+      "With k different characters, there are k \u2212 1 joins, each doing a few priority queue operations at O(log k): building the tree is <strong>O(k log k)</strong>.",
+      "Encoding with a code table is O(1) per character after the table is built; decoding walks one root-to-leaf path per character."
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Practice"
+    },
+    {
+     "type": "trace",
+     "id": "huff-trace1",
+     "kind": "tree",
+     "prompt": "Build the Huffman tree for <code>aaaabbc</code>: a \u00d74, b \u00d72, c \u00d71. The first tree removed becomes the left child.",
+     "question": "Which tree does the algorithm build?",
+     "files": [
+      [
+       "TraceBuild.java",
+       "public class TraceBuild {\n    public static void main(String[] args) {\n        System.out.println(Huffman.shape(Huffman.build(\"aaaabbc\")));\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "7(3(c:1,b:2),a:4)",
+      "7(a:4,3(b:2,c:1))",
+      "7(3(b:2,c:1),a:4)",
+      "7(c:1,6(b:2,a:4))"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java TraceBuild",
+      "stdout": "7(3(c:1,b:2),a:4)"
+     },
+     "explain": "The two lightest are c (1) and b (2): c is removed first, so it's the left child of a new 3. Then 3 and a (4) join, the 3 first because it's lighter."
+    },
+    {
+     "type": "trace",
+     "id": "huff-trace2",
+     "kind": "tree",
+     "prompt": "Now <code>eeeeettaaon</code>: e \u00d75, t \u00d72, a \u00d72, o \u00d71, n \u00d71. Ties go to the tree made first, and leaves are made alphabetically (a, e, n, o, t).",
+     "question": "Which tree does the algorithm build?",
+     "files": [
+      [
+       "TraceBuild2.java",
+       "public class TraceBuild2 {\n    public static void main(String[] args) {\n        System.out.println(Huffman.shape(Huffman.build(\"eeeeettaaon\")));\n    }\n}\n"
+      ]
+     ],
+     "choices": [
+      "11(e:5,6(2(n:1,o:1),4(a:2,t:2)))",
+      "11(6(2(n:1,o:1),4(a:2,t:2)),e:5)",
+      "11(e:5,6(4(a:2,t:2),2(n:1,o:1)))",
+      "11(e:5,6(2(o:1,n:1),4(t:2,a:2)))"
+     ],
+     "answer": 0,
+     "result": {
+      "kind": "ok",
+      "command": "java TraceBuild2",
+      "stdout": "11(e:5,6(2(n:1,o:1),4(a:2,t:2)))"
+     },
+     "explain": "n and o (1 each, n made first) join into 2. Then the lightest are a:2, t:2 and the new 2; a and t were made first, so they join into 4. Then 2 and 4 join into 6, and finally e:5 (lighter) and 6."
+    },
+    {
+     "type": "answer",
+     "id": "huff-codes2",
+     "prompt": "For that tree, what is the code for <code>t</code>?",
+     "label": "Code",
+     "files": [],
+     "expected": "111",
+     "tokens": [
+      "111"
+     ],
+     "mistakes": [
+      {
+       "tokens": [
+        "110"
+       ],
+       "why": "That's <code>a</code>, t's sibling. t is the right child."
+      }
+     ],
+     "result": null,
+     "explain": "From the root: right to 6, right to 4, right to t: <code>111</code>."
+    },
+    {
+     "type": "answer",
+     "id": "huff-total",
+     "prompt": "How many bits does <code>mississippi</code> take with its Huffman code? (Add up count \u00d7 code length.)",
+     "label": "Bits",
+     "files": [],
+     "expected": "21",
+     "tokens": [
+      "21"
+     ],
+     "mistakes": [
+      {
+       "tokens": [
+        "22"
+       ],
+       "why": "That's a fixed 2-bit code for the 4 letters. Huffman does a little better."
+      },
+      {
+       "tokens": [
+        "88"
+       ],
+       "why": "That's plain 8-bit ASCII."
+      }
+     ],
+     "result": null,
+     "explain": "s 4 \u00d7 1 + i 4 \u00d7 2 + m 1 \u00d7 3 + p 2 \u00d7 3 = 4 + 8 + 3 + 6 = 21."
+    },
+    {
+     "type": "h",
+     "html": "Write it yourself"
+    },
+    {
+     "type": "p",
+     "html": "Now write code with no blanks to fill in. Create each file in the editor, write the whole program, and press <strong>Run</strong>. Your code is compiled and run for real, and the task passes when the output and checks match."
+    },
+    {
+     "type": "write",
+     "id": "w-huff-count",
+     "mode": "independent",
+     "title": "Count the characters",
+     "goal": "Write <code>Freq</code> with <code>public static int[] count(String text)</code>, which returns an <code>int[128]</code> where <code>counts[c]</code> is how many times character <code>c</code> appears (a <code>char</code> can be used directly as an array index). <code>main</code> counts <code>hello world</code> and, for each character that appears, in character order, prints the character in single quotes, a space, and its count. The space character comes first, as <code>&#x27; &#x27; 1</code>.",
+     "requirements": [],
+     "files": [
+      "Freq.java"
+     ],
+     "starter": [],
+     "tests": [
+      [
+       "CheckFreq.java",
+       "public class CheckFreq {\n    public static void main(String[] args) {\n        int[] c = Freq.count(\"aAa\");\n        System.out.println(c['a'] + \" \" + c['A'] + \" \" + Freq.count(\"\").length);\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckFreq",
+     "hints": [],
+     "checks": [],
+     "run": "Freq",
+     "output": "' ' 1\n'd' 1\n'e' 1\n'h' 1\n'l' 3\n'o' 2\n'r' 1\n'w' 1",
+     "testsOutput": "2 1 128",
+     "solution": [
+      [
+       "Freq.java",
+       "public class Freq {\n    public static int[] count(String text) {\n        int[] counts = new int[128];\n        for (int i = 0; i < text.length(); i++) {\n            counts[text.charAt(i)]++;\n        }\n        return counts;\n    }\n\n    public static void main(String[] args) {\n        int[] counts = count(\"hello world\");\n        for (char c = 0; c < 128; c++) {\n            if (counts[c] > 0) {\n                System.out.println(\"'\" + c + \"' \" + counts[c]);\n            }\n        }\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-huff-build",
+     "mode": "independent",
+     "title": "Build the tree",
+     "goal": "Write <code>Builder</code> with <code>public static HuffNode build(int[] counts)</code>: make a leaf <code>new HuffNode(c, counts[c])</code> for every character with a non-zero count (loop <code>c</code> from 0 to 127), put them all in a <code>PriorityQueue&lt;HuffNode&gt;</code>, then repeatedly poll two trees and add back <code>new HuffNode(first, second)</code> until one is left; return it. <code>main</code> builds the tree for the counts of <code>abracadabra</code> (count them yourself in <code>main</code>) and prints the root's weight and whether the root's left child is a leaf holding <code>a</code>. <code>HuffNode</code> from the lessons is already in the editor.",
+     "requirements": [],
+     "files": [
+      "HuffNode.java",
+      "Builder.java"
+     ],
+     "starter": [
+      [
+       "HuffNode.java",
+       "public class HuffNode implements Comparable<HuffNode> {\n    // Counts nodes as they're made, so ties in weight are broken the same way every time.\n    private static int created = 0;\n\n    private char symbol;\n    private int weight;\n    private HuffNode left;\n    private HuffNode right;\n    private int order;\n\n    // A leaf: one character and how often it appears.\n    public HuffNode(char symbol, int weight) {\n        this.symbol = symbol;\n        this.weight = weight;\n        this.order = created++;\n    }\n\n    // An internal node joining two smaller trees.\n    public HuffNode(HuffNode left, HuffNode right) {\n        this.left = left;\n        this.right = right;\n        this.weight = left.weight + right.weight;\n        this.order = created++;\n    }\n\n    public boolean isLeaf() {\n        return left == null && right == null;\n    }\n\n    public char getSymbol() {\n        return symbol;\n    }\n\n    public int getWeight() {\n        return weight;\n    }\n\n    public HuffNode getLeft() {\n        return left;\n    }\n\n    public HuffNode getRight() {\n        return right;\n    }\n\n    // Lighter trees first; for equal weights, the one made earlier first.\n    @Override\n    public int compareTo(HuffNode other) {\n        if (weight != other.weight) {\n            return weight - other.weight;\n        }\n        return order - other.order;\n    }\n}\n"
+      ]
+     ],
+     "tests": [
+      [
+       "CheckBuilder.java",
+       "public class CheckBuilder {\n    public static void main(String[] args) {\n        int[] counts = new int[128];\n        counts['z'] = 9;\n        HuffNode one = Builder.build(counts);\n        System.out.println(one.isLeaf() + \" \" + one.getSymbol() + \" \" + one.getWeight());\n    }\n}\n"
+      ]
+     ],
+     "testsRun": "CheckBuilder",
+     "hints": [],
+     "checks": [
+      {
+       "pattern": "PriorityQueue<HuffNode>",
+       "message": "Use a <code>PriorityQueue&lt;HuffNode&gt;</code>.",
+       "file": null
+      }
+     ],
+     "starterResult": {
+      "kind": "compile",
+      "command": "javac CheckBuilder.java HuffNode.java",
+      "text": "CheckBuilder.java:5: error: cannot find symbol\n        HuffNode one = Builder.build(counts);\n                       ^\n  symbol:   variable Builder\n  location: class CheckBuilder\n1 error"
+     },
+     "run": "Builder",
+     "output": "11 true",
+     "testsOutput": "true z 9",
+     "solution": [
+      [
+       "HuffNode.java",
+       "public class HuffNode implements Comparable<HuffNode> {\n    // Counts nodes as they're made, so ties in weight are broken the same way every time.\n    private static int created = 0;\n\n    private char symbol;\n    private int weight;\n    private HuffNode left;\n    private HuffNode right;\n    private int order;\n\n    // A leaf: one character and how often it appears.\n    public HuffNode(char symbol, int weight) {\n        this.symbol = symbol;\n        this.weight = weight;\n        this.order = created++;\n    }\n\n    // An internal node joining two smaller trees.\n    public HuffNode(HuffNode left, HuffNode right) {\n        this.left = left;\n        this.right = right;\n        this.weight = left.weight + right.weight;\n        this.order = created++;\n    }\n\n    public boolean isLeaf() {\n        return left == null && right == null;\n    }\n\n    public char getSymbol() {\n        return symbol;\n    }\n\n    public int getWeight() {\n        return weight;\n    }\n\n    public HuffNode getLeft() {\n        return left;\n    }\n\n    public HuffNode getRight() {\n        return right;\n    }\n\n    // Lighter trees first; for equal weights, the one made earlier first.\n    @Override\n    public int compareTo(HuffNode other) {\n        if (weight != other.weight) {\n            return weight - other.weight;\n        }\n        return order - other.order;\n    }\n}\n"
+      ],
+      [
+       "Builder.java",
+       "import java.util.PriorityQueue;\n\npublic class Builder {\n    public static HuffNode build(int[] counts) {\n        PriorityQueue<HuffNode> pq = new PriorityQueue<>();\n        for (char c = 0; c < 128; c++) {\n            if (counts[c] > 0) {\n                pq.add(new HuffNode(c, counts[c]));\n            }\n        }\n        while (pq.size() > 1) {\n            HuffNode first = pq.poll();\n            HuffNode second = pq.poll();\n            pq.add(new HuffNode(first, second));\n        }\n        return pq.poll();\n    }\n\n    public static void main(String[] args) {\n        int[] counts = new int[128];\n        String text = \"abracadabra\";\n        for (int i = 0; i < text.length(); i++) {\n            counts[text.charAt(i)]++;\n        }\n        HuffNode root = build(counts);\n        HuffNode left = root.getLeft();\n        System.out.println(root.getWeight() + \" \" + (left.isLeaf() && left.getSymbol() == 'a'));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "write",
+     "id": "w-huff-bits",
+     "mode": "independent",
+     "title": "Total encoded length",
+     "goal": "Write <code>Length</code> with a recursive <code>public static int bits(HuffNode node, int depth)</code>: at a leaf, its weight times its depth (its code length); otherwise the sum for both children at <code>depth + 1</code>. <code>main</code> prints <code>bits(Huffman.build(text), 0)</code> for <code>abracadabra</code> and <code>mississippi</code>. <code>HuffNode</code> and <code>Huffman</code> (with <code>count</code>, <code>build</code>, <code>shape</code>, <code>printCodes</code> and <code>decode</code>) are already in the editor.",
+     "requirements": [],
+     "files": [
+      "HuffNode.java",
+      "Huffman.java",
+      "Length.java"
+     ],
+     "starter": [
+      [
+       "HuffNode.java",
+       "public class HuffNode implements Comparable<HuffNode> {\n    // Counts nodes as they're made, so ties in weight are broken the same way every time.\n    private static int created = 0;\n\n    private char symbol;\n    private int weight;\n    private HuffNode left;\n    private HuffNode right;\n    private int order;\n\n    // A leaf: one character and how often it appears.\n    public HuffNode(char symbol, int weight) {\n        this.symbol = symbol;\n        this.weight = weight;\n        this.order = created++;\n    }\n\n    // An internal node joining two smaller trees.\n    public HuffNode(HuffNode left, HuffNode right) {\n        this.left = left;\n        this.right = right;\n        this.weight = left.weight + right.weight;\n        this.order = created++;\n    }\n\n    public boolean isLeaf() {\n        return left == null && right == null;\n    }\n\n    public char getSymbol() {\n        return symbol;\n    }\n\n    public int getWeight() {\n        return weight;\n    }\n\n    public HuffNode getLeft() {\n        return left;\n    }\n\n    public HuffNode getRight() {\n        return right;\n    }\n\n    // Lighter trees first; for equal weights, the one made earlier first.\n    @Override\n    public int compareTo(HuffNode other) {\n        if (weight != other.weight) {\n            return weight - other.weight;\n        }\n        return order - other.order;\n    }\n}\n"
+      ],
+      [
+       "Huffman.java",
+       "import java.util.PriorityQueue;\n\npublic class Huffman {\n    public static int[] count(String text) {\n        int[] counts = new int[128];\n        for (int i = 0; i < text.length(); i++) {\n            counts[text.charAt(i)]++;\n        }\n        return counts;\n    }\n\n    // Repeatedly join the two lightest trees until one is left.\n    public static HuffNode build(String text) {\n        int[] counts = count(text);\n        PriorityQueue<HuffNode> pq = new PriorityQueue<>();\n        for (char c = 0; c < 128; c++) {\n            if (counts[c] > 0) {\n                pq.add(new HuffNode(c, counts[c]));\n            }\n        }\n        while (pq.size() > 1) {\n            HuffNode first = pq.poll();\n            HuffNode second = pq.poll();\n            pq.add(new HuffNode(first, second));\n        }\n        return pq.poll();\n    }\n\n    // Writes the tree as text, for drawing it: leaves are symbol:weight, inner nodes show their weight.\n    public static String shape(HuffNode n) {\n        if (n.isLeaf()) {\n            return n.getSymbol() + \":\" + n.getWeight();\n        }\n        return n.getWeight() + \"(\" + shape(n.getLeft()) + \",\" + shape(n.getRight()) + \")\";\n    }\n\n    // Prints each character's code: the path from the root, 0 for left and 1 for right.\n    public static void printCodes(HuffNode n, String path) {\n        if (n.isLeaf()) {\n            System.out.println(n.getSymbol() + \" \" + path);\n            return;\n        }\n        printCodes(n.getLeft(), path + \"0\");\n        printCodes(n.getRight(), path + \"1\");\n    }\n\n    // Follows the bits from the root; at each leaf, outputs its character and starts again.\n    public static String decode(HuffNode root, String bits) {\n        String result = \"\";\n        HuffNode current = root;\n        for (int i = 0; i < bits.length(); i++) {\n            if (bits.charAt(i) == '0') {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n            if (current.isLeaf()) {\n                result += current.getSymbol();\n                current = root;\n            }\n        }\n        return result;\n    }\n}\n"
+      ]
+     ],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "runtime",
+      "command": "java Length",
+      "stdout": "",
+      "text": "Error: Could not find or load main class Length\nCaused by: java.lang.ClassNotFoundException: Length"
+     },
+     "run": "Length",
+     "output": "23\n21",
+     "testsOutput": null,
+     "solution": [
+      [
+       "HuffNode.java",
+       "public class HuffNode implements Comparable<HuffNode> {\n    // Counts nodes as they're made, so ties in weight are broken the same way every time.\n    private static int created = 0;\n\n    private char symbol;\n    private int weight;\n    private HuffNode left;\n    private HuffNode right;\n    private int order;\n\n    // A leaf: one character and how often it appears.\n    public HuffNode(char symbol, int weight) {\n        this.symbol = symbol;\n        this.weight = weight;\n        this.order = created++;\n    }\n\n    // An internal node joining two smaller trees.\n    public HuffNode(HuffNode left, HuffNode right) {\n        this.left = left;\n        this.right = right;\n        this.weight = left.weight + right.weight;\n        this.order = created++;\n    }\n\n    public boolean isLeaf() {\n        return left == null && right == null;\n    }\n\n    public char getSymbol() {\n        return symbol;\n    }\n\n    public int getWeight() {\n        return weight;\n    }\n\n    public HuffNode getLeft() {\n        return left;\n    }\n\n    public HuffNode getRight() {\n        return right;\n    }\n\n    // Lighter trees first; for equal weights, the one made earlier first.\n    @Override\n    public int compareTo(HuffNode other) {\n        if (weight != other.weight) {\n            return weight - other.weight;\n        }\n        return order - other.order;\n    }\n}\n"
+      ],
+      [
+       "Huffman.java",
+       "import java.util.PriorityQueue;\n\npublic class Huffman {\n    public static int[] count(String text) {\n        int[] counts = new int[128];\n        for (int i = 0; i < text.length(); i++) {\n            counts[text.charAt(i)]++;\n        }\n        return counts;\n    }\n\n    // Repeatedly join the two lightest trees until one is left.\n    public static HuffNode build(String text) {\n        int[] counts = count(text);\n        PriorityQueue<HuffNode> pq = new PriorityQueue<>();\n        for (char c = 0; c < 128; c++) {\n            if (counts[c] > 0) {\n                pq.add(new HuffNode(c, counts[c]));\n            }\n        }\n        while (pq.size() > 1) {\n            HuffNode first = pq.poll();\n            HuffNode second = pq.poll();\n            pq.add(new HuffNode(first, second));\n        }\n        return pq.poll();\n    }\n\n    // Writes the tree as text, for drawing it: leaves are symbol:weight, inner nodes show their weight.\n    public static String shape(HuffNode n) {\n        if (n.isLeaf()) {\n            return n.getSymbol() + \":\" + n.getWeight();\n        }\n        return n.getWeight() + \"(\" + shape(n.getLeft()) + \",\" + shape(n.getRight()) + \")\";\n    }\n\n    // Prints each character's code: the path from the root, 0 for left and 1 for right.\n    public static void printCodes(HuffNode n, String path) {\n        if (n.isLeaf()) {\n            System.out.println(n.getSymbol() + \" \" + path);\n            return;\n        }\n        printCodes(n.getLeft(), path + \"0\");\n        printCodes(n.getRight(), path + \"1\");\n    }\n\n    // Follows the bits from the root; at each leaf, outputs its character and starts again.\n    public static String decode(HuffNode root, String bits) {\n        String result = \"\";\n        HuffNode current = root;\n        for (int i = 0; i < bits.length(); i++) {\n            if (bits.charAt(i) == '0') {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n            if (current.isLeaf()) {\n                result += current.getSymbol();\n                current = root;\n            }\n        }\n        return result;\n    }\n}\n"
+      ],
+      [
+       "Length.java",
+       "public class Length {\n    public static int bits(HuffNode node, int depth) {\n        if (node.isLeaf()) {\n            return node.getWeight() * depth;\n        }\n        return bits(node.getLeft(), depth + 1) + bits(node.getRight(), depth + 1);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(bits(Huffman.build(\"abracadabra\"), 0));\n        System.out.println(bits(Huffman.build(\"mississippi\"), 0));\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "5.5 Data Compression",
+     "url": "https://algs4.cs.princeton.edu/55compression/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": "Includes Huffman compression."
+    },
+    {
+     "title": "PriorityQueue<E>",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html",
+     "org": "Oracle, Java SE 21 API docs",
+     "note": null
+    },
+    {
+     "title": "2.4 Priority Queues",
+     "url": "https://algs4.cs.princeton.edu/24pq/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": "Binary heaps: complete trees stored in arrays, swim and sink."
+    },
+    {
+     "title": "Comparable<T>",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Comparable.html",
+     "org": "Oracle, Java SE 21 API docs",
+     "note": null
+    }
+   ]
+  },
+  "ws-huffman": {
+   "id": "ws-huffman",
+   "section": "huffman",
+   "title": "Workshop: compressing text",
+   "summary": "Turn a Huffman tree into a code table, encode and decode a sentence, and see how much the savings depend on the text.",
+   "goals": [
+    "Build a code table with a recursive traversal that carries the path",
+    "Encode and decode, and check the round trip",
+    "Explain when Huffman coding saves the most"
+   ],
+   "cos225": null,
+   "blocks": [
+    {
+     "type": "h",
+     "html": "How this workshop works"
+    },
+    {
+     "type": "p",
+     "html": "Two guided tasks build a program one step at a time; a step is done when your output matches, and your code carries over to the next step. Then two independent tasks give you only the goal, the expected output and a test file. Create every file yourself with <strong>New file</strong>."
+    },
+    {
+     "type": "h",
+     "html": "Guided 1: Encode and decode"
+    },
+    {
+     "type": "write",
+     "id": "ws-u27-coder",
+     "mode": "guided",
+     "title": "Encode and decode",
+     "goal": "Use the lesson's <code>Huffman</code> class (already written for you, with <code>HuffNode</code>) to build a tree, then make a table so encoding doesn't have to search the tree.",
+     "requirements": [],
+     "files": [
+      "HuffNode.java",
+      "Huffman.java",
+      "Coder.java"
+     ],
+     "starter": [],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [],
+     "steps": [
+      {
+       "title": "A code table",
+       "text": "Create <code>HuffNode</code> and <code>Huffman</code> as in the lessons (copy them). In <code>Coder</code>, write <code>fillTable(HuffNode node, String path, String[] table)</code>: at a leaf, store the path in <code>table[symbol]</code>; otherwise recurse left with <code>path + &quot;0&quot;</code> and right with <code>path + &quot;1&quot;</code>.",
+       "hint": null,
+       "files": [
+        "HuffNode.java",
+        "Huffman.java",
+        "Coder.java"
+       ],
+       "run": "Coder",
+       "output": "a=0 b=110 r=111",
+       "checks": [],
+       "solution": [
+        [
+         "HuffNode.java",
+         "public class HuffNode implements Comparable<HuffNode> {\n    // Counts nodes as they're made, so ties in weight are broken the same way every time.\n    private static int created = 0;\n\n    private char symbol;\n    private int weight;\n    private HuffNode left;\n    private HuffNode right;\n    private int order;\n\n    // A leaf: one character and how often it appears.\n    public HuffNode(char symbol, int weight) {\n        this.symbol = symbol;\n        this.weight = weight;\n        this.order = created++;\n    }\n\n    // An internal node joining two smaller trees.\n    public HuffNode(HuffNode left, HuffNode right) {\n        this.left = left;\n        this.right = right;\n        this.weight = left.weight + right.weight;\n        this.order = created++;\n    }\n\n    public boolean isLeaf() {\n        return left == null && right == null;\n    }\n\n    public char getSymbol() {\n        return symbol;\n    }\n\n    public int getWeight() {\n        return weight;\n    }\n\n    public HuffNode getLeft() {\n        return left;\n    }\n\n    public HuffNode getRight() {\n        return right;\n    }\n\n    // Lighter trees first; for equal weights, the one made earlier first.\n    @Override\n    public int compareTo(HuffNode other) {\n        if (weight != other.weight) {\n            return weight - other.weight;\n        }\n        return order - other.order;\n    }\n}\n"
+        ],
+        [
+         "Huffman.java",
+         "import java.util.PriorityQueue;\n\npublic class Huffman {\n    public static int[] count(String text) {\n        int[] counts = new int[128];\n        for (int i = 0; i < text.length(); i++) {\n            counts[text.charAt(i)]++;\n        }\n        return counts;\n    }\n\n    // Repeatedly join the two lightest trees until one is left.\n    public static HuffNode build(String text) {\n        int[] counts = count(text);\n        PriorityQueue<HuffNode> pq = new PriorityQueue<>();\n        for (char c = 0; c < 128; c++) {\n            if (counts[c] > 0) {\n                pq.add(new HuffNode(c, counts[c]));\n            }\n        }\n        while (pq.size() > 1) {\n            HuffNode first = pq.poll();\n            HuffNode second = pq.poll();\n            pq.add(new HuffNode(first, second));\n        }\n        return pq.poll();\n    }\n\n    // Writes the tree as text, for drawing it: leaves are symbol:weight, inner nodes show their weight.\n    public static String shape(HuffNode n) {\n        if (n.isLeaf()) {\n            return n.getSymbol() + \":\" + n.getWeight();\n        }\n        return n.getWeight() + \"(\" + shape(n.getLeft()) + \",\" + shape(n.getRight()) + \")\";\n    }\n\n    // Prints each character's code: the path from the root, 0 for left and 1 for right.\n    public static void printCodes(HuffNode n, String path) {\n        if (n.isLeaf()) {\n            System.out.println(n.getSymbol() + \" \" + path);\n            return;\n        }\n        printCodes(n.getLeft(), path + \"0\");\n        printCodes(n.getRight(), path + \"1\");\n    }\n\n    // Follows the bits from the root; at each leaf, outputs its character and starts again.\n    public static String decode(HuffNode root, String bits) {\n        String result = \"\";\n        HuffNode current = root;\n        for (int i = 0; i < bits.length(); i++) {\n            if (bits.charAt(i) == '0') {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n            if (current.isLeaf()) {\n                result += current.getSymbol();\n                current = root;\n            }\n        }\n        return result;\n    }\n}\n"
+        ],
+        [
+         "Coder.java",
+         "public class Coder {\n    // table[c] holds the code for character c.\n    public static void fillTable(HuffNode node, String path, String[] table) {\n        if (node.isLeaf()) {\n            table[node.getSymbol()] = path;\n            return;\n        }\n        fillTable(node.getLeft(), path + \"0\", table);\n        fillTable(node.getRight(), path + \"1\", table);\n    }\n\n    public static void main(String[] args) {\n        HuffNode root = Huffman.build(\"abracadabra\");\n        String[] table = new String[128];\n        fillTable(root, \"\", table);\n        System.out.println(\"a=\" + table['a'] + \" b=\" + table['b'] + \" r=\" + table['r']);\n    }\n}\n"
+        ]
+       ]
+      },
+      {
+       "title": "Encode",
+       "text": "Write <code>encode(String text, String[] table)</code>, joining each character's code.",
+       "hint": null,
+       "files": [
+        "HuffNode.java",
+        "Huffman.java",
+        "Coder.java"
+       ],
+       "run": "Coder",
+       "output": "a=0 b=110 r=111\n01101110100010101101110",
+       "checks": [],
+       "solution": [
+        [
+         "HuffNode.java",
+         "public class HuffNode implements Comparable<HuffNode> {\n    // Counts nodes as they're made, so ties in weight are broken the same way every time.\n    private static int created = 0;\n\n    private char symbol;\n    private int weight;\n    private HuffNode left;\n    private HuffNode right;\n    private int order;\n\n    // A leaf: one character and how often it appears.\n    public HuffNode(char symbol, int weight) {\n        this.symbol = symbol;\n        this.weight = weight;\n        this.order = created++;\n    }\n\n    // An internal node joining two smaller trees.\n    public HuffNode(HuffNode left, HuffNode right) {\n        this.left = left;\n        this.right = right;\n        this.weight = left.weight + right.weight;\n        this.order = created++;\n    }\n\n    public boolean isLeaf() {\n        return left == null && right == null;\n    }\n\n    public char getSymbol() {\n        return symbol;\n    }\n\n    public int getWeight() {\n        return weight;\n    }\n\n    public HuffNode getLeft() {\n        return left;\n    }\n\n    public HuffNode getRight() {\n        return right;\n    }\n\n    // Lighter trees first; for equal weights, the one made earlier first.\n    @Override\n    public int compareTo(HuffNode other) {\n        if (weight != other.weight) {\n            return weight - other.weight;\n        }\n        return order - other.order;\n    }\n}\n"
+        ],
+        [
+         "Huffman.java",
+         "import java.util.PriorityQueue;\n\npublic class Huffman {\n    public static int[] count(String text) {\n        int[] counts = new int[128];\n        for (int i = 0; i < text.length(); i++) {\n            counts[text.charAt(i)]++;\n        }\n        return counts;\n    }\n\n    // Repeatedly join the two lightest trees until one is left.\n    public static HuffNode build(String text) {\n        int[] counts = count(text);\n        PriorityQueue<HuffNode> pq = new PriorityQueue<>();\n        for (char c = 0; c < 128; c++) {\n            if (counts[c] > 0) {\n                pq.add(new HuffNode(c, counts[c]));\n            }\n        }\n        while (pq.size() > 1) {\n            HuffNode first = pq.poll();\n            HuffNode second = pq.poll();\n            pq.add(new HuffNode(first, second));\n        }\n        return pq.poll();\n    }\n\n    // Writes the tree as text, for drawing it: leaves are symbol:weight, inner nodes show their weight.\n    public static String shape(HuffNode n) {\n        if (n.isLeaf()) {\n            return n.getSymbol() + \":\" + n.getWeight();\n        }\n        return n.getWeight() + \"(\" + shape(n.getLeft()) + \",\" + shape(n.getRight()) + \")\";\n    }\n\n    // Prints each character's code: the path from the root, 0 for left and 1 for right.\n    public static void printCodes(HuffNode n, String path) {\n        if (n.isLeaf()) {\n            System.out.println(n.getSymbol() + \" \" + path);\n            return;\n        }\n        printCodes(n.getLeft(), path + \"0\");\n        printCodes(n.getRight(), path + \"1\");\n    }\n\n    // Follows the bits from the root; at each leaf, outputs its character and starts again.\n    public static String decode(HuffNode root, String bits) {\n        String result = \"\";\n        HuffNode current = root;\n        for (int i = 0; i < bits.length(); i++) {\n            if (bits.charAt(i) == '0') {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n            if (current.isLeaf()) {\n                result += current.getSymbol();\n                current = root;\n            }\n        }\n        return result;\n    }\n}\n"
+        ],
+        [
+         "Coder.java",
+         "public class Coder {\n    // table[c] holds the code for character c.\n    public static void fillTable(HuffNode node, String path, String[] table) {\n        if (node.isLeaf()) {\n            table[node.getSymbol()] = path;\n            return;\n        }\n        fillTable(node.getLeft(), path + \"0\", table);\n        fillTable(node.getRight(), path + \"1\", table);\n    }\n\n    public static String encode(String text, String[] table) {\n        String bits = \"\";\n        for (int i = 0; i < text.length(); i++) {\n            bits += table[text.charAt(i)];\n        }\n        return bits;\n    }\n\n    public static void main(String[] args) {\n        HuffNode root = Huffman.build(\"abracadabra\");\n        String[] table = new String[128];\n        fillTable(root, \"\", table);\n        System.out.println(\"a=\" + table['a'] + \" b=\" + table['b'] + \" r=\" + table['r']);\n        System.out.println(encode(\"abracadabra\", table));\n    }\n}\n"
+        ]
+       ]
+      },
+      {
+       "title": "A round trip",
+       "text": "Encode <code>she sells sea shells</code>, print how many bits it took compared with 8 bits per character, and check that decoding gives back the same text.",
+       "hint": null,
+       "files": [
+        "HuffNode.java",
+        "Huffman.java",
+        "Coder.java"
+       ],
+       "run": "Coder",
+       "output": "49 bits instead of 160\ntrue",
+       "checks": [],
+       "solution": [
+        [
+         "HuffNode.java",
+         "public class HuffNode implements Comparable<HuffNode> {\n    // Counts nodes as they're made, so ties in weight are broken the same way every time.\n    private static int created = 0;\n\n    private char symbol;\n    private int weight;\n    private HuffNode left;\n    private HuffNode right;\n    private int order;\n\n    // A leaf: one character and how often it appears.\n    public HuffNode(char symbol, int weight) {\n        this.symbol = symbol;\n        this.weight = weight;\n        this.order = created++;\n    }\n\n    // An internal node joining two smaller trees.\n    public HuffNode(HuffNode left, HuffNode right) {\n        this.left = left;\n        this.right = right;\n        this.weight = left.weight + right.weight;\n        this.order = created++;\n    }\n\n    public boolean isLeaf() {\n        return left == null && right == null;\n    }\n\n    public char getSymbol() {\n        return symbol;\n    }\n\n    public int getWeight() {\n        return weight;\n    }\n\n    public HuffNode getLeft() {\n        return left;\n    }\n\n    public HuffNode getRight() {\n        return right;\n    }\n\n    // Lighter trees first; for equal weights, the one made earlier first.\n    @Override\n    public int compareTo(HuffNode other) {\n        if (weight != other.weight) {\n            return weight - other.weight;\n        }\n        return order - other.order;\n    }\n}\n"
+        ],
+        [
+         "Huffman.java",
+         "import java.util.PriorityQueue;\n\npublic class Huffman {\n    public static int[] count(String text) {\n        int[] counts = new int[128];\n        for (int i = 0; i < text.length(); i++) {\n            counts[text.charAt(i)]++;\n        }\n        return counts;\n    }\n\n    // Repeatedly join the two lightest trees until one is left.\n    public static HuffNode build(String text) {\n        int[] counts = count(text);\n        PriorityQueue<HuffNode> pq = new PriorityQueue<>();\n        for (char c = 0; c < 128; c++) {\n            if (counts[c] > 0) {\n                pq.add(new HuffNode(c, counts[c]));\n            }\n        }\n        while (pq.size() > 1) {\n            HuffNode first = pq.poll();\n            HuffNode second = pq.poll();\n            pq.add(new HuffNode(first, second));\n        }\n        return pq.poll();\n    }\n\n    // Writes the tree as text, for drawing it: leaves are symbol:weight, inner nodes show their weight.\n    public static String shape(HuffNode n) {\n        if (n.isLeaf()) {\n            return n.getSymbol() + \":\" + n.getWeight();\n        }\n        return n.getWeight() + \"(\" + shape(n.getLeft()) + \",\" + shape(n.getRight()) + \")\";\n    }\n\n    // Prints each character's code: the path from the root, 0 for left and 1 for right.\n    public static void printCodes(HuffNode n, String path) {\n        if (n.isLeaf()) {\n            System.out.println(n.getSymbol() + \" \" + path);\n            return;\n        }\n        printCodes(n.getLeft(), path + \"0\");\n        printCodes(n.getRight(), path + \"1\");\n    }\n\n    // Follows the bits from the root; at each leaf, outputs its character and starts again.\n    public static String decode(HuffNode root, String bits) {\n        String result = \"\";\n        HuffNode current = root;\n        for (int i = 0; i < bits.length(); i++) {\n            if (bits.charAt(i) == '0') {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n            if (current.isLeaf()) {\n                result += current.getSymbol();\n                current = root;\n            }\n        }\n        return result;\n    }\n}\n"
+        ],
+        [
+         "Coder.java",
+         "public class Coder {\n    // table[c] holds the code for character c.\n    public static void fillTable(HuffNode node, String path, String[] table) {\n        if (node.isLeaf()) {\n            table[node.getSymbol()] = path;\n            return;\n        }\n        fillTable(node.getLeft(), path + \"0\", table);\n        fillTable(node.getRight(), path + \"1\", table);\n    }\n\n    public static String encode(String text, String[] table) {\n        String bits = \"\";\n        for (int i = 0; i < text.length(); i++) {\n            bits += table[text.charAt(i)];\n        }\n        return bits;\n    }\n\n    public static void main(String[] args) {\n        String text = \"she sells sea shells\";\n        HuffNode root = Huffman.build(text);\n        String[] table = new String[128];\n        fillTable(root, \"\", table);\n        String bits = encode(text, table);\n        System.out.println(bits.length() + \" bits instead of \" + text.length() * 8);\n        System.out.println(Huffman.decode(root, bits).equals(text));\n    }\n}\n"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Guided 2: When does it pay off?"
+    },
+    {
+     "type": "write",
+     "id": "ws-u27-savings",
+     "mode": "guided",
+     "title": "When does it pay off?",
+     "goal": "Huffman coding saves the most when a few characters are much more common than the rest.",
+     "requirements": [],
+     "files": [
+      "HuffNode.java",
+      "Huffman.java",
+      "Squeeze.java"
+     ],
+     "starter": [],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [],
+     "steps": [
+      {
+       "title": "Count the kinds",
+       "text": "In <code>Squeeze</code>, write <code>distinct(String text)</code>: how many different characters appear, using <code>Huffman.count</code>.",
+       "hint": null,
+       "files": [
+        "HuffNode.java",
+        "Huffman.java",
+        "Squeeze.java"
+       ],
+       "run": "Squeeze",
+       "output": "aaaaaaab: 2 different characters\nabcdefgh: 8 different characters\nto be or not to be: 7 different characters",
+       "checks": [],
+       "solution": [
+        [
+         "HuffNode.java",
+         "public class HuffNode implements Comparable<HuffNode> {\n    // Counts nodes as they're made, so ties in weight are broken the same way every time.\n    private static int created = 0;\n\n    private char symbol;\n    private int weight;\n    private HuffNode left;\n    private HuffNode right;\n    private int order;\n\n    // A leaf: one character and how often it appears.\n    public HuffNode(char symbol, int weight) {\n        this.symbol = symbol;\n        this.weight = weight;\n        this.order = created++;\n    }\n\n    // An internal node joining two smaller trees.\n    public HuffNode(HuffNode left, HuffNode right) {\n        this.left = left;\n        this.right = right;\n        this.weight = left.weight + right.weight;\n        this.order = created++;\n    }\n\n    public boolean isLeaf() {\n        return left == null && right == null;\n    }\n\n    public char getSymbol() {\n        return symbol;\n    }\n\n    public int getWeight() {\n        return weight;\n    }\n\n    public HuffNode getLeft() {\n        return left;\n    }\n\n    public HuffNode getRight() {\n        return right;\n    }\n\n    // Lighter trees first; for equal weights, the one made earlier first.\n    @Override\n    public int compareTo(HuffNode other) {\n        if (weight != other.weight) {\n            return weight - other.weight;\n        }\n        return order - other.order;\n    }\n}\n"
+        ],
+        [
+         "Huffman.java",
+         "import java.util.PriorityQueue;\n\npublic class Huffman {\n    public static int[] count(String text) {\n        int[] counts = new int[128];\n        for (int i = 0; i < text.length(); i++) {\n            counts[text.charAt(i)]++;\n        }\n        return counts;\n    }\n\n    // Repeatedly join the two lightest trees until one is left.\n    public static HuffNode build(String text) {\n        int[] counts = count(text);\n        PriorityQueue<HuffNode> pq = new PriorityQueue<>();\n        for (char c = 0; c < 128; c++) {\n            if (counts[c] > 0) {\n                pq.add(new HuffNode(c, counts[c]));\n            }\n        }\n        while (pq.size() > 1) {\n            HuffNode first = pq.poll();\n            HuffNode second = pq.poll();\n            pq.add(new HuffNode(first, second));\n        }\n        return pq.poll();\n    }\n\n    // Writes the tree as text, for drawing it: leaves are symbol:weight, inner nodes show their weight.\n    public static String shape(HuffNode n) {\n        if (n.isLeaf()) {\n            return n.getSymbol() + \":\" + n.getWeight();\n        }\n        return n.getWeight() + \"(\" + shape(n.getLeft()) + \",\" + shape(n.getRight()) + \")\";\n    }\n\n    // Prints each character's code: the path from the root, 0 for left and 1 for right.\n    public static void printCodes(HuffNode n, String path) {\n        if (n.isLeaf()) {\n            System.out.println(n.getSymbol() + \" \" + path);\n            return;\n        }\n        printCodes(n.getLeft(), path + \"0\");\n        printCodes(n.getRight(), path + \"1\");\n    }\n\n    // Follows the bits from the root; at each leaf, outputs its character and starts again.\n    public static String decode(HuffNode root, String bits) {\n        String result = \"\";\n        HuffNode current = root;\n        for (int i = 0; i < bits.length(); i++) {\n            if (bits.charAt(i) == '0') {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n            if (current.isLeaf()) {\n                result += current.getSymbol();\n                current = root;\n            }\n        }\n        return result;\n    }\n}\n"
+        ],
+        [
+         "Squeeze.java",
+         "public class Squeeze {\n    public static int distinct(String text) {\n        int[] counts = Huffman.count(text);\n        int kinds = 0;\n        for (int c : counts) {\n            if (c > 0) {\n                kinds++;\n            }\n        }\n        return kinds;\n    }\n\n    public static void main(String[] args) {\n        String[] texts = {\"aaaaaaab\", \"abcdefgh\", \"to be or not to be\"};\n        for (String t : texts) {\n            System.out.println(t + \": \" + distinct(t) + \" different characters\");\n        }\n    }\n}\n"
+        ]
+       ]
+      },
+      {
+       "title": "Compare sizes",
+       "text": "Add the recursive <code>bits(HuffNode node, int depth)</code> from the lesson tasks and print each text's Huffman size next to its ASCII size.",
+       "hint": "With 8 equally common characters, every code is 3 bits: no better than a fixed 3-bit code. The lopsided text gets 1 bit per character.",
+       "files": [
+        "HuffNode.java",
+        "Huffman.java",
+        "Squeeze.java"
+       ],
+       "run": "Squeeze",
+       "output": "aaaaaaab: 2 different characters, 8 Huffman bits, 64 ASCII bits\nabcdefgh: 8 different characters, 24 Huffman bits, 64 ASCII bits\nto be or not to be: 7 different characters, 47 Huffman bits, 144 ASCII bits",
+       "checks": [],
+       "solution": [
+        [
+         "HuffNode.java",
+         "public class HuffNode implements Comparable<HuffNode> {\n    // Counts nodes as they're made, so ties in weight are broken the same way every time.\n    private static int created = 0;\n\n    private char symbol;\n    private int weight;\n    private HuffNode left;\n    private HuffNode right;\n    private int order;\n\n    // A leaf: one character and how often it appears.\n    public HuffNode(char symbol, int weight) {\n        this.symbol = symbol;\n        this.weight = weight;\n        this.order = created++;\n    }\n\n    // An internal node joining two smaller trees.\n    public HuffNode(HuffNode left, HuffNode right) {\n        this.left = left;\n        this.right = right;\n        this.weight = left.weight + right.weight;\n        this.order = created++;\n    }\n\n    public boolean isLeaf() {\n        return left == null && right == null;\n    }\n\n    public char getSymbol() {\n        return symbol;\n    }\n\n    public int getWeight() {\n        return weight;\n    }\n\n    public HuffNode getLeft() {\n        return left;\n    }\n\n    public HuffNode getRight() {\n        return right;\n    }\n\n    // Lighter trees first; for equal weights, the one made earlier first.\n    @Override\n    public int compareTo(HuffNode other) {\n        if (weight != other.weight) {\n            return weight - other.weight;\n        }\n        return order - other.order;\n    }\n}\n"
+        ],
+        [
+         "Huffman.java",
+         "import java.util.PriorityQueue;\n\npublic class Huffman {\n    public static int[] count(String text) {\n        int[] counts = new int[128];\n        for (int i = 0; i < text.length(); i++) {\n            counts[text.charAt(i)]++;\n        }\n        return counts;\n    }\n\n    // Repeatedly join the two lightest trees until one is left.\n    public static HuffNode build(String text) {\n        int[] counts = count(text);\n        PriorityQueue<HuffNode> pq = new PriorityQueue<>();\n        for (char c = 0; c < 128; c++) {\n            if (counts[c] > 0) {\n                pq.add(new HuffNode(c, counts[c]));\n            }\n        }\n        while (pq.size() > 1) {\n            HuffNode first = pq.poll();\n            HuffNode second = pq.poll();\n            pq.add(new HuffNode(first, second));\n        }\n        return pq.poll();\n    }\n\n    // Writes the tree as text, for drawing it: leaves are symbol:weight, inner nodes show their weight.\n    public static String shape(HuffNode n) {\n        if (n.isLeaf()) {\n            return n.getSymbol() + \":\" + n.getWeight();\n        }\n        return n.getWeight() + \"(\" + shape(n.getLeft()) + \",\" + shape(n.getRight()) + \")\";\n    }\n\n    // Prints each character's code: the path from the root, 0 for left and 1 for right.\n    public static void printCodes(HuffNode n, String path) {\n        if (n.isLeaf()) {\n            System.out.println(n.getSymbol() + \" \" + path);\n            return;\n        }\n        printCodes(n.getLeft(), path + \"0\");\n        printCodes(n.getRight(), path + \"1\");\n    }\n\n    // Follows the bits from the root; at each leaf, outputs its character and starts again.\n    public static String decode(HuffNode root, String bits) {\n        String result = \"\";\n        HuffNode current = root;\n        for (int i = 0; i < bits.length(); i++) {\n            if (bits.charAt(i) == '0') {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n            if (current.isLeaf()) {\n                result += current.getSymbol();\n                current = root;\n            }\n        }\n        return result;\n    }\n}\n"
+        ],
+        [
+         "Squeeze.java",
+         "public class Squeeze {\n    public static int distinct(String text) {\n        int[] counts = Huffman.count(text);\n        int kinds = 0;\n        for (int c : counts) {\n            if (c > 0) {\n                kinds++;\n            }\n        }\n        return kinds;\n    }\n\n    public static int bits(HuffNode node, int depth) {\n        if (node.isLeaf()) {\n            return node.getWeight() * depth;\n        }\n        return bits(node.getLeft(), depth + 1) + bits(node.getRight(), depth + 1);\n    }\n\n    public static void main(String[] args) {\n        String[] texts = {\"aaaaaaab\", \"abcdefgh\", \"to be or not to be\"};\n        for (String t : texts) {\n            System.out.println(t + \": \" + distinct(t) + \" different characters, \"\n                    + bits(Huffman.build(t), 0) + \" Huffman bits, \" + t.length() * 8 + \" ASCII bits\");\n        }\n    }\n}\n"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Independent 1: The longest code"
+    },
+    {
+     "type": "write",
+     "id": "ws-u27-longest",
+     "mode": "independent",
+     "title": "The longest code",
+     "goal": "The longest code belongs to the deepest leaf, so it's the tree's height. Write <code>Longest</code> with a recursive <code>public static int longestCode(HuffNode node)</code>: 0 at a leaf, otherwise 1 plus the larger of the two children's results. <code>main</code> prints it for the trees of <code>abracadabra</code> and <code>aaaabbc</code>. <code>HuffNode</code> and <code>Huffman</code> are already in the editor.",
+     "requirements": [],
+     "files": [
+      "HuffNode.java",
+      "Huffman.java",
+      "Longest.java"
+     ],
+     "starter": [
+      [
+       "HuffNode.java",
+       "public class HuffNode implements Comparable<HuffNode> {\n    // Counts nodes as they're made, so ties in weight are broken the same way every time.\n    private static int created = 0;\n\n    private char symbol;\n    private int weight;\n    private HuffNode left;\n    private HuffNode right;\n    private int order;\n\n    // A leaf: one character and how often it appears.\n    public HuffNode(char symbol, int weight) {\n        this.symbol = symbol;\n        this.weight = weight;\n        this.order = created++;\n    }\n\n    // An internal node joining two smaller trees.\n    public HuffNode(HuffNode left, HuffNode right) {\n        this.left = left;\n        this.right = right;\n        this.weight = left.weight + right.weight;\n        this.order = created++;\n    }\n\n    public boolean isLeaf() {\n        return left == null && right == null;\n    }\n\n    public char getSymbol() {\n        return symbol;\n    }\n\n    public int getWeight() {\n        return weight;\n    }\n\n    public HuffNode getLeft() {\n        return left;\n    }\n\n    public HuffNode getRight() {\n        return right;\n    }\n\n    // Lighter trees first; for equal weights, the one made earlier first.\n    @Override\n    public int compareTo(HuffNode other) {\n        if (weight != other.weight) {\n            return weight - other.weight;\n        }\n        return order - other.order;\n    }\n}\n"
+      ],
+      [
+       "Huffman.java",
+       "import java.util.PriorityQueue;\n\npublic class Huffman {\n    public static int[] count(String text) {\n        int[] counts = new int[128];\n        for (int i = 0; i < text.length(); i++) {\n            counts[text.charAt(i)]++;\n        }\n        return counts;\n    }\n\n    // Repeatedly join the two lightest trees until one is left.\n    public static HuffNode build(String text) {\n        int[] counts = count(text);\n        PriorityQueue<HuffNode> pq = new PriorityQueue<>();\n        for (char c = 0; c < 128; c++) {\n            if (counts[c] > 0) {\n                pq.add(new HuffNode(c, counts[c]));\n            }\n        }\n        while (pq.size() > 1) {\n            HuffNode first = pq.poll();\n            HuffNode second = pq.poll();\n            pq.add(new HuffNode(first, second));\n        }\n        return pq.poll();\n    }\n\n    // Writes the tree as text, for drawing it: leaves are symbol:weight, inner nodes show their weight.\n    public static String shape(HuffNode n) {\n        if (n.isLeaf()) {\n            return n.getSymbol() + \":\" + n.getWeight();\n        }\n        return n.getWeight() + \"(\" + shape(n.getLeft()) + \",\" + shape(n.getRight()) + \")\";\n    }\n\n    // Prints each character's code: the path from the root, 0 for left and 1 for right.\n    public static void printCodes(HuffNode n, String path) {\n        if (n.isLeaf()) {\n            System.out.println(n.getSymbol() + \" \" + path);\n            return;\n        }\n        printCodes(n.getLeft(), path + \"0\");\n        printCodes(n.getRight(), path + \"1\");\n    }\n\n    // Follows the bits from the root; at each leaf, outputs its character and starts again.\n    public static String decode(HuffNode root, String bits) {\n        String result = \"\";\n        HuffNode current = root;\n        for (int i = 0; i < bits.length(); i++) {\n            if (bits.charAt(i) == '0') {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n            if (current.isLeaf()) {\n                result += current.getSymbol();\n                current = root;\n            }\n        }\n        return result;\n    }\n}\n"
+      ]
+     ],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "runtime",
+      "command": "java Longest",
+      "stdout": "",
+      "text": "Error: Could not find or load main class Longest\nCaused by: java.lang.ClassNotFoundException: Longest"
+     },
+     "run": "Longest",
+     "output": "3\n2",
+     "testsOutput": null,
+     "solution": [
+      [
+       "HuffNode.java",
+       "public class HuffNode implements Comparable<HuffNode> {\n    // Counts nodes as they're made, so ties in weight are broken the same way every time.\n    private static int created = 0;\n\n    private char symbol;\n    private int weight;\n    private HuffNode left;\n    private HuffNode right;\n    private int order;\n\n    // A leaf: one character and how often it appears.\n    public HuffNode(char symbol, int weight) {\n        this.symbol = symbol;\n        this.weight = weight;\n        this.order = created++;\n    }\n\n    // An internal node joining two smaller trees.\n    public HuffNode(HuffNode left, HuffNode right) {\n        this.left = left;\n        this.right = right;\n        this.weight = left.weight + right.weight;\n        this.order = created++;\n    }\n\n    public boolean isLeaf() {\n        return left == null && right == null;\n    }\n\n    public char getSymbol() {\n        return symbol;\n    }\n\n    public int getWeight() {\n        return weight;\n    }\n\n    public HuffNode getLeft() {\n        return left;\n    }\n\n    public HuffNode getRight() {\n        return right;\n    }\n\n    // Lighter trees first; for equal weights, the one made earlier first.\n    @Override\n    public int compareTo(HuffNode other) {\n        if (weight != other.weight) {\n            return weight - other.weight;\n        }\n        return order - other.order;\n    }\n}\n"
+      ],
+      [
+       "Huffman.java",
+       "import java.util.PriorityQueue;\n\npublic class Huffman {\n    public static int[] count(String text) {\n        int[] counts = new int[128];\n        for (int i = 0; i < text.length(); i++) {\n            counts[text.charAt(i)]++;\n        }\n        return counts;\n    }\n\n    // Repeatedly join the two lightest trees until one is left.\n    public static HuffNode build(String text) {\n        int[] counts = count(text);\n        PriorityQueue<HuffNode> pq = new PriorityQueue<>();\n        for (char c = 0; c < 128; c++) {\n            if (counts[c] > 0) {\n                pq.add(new HuffNode(c, counts[c]));\n            }\n        }\n        while (pq.size() > 1) {\n            HuffNode first = pq.poll();\n            HuffNode second = pq.poll();\n            pq.add(new HuffNode(first, second));\n        }\n        return pq.poll();\n    }\n\n    // Writes the tree as text, for drawing it: leaves are symbol:weight, inner nodes show their weight.\n    public static String shape(HuffNode n) {\n        if (n.isLeaf()) {\n            return n.getSymbol() + \":\" + n.getWeight();\n        }\n        return n.getWeight() + \"(\" + shape(n.getLeft()) + \",\" + shape(n.getRight()) + \")\";\n    }\n\n    // Prints each character's code: the path from the root, 0 for left and 1 for right.\n    public static void printCodes(HuffNode n, String path) {\n        if (n.isLeaf()) {\n            System.out.println(n.getSymbol() + \" \" + path);\n            return;\n        }\n        printCodes(n.getLeft(), path + \"0\");\n        printCodes(n.getRight(), path + \"1\");\n    }\n\n    // Follows the bits from the root; at each leaf, outputs its character and starts again.\n    public static String decode(HuffNode root, String bits) {\n        String result = \"\";\n        HuffNode current = root;\n        for (int i = 0; i < bits.length(); i++) {\n            if (bits.charAt(i) == '0') {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n            if (current.isLeaf()) {\n                result += current.getSymbol();\n                current = root;\n            }\n        }\n        return result;\n    }\n}\n"
+      ],
+      [
+       "Longest.java",
+       "public class Longest {\n    public static int longestCode(HuffNode node) {\n        if (node.isLeaf()) {\n            return 0;\n        }\n        return 1 + Math.max(longestCode(node.getLeft()), longestCode(node.getRight()));\n    }\n\n    public static void main(String[] args) {\n        System.out.println(longestCode(Huffman.build(\"abracadabra\")));\n        System.out.println(longestCode(Huffman.build(\"aaaabbc\")));\n    }\n}\n"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "html": "Independent 2: Leaves and inner nodes"
+    },
+    {
+     "type": "write",
+     "id": "ws-u27-leafcount",
+     "mode": "independent",
+     "title": "Leaves and inner nodes",
+     "goal": "Every Huffman tree with k leaves has exactly k \u2212 1 inner nodes (one per join). Write <code>Parts</code> with recursive <code>public static int leaves(HuffNode node)</code> and <code>public static int inner(HuffNode node)</code>, and print both for the tree of <code>she sells sea shells</code>, on one line. <code>HuffNode</code> and <code>Huffman</code> are already in the editor.",
+     "requirements": [],
+     "files": [
+      "HuffNode.java",
+      "Huffman.java",
+      "Parts.java"
+     ],
+     "starter": [
+      [
+       "HuffNode.java",
+       "public class HuffNode implements Comparable<HuffNode> {\n    // Counts nodes as they're made, so ties in weight are broken the same way every time.\n    private static int created = 0;\n\n    private char symbol;\n    private int weight;\n    private HuffNode left;\n    private HuffNode right;\n    private int order;\n\n    // A leaf: one character and how often it appears.\n    public HuffNode(char symbol, int weight) {\n        this.symbol = symbol;\n        this.weight = weight;\n        this.order = created++;\n    }\n\n    // An internal node joining two smaller trees.\n    public HuffNode(HuffNode left, HuffNode right) {\n        this.left = left;\n        this.right = right;\n        this.weight = left.weight + right.weight;\n        this.order = created++;\n    }\n\n    public boolean isLeaf() {\n        return left == null && right == null;\n    }\n\n    public char getSymbol() {\n        return symbol;\n    }\n\n    public int getWeight() {\n        return weight;\n    }\n\n    public HuffNode getLeft() {\n        return left;\n    }\n\n    public HuffNode getRight() {\n        return right;\n    }\n\n    // Lighter trees first; for equal weights, the one made earlier first.\n    @Override\n    public int compareTo(HuffNode other) {\n        if (weight != other.weight) {\n            return weight - other.weight;\n        }\n        return order - other.order;\n    }\n}\n"
+      ],
+      [
+       "Huffman.java",
+       "import java.util.PriorityQueue;\n\npublic class Huffman {\n    public static int[] count(String text) {\n        int[] counts = new int[128];\n        for (int i = 0; i < text.length(); i++) {\n            counts[text.charAt(i)]++;\n        }\n        return counts;\n    }\n\n    // Repeatedly join the two lightest trees until one is left.\n    public static HuffNode build(String text) {\n        int[] counts = count(text);\n        PriorityQueue<HuffNode> pq = new PriorityQueue<>();\n        for (char c = 0; c < 128; c++) {\n            if (counts[c] > 0) {\n                pq.add(new HuffNode(c, counts[c]));\n            }\n        }\n        while (pq.size() > 1) {\n            HuffNode first = pq.poll();\n            HuffNode second = pq.poll();\n            pq.add(new HuffNode(first, second));\n        }\n        return pq.poll();\n    }\n\n    // Writes the tree as text, for drawing it: leaves are symbol:weight, inner nodes show their weight.\n    public static String shape(HuffNode n) {\n        if (n.isLeaf()) {\n            return n.getSymbol() + \":\" + n.getWeight();\n        }\n        return n.getWeight() + \"(\" + shape(n.getLeft()) + \",\" + shape(n.getRight()) + \")\";\n    }\n\n    // Prints each character's code: the path from the root, 0 for left and 1 for right.\n    public static void printCodes(HuffNode n, String path) {\n        if (n.isLeaf()) {\n            System.out.println(n.getSymbol() + \" \" + path);\n            return;\n        }\n        printCodes(n.getLeft(), path + \"0\");\n        printCodes(n.getRight(), path + \"1\");\n    }\n\n    // Follows the bits from the root; at each leaf, outputs its character and starts again.\n    public static String decode(HuffNode root, String bits) {\n        String result = \"\";\n        HuffNode current = root;\n        for (int i = 0; i < bits.length(); i++) {\n            if (bits.charAt(i) == '0') {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n            if (current.isLeaf()) {\n                result += current.getSymbol();\n                current = root;\n            }\n        }\n        return result;\n    }\n}\n"
+      ]
+     ],
+     "tests": [],
+     "testsRun": null,
+     "hints": [],
+     "checks": [],
+     "starterResult": {
+      "kind": "runtime",
+      "command": "java Parts",
+      "stdout": "",
+      "text": "Error: Could not find or load main class Parts\nCaused by: java.lang.ClassNotFoundException: Parts"
+     },
+     "run": "Parts",
+     "output": "6 5",
+     "testsOutput": null,
+     "solution": [
+      [
+       "HuffNode.java",
+       "public class HuffNode implements Comparable<HuffNode> {\n    // Counts nodes as they're made, so ties in weight are broken the same way every time.\n    private static int created = 0;\n\n    private char symbol;\n    private int weight;\n    private HuffNode left;\n    private HuffNode right;\n    private int order;\n\n    // A leaf: one character and how often it appears.\n    public HuffNode(char symbol, int weight) {\n        this.symbol = symbol;\n        this.weight = weight;\n        this.order = created++;\n    }\n\n    // An internal node joining two smaller trees.\n    public HuffNode(HuffNode left, HuffNode right) {\n        this.left = left;\n        this.right = right;\n        this.weight = left.weight + right.weight;\n        this.order = created++;\n    }\n\n    public boolean isLeaf() {\n        return left == null && right == null;\n    }\n\n    public char getSymbol() {\n        return symbol;\n    }\n\n    public int getWeight() {\n        return weight;\n    }\n\n    public HuffNode getLeft() {\n        return left;\n    }\n\n    public HuffNode getRight() {\n        return right;\n    }\n\n    // Lighter trees first; for equal weights, the one made earlier first.\n    @Override\n    public int compareTo(HuffNode other) {\n        if (weight != other.weight) {\n            return weight - other.weight;\n        }\n        return order - other.order;\n    }\n}\n"
+      ],
+      [
+       "Huffman.java",
+       "import java.util.PriorityQueue;\n\npublic class Huffman {\n    public static int[] count(String text) {\n        int[] counts = new int[128];\n        for (int i = 0; i < text.length(); i++) {\n            counts[text.charAt(i)]++;\n        }\n        return counts;\n    }\n\n    // Repeatedly join the two lightest trees until one is left.\n    public static HuffNode build(String text) {\n        int[] counts = count(text);\n        PriorityQueue<HuffNode> pq = new PriorityQueue<>();\n        for (char c = 0; c < 128; c++) {\n            if (counts[c] > 0) {\n                pq.add(new HuffNode(c, counts[c]));\n            }\n        }\n        while (pq.size() > 1) {\n            HuffNode first = pq.poll();\n            HuffNode second = pq.poll();\n            pq.add(new HuffNode(first, second));\n        }\n        return pq.poll();\n    }\n\n    // Writes the tree as text, for drawing it: leaves are symbol:weight, inner nodes show their weight.\n    public static String shape(HuffNode n) {\n        if (n.isLeaf()) {\n            return n.getSymbol() + \":\" + n.getWeight();\n        }\n        return n.getWeight() + \"(\" + shape(n.getLeft()) + \",\" + shape(n.getRight()) + \")\";\n    }\n\n    // Prints each character's code: the path from the root, 0 for left and 1 for right.\n    public static void printCodes(HuffNode n, String path) {\n        if (n.isLeaf()) {\n            System.out.println(n.getSymbol() + \" \" + path);\n            return;\n        }\n        printCodes(n.getLeft(), path + \"0\");\n        printCodes(n.getRight(), path + \"1\");\n    }\n\n    // Follows the bits from the root; at each leaf, outputs its character and starts again.\n    public static String decode(HuffNode root, String bits) {\n        String result = \"\";\n        HuffNode current = root;\n        for (int i = 0; i < bits.length(); i++) {\n            if (bits.charAt(i) == '0') {\n                current = current.getLeft();\n            } else {\n                current = current.getRight();\n            }\n            if (current.isLeaf()) {\n                result += current.getSymbol();\n                current = root;\n            }\n        }\n        return result;\n    }\n}\n"
+      ],
+      [
+       "Parts.java",
+       "public class Parts {\n    public static int leaves(HuffNode node) {\n        if (node.isLeaf()) {\n            return 1;\n        }\n        return leaves(node.getLeft()) + leaves(node.getRight());\n    }\n\n    public static int inner(HuffNode node) {\n        if (node.isLeaf()) {\n            return 0;\n        }\n        return 1 + inner(node.getLeft()) + inner(node.getRight());\n    }\n\n    public static void main(String[] args) {\n        HuffNode root = Huffman.build(\"she sells sea shells\");\n        System.out.println(leaves(root) + \" \" + inner(root));\n    }\n}\n"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "5.5 Data Compression",
+     "url": "https://algs4.cs.princeton.edu/55compression/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": "Includes Huffman compression."
+    },
+    {
+     "title": "PriorityQueue<E>",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html",
+     "org": "Oracle, Java SE 21 API docs",
+     "note": null
+    },
+    {
+     "title": "2.4 Priority Queues",
+     "url": "https://algs4.cs.princeton.edu/24pq/",
+     "org": "Princeton University, Algorithms (Sedgewick & Wayne)",
+     "note": "Binary heaps: complete trees stored in arrays, swim and sink."
+    }
+   ]
   }
  }
 };
